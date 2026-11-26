@@ -1,18 +1,15 @@
 # dependencies
 node_modules/
 
-# next.js
-.next/
-out/
-next-env.d.ts
-*.tsbuildinfo
-
-# env / secrets
+# store credentials and the seed's per-store upload cache
 .env
 .env*.local
-.claude/settings.local.json
+data/.uploads.json
+
+# Shopify CLI
+.shopify/
 
 # misc
+.claude/settings.local.json
 .DS_Store
 *.log
-.vercel

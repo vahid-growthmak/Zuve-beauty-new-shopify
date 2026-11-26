@@ -1,0 +1,60 @@
+/*
+ * Page blocks for the under-699 collection, assigned by the seed (npm run seed -- --only=templates).
+ * Edit them here or in the Theme Editor.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {}
+    },
+    "note-1": {
+      "type": "note-block",
+      "settings": {
+        "top": "Think in",
+        "bottom": "cost per wear",
+        "text": "A salon set costs [salon_price] per visit. A Zuve set from [price_from], worn [reuse], works out to about [price_per_wear] a wear.",
+        "points": "Salon: [salon_price], [salon_time]\nZuve: from [price_from], [apply_time]\nReusable [reuse]"
+      }
+    },
+    "bundle-2": {
+      "type": "bundle-prompt",
+      "settings": {}
+    },
+    "seo-3": {
+      "type": "seo-copy",
+      "settings": {
+        "heading": "Affordable press-on nails, without the plastic look",
+        "text": "<p>Cheap press-ons often look like plastic. Our sets under ₹699 are the same soft gel as the rest of the range, in salon shapes and finishes.</p><p>Every Zuve set is soft gel, goes on in [apply_time] with the adhesive tabs in the box, and can be worn again [reuse] with gentle removal.</p><p>Orders ship across India in [processing], arrive in [delivery], and ship free from [free_shipping_from].</p>"
+      }
+    },
+    "empty-signup": {
+      "type": "signup-prompt",
+      "settings": {
+        "title": "Hear when it lands",
+        "text": "Join our list and we’ll tell you as soon as new sets arrive.",
+        "show_when": "collection_empty"
+      }
+    },
+    "empty-bestsellers": {
+      "type": "product-rail",
+      "settings": {
+        "top": "Bestsellers",
+        "bottom": "start here",
+        "collection": "bestsellers",
+        "limit": 8,
+        "link_label": "Shop all bestsellers",
+        "link_url": "/collections/bestsellers",
+        "show_when": "collection_empty"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "note-1",
+    "bundle-2",
+    "seo-3",
+    "empty-signup",
+    "empty-bestsellers"
+  ]
+}

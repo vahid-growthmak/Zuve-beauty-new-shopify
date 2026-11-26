@@ -1,0 +1,9 @@
+extends: theme-check:recommended
+ignore:
+  - node_modules/**
+  - data/**
+  - media/**
+  - scripts/**
+  - src/**
+  - package.json
+  - package-lock.json

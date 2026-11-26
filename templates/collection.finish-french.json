@@ -1,0 +1,42 @@
+/*
+ * Page blocks for the finish-french collection, assigned by the seed (npm run seed -- --only=templates).
+ * Edit them here or in the Theme Editor.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {}
+    },
+    "bundle-1": {
+      "type": "bundle-prompt",
+      "settings": {}
+    },
+    "empty-signup": {
+      "type": "signup-prompt",
+      "settings": {
+        "title": "Hear when it lands",
+        "text": "Join our list and we’ll tell you as soon as new sets arrive.",
+        "show_when": "collection_empty"
+      }
+    },
+    "empty-bestsellers": {
+      "type": "product-rail",
+      "settings": {
+        "top": "Bestsellers",
+        "bottom": "start here",
+        "collection": "bestsellers",
+        "limit": 8,
+        "link_label": "Shop all bestsellers",
+        "link_url": "/collections/bestsellers",
+        "show_when": "collection_empty"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "bundle-1",
+    "empty-signup",
+    "empty-bestsellers"
+  ]
+}

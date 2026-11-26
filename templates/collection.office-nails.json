@@ -1,0 +1,60 @@
+/*
+ * Page blocks for the office-nails collection, assigned by the seed (npm run seed -- --only=templates).
+ * Edit them here or in the Theme Editor.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {}
+    },
+    "note-1": {
+      "type": "note-block",
+      "settings": {
+        "top": "Made for",
+        "bottom": "the workday",
+        "text": "Short and medium lengths keep typing easy, and nudes, French tips and deep solids look polished in any workplace.",
+        "points": "Short and medium lengths only\nNudes and French tips for client-facing days\nBurgundy and espresso for a little edge"
+      }
+    },
+    "bundle-2": {
+      "type": "bundle-prompt",
+      "settings": {}
+    },
+    "seo-3": {
+      "type": "seo-copy",
+      "settings": {
+        "heading": "Press-on nails for the office",
+        "text": "<p>The best office nails look done without drawing attention. A short nude or a French tip is right for presentations, interviews and long days at a keyboard.</p><p>Every Zuve set is soft gel, goes on in [apply_time] with the adhesive tabs in the box, and can be worn again [reuse] with gentle removal.</p><p>Orders ship across India in [processing], arrive in [delivery], and ship free from [free_shipping_from].</p>"
+      }
+    },
+    "empty-signup": {
+      "type": "signup-prompt",
+      "settings": {
+        "title": "Hear when it lands",
+        "text": "Join our list and we’ll tell you as soon as new sets arrive.",
+        "show_when": "collection_empty"
+      }
+    },
+    "empty-bestsellers": {
+      "type": "product-rail",
+      "settings": {
+        "top": "Bestsellers",
+        "bottom": "start here",
+        "collection": "bestsellers",
+        "limit": 8,
+        "link_label": "Shop all bestsellers",
+        "link_url": "/collections/bestsellers",
+        "show_when": "collection_empty"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "note-1",
+    "bundle-2",
+    "seo-3",
+    "empty-signup",
+    "empty-bestsellers"
+  ]
+}

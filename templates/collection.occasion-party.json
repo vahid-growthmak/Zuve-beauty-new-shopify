@@ -1,0 +1,96 @@
+/*
+ * Page blocks for the occasion-party collection, assigned by the seed (npm run seed -- --only=templates).
+ * Edit them here or in the Theme Editor.
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {}
+    },
+    "band-1": {
+      "type": "photo-band",
+      "settings": {
+        "line_1": "Last in",
+        "line_2": "first noticed",
+        "text": "Red with a little black dress, burgundy with gold hoops, cat-eye with sequins. Dark Siren was made for nights like this.",
+        "image_asset": "champagne-wine.jpg"
+      }
+    },
+    "tips-2": {
+      "type": "tips-block",
+      "settings": {
+        "top": "Long-event",
+        "bottom": "wear tips"
+      },
+      "blocks": {
+        "tip-1": {
+          "type": "tip",
+          "settings": {
+            "title": "Use glue for the big day",
+            "text": "The adhesive tabs in the box suit about [wear_time] of wear. For a long function, nail glue holds better."
+          }
+        },
+        "tip-2": {
+          "type": "tip",
+          "settings": {
+            "title": "Apply the night before",
+            "text": "Give the set a calm evening to settle, rather than a rushed morning."
+          }
+        },
+        "tip-3": {
+          "type": "tip",
+          "settings": {
+            "title": "Prep properly",
+            "text": "Push back cuticles and wipe each nail with the alcohol pad so nothing stops the grip."
+          }
+        },
+        "tip-4": {
+          "type": "tip",
+          "settings": {
+            "title": "Pack the spares",
+            "text": "Keep a few tabs and the cuticle stick in your clutch for quick fixes."
+          }
+        }
+      },
+      "block_order": [
+        "tip-1",
+        "tip-2",
+        "tip-3",
+        "tip-4"
+      ]
+    },
+    "bundle-3": {
+      "type": "bundle-prompt",
+      "settings": {}
+    },
+    "empty-signup": {
+      "type": "signup-prompt",
+      "settings": {
+        "title": "Hear when it lands",
+        "text": "Join our list and we’ll tell you as soon as new sets arrive.",
+        "show_when": "collection_empty"
+      }
+    },
+    "empty-bestsellers": {
+      "type": "product-rail",
+      "settings": {
+        "top": "Bestsellers",
+        "bottom": "start here",
+        "collection": "bestsellers",
+        "limit": 8,
+        "link_label": "Shop all bestsellers",
+        "link_url": "/collections/bestsellers",
+        "show_when": "collection_empty"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "band-1",
+    "tips-2",
+    "bundle-3",
+    "empty-signup",
+    "empty-bestsellers"
+  ]
+}
