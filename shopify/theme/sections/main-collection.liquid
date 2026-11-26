@@ -1,0 +1,298 @@
+{%- comment -%}
+  Collection template body (sitemap pages 2–8, 10, 11, 13, 17, 47–75): header,
+  filter & sort bar, product grid and pagination. Page-specific blocks follow as
+  their own sections in collection.<handle>.json.
+
+  Filters are Shopify's native storefront filters (configure them in
+  Search & Discovery → Filters: shape, length, finish, colour, mood metafields,
+  plus price). Every pill is a plain link, so filtering works without JS; the
+  canonical URL stays the unfiltered collection.
+
+  Data: custom.heading_top / heading_bottom, custom.parent_label / parent_url,
+  custom.empty_title / empty_text, custom.image_asset (see CONTRACT.md).
+{%- endcomment -%}
+{%- liquid
+  assign mf = collection.metafields.custom
+  assign top = mf.heading_top.value | default: collection.title
+  assign bottom = mf.heading_bottom.value
+  assign current_crumb = collection.title | append: '::' | append: collection.url
+  if collection.handle == 'all'
+    assign crumbs = current_crumb
+  else
+    assign parent_label = mf.parent_label.value | default: 'Shop All'
+    assign parent_url = mf.parent_url.value | default: '/collections/all'
+    assign crumbs = parent_label | append: '::' | append: parent_url | append: '||' | append: current_crumb
+  endif
+
+  assign per_page = section.settings.products_per_page | default: 24
+  assign current_sort = collection.sort_by | default: collection.default_sort_by
+
+  assign active_count = 0
+  assign available_filters = 0
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active_count = active_count | plus: 1
+      endif
+      assign available_filters = available_filters | plus: 1
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+      if filter.values.size > 1 or filter.active_values.size > 0
+        assign available_filters = available_filters | plus: 1
+      endif
+    endif
+  endfor
+  assign show_filters = false
+  if section.settings.show_filters and available_filters > 0
+    assign show_filters = true
+  endif
+
+  assign clear_url = collection.url
+  if collection.sort_by != blank
+    assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by
+  endif
+
+  assign featured_value = collection.default_sort_by
+  if featured_value == 'created-descending' or featured_value == 'price-ascending' or featured_value == 'price-descending'
+    assign featured_value = 'best-selling'
+  endif
+-%}
+
+{%- capture hero_intro -%}{{ collection.description }}{%- endcapture -%}
+{%- render 'page-hero',
+  crumbs: crumbs,
+  top: top,
+  bottom: bottom,
+  intro: hero_intro,
+  image: collection.image,
+  image_asset: mf.image_asset.value,
+  compact_on_mobile: true
+-%}
+
+{%- capture hidden_filter_inputs -%}
+  {%- for filter in collection.filters -%}
+    {%- if filter.type == 'price_range' -%}
+      {%- if filter.min_value.value != nil -%}<input type="hidden" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | divided_by: 100 }}">{%- endif -%}
+      {%- if filter.max_value.value != nil -%}<input type="hidden" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | divided_by: 100 }}">{%- endif -%}
+    {%- else -%}
+      {%- for value in filter.active_values -%}<input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">{%- endfor -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+<section class="px-gutter py-8 md:py-10">
+  {%- if collection.all_products_count == 0 -%}
+    {%- assign empty_text = mf.empty_text.value | default: 'New sets land here soon.' -%}
+    <div class="rounded-lg bg-cloud-soft p-6 md:p-10">
+      <h2 class="text-h2 font-semibold">{{ mf.empty_title.value | default: 'Nothing here yet' }}</h2>
+      <div class="mt-3 max-w-[40rem]">{% render 'policy-text', text: empty_text %}</div>
+    </div>
+  {%- else -%}
+    {%- paginate collection.products by per_page -%}
+      {%- if collection.products.size > 0 -%}
+        <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            "name": {{ collection.title | json }},
+            "itemListElement": [
+              {%- for product in collection.products -%}
+                {
+                  "@type": "ListItem",
+                  "position": {{ paginate.current_offset | plus: forloop.index }},
+                  "url": {{ request.origin | append: product.url | json }},
+                  "name": {{ product.title | json }}
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          }
+        </script>
+      {%- endif -%}
+
+      <div class="flex flex-wrap items-center justify-between gap-3 border-y border-cloud py-3">
+        <div class="flex items-center gap-3">
+          {%- if show_filters -%}
+            <filter-toggle>
+              <button
+                type="button"
+                aria-expanded="{% if active_count > 0 %}true{% else %}false{% endif %}"
+                aria-controls="collection-filters"
+                class="inline-flex h-12 cursor-pointer items-center gap-2 rounded-xl border border-black px-4 font-medium transition-colors hover:bg-black hover:text-white"
+              >
+                {%- render 'icon', name: 'sliders-horizontal', class: 'size-4' -%}
+                Filter{% if active_count > 0 %} ({{ active_count }}){% endif %}
+              </button>
+            </filter-toggle>
+          {%- endif -%}
+          <p aria-live="polite" class="text-mist">
+            {{ collection.products_count }} {% if collection.products_count == 1 %}set{% else %}sets{% endif %}
+          </p>
+        </div>
+        <form action="{{ collection.url }}" method="get" class="flex items-center gap-2">
+          {{ hidden_filter_inputs }}
+          <label class="flex items-center gap-2">
+            <span class="text-mist max-[379px]:sr-only">Sort</span>
+            <sort-select class="contents">
+              <select name="sort_by" class="h-12 rounded-xl border border-black/30 bg-white px-3 outline-none focus:border-black">
+                <option value="{{ featured_value }}"{% if current_sort == featured_value %} selected{% endif %}>Featured</option>
+                <option value="created-descending"{% if current_sort == 'created-descending' %} selected{% endif %}>Newest</option>
+                <option value="price-ascending"{% if current_sort == 'price-ascending' %} selected{% endif %}>Price: low to high</option>
+                <option value="price-descending"{% if current_sort == 'price-descending' %} selected{% endif %}>Price: high to low</option>
+              </select>
+            </sort-select>
+          </label>
+          <noscript>
+            <button type="submit" class="h-12 rounded-xl border border-black px-4 font-medium">Sort</button>
+          </noscript>
+        </form>
+      </div>
+
+      {%- if show_filters -%}
+        <div id="collection-filters" class="space-y-5 border-b border-cloud py-5" {% if active_count == 0 %}hidden{% endif %}>
+          {%- for filter in collection.filters -%}
+            {%- if filter.type == 'price_range' -%}
+              <form action="{{ collection.url }}" method="get" class="block">
+                <fieldset>
+                  <legend class="text-sm font-semibold uppercase">{{ filter.label }}</legend>
+                  {%- for other in collection.filters -%}
+                    {%- unless other.type == 'price_range' -%}
+                      {%- for value in other.active_values -%}<input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">{%- endfor -%}
+                    {%- endunless -%}
+                  {%- endfor -%}
+                  {%- if collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
+                  <div class="mt-2 flex flex-wrap items-end gap-2">
+                    <label class="flex flex-col gap-1 text-sm text-mist">
+                      From
+                      <input
+                        type="number"
+                        inputmode="numeric"
+                        min="0"
+                        name="{{ filter.min_value.param_name }}"
+                        value="{% if filter.min_value.value != nil %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}"
+                        placeholder="0"
+                        class="h-12 w-28 rounded-xl border border-black/30 bg-white px-3 text-black outline-none focus:border-black"
+                      >
+                    </label>
+                    <label class="flex flex-col gap-1 text-sm text-mist">
+                      To
+                      <input
+                        type="number"
+                        inputmode="numeric"
+                        min="0"
+                        name="{{ filter.max_value.param_name }}"
+                        value="{% if filter.max_value.value != nil %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}"
+                        placeholder="{{ filter.range_max | divided_by: 100 }}"
+                        class="h-12 w-28 rounded-xl border border-black/30 bg-white px-3 text-black outline-none focus:border-black"
+                      >
+                    </label>
+                    <button type="submit" class="h-12 cursor-pointer rounded-xl border border-black px-5 font-medium transition-colors hover:bg-black hover:text-white">
+                      Apply
+                    </button>
+                    {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                      <a href="{{ filter.url_to_remove }}" class="inline-flex min-h-12 items-center underline underline-offset-4">Reset price</a>
+                    {%- endif -%}
+                  </div>
+                </fieldset>
+              </form>
+            {%- elsif filter.values.size > 1 or filter.active_values.size > 0 -%}
+              <fieldset>
+                <legend class="text-sm font-semibold uppercase">{{ filter.label }}</legend>
+                <div class="mt-2 flex flex-wrap gap-2">
+                  {%- for value in filter.values -%}
+                    {%- if value.count > 0 or value.active -%}
+                      {%- if value.active -%}
+                        <a
+                          href="{{ value.url_to_remove }}"
+                          aria-current="true"
+                          class="inline-flex min-h-11 items-center rounded-full border border-black bg-black px-4 text-white transition-colors touch:min-h-12"
+                        >
+                          {{ value.label }}<span class="sr-only"> (selected, tap to remove)</span>
+                        </a>
+                      {%- else -%}
+                        <a
+                          href="{{ value.url_to_add }}"
+                          class="inline-flex min-h-11 items-center rounded-full border border-black/30 px-4 transition-colors hover:border-black touch:min-h-12"
+                        >
+                          {{ value.label }}
+                        </a>
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endif -%}
+          {%- endfor -%}
+          {%- if active_count > 0 -%}
+            <a href="{{ clear_url }}" class="inline-flex min-h-12 items-center gap-2 underline underline-offset-4">
+              {%- render 'icon', name: 'x', class: 'size-4' -%}
+              Clear all filters
+            </a>
+          {%- endif -%}
+        </div>
+        <noscript><style>#collection-filters { display: block !important; }</style></noscript>
+      {%- endif -%}
+
+      <div class="mt-6 md:mt-8">
+        {%- if collection.products.size > 0 -%}
+          <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4">
+            {%- for product in collection.products -%}
+              <li class="min-w-0">
+                {%- if forloop.index <= 4 and paginate.current_page == 1 -%}
+                  {%- render 'product-card', product: product, layout: 'grid', priority: true -%}
+                {%- else -%}
+                  {%- render 'product-card', product: product, layout: 'grid' -%}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <div class="rounded-lg bg-cloud-soft p-8 text-center">
+            <p class="text-lg">No sets match these filters.</p>
+            <a href="{{ clear_url }}" class="mt-3 inline-flex min-h-12 items-center underline underline-offset-4">Clear filters</a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        <nav aria-label="Pagination" class="mt-10 flex flex-wrap items-center justify-center gap-2">
+          {%- for part in paginate.parts -%}
+            {%- if part.is_link -%}
+              <a href="{{ part.url }}" class="grid size-12 place-items-center rounded-full border border-black/30 hover:border-black">{{ part.title }}</a>
+            {%- elsif part.title == paginate.current_page -%}
+              <span aria-current="page" class="grid size-12 place-items-center rounded-full border border-black bg-black text-white">{{ part.title }}</span>
+            {%- else -%}
+              <span aria-hidden="true" class="grid size-12 place-items-center text-mist">{{ part.title }}</span>
+            {%- endif -%}
+          {%- endfor -%}
+        </nav>
+      {%- endif -%}
+    {%- endpaginate -%}
+  {%- endif -%}
+</section>
+
+<script src="{{ 'collection.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Collection",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show filters",
+      "default": true,
+      "info": "Filters come from Search & Discovery → Filters (shape, length, finish, colour, mood, price)."
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 24
+    }
+  ]
+}
+{% endschema %}

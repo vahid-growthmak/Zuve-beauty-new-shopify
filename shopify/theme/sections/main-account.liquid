@@ -1,0 +1,147 @@
+{%- comment -%}
+  Account (sitemap page 37: orders & reorder), on classic customer accounts.
+  Ports src/app/account/page.tsx: the page hero and three option cards (track,
+  reorder, help) now sit above the real order history and account details.
+  The bestsellers "wear again" rail is a separate product-rail section in the template.
+{%- endcomment -%}
+{%- liquid
+  assign crumbs = 'Account::' | append: routes.account_url
+-%}
+{%- render 'page-hero', crumbs: crumbs, top: section.settings.heading_top, bottom: section.settings.heading_bottom, intro: section.settings.intro -%}
+
+{%- if section.blocks.size > 0 -%}
+  <section class="px-gutter pt-12 md:pt-16">
+    <ul class="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          if block.settings.action == 'email'
+            assign href = 'mailto:' | append: settings.support_email
+          else
+            assign href = block.settings.link | default: routes.all_products_collection_url
+          endif
+        -%}
+        <li {{ block.shopify_attributes }}>
+          <a href="{{ href }}" class="block h-full rounded-lg bg-cloud p-6 transition-colors hover:bg-cloud/70">
+            {%- render 'icon', name: block.settings.icon, class: 'size-6', stroke: 1.5 -%}
+            <h2 class="mt-5 text-lg font-semibold">{{ block.settings.title }}</h2>
+            <p class="mt-2">{% render 'policy-text', text: block.settings.text %}</p>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endif -%}
+
+<section class="px-gutter py-12 md:py-16 lg:pb-[100px]">
+  <div class="grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-8">
+      {%- render 'section-title', top: 'Your', bottom: 'orders', size: 'md' -%}
+      {%- paginate customer.orders by 10 -%}
+        {%- if customer.orders.size > 0 -%}
+          <ul class="mt-6 divide-y divide-cloud border-y border-cloud">
+            {%- for order in customer.orders -%}
+              <li class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 py-4">
+                <div class="min-w-0">
+                  <a href="{{ order.customer_url }}" class="text-link font-medium">
+                    Order {{ order.name }}<span class="sr-only">, placed {{ order.created_at | date: '%d %B %Y' }}</span>
+                  </a>
+                  <p class="text-sm text-mist">
+                    {{ order.created_at | date: '%d %b %Y' }} · {{ order.item_count }} {% if order.item_count == 1 %}set{% else %}sets{% endif %}
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 text-sm">
+                  {%- if order.cancelled -%}
+                    <span class="rounded-full bg-cloud px-3 py-1">Cancelled</span>
+                  {%- else -%}
+                    <span class="rounded-full bg-cloud px-3 py-1">{{ order.financial_status_label }}</span>
+                    <span class="rounded-full bg-cloud px-3 py-1">{{ order.fulfillment_status_label }}</span>
+                  {%- endif -%}
+                </div>
+                <p class="shrink-0 whitespace-nowrap tabular-nums">{{ order.total_price | money_without_trailing_zeros }}</p>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if paginate.pages > 1 -%}
+            <nav aria-label="Order pages" class="mt-6 flex items-center gap-4">
+              {%- if paginate.previous -%}
+                <a href="{{ paginate.previous.url }}" class="text-link">Newer orders</a>
+              {%- endif -%}
+              <span class="text-sm text-mist">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+              {%- if paginate.next -%}
+                <a href="{{ paginate.next.url }}" class="text-link">Older orders</a>
+              {%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- else -%}
+          <div class="mt-6 rounded-lg bg-cloud-soft p-6 md:p-8">
+            <p class="text-lg">You haven’t placed any orders yet.</p>
+            <a href="{{ routes.all_products_collection_url }}" class="text-link mt-2">Shop all sets</a>
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+
+    <aside class="lg:col-span-4">
+      <div class="rounded-lg bg-cloud-soft p-6 md:p-8">
+        <h2 class="text-lg font-semibold">Account details</h2>
+        <p class="mt-3">{{ customer.name }}</p>
+        <p class="text-mist">{{ customer.email }}</p>
+        {%- if customer.default_address -%}
+          <div class="mt-4 text-sm leading-relaxed">{{ customer.default_address | format_address }}</div>
+        {%- endif -%}
+        <a href="{{ routes.account_addresses_url }}" class="text-link mt-2">
+          Manage addresses ({{ customer.addresses_count }})
+        </a>
+        <a href="{{ routes.account_logout_url }}" class="mt-6 inline-flex h-12 w-full items-center justify-center rounded-xl border border-black font-medium transition-colors hover:bg-black hover:text-white">
+          Sign out
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Account",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "heading_top", "label": "Heading (sans line)", "default": "Account" },
+    { "type": "text", "id": "heading_bottom", "label": "Heading (serif line)", "default": "orders & reorders" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Your orders, tracking and reorders, all in one place." }
+  ],
+  "blocks": [
+    {
+      "type": "option",
+      "name": "Option card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "package-search",
+          "options": [
+            { "value": "package-search", "label": "Track" },
+            { "value": "history", "label": "Reorder" },
+            { "value": "mail", "label": "Email" },
+            { "value": "phone", "label": "Phone" },
+            { "value": "message-circle", "label": "Chat" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Track an order" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Use the tracking number from your shipping email." },
+        {
+          "type": "select",
+          "id": "action",
+          "label": "Opens",
+          "default": "link",
+          "options": [
+            { "value": "link", "label": "Link" },
+            { "value": "email", "label": "Email to the support address" }
+          ]
+        },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ]
+}
+{% endschema %}

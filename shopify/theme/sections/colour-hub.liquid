@@ -1,0 +1,84 @@
+{%- comment -%}
+  Shop by Colour hub (sitemap page 46): intro, then one tile per colour family
+  with its swatch, the first set's photo and how many sets it holds.
+  Applied to the `shop-by-colour` collection via collection.colour-hub.json.
+  Ported from src/components/collection/colour-hub.tsx.
+{%- endcomment -%}
+{%- liquid
+  assign crumbs = section.settings.crumb_label | append: '::' | append: request.path
+-%}
+{%- render 'page-hero',
+  crumbs: crumbs,
+  top: section.settings.top,
+  bottom: section.settings.bottom,
+  intro: section.settings.intro,
+  image: section.settings.image,
+  image_asset: section.settings.image_asset,
+  compact_on_mobile: true
+-%}
+
+<section class="px-gutter py-12 md:py-16 lg:py-[100px]">
+  <ul class="grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-4">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign colour_collection = block.settings.collection
+        assign tile_url = colour_collection.url | default: '#'
+        assign tile_image = colour_collection.products.first.featured_image
+        assign delay = forloop.index0 | modulo: 4 | times: 0.05
+      -%}
+      <li {{ block.shopify_attributes }}>
+        <div data-reveal style="--reveal-y: 30px; --reveal-delay: {{ delay }}s">
+          <a href="{{ tile_url }}" class="group block overflow-hidden rounded-lg bg-cloud">
+            <div class="relative aspect-square" style="background-color: {{ block.settings.swatch }}">
+              {%- if tile_image -%}
+                {%- render 'media-image', image: tile_image, sizes: '(min-width: 768px) 25vw, 50vw', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105' -%}
+              {%- endif -%}
+            </div>
+            <div class="flex items-center justify-between gap-2 p-3 md:p-4">
+              <span class="flex min-w-0 items-center gap-2">
+                <span aria-hidden="true" class="size-3 shrink-0 rounded-full border border-black/10" style="background-color: {{ block.settings.swatch }}"></span>
+                <span class="truncate">{{ block.settings.label }}</span>
+              </span>
+              <span class="flex shrink-0 items-center gap-1 text-sm text-mist">
+                {%- if colour_collection.products_count > 0 -%}{{ colour_collection.products_count }}{%- else -%}Soon{%- endif -%}
+                {%- render 'icon', name: 'arrow-right', class: 'size-3.5' -%}
+              </span>
+            </div>
+          </a>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Colour hub",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "text", "id": "crumb_label", "label": "Breadcrumb label", "default": "Shop by colour" },
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Shop by" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "colour" },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "Press-on nails by colour: from everyday nudes and pearly whites to crimson reds and wine-dark burgundies. Pick a shade family to see every set in it."
+    },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Fallback theme image", "default": "flatlay.jpg", "info": "Theme asset filename used when no image is picked." }
+  ],
+  "blocks": [
+    {
+      "type": "colour",
+      "name": "Colour",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Red" },
+        { "type": "color", "id": "swatch", "label": "Swatch", "default": "#9b1c22" },
+        { "type": "collection", "id": "collection", "label": "Collection" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Colour hub" }]
+}
+{% endschema %}

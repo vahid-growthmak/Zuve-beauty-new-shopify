@@ -1,0 +1,39 @@
+{%- comment -%} Latest from the journal (Nail School 21.5): newest articles as article cards. {%- endcomment -%}
+{%- liquid
+  assign journal = blogs[section.settings.blog_handle]
+  assign link_url = section.settings.link_url | default: journal.url
+-%}
+{%- if journal.articles_count > 0 -%}
+  <section class="px-gutter py-16 md:py-20 lg:py-[100px]">
+    <div data-reveal class="flex flex-col items-start gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+      {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ link_url }}" class="text-link shrink-0 text-lg sm:mb-2">{{ section.settings.link_label }}</a>
+      {%- endif -%}
+    </div>
+    <ul class="mt-8 grid gap-12 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+      {%- for article in journal.articles limit: section.settings.count -%}
+        <li>
+          <div data-reveal style="--reveal-delay: {{ forloop.index0 | times: 0.08 }}s">
+            {%- render 'article-card', article: article -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Latest articles",
+  "settings": [
+    { "type": "text", "id": "blog_handle", "label": "Blog handle", "default": "news" },
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "The journal" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "latest reads" },
+    { "type": "range", "id": "count", "label": "Articles", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View all" },
+    { "type": "url", "id": "link_url", "label": "Link", "info": "Defaults to the blog." }
+  ],
+  "presets": [{ "name": "Latest articles" }]
+}
+{% endschema %}

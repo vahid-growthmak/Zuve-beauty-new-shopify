@@ -1,0 +1,221 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Find My Set",
+        "top": "Find my set",
+        "bottom": "four questions, one match",
+        "intro": "Not sure where to start? Tell us the occasion, your mood, and the length and shape you like. It takes under a minute."
+      }
+    },
+    "quiz": {
+      "type": "find-my-set",
+      "settings": {
+        "results_top": "Your matches",
+        "results_bottom": "made for you",
+        "browse_label": "Browse every set",
+        "browse_url": "/collections/all",
+        "capture_title": "Save your matches",
+        "capture_text": "Get your results by email, plus [first_order_offer]. You can unsubscribe at any time, and we’ll only email you about Zuve."
+      },
+      "blocks": {
+        "quiz-1": {
+          "type": "question",
+          "settings": {
+            "key": "occasion",
+            "title": "What are they for?"
+          }
+        },
+        "quiz-2": {
+          "type": "option",
+          "settings": {
+            "value": "everyday",
+            "label": "Everyday"
+          }
+        },
+        "quiz-3": {
+          "type": "option",
+          "settings": {
+            "value": "work",
+            "label": "Work"
+          }
+        },
+        "quiz-4": {
+          "type": "option",
+          "settings": {
+            "value": "party",
+            "label": "A night out"
+          }
+        },
+        "quiz-5": {
+          "type": "option",
+          "settings": {
+            "value": "festive",
+            "label": "Festive"
+          }
+        },
+        "quiz-6": {
+          "type": "option",
+          "settings": {
+            "value": "bridal",
+            "label": "A wedding"
+          }
+        },
+        "quiz-7": {
+          "type": "option",
+          "settings": {
+            "value": "any",
+            "label": "Not sure yet"
+          }
+        },
+        "quiz-8": {
+          "type": "question",
+          "settings": {
+            "key": "mood",
+            "title": "Which mood feels like you?"
+          }
+        },
+        "quiz-9": {
+          "type": "option",
+          "settings": {
+            "value": "soft-muse",
+            "label": "Soft Muse",
+            "hint": "Nudes, pastels, florals"
+          }
+        },
+        "quiz-10": {
+          "type": "option",
+          "settings": {
+            "value": "dark-siren",
+            "label": "Dark Siren",
+            "hint": "Crimson, burgundy, black"
+          }
+        },
+        "quiz-11": {
+          "type": "option",
+          "settings": {
+            "value": "any",
+            "label": "A bit of both"
+          }
+        },
+        "quiz-12": {
+          "type": "question",
+          "settings": {
+            "key": "length",
+            "title": "How long do you like them?"
+          }
+        },
+        "quiz-13": {
+          "type": "option",
+          "settings": {
+            "value": "Short",
+            "label": "Short",
+            "hint": "Easy for typing and cooking"
+          }
+        },
+        "quiz-14": {
+          "type": "option",
+          "settings": {
+            "value": "Medium",
+            "label": "Medium",
+            "hint": "The everyday sweet spot"
+          }
+        },
+        "quiz-15": {
+          "type": "option",
+          "settings": {
+            "value": "Long",
+            "label": "Long",
+            "hint": "Full drama"
+          }
+        },
+        "quiz-16": {
+          "type": "option",
+          "settings": {
+            "value": "any",
+            "label": "Any length"
+          }
+        },
+        "quiz-17": {
+          "type": "question",
+          "settings": {
+            "key": "shape",
+            "title": "Pick a shape"
+          }
+        },
+        "quiz-18": {
+          "type": "option",
+          "settings": {
+            "value": "Almond",
+            "label": "Almond"
+          }
+        },
+        "quiz-19": {
+          "type": "option",
+          "settings": {
+            "value": "Square",
+            "label": "Square"
+          }
+        },
+        "quiz-20": {
+          "type": "option",
+          "settings": {
+            "value": "Coffin",
+            "label": "Coffin"
+          }
+        },
+        "quiz-21": {
+          "type": "option",
+          "settings": {
+            "value": "Oval",
+            "label": "Oval"
+          }
+        },
+        "quiz-22": {
+          "type": "option",
+          "settings": {
+            "value": "Squoval",
+            "label": "Squoval"
+          }
+        },
+        "quiz-23": {
+          "type": "option",
+          "settings": {
+            "value": "any",
+            "label": "Surprise me"
+          }
+        }
+      },
+      "block_order": [
+        "quiz-1",
+        "quiz-2",
+        "quiz-3",
+        "quiz-4",
+        "quiz-5",
+        "quiz-6",
+        "quiz-7",
+        "quiz-8",
+        "quiz-9",
+        "quiz-10",
+        "quiz-11",
+        "quiz-12",
+        "quiz-13",
+        "quiz-14",
+        "quiz-15",
+        "quiz-16",
+        "quiz-17",
+        "quiz-18",
+        "quiz-19",
+        "quiz-20",
+        "quiz-21",
+        "quiz-22",
+        "quiz-23"
+      ]
+    }
+  },
+  "order": [
+    "header",
+    "quiz"
+  ]
+}

@@ -1,0 +1,31 @@
+{%- comment -%}
+  Fills policy tokens from theme settings, so every figure, claim and offer has
+  one source of truth (Settings → Policies & claims; CRO audit Z-12).
+
+  Usage: {% render 'policy-text', text: section.settings.text %}
+  To use the result in an attribute, wrap it in {% capture %}.
+
+  Tokens:
+    [processing] [delivery] [metro_delivery] [free_shipping_from] [flat_shipping]
+    [cod_fee] [replacement_window] [replacement_proof] [payment_gateway]
+    [in_the_box] [apply_time] [wear_time] [reuse] [reuse_count]
+    [first_order_offer] [bundle_offer] [price_from] [price_per_wear]
+    [salon_price] [salon_time] [email] [instagram] [phone]
+{%- endcomment -%}
+{%- if text contains '[' -%}
+  {%- liquid
+    assign free_shipping = settings.free_shipping_from | times: 100 | money_without_trailing_zeros
+    assign flat_shipping = settings.flat_shipping | times: 100 | money_without_trailing_zeros
+    assign cod_fee = settings.cod_fee | times: 100 | money_without_trailing_zeros
+    assign price_from = settings.price_from | times: 100 | money_without_trailing_zeros
+    assign reuse_count = settings.reuse_count | at_least: 1
+    assign per_wear = settings.price_from | times: 1.0 | divided_by: reuse_count | round | times: 100 | money_without_trailing_zeros
+    assign metro_delivery = settings.delivery_metro_min | append: '–' | append: settings.delivery_metro_max | append: ' business days'
+    assign in_the_box = settings.in_the_box | downcase | split: ',' | join: ','
+    assign in_the_box = in_the_box | replace: ', ', ',' | replace: ',', ', '
+
+    echo text | replace: '[processing]', settings.processing_time | replace: '[delivery]', settings.delivery_time | replace: '[metro_delivery]', metro_delivery | replace: '[free_shipping_from]', free_shipping | replace: '[flat_shipping]', flat_shipping | replace: '[cod_fee]', cod_fee | replace: '[replacement_window]', settings.replacement_window | replace: '[replacement_proof]', settings.replacement_proof | replace: '[payment_gateway]', settings.payment_gateway | replace: '[in_the_box]', in_the_box | replace: '[apply_time]', settings.apply_time | replace: '[wear_time]', settings.wear_time | replace: '[reuse_count]', settings.reuse_count | replace: '[reuse]', settings.reuse_text | replace: '[first_order_offer]', settings.offer_first_order | replace: '[bundle_offer]', settings.offer_bundle | replace: '[price_from]', price_from | replace: '[price_per_wear]', per_wear | replace: '[salon_price]', settings.salon_price | replace: '[salon_time]', settings.salon_time | replace: '[email]', settings.support_email | replace: '[instagram]', settings.instagram_handle | replace: '[phone]', settings.phone_display
+  -%}
+{%- else -%}
+  {{- text -}}
+{%- endif -%}

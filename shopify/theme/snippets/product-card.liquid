@@ -1,0 +1,91 @@
+{%- comment -%}
+  Product card: shape/length chip, quick-add, name, price, and a rating only
+  once the product has enough real reviews (sitemap 1.4; Settings → Reviews).
+  layout 'rail' sizes it for a carousel; 'grid' fills a collection grid cell
+  (two columns on phones, where the chip moves into the text line so it never
+  collides with quick-add). Selling price only, no strike-throughs.
+
+  Data: product.metafields.custom.shape / length / nails, reviews.rating /
+  reviews.rating_count (Judge.me), and the 'new-in' tag for the New chip.
+
+  Params: product, layout ('rail'|'grid'), class, priority
+{%- endcomment -%}
+{%- liquid
+  assign grid = false
+  if layout == 'grid'
+    assign grid = true
+  endif
+  assign shape = product.metafields.custom.shape.value
+  assign length = product.metafields.custom.length.value
+  assign nails = product.metafields.custom.nails.value
+  assign rating = product.metafields.reviews.rating.value.rating
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  assign show_rating = false
+  if rating and rating_count >= settings.rating_min_reviews
+    assign show_rating = true
+  endif
+  assign is_new = false
+  if product.tags contains 'new-in'
+    assign is_new = true
+  endif
+  assign variant = product.selected_or_first_available_variant
+  assign image_alt = product.title | append: ' press-on nails'
+  if grid
+    assign card_sizes = '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw'
+  else
+    assign card_sizes = '(min-width: 1024px) 20vw, (min-width: 768px) 36vw, 72vw'
+  endif
+-%}
+<article class="group relative flex flex-col rounded-lg bg-cloud {% if grid %}min-w-0 p-2 sm:p-3{% else %}w-[min(72vw,18.3rem)] shrink-0 snap-start p-3 md:w-[36vw] lg:w-[clamp(15rem,20.3vw,18.3rem)]{% endif %} {{ class }}">
+  <div class="relative aspect-[4/4.2] overflow-hidden rounded-md bg-cloud-soft">
+    {%- if product.featured_image -%}
+      {%- render 'media-image',
+        image: product.featured_image,
+        alt: image_alt,
+        sizes: card_sizes,
+        priority: priority,
+        class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+      -%}
+    {%- endif -%}
+    {%- comment -%} right-12 keeps the chips clear of the quick-add button. {%- endcomment -%}
+    {%- if shape != blank or is_new -%}
+      <span class="absolute top-3 right-12 left-3 flex flex-wrap gap-1.5 {% if grid %}max-sm:hidden{% endif %}">
+        {%- if shape != blank -%}
+          <span class="rounded-full bg-white px-3 py-1.5 text-sm lg:px-4 lg:text-base">{{ shape }}{% if length != blank %} · {{ length }}{% endif %}</span>
+        {%- endif -%}
+        {%- if is_new -%}
+          <span class="rounded-full bg-black px-3 py-1.5 text-sm text-white lg:text-base">New</span>
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+  </div>
+  {%- if variant.available -%}
+    <quick-add data-variant-id="{{ variant.id }}" data-name="{{ product.title | escape }}" class="absolute z-10 {% if grid %}top-1 right-1 sm:top-4 sm:right-4{% else %}top-4 right-4{% endif %}">
+      <button type="button" aria-label="Add {{ product.title | escape }} to bag" class="group/add grid size-12 cursor-pointer place-items-center">
+        <span class="grid size-8 place-items-center rounded-full bg-white text-black shadow-sm transition-transform group-hover/add:scale-110">
+          <span data-icon-default>{% render 'icon', name: 'shopping-bag', class: 'size-4', stroke: 1.5 %}</span>
+          <span data-icon-added hidden>{% render 'icon', name: 'check', class: 'size-4', stroke: 2 %}</span>
+        </span>
+      </button>
+    </quick-add>
+  {%- endif -%}
+  <div class="flex items-start justify-between gap-3 px-1 pb-1 text-base lg:text-lg {% if grid %}mt-3 max-sm:flex-col max-sm:gap-1{% else %}mt-4{% endif %}">
+    <p class="min-w-0 leading-snug">
+      <a href="{{ product.url }}" class="after:absolute after:inset-0">{{ product.title }}</a>
+      <span class="block text-mist">
+        {%- if grid and shape != blank -%}
+          <span class="sm:hidden">{{ shape }}{% if length != blank %} · {{ length }}{% endif %} · </span>
+        {%- endif -%}
+        {%- if nails != blank %}{{ nails }} nails{% endif -%}
+        {%- if show_rating -%}
+          <span class="ml-2 inline-flex items-center gap-1 text-black">
+            {%- render 'icon', name: 'star', class: 'size-3.5 fill-current' -%}
+            {{ rating | round: 1 }}
+            <span class="sr-only"> out of 5 from {{ rating_count }} reviews</span>
+          </span>
+        {%- endif -%}
+      </span>
+    </p>
+    <p class="shrink-0 whitespace-nowrap tabular-nums">{{ product.price | money_without_trailing_zeros }}</p>
+  </div>
+</article>

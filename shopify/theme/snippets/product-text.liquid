@@ -1,0 +1,28 @@
+{%- comment -%}
+  Product-aware copy for the PDP sections: fills product placeholders from the
+  product and its metafields, then policy tokens via the policy-text snippet.
+
+  Product placeholders:
+    [product] [shape] [length] [finish] [nails] [sizes] [mood] [price] [product_per_wear]
+  [shape], [length] and [finish] are lower-cased for running text (French stays capitalised).
+  [product_per_wear] is the set's price divided by the reuse count (Theme settings).
+
+  Params: text, product
+{%- endcomment -%}
+{%- if text contains '[' -%}
+  {%- liquid
+    assign shape = product.metafields.custom.shape.value | downcase
+    assign length = product.metafields.custom.length.value | downcase
+    assign finish = product.metafields.custom.finish.value | downcase | replace: 'french', 'French'
+    assign nails = product.metafields.custom.nails.value | default: ''
+    assign sizes = product.metafields.custom.sizes.value | default: ''
+    assign mood = product.metafields.custom.mood.value | default: ''
+    assign price = product.price | money_without_trailing_zeros
+    assign reuse_count = settings.reuse_count | at_least: 1
+    assign per_wear = product.price | divided_by: 100.0 | divided_by: reuse_count | round | times: 100 | money_without_trailing_zeros
+    assign filled = text | replace: '[product]', product.title | replace: '[shape]', shape | replace: '[length]', length | replace: '[finish]', finish | replace: '[nails]', nails | replace: '[sizes]', sizes | replace: '[mood]', mood | replace: '[price]', price | replace: '[product_per_wear]', per_wear
+  -%}
+  {%- render 'policy-text', text: filled -%}
+{%- else -%}
+  {{- text -}}
+{%- endif -%}

@@ -1,0 +1,30 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-reserved",
+      "settings": {
+        "points_top": "What’s",
+        "points_bottom_enquiry": "possible",
+        "points_bottom_planned": "planned"
+      }
+    },
+    "bestsellers": {
+      "type": "product-rail",
+      "settings": {
+        "top": "Bestsellers",
+        "bottom": "shop today",
+        "collection": "bestsellers",
+        "limit": 8,
+        "link_label": "Shop all sets",
+        "link_url": "/collections/all",
+        "padding": "default",
+        "background": "cloud-soft",
+        "show_when": "always"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "bestsellers"
+  ]
+}

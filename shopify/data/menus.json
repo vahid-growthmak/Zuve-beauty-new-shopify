@@ -1,0 +1,304 @@
+[
+  {
+    "handle": "main-menu",
+    "title": "Main menu",
+    "items": [
+      {
+        "title": "Shop",
+        "url": "/collections/all",
+        "items": [
+          {
+            "title": "Shop",
+            "url": "/collections/all",
+            "items": [
+              {
+                "title": "Shop All",
+                "url": "/collections/all"
+              },
+              {
+                "title": "Bestsellers",
+                "url": "/collections/bestsellers"
+              },
+              {
+                "title": "New In",
+                "url": "/collections/new-in"
+              },
+              {
+                "title": "Accessories",
+                "url": "/collections/accessories"
+              },
+              {
+                "title": "Build a Bundle",
+                "url": "/pages/build-your-bundle"
+              }
+            ]
+          },
+          {
+            "title": "Shape",
+            "url": "/collections/all",
+            "items": [
+              {
+                "title": "Almond",
+                "url": "/collections/shape-almond"
+              },
+              {
+                "title": "Square",
+                "url": "/collections/shape-square"
+              },
+              {
+                "title": "Coffin",
+                "url": "/collections/shape-coffin"
+              },
+              {
+                "title": "Oval",
+                "url": "/collections/shape-oval"
+              },
+              {
+                "title": "Squoval",
+                "url": "/collections/shape-squoval"
+              }
+            ]
+          },
+          {
+            "title": "Length",
+            "url": "/collections/all",
+            "items": [
+              {
+                "title": "Short",
+                "url": "/collections/length-short"
+              },
+              {
+                "title": "Medium",
+                "url": "/collections/length-medium"
+              },
+              {
+                "title": "Long",
+                "url": "/collections/length-long"
+              }
+            ]
+          },
+          {
+            "title": "Finish",
+            "url": "/collections/all",
+            "items": [
+              {
+                "title": "French",
+                "url": "/collections/finish-french"
+              },
+              {
+                "title": "Cat-eye",
+                "url": "/collections/finish-cat-eye"
+              },
+              {
+                "title": "Chrome",
+                "url": "/collections/finish-chrome"
+              },
+              {
+                "title": "Floral",
+                "url": "/collections/finish-floral"
+              },
+              {
+                "title": "Solid",
+                "url": "/collections/finish-solid"
+              },
+              {
+                "title": "Shimmer",
+                "url": "/collections/finish-shimmer"
+              },
+              {
+                "title": "Animal print",
+                "url": "/collections/finish-animal-print"
+              }
+            ]
+          },
+          {
+            "title": "Mood",
+            "url": "/collections/all",
+            "items": [
+              {
+                "title": "Soft Muse",
+                "url": "/collections/soft-muse"
+              },
+              {
+                "title": "Dark Siren",
+                "url": "/collections/dark-siren"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Bestsellers",
+        "url": "/collections/bestsellers"
+      },
+      {
+        "title": "New In",
+        "url": "/collections/new-in"
+      },
+      {
+        "title": "Occasions",
+        "url": "/pages/occasions",
+        "items": [
+          {
+            "title": "Occasions",
+            "url": "/pages/occasions",
+            "items": [
+              {
+                "title": "Festive Edit",
+                "url": "/collections/festive-edit"
+              },
+              {
+                "title": "Bridal",
+                "url": "/collections/occasion-bridal"
+              },
+              {
+                "title": "Party",
+                "url": "/collections/occasion-party"
+              },
+              {
+                "title": "Everyday",
+                "url": "/collections/occasion-everyday"
+              },
+              {
+                "title": "Work",
+                "url": "/collections/occasion-work"
+              },
+              {
+                "title": "Gifting",
+                "url": "/pages/gifting"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Nail School",
+        "url": "/pages/nail-school",
+        "items": [
+          {
+            "title": "Nail School",
+            "url": "/pages/nail-school",
+            "items": [
+              {
+                "title": "How to Apply",
+                "url": "/pages/how-to-apply-press-on-nails"
+              },
+              {
+                "title": "Remove & Reuse",
+                "url": "/pages/how-to-reuse-press-on-nails"
+              },
+              {
+                "title": "Size & Fit",
+                "url": "/pages/nail-size-guide"
+              },
+              {
+                "title": "Press-On vs Extensions",
+                "url": "/pages/press-on-nails-vs-nail-extensions"
+              },
+              {
+                "title": "Journal",
+                "url": "/blogs/news"
+              },
+              {
+                "title": "FAQ",
+                "url": "/pages/faq"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Reviews",
+        "url": "/pages/reviews"
+      }
+    ]
+  },
+  {
+    "handle": "footer-shop",
+    "title": "Shop",
+    "items": [
+      {
+        "title": "Shop All",
+        "url": "/collections/all"
+      },
+      {
+        "title": "Bestsellers",
+        "url": "/collections/bestsellers"
+      },
+      {
+        "title": "New In",
+        "url": "/collections/new-in"
+      },
+      {
+        "title": "Occasions",
+        "url": "/pages/occasions"
+      },
+      {
+        "title": "Build a Bundle",
+        "url": "/pages/build-your-bundle"
+      }
+    ]
+  },
+  {
+    "handle": "footer-nail-school",
+    "title": "Nail School",
+    "items": [
+      {
+        "title": "Nail School",
+        "url": "/pages/nail-school"
+      },
+      {
+        "title": "How to Apply",
+        "url": "/pages/how-to-apply-press-on-nails"
+      },
+      {
+        "title": "Size & Fit Guide",
+        "url": "/pages/nail-size-guide"
+      },
+      {
+        "title": "Journal",
+        "url": "/blogs/news"
+      }
+    ]
+  },
+  {
+    "handle": "footer-help",
+    "title": "Help",
+    "items": [
+      {
+        "title": "FAQ",
+        "url": "/pages/faq"
+      },
+      {
+        "title": "Track Order",
+        "url": "/pages/track-order"
+      },
+      {
+        "title": "Shipping & Delivery",
+        "url": "/policies/shipping-policy"
+      },
+      {
+        "title": "Replacement & Refunds",
+        "url": "/policies/refund-policy"
+      },
+      {
+        "title": "Contact",
+        "url": "/pages/contact"
+      }
+    ]
+  },
+  {
+    "handle": "footer-legal",
+    "title": "Legal",
+    "items": [
+      {
+        "title": "Privacy Policy",
+        "url": "/policies/privacy-policy"
+      },
+      {
+        "title": "Terms of Service",
+        "url": "/policies/terms-of-service"
+      }
+    ]
+  }
+]

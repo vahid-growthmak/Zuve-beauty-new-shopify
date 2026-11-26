@@ -1,0 +1,82 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Contact",
+        "top": "Contact",
+        "bottom": "we’re here to help",
+        "intro": "Questions about sizing, an order or a group booking? Reach a real person by email or phone."
+      }
+    },
+    "options": {
+      "type": "help-options",
+      "settings": {
+        "top": "Talk to",
+        "bottom": "a real person",
+        "heading_tag": "h2",
+        "background": "white"
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "top": "Send us",
+        "bottom": "a message",
+        "topics": "Order or delivery\nDamaged or wrong set\nSizing help\nBulk or bridal order\nSomething else",
+        "note": "For a damaged or wrong set, we’ll reply asking for your unboxing video. We only use your details to reply.",
+        "success": "Thanks, we’ve got your message and will reply by email.",
+        "links_heading": "Quick answers"
+      },
+      "blocks": {
+        "link-1": {
+          "type": "link",
+          "settings": {
+            "label": "Track your order",
+            "link": "/pages/track-order"
+          }
+        },
+        "link-2": {
+          "type": "link",
+          "settings": {
+            "label": "Shipping & delivery",
+            "link": "/policies/shipping-policy"
+          }
+        },
+        "link-3": {
+          "type": "link",
+          "settings": {
+            "label": "Replacements & refunds",
+            "link": "/policies/refund-policy"
+          }
+        },
+        "link-4": {
+          "type": "link",
+          "settings": {
+            "label": "Size & fit guide",
+            "link": "/pages/nail-size-guide"
+          }
+        },
+        "link-5": {
+          "type": "link",
+          "settings": {
+            "label": "All FAQs",
+            "link": "/pages/faq"
+          }
+        }
+      },
+      "block_order": [
+        "link-1",
+        "link-2",
+        "link-3",
+        "link-4",
+        "link-5"
+      ]
+    }
+  },
+  "order": [
+    "header",
+    "options",
+    "form"
+  ]
+}

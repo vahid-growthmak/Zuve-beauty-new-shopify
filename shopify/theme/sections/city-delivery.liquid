@@ -1,0 +1,85 @@
+{%- comment -%}
+  City landing delivery block (port of page/city-page.tsx, sitemap 78–82):
+  delivery, COD and payment facts, payment marks and the pincode estimate.
+  Reads page.metafields.custom.city and custom.metro (boolean). In block text,
+  [city] is the city and [city_days] the metro or other delivery range from
+  Theme settings; other policy tokens are filled as usual. No store, no
+  same-day claims.
+{%- endcomment -%}
+{%- liquid
+  assign city = page.metafields.custom.city.value | default: page.title
+  assign metro = page.metafields.custom.metro.value
+  if metro
+    assign city_days = settings.delivery_metro_min | append: '–' | append: settings.delivery_metro_max
+  else
+    assign city_days = settings.delivery_other_min | append: '–' | append: settings.delivery_other_max
+  endif
+  assign heading = section.settings.heading | replace: '[city]', city
+-%}
+<section class="px-gutter py-16 md:py-20 lg:py-[100px]">
+  <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+    <div data-reveal class="lg:col-span-7">
+      <h2 class="text-h2 font-semibold">{% render 'policy-text', text: heading %}</h2>
+      <ul class="mt-6 grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign fact_title = block.settings.title | replace: '[city_days]', city_days | replace: '[city]', city
+            assign fact_text = block.settings.text | replace: '[city_days]', city_days | replace: '[city]', city
+          -%}
+          <li class="rounded-lg bg-cloud p-5" {{ block.shopify_attributes }}>
+            {%- render 'icon', name: block.settings.icon, class: 'size-6', stroke: 1.5 -%}
+            <p class="mt-3 font-semibold">{% render 'policy-text', text: fact_title %}</p>
+            <p class="mt-1 text-sm text-mist">{% render 'policy-text', text: fact_text %}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- render 'payment-marks', class: 'mt-6' -%}
+    </div>
+    <div data-reveal style="--reveal-delay: 0.1s" class="lg:col-span-5">
+      {%- render 'delivery-estimate' -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "City delivery",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Delivery, COD & payment in [city]" }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            { "value": "truck", "label": "Truck" },
+            { "value": "banknote", "label": "Banknote" },
+            { "value": "shield-check", "label": "Shield" },
+            { "value": "package", "label": "Package" },
+            { "value": "refresh-cw", "label": "Replacement" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Delivered in [city_days] business days", "info": "[city] and [city_days] (metro or other range) plus the usual policy tokens." },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "After [processing] of processing. Free shipping from [free_shipping_from]." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "City delivery",
+      "blocks": [
+        { "type": "fact", "settings": { "icon": "truck" } },
+        { "type": "fact", "settings": { "icon": "banknote", "title": "Cash on delivery", "text": "Available in [city] for a [cod_fee] handling fee." } },
+        { "type": "fact", "settings": { "icon": "shield-check", "title": "Secure payments", "text": "UPI, cards, net banking and wallets via [payment_gateway]." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

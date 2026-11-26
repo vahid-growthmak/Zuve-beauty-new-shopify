@@ -1,0 +1,28 @@
+{%- comment -%}
+  One block of long-form copy in the template's style (port of page/prose.tsx):
+  uppercase sans heading, readable line length, dot list. Callers wrap a run of
+  these in <div class="max-w-[44rem] space-y-12 lg:space-y-14">.
+  Params: section — a json value { heading, paragraphs: [], list: [] } (tokens allowed)
+{%- endcomment -%}
+{%- if section.heading != blank or section.paragraphs.size > 0 -%}
+  <div data-reveal style="--reveal-y: 30px">
+    {%- if section.heading != blank -%}
+      <h2 class="text-h2 font-semibold">{% render 'policy-text', text: section.heading %}</h2>
+    {%- endif -%}
+    <div class="mt-4 space-y-4 text-lg leading-relaxed">
+      {%- for paragraph in section.paragraphs -%}
+        <p>{% render 'policy-text', text: paragraph %}</p>
+      {%- endfor -%}
+    </div>
+    {%- if section.list.size > 0 -%}
+      <ul class="mt-5 space-y-2 text-lg leading-relaxed">
+        {%- for item in section.list -%}
+          <li class="flex gap-3">
+            <span aria-hidden="true" class="mt-3 size-1.5 shrink-0 rounded-full bg-black"></span>
+            <span>{% render 'policy-text', text: item %}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+{%- endif -%}

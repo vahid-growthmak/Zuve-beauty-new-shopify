@@ -1,0 +1,37 @@
+{%- comment -%}
+  Group, bridal-party and gifting orders: an email prompt with a prefilled
+  subject. Ported from GroupPrompt in src/components/page/prompts.tsx.
+{%- endcomment -%}
+{%- liquid
+  assign subject = 'Group order: ' | append: section.settings.title | url_encode | replace: '+', '%20'
+  assign button = 'inline-flex h-[52px] items-center justify-center gap-2 rounded-xl px-6 font-medium transition-opacity hover:opacity-85 max-[479px]:w-full'
+-%}
+<section class="px-gutter py-10 md:py-14">
+  <div data-reveal class="grid gap-6 rounded-lg border border-cloud p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-10">
+    <div>
+      <h2 class="text-h2 font-semibold">{{ section.settings.title }}</h2>
+      <p class="mt-3 max-w-[38rem]">{% render 'policy-text', text: section.settings.text %}</p>
+    </div>
+    <a href="mailto:{{ settings.support_email }}?subject={{ subject }}" class="{{ button }} bg-black text-white">
+      {%- render 'icon', name: 'mail', class: 'size-4' -%}
+      {{ section.settings.button_label | default: 'Email us' }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Group order prompt",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Title", "default": "Buying for the whole group?" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Ordering several sets for family or friends? Email us with the sets and quantities and we'll help you put the order together. Orders from [free_shipping_from] ship free."
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Email us" }
+  ],
+  "presets": [{ "name": "Group order prompt" }]
+}
+{% endschema %}

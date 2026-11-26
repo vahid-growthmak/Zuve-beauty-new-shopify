@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-404",
+      "settings": {
+        "heading_top": "Page not found",
+        "heading_bottom": "try another mood",
+        "text": "It may have moved, or the link may be out of date.",
+        "button_label": "Shop bestsellers",
+        "button_link": "shopify://collections/bestsellers"
+      }
+    }
+  },
+  "order": ["main"]
+}

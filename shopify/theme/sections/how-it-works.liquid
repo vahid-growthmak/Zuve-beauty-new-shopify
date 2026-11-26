@@ -1,0 +1,135 @@
+{%- comment -%}
+  How it works in 10 minutes (sitemap 1.9), in the template's tilted oval with
+  four floating cards. The oval plays the application video once one is picked.
+  Card positions (xl) and parallax travel are measured from the template at 1440px.
+{%- endcomment -%}
+{%- assign steps = section.blocks | where: 'type', 'step' -%}
+{%- assign links = section.blocks | where: 'type', 'link' -%}
+<section class="px-gutter relative overflow-hidden pt-14 pb-16 md:pt-20 lg:pt-[100px] xl:h-[1250px] xl:pb-0">
+  <div data-reveal>
+    <h2 class="text-h1">
+      <span class="block">{{ section.settings.heading_line_1 }}</span>
+      <span class="block">{{ section.settings.heading_line_2 }}</span>
+    </h2>
+  </div>
+  <div data-reveal style="--reveal-delay: 0.15s" class="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-10">
+    <p class="max-w-[19rem]">{% render 'policy-text', text: section.settings.text %}</p>
+    {%- if section.settings.accent != blank -%}
+      <p class="text-serif-xl w-fit border-b border-black pb-1.5">{{ section.settings.accent }}</p>
+    {%- endif -%}
+  </div>
+  {%- if links.size > 0 -%}
+    <div data-reveal style="--reveal-y: 20px; --reveal-delay: 0.25s" class="mt-4 flex flex-wrap gap-x-6 lg:mt-6 lg:gap-y-2">
+      {%- for block in links -%}
+        <a href="{{ block.settings.link }}" class="group inline-flex items-center gap-2 text-lg touch:min-h-12" {{ block.shopify_attributes }}>
+          {{ block.settings.label }}
+          {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} The thin hand-drawn arc beside the heading; draws itself in view (theme.css .drawn-curve). {%- endcomment -%}
+  <svg viewBox="0 0 420 430" fill="none" aria-hidden="true" class="drawn-curve absolute top-[110px] left-[54.5%] hidden w-[29%] xl:block">
+    <path pathLength="1" d="M2 18C150 -14 330 6 396 120C440 196 410 330 336 414" stroke="currentColor" stroke-width="1"/>
+    <path d="M336 414L338 398M336 414L350 406" stroke="currentColor" stroke-width="1"/>
+  </svg>
+
+  <div class="relative mx-auto my-[16%] aspect-[1.55] w-[85%] xl:absolute xl:top-[355px] xl:left-[23%] xl:my-0 xl:w-[62%]">
+    <div class="absolute inset-0 -rotate-[24deg] overflow-hidden rounded-[50%] bg-cloud">
+      {%- if section.settings.video != blank -%}
+        {%- if section.settings.image != blank -%}
+          {%- assign poster = section.settings.image | image_url: width: 1600 -%}
+        {%- else -%}
+          {%- assign poster = section.settings.image_asset | asset_img_url: '1600x' -%}
+        {%- endif -%}
+        {{ section.settings.video | video_tag: muted: true, loop: true, playsinline: true, controls: true, preload: 'none', poster: poster, class: 'size-full scale-[1.35] rotate-[24deg] object-cover' }}
+      {%- else -%}
+        {%- render 'media-image', image: section.settings.image, asset: section.settings.image_asset, alt: section.settings.image_alt, sizes: '(min-width: 1280px) 62vw, 100vw', class: 'absolute inset-0 size-full scale-[1.35] rotate-[24deg] object-cover' -%}
+      {%- endif -%}
+    </div>
+  </div>
+
+  <ol class="grid gap-4 sm:grid-cols-2 xl:contents">
+    {%- for block in steps -%}
+      {%- liquid
+        case forloop.index0
+          when 0
+            assign position = 'xl:left-[21.8%] xl:top-[426px]'
+            assign distance = 140
+          when 1
+            assign position = 'xl:right-[4.4%] xl:top-[600px]'
+            assign distance = 220
+          when 2
+            assign position = 'xl:left-[4.4%] xl:top-[782px]'
+            assign distance = 90
+          else
+            assign position = 'xl:left-[56.7%] xl:top-[944px]'
+            assign distance = 170
+        endcase
+      -%}
+      <li class="xl:absolute xl:w-[19%] xl:max-w-[274px] {{ position }}" {{ block.shopify_attributes }}>
+        <div data-parallax="{{ distance }}">
+          <div data-reveal style="--reveal-y: 40px; --reveal-delay: {{ forloop.index0 | times: 0.08 }}s">
+            <div class="flex flex-col items-center rounded-lg bg-cloud px-6 pt-6 pb-7 text-center">
+              <span class="grid size-[58px] place-items-center rounded-full bg-white">
+                {%- render 'icon', name: block.settings.icon, class: 'size-7' -%}
+              </span>
+              <h3 class="mt-5 font-semibold">{{ block.settings.title }}</h3>
+              <p class="mt-4">{% render 'policy-text', text: block.settings.text %}</p>
+            </div>
+          </div>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+{% schema %}
+{
+  "name": "How it works",
+  "settings": [
+    { "type": "text", "id": "heading_line_1", "label": "Heading line 1", "default": "Salon nails in" },
+    { "type": "text", "id": "heading_line_2", "label": "Heading line 2", "default": "ten minutes. No salon." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Everything you need is in the box: nails, adhesive tabs, a file, a cuticle stick and a prep wipe." },
+    { "type": "text", "id": "accent", "label": "Serif accent", "default": "how it works" },
+    { "type": "image_picker", "id": "image", "label": "Oval image" },
+    { "type": "text", "id": "image_asset", "label": "Fallback image (theme asset)", "default": "white-french-black-bag.jpg" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Hands wearing white French-tip press-on nails" },
+    { "type": "video", "id": "video", "label": "Application video", "info": "[CONFIRM] The 15-second real application video (sitemap 1.9). Replaces the image when set." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "hand-sparkles",
+          "options": [
+            { "value": "hand-sparkles", "label": "Sparkles" },
+            { "value": "ruler-solid", "label": "Ruler" },
+            { "value": "hand-press", "label": "Press" },
+            { "value": "circle-check-solid", "label": "Check" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "01 Prep" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    },
+    {
+      "type": "link",
+      "name": "Link",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Full application guide" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "How it works" }]
+}
+{% endschema %}

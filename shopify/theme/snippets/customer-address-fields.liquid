@@ -1,0 +1,55 @@
+{%- comment -%}
+  Address fields inside a {% form 'customer_address' %}. Country/province
+  selects are wired by assets/customer.js (Shopify.CountryProvinceSelector).
+  Params: form, suffix (unique per form: address.id or 'New')
+{%- endcomment -%}
+<div class="grid gap-5 sm:grid-cols-2">
+  {%- assign fid = 'AddressFirstName' | append: suffix -%}
+  {%- render 'customer-field', label: 'First name', name: 'address[first_name]', id: fid, value: form.first_name, autocomplete: 'given-name' -%}
+  {%- assign fid = 'AddressLastName' | append: suffix -%}
+  {%- render 'customer-field', label: 'Last name', name: 'address[last_name]', id: fid, value: form.last_name, autocomplete: 'family-name' -%}
+  {%- assign fid = 'AddressCompany' | append: suffix -%}
+  {%- render 'customer-field', label: 'Company', name: 'address[company]', id: fid, value: form.company, autocomplete: 'organization', class: 'sm:col-span-2' -%}
+  {%- assign fid = 'AddressAddress1' | append: suffix -%}
+  {%- render 'customer-field', label: 'Address', name: 'address[address1]', id: fid, value: form.address1, autocomplete: 'address-line1', class: 'sm:col-span-2' -%}
+  {%- assign fid = 'AddressAddress2' | append: suffix -%}
+  {%- render 'customer-field', label: 'Apartment, suite, landmark', name: 'address[address2]', id: fid, value: form.address2, autocomplete: 'address-line2', class: 'sm:col-span-2' -%}
+  {%- assign fid = 'AddressCity' | append: suffix -%}
+  {%- render 'customer-field', label: 'City', name: 'address[city]', id: fid, value: form.city, autocomplete: 'address-level2' -%}
+  {%- assign fid = 'AddressZip' | append: suffix -%}
+  {%- render 'customer-field', label: 'Pincode', name: 'address[zip]', id: fid, value: form.zip, autocomplete: 'postal-code' -%}
+
+  <div class="grid gap-1.5">
+    <label for="AddressCountry{{ suffix }}" class="text-sm font-medium">Country</label>
+    <select
+      id="AddressCountry{{ suffix }}"
+      name="address[country]"
+      data-address-country
+      data-province-id="AddressProvince{{ suffix }}"
+      data-province-container="AddressProvinceContainer{{ suffix }}"
+      data-default="{{ form.country | default: 'India' }}"
+      autocomplete="country"
+      class="h-12 w-full rounded-xl border border-black/30 bg-white px-3 outline-none focus:border-black"
+    >
+      {{ all_country_option_tags }}
+    </select>
+  </div>
+  <div id="AddressProvinceContainer{{ suffix }}" class="grid gap-1.5">
+    <label for="AddressProvince{{ suffix }}" class="text-sm font-medium">State</label>
+    <select
+      id="AddressProvince{{ suffix }}"
+      name="address[province]"
+      data-default="{{ form.province }}"
+      autocomplete="address-level1"
+      class="h-12 w-full rounded-xl border border-black/30 bg-white px-3 outline-none focus:border-black"
+    ></select>
+  </div>
+
+  {%- assign fid = 'AddressPhone' | append: suffix -%}
+  {%- render 'customer-field', label: 'Phone', name: 'address[phone]', id: fid, type: 'tel', value: form.phone, autocomplete: 'tel', class: 'sm:col-span-2' -%}
+
+  <label class="flex min-h-12 cursor-pointer items-center gap-3 sm:col-span-2">
+    {{ form.set_as_default_checkbox }}
+    <span>Set as my default address</span>
+  </label>
+</div>

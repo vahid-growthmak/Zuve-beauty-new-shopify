@@ -1,0 +1,55 @@
+{%- comment -%}
+  Reviews & photo reviews (sitemap 14.12). Add the Judge.me "Review widget" app
+  block here once the app is installed. Until a set has real reviews, say so
+  plainly: no placeholder ratings or quotes (sitemap strategy).
+{%- endcomment -%}
+{%- liquid
+  assign app_blocks = section.blocks | where: 'type', '@app'
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  assign bottom = section.settings.bottom_empty
+  if rating_count > 0
+    assign bottom = section.settings.bottom_with_reviews
+  endif
+-%}
+<section id="reviews" class="scroll-mt-6 bg-cloud-soft px-gutter py-16 text-center md:py-20 lg:py-[100px]">
+  <div data-reveal>
+    {%- render 'section-title', top: section.settings.top, bottom: bottom, align: 'center' -%}
+    {%- if app_blocks.size == 0 and rating_count == 0 -%}
+      <p class="mx-auto mt-6 max-w-[34rem]">{% render 'product-text', text: section.settings.empty_text, product: product %}</p>
+    {%- endif -%}
+    {%- if settings.instagram_url != blank and section.settings.instagram_label != blank -%}
+      <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" class="text-link mt-2 text-lg lg:mt-6">
+        {%- render 'policy-text', text: section.settings.instagram_label -%}
+      </a>
+    {%- endif -%}
+  </div>
+  {%- if app_blocks.size > 0 -%}
+    <div class="mx-auto mt-10 max-w-[64rem] text-left">
+      {%- for block in app_blocks -%}
+        {% render block %}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Product reviews",
+  "class": "section-product-reviews",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Reviews" },
+    { "type": "text", "id": "bottom_empty", "label": "Heading (serif line) with no reviews", "default": "be the first" },
+    { "type": "text", "id": "bottom_with_reviews", "label": "Heading (serif line) with reviews", "default": "real hands, real words" },
+    {
+      "type": "textarea",
+      "id": "empty_text",
+      "label": "No reviews yet text",
+      "default": "[product] doesn’t have any reviews yet. We’ll ask for yours once your order has been delivered.",
+      "info": "Shown only while the product has no reviews and no review app block is added."
+    },
+    { "type": "text", "id": "instagram_label", "label": "Instagram link label", "default": "See sets on real hands at [instagram]" }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Product reviews" }]
+}
+{% endschema %}

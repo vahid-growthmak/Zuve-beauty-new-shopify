@@ -1,0 +1,84 @@
+{%- comment -%} Nail School teaser + top FAQs (sitemap 1.14, max 5 FAQs: Report 1 Z-26), in the template's blog layout. {%- endcomment -%}
+{%- assign guides = section.blocks | where: 'type', 'guide' -%}
+<section class="px-gutter py-16 md:py-20 lg:py-[100px]">
+  <div data-reveal class="flex flex-col items-start gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+    {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+    {%- if section.settings.link_label != blank -%}
+      <a href="{{ section.settings.link_url }}" class="text-link shrink-0 text-lg sm:mb-2 md:text-xl">{{ section.settings.link_label }}</a>
+    {%- endif -%}
+  </div>
+
+  {%- if guides.size > 0 -%}
+    <div class="mt-8 grid gap-12 md:mt-12 md:grid-cols-2 md:gap-8 lg:mt-[100px] lg:gap-10">
+      {%- for block in guides -%}
+        <div data-reveal style="--reveal-delay: {{ forloop.index0 | times: 0.1 }}s" {{ block.shopify_attributes }}>
+          <article class="group">
+            <div class="relative aspect-[642/433] overflow-hidden rounded-lg">
+              {%- render 'media-image', image: block.settings.image, asset: block.settings.image_asset, sizes: '(min-width: 768px) 45vw, 100vw', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105' -%}
+            </div>
+            <h3 class="text-h2 mt-6 max-w-[18ch] font-semibold lg:mt-10">{{ block.settings.title }}</h3>
+            <p class="mt-4 max-w-[34rem]">{% render 'policy-text', text: block.settings.text %}</p>
+            <a href="{{ block.settings.link }}" class="text-link mt-2 lg:mt-8">
+              {{- block.settings.link_label -}}
+              <span class="sr-only">: {{ block.settings.title }}</span>
+            </a>
+          </article>
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <div class="mt-16 grid gap-6 md:mt-20 lg:mt-[120px] lg:grid-cols-12 lg:gap-10">
+    <div data-reveal class="lg:col-span-4">
+      {%- render 'section-title', top: section.settings.faq_top, bottom: section.settings.faq_bottom -%}
+      {%- if section.settings.faq_link_label != blank -%}
+        <a href="{{ section.settings.faq_link_url }}" class="text-link mt-2 text-lg lg:mt-6">{{ section.settings.faq_link_label }}</a>
+      {%- endif -%}
+    </div>
+    <div data-reveal style="--reveal-delay: 0.1s" class="lg:col-span-8">
+      {%- render 'faq-list', blocks: section.blocks, group: section.id -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Nail School teaser",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Nail School" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "Learn the ritual" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "View All" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "header", "content": "FAQs" },
+    { "type": "text", "id": "faq_top", "label": "FAQ heading (sans line)", "default": "Questions" },
+    { "type": "text", "id": "faq_bottom", "label": "FAQ heading (serif line)", "default": "answered" },
+    { "type": "text", "id": "faq_link_label", "label": "FAQ link label", "default": "All FAQs" },
+    { "type": "url", "id": "faq_link_url", "label": "FAQ link" }
+  ],
+  "blocks": [
+    {
+      "type": "guide",
+      "name": "Guide card",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "How to apply press-on nails" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Read More" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Fallback image (theme asset)" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "limit": 5,
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "info": "Tokens such as [wear_time] or [cod_fee] come from Theme settings → Policies & claims." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Nail School teaser" }]
+}
+{% endschema %}

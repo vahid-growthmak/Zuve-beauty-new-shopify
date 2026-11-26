@@ -1,0 +1,194 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Occasions",
+        "top": "Occasions",
+        "bottom": "dressed for every moment",
+        "intro": "From Diwali and Karwa Chauth to weddings, office days and nights out: find the set for the date in your calendar, and order in time for it.",
+        "image_asset": "flatlay.jpg"
+      }
+    },
+    "tiles": {
+      "type": "link-tiles",
+      "settings": {
+        "top": "Shop by",
+        "bottom": "occasion",
+        "columns": "3",
+        "pills_heading": "More edits"
+      },
+      "blocks": {
+        "tile-1": {
+          "type": "tile",
+          "settings": {
+            "title": "The Festive Edit",
+            "text": "Rich reds, chrome and a little shine for Diwali, Karwa Chauth and every celebration in between.",
+            "cta": "Shop the Festive Edit",
+            "link": "/collections/festive-edit",
+            "image_asset": "flatlay.jpg"
+          }
+        },
+        "tile-2": {
+          "type": "tile",
+          "settings": {
+            "title": "Bridal",
+            "text": "Soft nudes, pearls and French tips for the bride, the mehndi and the whole bridal party.",
+            "cta": "Shop bridal",
+            "link": "/collections/occasion-bridal",
+            "image_asset": "white-silk.jpg"
+          }
+        },
+        "tile-3": {
+          "type": "tile",
+          "settings": {
+            "title": "Party",
+            "text": "Deep reds and glossy burgundies that hold their own under the lights.",
+            "cta": "Shop party",
+            "link": "/collections/occasion-party",
+            "image_asset": "red-clutch.jpg"
+          }
+        },
+        "tile-4": {
+          "type": "tile",
+          "settings": {
+            "title": "Everyday",
+            "text": "Easy shades and comfortable lengths that keep up with errands, coffee and everything after.",
+            "cta": "Shop everyday",
+            "link": "/collections/occasion-everyday",
+            "image_asset": "blue-white-bag.jpg"
+          }
+        },
+        "tile-5": {
+          "type": "tile",
+          "settings": {
+            "title": "Work",
+            "text": "Polished, practical lengths for presentations, meetings and the long drive home.",
+            "cta": "Shop work",
+            "link": "/collections/occasion-work",
+            "image_asset": "burgundy-car.jpg"
+          }
+        },
+        "tile-6": {
+          "type": "pill",
+          "settings": {
+            "label": "Karwa Chauth",
+            "link": "/collections/karwa-chauth-nails"
+          }
+        },
+        "tile-7": {
+          "type": "pill",
+          "settings": {
+            "label": "Diwali",
+            "link": "/collections/diwali-nails"
+          }
+        },
+        "tile-8": {
+          "type": "pill",
+          "settings": {
+            "label": "Navratri",
+            "link": "/collections/navratri-nails"
+          }
+        },
+        "tile-9": {
+          "type": "pill",
+          "settings": {
+            "label": "Brides & bridesmaids",
+            "link": "/collections/brides-and-bridesmaids"
+          }
+        },
+        "tile-10": {
+          "type": "pill",
+          "settings": {
+            "label": "Office & workwear",
+            "link": "/collections/office-nails"
+          }
+        },
+        "tile-11": {
+          "type": "pill",
+          "settings": {
+            "label": "Christmas & Secret Santa",
+            "link": "/collections/christmas-nails"
+          }
+        },
+        "tile-12": {
+          "type": "pill",
+          "settings": {
+            "label": "Valentine’s",
+            "link": "/collections/valentines-nails"
+          }
+        },
+        "tile-13": {
+          "type": "pill",
+          "settings": {
+            "label": "Summer & vacation",
+            "link": "/collections/summer-nails"
+          }
+        },
+        "tile-14": {
+          "type": "pill",
+          "settings": {
+            "label": "Monsoon",
+            "link": "/collections/monsoon-nails"
+          }
+        },
+        "tile-15": {
+          "type": "pill",
+          "settings": {
+            "label": "Winter",
+            "link": "/collections/winter-nails"
+          }
+        },
+        "tile-16": {
+          "type": "pill",
+          "settings": {
+            "label": "Gift sets",
+            "link": "/collections/gift-sets"
+          }
+        }
+      },
+      "block_order": [
+        "tile-1",
+        "tile-2",
+        "tile-3",
+        "tile-4",
+        "tile-5",
+        "tile-6",
+        "tile-7",
+        "tile-8",
+        "tile-9",
+        "tile-10",
+        "tile-11",
+        "tile-12",
+        "tile-13",
+        "tile-14",
+        "tile-15",
+        "tile-16"
+      ]
+    },
+    "order-by": {
+      "type": "order-by",
+      "settings": {
+        "top": "Order by",
+        "bottom": "arrive in time",
+        "heading": "When’s the big day?",
+        "text": "Orders are processed in [processing] and delivered in [delivery]. Pick your date and we’ll tell you the last day to order, with a day to spare.",
+        "note": "Estimates only. Courier delays can happen around festivals, so earlier is always safer."
+      }
+    },
+    "group": {
+      "type": "group-prompt",
+      "settings": {
+        "title": "Dressing the whole bridal party?",
+        "text": "Ordering matching sets for bridesmaids, a sangeet group or the office party? Email us the date and how many sets you need, and we’ll help you plan sizes and delivery.",
+        "button_label": "Email us"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "tiles",
+    "order-by",
+    "group"
+  ]
+}

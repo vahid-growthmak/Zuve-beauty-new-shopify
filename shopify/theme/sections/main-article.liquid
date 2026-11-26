@@ -1,0 +1,114 @@
+{%- comment -%}
+  Journal article (port of journal/article-page.tsx, sitemap 27, 83–88):
+  Article JSON-LD, breadcrumbs, meta line, H1, intro, photo, then the body and
+  table. Products, FAQs and related articles are separate sections.
+
+  The body is the article content (HTML with policy tokens). When it starts with
+  a paragraph, that paragraph is the intro and shows under the H1 as in the
+  Next.js page. A custom.table json metafield renders as the responsive data
+  table; tables written into the body get the .prose-body table styles.
+{%- endcomment -%}
+{%- liquid
+  assign mf = article.metafields.custom
+  assign category = mf.category.value | default: article.tags.first
+  assign read_minutes = mf.read_minutes.value
+  assign image_asset = mf.image_asset.value
+  assign table = mf.table.value
+
+  assign content = article.content | strip
+  assign intro_html = ''
+  assign body_html = content
+  assign opening = content | slice: 0, 2
+  if opening == '<p'
+    assign first_part = content | split: '</p>' | first
+    assign intro_html = first_part | append: '</p>'
+    assign body_html = content | remove_first: intro_html | strip
+  endif
+
+  if article.image
+    assign schema_image = article.image | image_url: width: 1600 | prepend: 'https:'
+  elsif image_asset != blank
+    assign schema_image = image_asset | asset_img_url: '1600x' | prepend: 'https:'
+  endif
+  assign crumbs = blog.title | append: '::' | append: blog.url | append: '||' | append: article.title | append: '::' | append: article.url
+-%}
+{%- capture schema_description -%}{% render 'policy-text', text: article.excerpt_or_content %}{%- endcapture -%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ article.title | json }},
+    "description": {{ schema_description | strip_html | strip | truncatewords: 60 | json }},
+    "datePublished": {{ article.published_at | date: '%Y-%m-%d' | json }},
+    {%- if schema_image %}"image": {{ schema_image | json }},{% endif %}
+    "mainEntityOfPage": {{ request.origin | append: article.url | json }},
+    "author": { "@type": "Organization", "name": {{ shop.name | json }} },
+    "publisher": { "@type": "Organization", "name": {{ settings.legal_name | default: shop.name | json }} }
+  }
+</script>
+
+<article>
+  <header class="px-gutter pt-8 md:pt-12 lg:pt-16">
+    {%- render 'breadcrumbs', crumbs: crumbs -%}
+    <div data-reveal style="--reveal-y: 30px" class="mt-6 max-w-[56rem] lg:mt-10">
+      <p class="text-sm text-mist">
+        {%- if category != blank %}{{ category }} · {% endif -%}
+        {{ article.published_at | date: '%-d %B %Y' }}
+        {%- if read_minutes != blank %} · {{ read_minutes }} min read{% endif -%}
+      </p>
+      <h1 class="text-h1 mt-3 max-md:text-[2.125rem] md:max-lg:text-5xl">{{ article.title }}</h1>
+      {%- if intro_html != blank -%}
+        <div class="text-lead mt-5 max-w-[44rem]">{% render 'policy-text', text: intro_html %}</div>
+      {%- endif -%}
+    </div>
+    {%- if article.image or image_asset != blank -%}
+      <div class="relative mt-8 aspect-[16/9] overflow-hidden rounded-lg bg-cloud md:mt-12 lg:aspect-[21/9]">
+        {%- render 'media-image', image: article.image, asset: image_asset, priority: true, sizes: '100vw', class: 'absolute inset-0 size-full object-cover' -%}
+      </div>
+    {%- endif -%}
+  </header>
+
+  <div class="px-gutter py-14 md:py-16 lg:py-[100px]">
+    {%- if body_html != blank -%}
+      <div class="rte prose-body" data-reveal style="--reveal-y: 30px">
+        {%- render 'policy-text', text: body_html -%}
+      </div>
+    {%- endif -%}
+    {%- if table != blank -%}
+      <div class="mt-14 max-w-[60rem]">
+        {%- render 'data-table', table: table -%}
+      </div>
+    {%- endif -%}
+    {%- if section.settings.shape_links_article != blank and article.handle == section.settings.shape_links_article -%}
+      {%- assign lines = section.settings.shape_links | newline_to_br | split: '<br />' -%}
+      <nav aria-label="Shop by shape" class="mt-10 flex flex-wrap gap-2">
+        {%- for line in lines -%}
+          {%- assign parts = line | strip | split: '|' -%}
+          {%- assign link_label = parts[0] | strip -%}
+          {%- assign link_url = parts[1] | strip -%}
+          {%- if link_label != blank and link_url != blank -%}
+            <a href="{{ link_url }}" class="inline-flex min-h-11 items-center rounded-full border border-black px-5 transition-colors hover:bg-black hover:text-white touch:min-h-12">{{ link_label }}</a>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "settings": [
+    { "type": "header", "content": "Shape links" },
+    { "type": "paragraph", "content": "Pill links to the shape collections, shown under one article (the nail shape guide)." },
+    { "type": "text", "id": "shape_links_article", "label": "Article handle", "default": "nail-shape-guide-almond-coffin-square" },
+    {
+      "type": "textarea",
+      "id": "shape_links",
+      "label": "Links",
+      "default": "Shop almond nails | /collections/shape-almond\nShop square nails | /collections/shape-square\nShop coffin nails | /collections/shape-coffin\nShop oval nails | /collections/shape-oval\nShop squoval nails | /collections/shape-squoval",
+      "info": "One per line: Label | /url"
+    }
+  ]
+}
+{% endschema %}

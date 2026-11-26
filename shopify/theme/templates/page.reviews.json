@@ -1,0 +1,150 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Reviews",
+        "top": "Reviews",
+        "bottom": "real hands, real words",
+        "intro": "Zuve launched in February 2026, so our reviews are just getting started. Every review here will come from a real order. We’ll never invent one."
+      }
+    },
+    "summary": {
+      "type": "reviews-summary",
+      "settings": {
+        "rail_top": "Most reviewed",
+        "rail_bottom": "loved sets",
+        "top": "Our review",
+        "bottom": "promise",
+        "text": "We don’t show star ratings or review counts until we have enough real ones to be useful. When we do, they’ll appear here and on each set."
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "text": "Reviews come only from customers who ordered the set"
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "text": "We don’t edit reviews or hide the critical ones"
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "text": "Ratings show on a set once it has three or more reviews"
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "wall": {
+      "type": "photo-wall",
+      "settings": {
+        "top": "The wall",
+        "bottom": "your sets, your way",
+        "link_label": "Tag",
+        "text": "Photos from our own shoots for now. Tag us wearing your set and, with your permission, we’ll feature it here.",
+        "share_label": "Share your set"
+      },
+      "blocks": {
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "nude-satin.jpg",
+            "alt": "Nude press-on nails on satin"
+          }
+        },
+        "photo-2": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "leopard-print.jpg",
+            "alt": "Leopard-print almond nails"
+          }
+        },
+        "photo-3": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "nude-glass.jpg",
+            "alt": "Nude French-tip nails holding a glass"
+          }
+        },
+        "photo-4": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "champagne-wine.jpg",
+            "alt": "Deep red nails holding a champagne glass"
+          }
+        },
+        "photo-5": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "mauve-gold-rings.jpg",
+            "alt": "Mauve almond nails with gold rings"
+          }
+        },
+        "photo-6": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "gold-chrome-satin.jpg",
+            "alt": "Chrome nude nails on satin"
+          }
+        },
+        "photo-7": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "black-gold-rings.jpg",
+            "alt": "Glossy black nails with gold rings"
+          }
+        }
+      },
+      "block_order": [
+        "photo-1",
+        "photo-2",
+        "photo-3",
+        "photo-4",
+        "photo-5",
+        "photo-6",
+        "photo-7"
+      ]
+    },
+    "creators": {
+      "type": "creators-cta",
+      "settings": {
+        "top": "Creators",
+        "bottom": "wearing Zuve",
+        "text": "Creators we work with share their sets on Instagram. Follow along to see the nails on real hands, in real light, through a real week of wear.",
+        "primary_label": "Follow",
+        "secondary_label": "Work with us",
+        "secondary_url": "/pages/collabs"
+      }
+    },
+    "bestsellers": {
+      "type": "product-rail",
+      "settings": {
+        "top": "Bestsellers",
+        "bottom": "start here",
+        "collection": "bestsellers",
+        "limit": 8,
+        "link_label": "Shop all bestsellers",
+        "link_url": "/collections/bestsellers",
+        "padding": "default",
+        "background": "cloud-soft",
+        "show_when": "always"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "summary",
+    "wall",
+    "creators",
+    "bestsellers"
+  ]
+}

@@ -1,0 +1,22 @@
+{%- comment -%}
+  FAQ accordion from a list of { q, a } objects (a JSON metafield value) or from
+  section blocks of type 'faq' with settings question / answer.
+  Params: items (array of {q,a}), blocks (section.blocks), group, class
+{%- endcomment -%}
+{%- assign group_name = group | default: 'faq' -%}
+<div class="border-t border-black/15 {{ class }}">
+  {%- if items -%}
+    {%- for item in items -%}
+      {%- render 'faq-item', question: item.q, answer: item.a, group: group_name -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if blocks -%}
+    {%- for block in blocks -%}
+      {%- if block.type == 'faq' -%}
+        <div {{ block.shopify_attributes }}>
+          {%- render 'faq-item', question: block.settings.question, answer: block.settings.answer, group: group_name -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+</div>

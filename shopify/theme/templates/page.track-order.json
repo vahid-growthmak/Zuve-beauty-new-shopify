@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Track order",
+        "top": "Track order",
+        "bottom": "where’s my set?",
+        "intro": "Orders are processed in [processing] and delivered in [delivery]. You’ll get a tracking number by email and SMS once your set ships."
+      }
+    },
+    "tracker": {
+      "type": "track-order",
+      "settings": {
+        "heading": "Where’s my order?",
+        "text": "Enter the tracking number (AWB) from your shipping email or SMS. Tracking opens on our courier partner’s page.",
+        "button_label": "Track order"
+      }
+    },
+    "help": {
+      "type": "help-options",
+      "settings": {
+        "top": "Order",
+        "bottom": "not moving?",
+        "intro": "Message us with your order number and we’ll chase it with the courier.",
+        "heading_tag": "h2",
+        "background": "white"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "tracker",
+    "help"
+  ]
+}

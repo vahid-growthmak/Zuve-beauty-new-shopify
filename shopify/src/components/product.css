@@ -1,0 +1,52 @@
+/* product area styles. Plain CSS or @apply; utilities live in the Liquid markup. */
+
+/* Quantity field in the Add to bag stepper: a plain number, no browser spinners. */
+.quantity-input {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.quantity-input::-webkit-outer-spin-button,
+.quantity-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Gallery: the new photo fades and settles in (Motion: opacity 0 → 1, scale 1.04 → 1, 0.6s). */
+.gallery-enter {
+  animation: gallery-enter 0.6s var(--ease-out-soft) both;
+}
+@keyframes gallery-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Sticky Add to bag bar (14.16): slides up from below once the main button has scrolled away. */
+.sticky-buy-bar {
+  transform: translateY(100%);
+  visibility: hidden;
+  transition:
+    transform 0.4s var(--ease-out-soft),
+    visibility 0s linear 0.4s;
+}
+.sticky-buy-bar.is-visible {
+  transform: none;
+  visibility: visible;
+  transition:
+    transform 0.4s var(--ease-out-soft),
+    visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-enter {
+    animation: none;
+  }
+  .sticky-buy-bar,
+  .sticky-buy-bar.is-visible {
+    transition: none;
+  }
+}

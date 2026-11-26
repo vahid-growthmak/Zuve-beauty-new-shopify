@@ -1,0 +1,48 @@
+{%- comment -%}
+  Founder story (sitemap 20.2) in the template's split panel: photo left, copy right.
+  [CONFIRM] founder names and photography.
+{%- endcomment -%}
+<section class="grid grid-cols-1 lg:grid-cols-2">
+  <div class="relative aspect-square sm:aspect-[4/3] md:aspect-[16/10] lg:aspect-auto lg:min-h-[44rem]">
+    {%- render 'media-image', image: section.settings.image, asset: section.settings.image_asset, alt: section.settings.image_alt, sizes: '(min-width: 1024px) 50vw, 100vw', class: 'absolute inset-0 size-full object-cover' -%}
+  </div>
+  <div class="px-gutter flex flex-col justify-center py-14 md:py-16 lg:py-[70px] lg:pl-[60px]">
+    <div data-reveal>
+      <h2>
+        <span class="text-h1 block">{{ section.settings.top }}</span>
+        <span class="text-serif-xl block">{{ section.settings.bottom }}</span>
+      </h2>
+    </div>
+    <div data-reveal style="--reveal-delay: 0.1s" class="text-lead mt-6 max-w-[34rem] space-y-4 lg:mt-8 lg:space-y-5">
+      {% render 'policy-text', text: section.settings.text %}
+    </div>
+    {%- if section.settings.signoff != blank or section.settings.place != blank -%}
+      <div data-reveal style="--reveal-delay: 0.2s" class="mt-8 lg:mt-10">
+        <p class="text-serif-lg">{{ section.settings.signoff }}</p>
+        <p class="mt-1 text-mist">{{ section.settings.place }}</p>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Story split",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Fallback theme image", "default": "mirror-standards.jpg" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Mirror reading “Change your nails. Not your standards.”" },
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "How it" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "started" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Zuve began with a frustration every salon regular knows: extensions that cost too much, take too long and can’t be worn twice.</p>"
+    },
+    { "type": "text", "id": "signoff", "label": "Sign-off", "default": "The Zuve founders" },
+    { "type": "text", "id": "place", "label": "Place", "default": "Kerala & Bangalore" }
+  ],
+  "presets": [{ "name": "Story split" }]
+}
+{% endschema %}

@@ -1,0 +1,91 @@
+{
+  "sections": {
+    "hero": {
+      "type": "content-hero",
+      "settings": {
+        "top": "Press-on nails",
+        "bottom": "in [city]",
+        "compact_on_mobile": false
+      }
+    },
+    "delivery": {
+      "type": "city-delivery",
+      "blocks": {
+        "days": {
+          "type": "fact",
+          "settings": {
+            "icon": "truck",
+            "title": "Delivered in [city_days] business days",
+            "text": "After [processing] of processing. Free shipping from [free_shipping_from]."
+          }
+        },
+        "cod": {
+          "type": "fact",
+          "settings": {
+            "icon": "banknote",
+            "title": "Cash on delivery",
+            "text": "Available in [city] for a [cod_fee] handling fee."
+          }
+        },
+        "payments": {
+          "type": "fact",
+          "settings": {
+            "icon": "shield-check",
+            "title": "Secure payments",
+            "text": "UPI, cards, net banking and wallets via [payment_gateway]."
+          }
+        }
+      },
+      "block_order": [
+        "days",
+        "cod",
+        "payments"
+      ],
+      "settings": {
+        "heading": "Delivery, COD & payment in [city]"
+      }
+    },
+    "bestsellers": {
+      "type": "product-rail",
+      "settings": {
+        "top": "Bestsellers",
+        "bottom": "start here",
+        "collection": "bestsellers",
+        "limit": 8,
+        "link_label": "Shop all bestsellers",
+        "link_url": "shopify://collections/bestsellers",
+        "padding": "default",
+        "background": "cloud-soft",
+        "show_when": "always"
+      }
+    },
+    "faqs": {
+      "type": "faq-section",
+      "settings": {
+        "top": "[city]",
+        "bottom": "questions",
+        "use_metafield": true,
+        "show_all_link": true,
+        "all_label": "All FAQs",
+        "all_link": "shopify://pages/faq"
+      }
+    },
+    "business": {
+      "type": "business-details",
+      "settings": {
+        "top": "Who you’re",
+        "bottom": "buying from",
+        "organization_schema": false,
+        "address_region": "Kerala",
+        "postal_code": "680656"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "delivery",
+    "bestsellers",
+    "faqs",
+    "business"
+  ]
+}

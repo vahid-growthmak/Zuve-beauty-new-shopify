@@ -1,0 +1,51 @@
+{%- comment -%}
+  Registered business details and contact, a trust signal (About, city pages).
+  Values come from Theme settings → Contact & social.
+  Params: top (default 'Who you’re'), bottom (default 'buying from'), class
+{%- endcomment -%}
+{%- liquid
+  assign heading_top = top | default: 'Who you’re'
+  assign heading_bottom = bottom | default: 'buying from'
+  assign link_class = 'underline underline-offset-4 touch:inline-flex touch:min-h-12 touch:items-center'
+-%}
+{%- capture whatsapp_href -%}{% render 'whatsapp-url' %}{%- endcapture -%}
+{%- assign whatsapp_href = whatsapp_href | strip -%}
+<section class="px-gutter py-16 md:py-20 lg:py-[100px] {{ class }}">
+  <div class="grid gap-6 lg:grid-cols-12 lg:gap-10">
+    <div data-reveal class="lg:col-span-5">
+      {%- render 'section-title', top: heading_top, bottom: heading_bottom -%}
+    </div>
+    <div data-reveal style="--reveal-delay: 0.1s" class="lg:col-span-6 lg:col-start-7">
+      <dl class="divide-y divide-cloud border-y border-cloud">
+        <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
+          <dt class="text-mist">Company</dt>
+          <dd>{{ settings.legal_name }}</dd>
+        </div>
+        {%- if settings.address != blank -%}
+          <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
+            <dt class="text-mist">Registered office</dt>
+            <dd>{{ settings.address | newline_to_br | replace: '<br />', ', ' | strip_newlines }}</dd>
+          </div>
+        {%- endif -%}
+        <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
+          <dt class="text-mist">Email</dt>
+          <dd><a href="mailto:{{ settings.support_email }}" class="{{ link_class }}">{{ settings.support_email }}</a></dd>
+        </div>
+        <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
+          <dt class="text-mist">Phone</dt>
+          <dd><a href="{{ settings.phone_href }}" class="{{ link_class }}">{{ settings.phone_display }}</a></dd>
+        </div>
+        {%- if whatsapp_href != blank -%}
+          <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
+            <dt class="text-mist">WhatsApp</dt>
+            <dd><a href="{{ whatsapp_href }}" target="_blank" rel="noopener" class="{{ link_class }}">Message us</a></dd>
+          </div>
+        {%- endif -%}
+        <div class="grid grid-cols-1 gap-1 py-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-4">
+          <dt class="text-mist">Hours</dt>
+          <dd>{{ settings.hours }}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</section>

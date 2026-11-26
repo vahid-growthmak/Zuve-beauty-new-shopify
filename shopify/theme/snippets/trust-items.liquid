@@ -1,0 +1,65 @@
+{%- comment -%}
+  One shared set of trust facts, worded from Settings → Policies & claims
+  (sitemap 1.3 / 14.5: copy must match policy exactly).
+  variant 'bar': four facts in a row under the home hero.
+  variant 'strip': the same facts as a stacked list beside Add to bag.
+  Params: variant ('bar'|'strip'), class
+{%- endcomment -%}
+{%- liquid
+  assign cod = settings.cod_fee | times: 100 | money_without_trailing_zeros
+  assign shipping_url = '/policies/shipping-policy'
+  assign refund_url = '/policies/refund-policy'
+-%}
+{%- capture t1 %}Ships in {{ settings.processing_time }}{% endcapture -%}
+{%- capture d1 %}Delivered across India in {{ settings.delivery_time }}{% endcapture -%}
+{%- capture t2 %}Cash on delivery{% endcapture -%}
+{%- capture d2 %}Available for a {{ cod }} handling fee{% endcapture -%}
+{%- capture t3 %}Damaged? Free replacement{% endcapture -%}
+{%- capture d3 %}Tell us within {{ settings.replacement_window }} of delivery with {{ settings.replacement_proof }}{% endcapture -%}
+{%- capture t4 %}Secure payments{% endcapture -%}
+{%- capture d4 %}UPI, cards, net banking and wallets via {{ settings.payment_gateway }}{% endcapture -%}
+{%- assign titles = t1 | append: '||' | append: t2 | append: '||' | append: t3 | append: '||' | append: t4 | split: '||' -%}
+{%- assign details = d1 | append: '||' | append: d2 | append: '||' | append: d3 | append: '||' | append: d4 | split: '||' -%}
+{%- assign icons = 'package,banknote,refresh-cw,shield-check' | split: ',' -%}
+{%- assign urls = shipping_url | append: ',' | append: shipping_url | append: ',' | append: refund_url | append: ',' | split: ',' -%}
+
+{%- if variant == 'strip' -%}
+  <ul class="divide-y divide-cloud border-y border-cloud {{ class }}">
+    {%- for title in titles -%}
+      {%- assign i = forloop.index0 -%}
+      <li>
+        {%- if urls[i] != blank -%}
+          <a href="{{ urls[i] }}" class="flex min-h-12 items-start gap-3 py-3.5 hover:[&_.font-semibold]:underline">
+        {%- else -%}
+          <div class="flex items-start gap-3 py-3.5">
+        {%- endif -%}
+          {%- render 'icon', name: icons[i], class: 'mt-0.5 size-5 shrink-0', stroke: 1.5 -%}
+          <span>
+            <span class="block font-semibold">{{ title }}</span>
+            <span class="block text-sm text-mist">{{ details[i] }}</span>
+          </span>
+        {%- if urls[i] != blank -%}</a>{%- else -%}</div>{%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- else -%}
+  {%- comment -%} One column on small phones, two up to desktop, four on desktop. {%- endcomment -%}
+  <ul class="grid grid-cols-1 divide-y divide-cloud min-[480px]:grid-cols-2 min-[480px]:gap-x-6 min-[480px]:divide-y-0 lg:grid-cols-4 lg:gap-x-0 lg:divide-x {{ class }}">
+    {%- for title in titles -%}
+      {%- assign i = forloop.index0 -%}
+      <li class="py-4 lg:px-6 lg:py-5 lg:first:pl-0 lg:last:pr-0">
+        {%- if urls[i] != blank -%}
+          <a href="{{ urls[i] }}" class="flex min-h-12 items-start gap-3 pr-2 transition-opacity hover:opacity-70">
+        {%- else -%}
+          <div class="flex items-start gap-3 pr-2">
+        {%- endif -%}
+          {%- render 'icon', name: icons[i], class: 'size-6 shrink-0', stroke: 1.5 -%}
+          <span>
+            <span class="block font-semibold">{{ title }}</span>
+            <span class="mt-0.5 block text-sm text-mist">{{ details[i] }}</span>
+          </span>
+        {%- if urls[i] != blank -%}</a>{%- else -%}</div>{%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

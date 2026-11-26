@@ -1,0 +1,2120 @@
+[
+  {
+    "handle": "wine-me-up",
+    "title": "Wine Me Up",
+    "descriptionHtml": "<p>A wine-dark shade on a short squoval.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:squoval",
+      "length:short",
+      "finish:solid",
+      "colour:burgundy",
+      "occasion:party",
+      "occasion:work",
+      "occasion:festive",
+      "nails:15",
+      "drop:2026-02"
+    ],
+    "price": "650.00",
+    "sku": "ZUVE-WINE-ME-UP",
+    "seo": {
+      "title": "Wine Me Up Reusable Soft-Gel Press-On Nails, Short Squoval, 15 Pc",
+      "description": "A wine-dark shade on a short squoval. 15 reusable soft-gel press-on nails, ₹650. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "burgundy-car.jpg",
+        "alt": "Wine Me Up press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "champagne-wine.jpg",
+        "alt": "Wine Me Up press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Wine Me Up press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Squoval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Short"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Solid"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Burgundy"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Party\",\"Work\",\"Festive\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A wine-dark shade on a short squoval."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "espresso-yourself",
+    "title": "Espresso Yourself",
+    "descriptionHtml": "<p>A deep espresso brown on a medium square.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:square",
+      "length:medium",
+      "finish:solid",
+      "colour:brown",
+      "occasion:work",
+      "occasion:everyday",
+      "nails:15",
+      "drop:2026-02"
+    ],
+    "price": "650.00",
+    "sku": "ZUVE-ESPRESSO-YOURSELF",
+    "seo": {
+      "title": "Espresso Yourself Reusable Soft-Gel Press-On Nails, Medium Square, 15 Pc",
+      "description": "A deep espresso brown on a medium square. 15 reusable soft-gel press-on nails, ₹650. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "leopard-print.jpg",
+        "alt": "Espresso Yourself press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "burgundy-car.jpg",
+        "alt": "Espresso Yourself press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Espresso Yourself press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Square"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Solid"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Brown"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Work\",\"Everyday\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A deep espresso brown on a medium square."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "midnight-moo",
+    "title": "Midnight Moo",
+    "descriptionHtml": "<p>A black-and-white print on a long almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:almond",
+      "length:long",
+      "finish:animal-print",
+      "colour:black",
+      "occasion:party",
+      "nails:12",
+      "drop:2026-02"
+    ],
+    "price": "599.00",
+    "sku": "ZUVE-MIDNIGHT-MOO",
+    "seo": {
+      "title": "Midnight Moo Reusable Soft-Gel Press-On Nails, Long Almond, 12 Pc",
+      "description": "A black-and-white print on a long almond. 12 reusable soft-gel press-on nails, ₹599. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "leopard-tips-black-jacket.jpg",
+        "alt": "Midnight Moo press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "black-gold-rings.jpg",
+        "alt": "Midnight Moo press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Midnight Moo press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Long"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Animal print"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Black"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Party\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "12"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A black-and-white print on a long almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "unapologetic-red",
+    "title": "Unapologetic Red",
+    "descriptionHtml": "<p>A bold, unapologetic red on a medium almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:almond",
+      "length:medium",
+      "finish:solid",
+      "colour:red",
+      "occasion:party",
+      "occasion:festive",
+      "nails:15",
+      "drop:2026-02"
+    ],
+    "price": "650.00",
+    "sku": "ZUVE-UNAPOLOGETIC-RED",
+    "seo": {
+      "title": "Unapologetic Red Reusable Soft-Gel Press-On Nails, Medium Almond, 15 Pc",
+      "description": "A bold, unapologetic red on a medium almond. 15 reusable soft-gel press-on nails, ₹650. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "red-satin.jpg",
+        "alt": "Unapologetic Red press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "red-clutch.jpg",
+        "alt": "Unapologetic Red press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Unapologetic Red press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Solid"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Red"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Party\",\"Festive\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A bold, unapologetic red on a medium almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "royal-obsession",
+    "title": "Royal Obsession",
+    "descriptionHtml": "<p>Rich red with embellished detail on a medium oval.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:oval",
+      "length:medium",
+      "finish:embellished",
+      "colour:red",
+      "occasion:festive",
+      "occasion:bridal",
+      "occasion:party",
+      "nails:15",
+      "drop:2026-02"
+    ],
+    "price": "650.00",
+    "sku": "ZUVE-ROYAL-OBSESSION",
+    "seo": {
+      "title": "Royal Obsession Reusable Soft-Gel Press-On Nails, Medium Oval, 15 Pc",
+      "description": "Rich red with embellished detail on a medium oval. 15 reusable soft-gel press-on nails, ₹650. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "flatlay.jpg",
+        "alt": "Royal Obsession press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "red-satin.jpg",
+        "alt": "Royal Obsession press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Royal Obsession press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Embellished"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Red"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Festive\",\"Bridal\",\"Party\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Rich red with embellished detail on a medium oval."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "tiny-blossom",
+    "title": "Tiny Blossom",
+    "descriptionHtml": "<p>Delicate florals on a short coffin.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:soft-muse",
+      "shape:coffin",
+      "length:short",
+      "finish:floral",
+      "colour:pink",
+      "occasion:everyday",
+      "occasion:work",
+      "nails:10",
+      "drop:2026-02"
+    ],
+    "price": "599.00",
+    "sku": "ZUVE-TINY-BLOSSOM",
+    "seo": {
+      "title": "Tiny Blossom Reusable Soft-Gel Press-On Nails, Short Coffin, 10 Pc",
+      "description": "Delicate florals on a short coffin. 10 reusable soft-gel press-on nails, ₹599. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "nude-satin.jpg",
+        "alt": "Tiny Blossom press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "ceramic-cup.jpg",
+        "alt": "Tiny Blossom press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Tiny Blossom press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Soft Muse"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Coffin"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Short"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Floral"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Pink"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Everyday\",\"Work\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "10"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Delicate florals on a short coffin."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "peach-french",
+    "title": "Peach French",
+    "descriptionHtml": "<p>A soft peach French tip on a medium almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:soft-muse",
+      "shape:almond",
+      "length:medium",
+      "finish:french",
+      "colour:nude",
+      "occasion:everyday",
+      "occasion:work",
+      "occasion:bridal",
+      "nails:15",
+      "drop:2026-02"
+    ],
+    "price": "799.00",
+    "sku": "ZUVE-PEACH-FRENCH",
+    "seo": {
+      "title": "Peach French Reusable Soft-Gel Press-On Nails, Medium Almond, 15 Pc",
+      "description": "A soft peach French tip on a medium almond. 15 reusable soft-gel press-on nails, ₹799. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "almond-french-drive.jpg",
+        "alt": "Peach French press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "nude-glass.jpg",
+        "alt": "Peach French press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Peach French press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Soft Muse"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "French"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Nude"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Everyday\",\"Work\",\"Bridal\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A soft peach French tip on a medium almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "french-kissed",
+    "title": "French Kissed",
+    "descriptionHtml": "<p>A classic French tip on a medium almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:soft-muse",
+      "shape:almond",
+      "length:medium",
+      "finish:french",
+      "colour:nude",
+      "occasion:everyday",
+      "occasion:work",
+      "occasion:bridal",
+      "nails:15",
+      "drop:2026-02"
+    ],
+    "price": "699.00",
+    "sku": "ZUVE-FRENCH-KISSED",
+    "seo": {
+      "title": "French Kissed Reusable Soft-Gel Press-On Nails, Medium Almond, 15 Pc",
+      "description": "A classic French tip on a medium almond. 15 reusable soft-gel press-on nails, ₹699. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "white-french-black-bag.jpg",
+        "alt": "French Kissed press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "white-french-gold-rings.jpg",
+        "alt": "French Kissed press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "French Kissed press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Soft Muse"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "French"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Nude"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Everyday\",\"Work\",\"Bridal\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A classic French tip on a medium almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "red-flag-energy",
+    "title": "Red Flag Energy",
+    "descriptionHtml": "<p>Statement red on a medium square.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:square",
+      "length:medium",
+      "finish:solid",
+      "colour:red",
+      "occasion:party",
+      "occasion:festive",
+      "nails:30",
+      "drop:2026-02",
+      "bestseller"
+    ],
+    "price": "799.00",
+    "sku": "ZUVE-RED-FLAG-ENERGY",
+    "seo": {
+      "title": "Red Flag Energy Reusable Soft-Gel Press-On Nails, Medium Square, 30 Pc",
+      "description": "Statement red on a medium square. 30 reusable soft-gel press-on nails, ₹799. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "red-clutch.jpg",
+        "alt": "Red Flag Energy press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "red-satin.jpg",
+        "alt": "Red Flag Energy press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "box-set-red-tips.jpg",
+        "alt": "Red Flag Energy press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Square"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Solid"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Red"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Party\",\"Festive\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "30"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Statement red on a medium square."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "eyes-that-lie",
+    "title": "Eyes That Lie",
+    "descriptionHtml": "<p>A shifting cat-eye shimmer on a medium almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:almond",
+      "length:medium",
+      "finish:cat-eye",
+      "colour:pink",
+      "occasion:party",
+      "occasion:festive",
+      "nails:30",
+      "drop:2026-02"
+    ],
+    "price": "899.00",
+    "sku": "ZUVE-EYES-THAT-LIE",
+    "seo": {
+      "title": "Eyes That Lie Reusable Soft-Gel Press-On Nails, Medium Almond, 30 Pc",
+      "description": "A shifting cat-eye shimmer on a medium almond. 30 reusable soft-gel press-on nails, ₹899. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "lace-glove-portrait.jpg",
+        "alt": "Eyes That Lie press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "lace-glove.jpg",
+        "alt": "Eyes That Lie press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Eyes That Lie press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Cat-eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Pink"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Party\",\"Festive\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "30"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A shifting cat-eye shimmer on a medium almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "kiss-me-red",
+    "title": "Kiss Me Red",
+    "descriptionHtml": "<p>A classic red on a medium almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:almond",
+      "length:medium",
+      "finish:solid",
+      "colour:red",
+      "occasion:festive",
+      "occasion:party",
+      "occasion:bridal",
+      "nails:15",
+      "drop:2026-02",
+      "bestseller"
+    ],
+    "price": "650.00",
+    "sku": "ZUVE-KISS-ME-RED",
+    "seo": {
+      "title": "Kiss Me Red Reusable Soft-Gel Press-On Nails, Medium Almond, 15 Pc",
+      "description": "A classic red on a medium almond. 15 reusable soft-gel press-on nails, ₹650. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "champagne-wine.jpg",
+        "alt": "Kiss Me Red press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "red-clutch.jpg",
+        "alt": "Kiss Me Red press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "box-set-red-tips.jpg",
+        "alt": "Kiss Me Red press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Solid"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Red"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Festive\",\"Party\",\"Bridal\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A classic red on a medium almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "leopard-chic",
+    "title": "Leopard Chic",
+    "descriptionHtml": "<p>Leopard print on a short square.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:square",
+      "length:short",
+      "finish:animal-print",
+      "colour:brown",
+      "occasion:party",
+      "occasion:everyday",
+      "nails:30",
+      "drop:2026-02",
+      "bestseller"
+    ],
+    "price": "899.00",
+    "sku": "ZUVE-LEOPARD-CHIC",
+    "seo": {
+      "title": "Leopard Chic Reusable Soft-Gel Press-On Nails, Short Square, 30 Pc",
+      "description": "Leopard print on a short square. 30 reusable soft-gel press-on nails, ₹899. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "leopard-print.jpg",
+        "alt": "Leopard Chic press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "leopard-tips-black-jacket.jpg",
+        "alt": "Leopard Chic press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Leopard Chic press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Square"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Short"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Animal print"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Brown"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Party\",\"Everyday\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "30"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Leopard print on a short square."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "burgundy-with-benefits",
+    "title": "Burgundy With Benefits",
+    "descriptionHtml": "<p>Glossy burgundy on a medium almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:almond",
+      "length:medium",
+      "finish:solid",
+      "colour:burgundy",
+      "occasion:party",
+      "occasion:festive",
+      "occasion:work",
+      "nails:15",
+      "drop:2026-02",
+      "bestseller"
+    ],
+    "price": "899.00",
+    "sku": "ZUVE-BURGUNDY-WITH-BENEFITS",
+    "seo": {
+      "title": "Burgundy With Benefits Reusable Soft-Gel Press-On Nails, Medium Almond, 15 Pc",
+      "description": "Glossy burgundy on a medium almond. 15 reusable soft-gel press-on nails, ₹899. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "burgundy-car.jpg",
+        "alt": "Burgundy With Benefits press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "champagne-wine.jpg",
+        "alt": "Burgundy With Benefits press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "box-set-red-tips.jpg",
+        "alt": "Burgundy With Benefits press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Solid"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Burgundy"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Party\",\"Festive\",\"Work\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Glossy burgundy on a medium almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "crimson-french",
+    "title": "Crimson French",
+    "descriptionHtml": "<p>A deep crimson cat-eye French tip on a medium almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:almond",
+      "length:medium",
+      "finish:french",
+      "finish:cat-eye",
+      "colour:red",
+      "occasion:festive",
+      "occasion:party",
+      "occasion:bridal",
+      "nails:15",
+      "drop:2026-02",
+      "bestseller"
+    ],
+    "price": "999.00",
+    "sku": "ZUVE-CRIMSON-FRENCH",
+    "seo": {
+      "title": "Crimson French Reusable Soft-Gel Press-On Nails, Medium Almond, 15 Pc",
+      "description": "A deep crimson cat-eye French tip on a medium almond. 15 reusable soft-gel press-on nails, ₹999. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "box-set-red-tips.jpg",
+        "alt": "Crimson French press-on nails, photo 1 of 5"
+      },
+      {
+        "file": "red-clutch.jpg",
+        "alt": "Crimson French press-on nails, photo 2 of 5"
+      },
+      {
+        "file": "champagne-wine.jpg",
+        "alt": "Crimson French press-on nails, photo 3 of 5"
+      },
+      {
+        "file": "red-satin.jpg",
+        "alt": "Crimson French press-on nails, photo 4 of 5"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Crimson French press-on nails, photo 5 of 5"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Cat-eye French"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Red"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Festive\",\"Party\",\"Bridal\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A deep crimson cat-eye French tip on a medium almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "glazed-blush",
+    "title": "Glazed Blush",
+    "descriptionHtml": "<p>A glazed blush on a long almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:soft-muse",
+      "shape:almond",
+      "length:long",
+      "finish:glazed",
+      "colour:pink",
+      "occasion:everyday",
+      "occasion:bridal",
+      "occasion:party",
+      "nails:30",
+      "drop:2026-02"
+    ],
+    "price": "899.00",
+    "sku": "ZUVE-GLAZED-BLUSH",
+    "seo": {
+      "title": "Glazed Blush Reusable Soft-Gel Press-On Nails, Long Almond, 30 Pc",
+      "description": "A glazed blush on a long almond. 30 reusable soft-gel press-on nails, ₹899. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "pink-french-sweater.jpg",
+        "alt": "Glazed Blush press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "ceramic-cup.jpg",
+        "alt": "Glazed Blush press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Glazed Blush press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Soft Muse"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Long"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Glazed"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Pink"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Everyday\",\"Bridal\",\"Party\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "30"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A glazed blush on a long almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "soft-girl-pearl",
+    "title": "Soft Girl Pearl",
+    "descriptionHtml": "<p>A pearly sheen on a medium almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:soft-muse",
+      "shape:almond",
+      "length:medium",
+      "finish:shimmer",
+      "colour:white",
+      "occasion:everyday",
+      "occasion:bridal",
+      "nails:15",
+      "drop:2026-02"
+    ],
+    "price": "799.00",
+    "sku": "ZUVE-SOFT-GIRL-PEARL",
+    "seo": {
+      "title": "Soft Girl Pearl Reusable Soft-Gel Press-On Nails, Medium Almond, 15 Pc",
+      "description": "A pearly sheen on a medium almond. 15 reusable soft-gel press-on nails, ₹799. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "white-silk.jpg",
+        "alt": "Soft Girl Pearl press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "nude-satin.jpg",
+        "alt": "Soft Girl Pearl press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Soft Girl Pearl press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Soft Muse"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Shimmer"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "White"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Everyday\",\"Bridal\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A pearly sheen on a medium almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "toffee-french",
+    "title": "Toffee French",
+    "descriptionHtml": "<p>A toffee-toned French tip for everyday polish.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:soft-muse",
+      "shape:almond",
+      "length:medium",
+      "finish:french",
+      "colour:nude",
+      "occasion:everyday",
+      "occasion:work",
+      "nails:15",
+      "drop:2026-02",
+      "bestseller"
+    ],
+    "price": "799.00",
+    "sku": "ZUVE-TOFFEE-FRENCH",
+    "seo": {
+      "title": "Toffee French Reusable Soft-Gel Press-On Nails, Medium Almond, 15 Pc",
+      "description": "A toffee-toned French tip for everyday polish. 15 reusable soft-gel press-on nails, ₹799. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "nude-glass.jpg",
+        "alt": "Toffee French press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "ceramic-cup.jpg",
+        "alt": "Toffee French press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Toffee French press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Soft Muse"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "French"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Nude"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Everyday\",\"Work\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A toffee-toned French tip for everyday polish."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "nude-chrome",
+    "title": "Nude Chrome",
+    "descriptionHtml": "<p>A warm nude with a chrome glow.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:soft-muse",
+      "shape:almond",
+      "length:medium",
+      "finish:chrome",
+      "colour:nude",
+      "occasion:everyday",
+      "occasion:party",
+      "occasion:festive",
+      "nails:15",
+      "drop:2026-02",
+      "bestseller"
+    ],
+    "price": "799.00",
+    "sku": "ZUVE-NUDE-CHROME",
+    "seo": {
+      "title": "Nude Chrome Reusable Soft-Gel Press-On Nails, Medium Almond, 15 Pc",
+      "description": "A warm nude with a chrome glow. 15 reusable soft-gel press-on nails, ₹799. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "gold-chrome-satin.jpg",
+        "alt": "Nude Chrome press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "nude-satin.jpg",
+        "alt": "Nude Chrome press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Nude Chrome press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Soft Muse"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Chrome"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Nude"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Everyday\",\"Party\",\"Festive\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A warm nude with a chrome glow."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "cloud-french",
+    "title": "Cloud French",
+    "descriptionHtml": "<p>A milky white French tip on a medium almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:soft-muse",
+      "shape:almond",
+      "length:medium",
+      "finish:french",
+      "colour:white",
+      "occasion:everyday",
+      "occasion:work",
+      "occasion:bridal",
+      "nails:15",
+      "drop:2026-02",
+      "bestseller"
+    ],
+    "price": "799.00",
+    "sku": "ZUVE-CLOUD-FRENCH",
+    "seo": {
+      "title": "Cloud French Reusable Soft-Gel Press-On Nails, Medium Almond, 15 Pc",
+      "description": "A milky white French tip on a medium almond. 15 reusable soft-gel press-on nails, ₹799. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "white-french-gold-rings.jpg",
+        "alt": "Cloud French press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "white-french-black-bag.jpg",
+        "alt": "Cloud French press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Cloud French press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Soft Muse"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "French"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "White"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Everyday\",\"Work\",\"Bridal\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "15"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A milky white French tip on a medium almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-02"
+      }
+    ]
+  },
+  {
+    "handle": "prey-for-me",
+    "title": "Prey For Me",
+    "descriptionHtml": "<p>A dark, glossy set on a medium almond.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:dark-siren",
+      "shape:almond",
+      "length:medium",
+      "finish:cat-eye",
+      "colour:black",
+      "occasion:party",
+      "nails:30",
+      "drop:2026-06",
+      "new-in"
+    ],
+    "price": "899.00",
+    "sku": "ZUVE-PREY-FOR-ME",
+    "seo": {
+      "title": "Prey For Me Reusable Soft-Gel Press-On Nails, Medium Almond, 30 Pc",
+      "description": "A dark, glossy set on a medium almond. 30 reusable soft-gel press-on nails, ₹899. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "black-gold-rings.jpg",
+        "alt": "Prey For Me press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "leopard-tips-black-jacket.jpg",
+        "alt": "Prey For Me press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Prey For Me press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Dark Siren"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Cat-eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Black"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Party\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "30"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "A dark, glossy set on a medium almond."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-06"
+      }
+    ]
+  },
+  {
+    "handle": "ethereal-bloom",
+    "title": "Ethereal Bloom",
+    "descriptionHtml": "<p>Soft florals on a short square.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:soft-muse",
+      "shape:square",
+      "length:short",
+      "finish:floral",
+      "colour:pink",
+      "occasion:bridal",
+      "occasion:everyday",
+      "nails:30",
+      "drop:2026-06",
+      "new-in"
+    ],
+    "price": "1159.00",
+    "sku": "ZUVE-ETHEREAL-BLOOM",
+    "seo": {
+      "title": "Ethereal Bloom Reusable Soft-Gel Press-On Nails, Short Square, 30 Pc",
+      "description": "Soft florals on a short square. 30 reusable soft-gel press-on nails, ₹1,159. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "ceramic-cup.jpg",
+        "alt": "Ethereal Bloom press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "nude-satin.jpg",
+        "alt": "Ethereal Bloom press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Ethereal Bloom press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Soft Muse"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Square"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Short"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Floral"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Pink"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Bridal\",\"Everyday\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "30"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Soft florals on a short square."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-06"
+      }
+    ]
+  },
+  {
+    "handle": "mauve-me",
+    "title": "Mauve Me",
+    "descriptionHtml": "<p>Dusky mauve on a medium almond, with a full 30-nail set.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "mood:soft-muse",
+      "shape:almond",
+      "length:medium",
+      "finish:solid",
+      "colour:pink",
+      "occasion:everyday",
+      "occasion:work",
+      "nails:30",
+      "drop:2026-06",
+      "new-in"
+    ],
+    "price": "799.00",
+    "sku": "ZUVE-MAUVE-ME",
+    "seo": {
+      "title": "Mauve Me Reusable Soft-Gel Press-On Nails, Medium Almond, 30 Pc",
+      "description": "Dusky mauve on a medium almond, with a full 30-nail set. 30 reusable soft-gel press-on nails, ₹799. Free shipping from ₹1,500."
+    },
+    "images": [
+      {
+        "file": "mauve-gold-rings.jpg",
+        "alt": "Mauve Me press-on nails, photo 1 of 3"
+      },
+      {
+        "file": "ceramic-cup.jpg",
+        "alt": "Mauve Me press-on nails, photo 2 of 3"
+      },
+      {
+        "file": "branded-set-velvet.jpg",
+        "alt": "Mauve Me press-on nails, photo 3 of 3"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "mood",
+        "type": "single_line_text_field",
+        "value": "Soft Muse"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "finish",
+        "type": "single_line_text_field",
+        "value": "Solid"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Pink"
+      },
+      {
+        "namespace": "custom",
+        "key": "occasions",
+        "type": "list.single_line_text_field",
+        "value": "[\"Everyday\",\"Work\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "30"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Dusky mauve on a medium almond, with a full 30-nail set."
+      },
+      {
+        "namespace": "custom",
+        "key": "added",
+        "type": "single_line_text_field",
+        "value": "2026-06"
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{%- comment -%} Form errors for the customer account forms. Params: form {%- endcomment -%}
+{%- if form.errors -%}
+  <div role="alert" class="rounded-lg bg-cloud-soft p-4 text-sm text-destructive">
+    {{ form.errors | default_errors }}
+  </div>
+{%- endif -%}

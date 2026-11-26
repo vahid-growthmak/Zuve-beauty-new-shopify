@@ -1,0 +1,90 @@
+{%- comment -%}
+  Hero (sitemap 1.2). Sticky, so the next section slides up over it like a
+  curtain (the template's hero behaviour; see theme.css `[data-curtain-hero]`).
+  One H1, one solid CTA, one text link. The poster paints first and is the LCP
+  element; the film is only injected on screens ≥768px without reduced motion
+  (Report 1 Z-15, assets/home.js <hero-video>).
+{%- endcomment -%}
+{%- liquid
+  assign video_src = section.settings.video_url
+  if section.settings.video != blank
+    assign best_width = 0
+    for source in section.settings.video.sources
+      if source.mime_type == 'video/mp4' and source.width <= 1920 and source.width > best_width
+        assign best_width = source.width
+        assign video_src = source.url
+      endif
+    endfor
+  endif
+  if section.settings.poster != blank
+    assign poster_url = section.settings.poster | image_url: width: 1920
+  elsif section.settings.poster_asset != blank
+    assign poster_url = section.settings.poster_asset | asset_img_url: '1920x'
+  endif
+-%}
+<script src="{{ 'home.js' | asset_url }}" defer="defer"></script>
+<section data-curtain-hero class="sticky top-0 h-svh min-h-[34rem] overflow-hidden bg-black text-white lg:min-h-[36rem]">
+  {%- render 'media-image', image: section.settings.poster, asset: section.settings.poster_asset, sizes: '100vw', priority: true, width: 1920, height: 1080, class: 'absolute inset-0 size-full object-cover' -%}
+  {%- if video_src != blank -%}
+    <hero-video data-src="{{ video_src }}" data-poster="{{ poster_url }}"></hero-video>
+  {%- endif -%}
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/55"></div>
+
+  <div class="px-gutter absolute inset-x-0 bottom-0 pb-4 md:pb-[1.5vw]">
+    <div data-reveal="load" style="--reveal-delay: 0.4s; --reveal-y: 30px">
+      {%- comment -%} Phones and tablets get a larger H1; desktop keeps the template sizes. {%- endcomment -%}
+      <h1>
+        <span class="text-h2 block max-lg:text-[2rem] max-lg:leading-none md:max-lg:text-[2.75rem]">{{ section.settings.heading_first }}</span>
+        <span class="text-serif-lg block max-lg:text-[2.375rem] md:max-lg:text-[3.25rem]">{{ section.settings.heading_second }}</span>
+      </h1>
+      {%- if section.settings.promise != blank -%}
+        <p class="text-lead mt-3 max-w-[30rem] lg:mt-4">{% render 'policy-text', text: section.settings.promise %}</p>
+      {%- endif -%}
+      <div class="mt-5 flex flex-col gap-1 min-[480px]:flex-row min-[480px]:items-center min-[480px]:gap-6 lg:mt-6">
+        {%- if section.settings.primary_label != blank -%}
+          <a
+            href="{{ section.settings.primary_link }}"
+            class="inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-white px-6 font-medium text-black transition-opacity hover:opacity-85 max-[479px]:w-full lg:h-auto lg:py-3.5 lg:text-lg lg:font-normal"
+          >
+            {{ section.settings.primary_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank -%}
+          <a href="{{ section.settings.secondary_link }}" class="text-link text-lead max-[479px]:justify-center">{{ section.settings.secondary_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+    {%- if section.settings.word != blank -%}
+      {%- render 'giant-word', text: section.settings.word, trigger: 'load', delay: 0.1, estimate: 7.1, class: 'mt-4 md:mt-8' -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "class": "section-hero",
+  "settings": [
+    { "type": "text", "id": "heading_first", "label": "Heading (sans line)", "default": "Soft today." },
+    { "type": "text", "id": "heading_second", "label": "Heading (serif line)", "default": "Bold tomorrow." },
+    {
+      "type": "textarea",
+      "id": "promise",
+      "label": "Promise",
+      "default": "Salon-quality soft-gel press-ons in [apply_time]. No salon, no drilling. From [price_from].",
+      "info": "Tokens such as [apply_time] or [price_from] come from Theme settings → Policies & claims."
+    },
+    { "type": "text", "id": "primary_label", "label": "Button label", "default": "Shop Bestsellers" },
+    { "type": "url", "id": "primary_link", "label": "Button link", "default": "/collections/all" },
+    { "type": "text", "id": "secondary_label", "label": "Text link label", "default": "Find My Set" },
+    { "type": "url", "id": "secondary_link", "label": "Text link" },
+    { "type": "text", "id": "word", "label": "Giant word", "default": "ZUVE BEAUTY" },
+    { "type": "header", "content": "Media" },
+    { "type": "image_picker", "id": "poster", "label": "Poster image", "info": "Shown first and on phones. Use a frame of the film." },
+    { "type": "text", "id": "poster_asset", "label": "Fallback poster (theme asset)", "default": "zuve-intro-poster.jpg" },
+    { "type": "video", "id": "video", "label": "Film", "info": "Plays only on screens 768px and wider, never with reduced motion (Z-15)." },
+    { "type": "text", "id": "video_url", "label": "Film URL (fallback)", "info": "An MP4 URL, e.g. from Content → Files. Used when no film is picked above." }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

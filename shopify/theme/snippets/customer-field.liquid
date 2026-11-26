@@ -1,0 +1,16 @@
+{%- comment -%}
+  Labelled input for the customer account forms (system area).
+  Params: label, name, id, type (default text), value, autocomplete, required, class
+{%- endcomment -%}
+<div class="grid gap-1.5 {{ class }}">
+  <label for="{{ id }}" class="text-sm font-medium">{{ label }}{% if required %} <span aria-hidden="true">*</span>{% endif %}</label>
+  <input
+    type="{{ type | default: 'text' }}"
+    name="{{ name }}"
+    id="{{ id }}"
+    {% if value != blank %}value="{{ value | escape }}"{% endif %}
+    {% if autocomplete != blank %}autocomplete="{{ autocomplete }}"{% endif %}
+    {% if required %}required aria-required="true"{% endif %}
+    class="h-12 w-full rounded-xl border border-black/30 bg-white px-4 outline-none focus:border-black"
+  >
+</div>

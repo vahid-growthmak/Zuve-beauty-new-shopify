@@ -1,0 +1,55 @@
+{%- comment -%}
+  Numbered tip cards in the template's feature-card style (long-event tips,
+  Mehndi & Sangeet notes). Ported from TipsBlock in src/components/page/prompts.tsx.
+{%- endcomment -%}
+<section class="px-gutter py-16 md:py-20 lg:py-[100px]">
+  <div data-reveal>
+    {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+  </div>
+  <ol class="mt-8 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
+    {%- for block in section.blocks -%}
+      {%- assign delay = forloop.index0 | times: 0.06 -%}
+      <li {{ block.shopify_attributes }}>
+        <div data-reveal style="--reveal-y: 30px; --reveal-delay: {{ delay }}s" class="h-full">
+          <div class="h-full rounded-lg bg-cloud p-6">
+            <span class="text-serif-lg block">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+            <h3 class="mt-4 font-semibold">{{ block.settings.title }}</h3>
+            <p class="mt-3">{% render 'policy-text', text: block.settings.text %}</p>
+          </div>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ol>
+</section>
+
+{% schema %}
+{
+  "name": "Tips",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Long-event" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "wear tips" }
+  ],
+  "blocks": [
+    {
+      "type": "tip",
+      "name": "Tip",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Use glue for the big day" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "The adhesive tabs in the box suit about [wear_time] of wear. For a long function, nail glue holds better." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tips",
+      "blocks": [
+        { "type": "tip", "settings": { "title": "Use glue for the big day", "text": "The adhesive tabs in the box suit about [wear_time] of wear. For a long function, nail glue holds better." } },
+        { "type": "tip", "settings": { "title": "Apply the night before", "text": "Give the set a calm evening to settle, rather than a rushed morning." } },
+        { "type": "tip", "settings": { "title": "Prep properly", "text": "Push back cuticles and wipe each nail with the alcohol pad so nothing stops the grip." } },
+        { "type": "tip", "settings": { "title": "Pack the spares", "text": "Keep a few tabs and the cuticle stick in your clutch for quick fixes." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

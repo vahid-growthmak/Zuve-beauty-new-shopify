@@ -1,0 +1,32 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "signup_heading": "Stay in the know",
+        "signup_text": "Join for [first_order_offer], plus new drops, restocks and festive order-by dates first.",
+        "menu_1": "footer-shop",
+        "menu_2": "footer-nail-school",
+        "menu_3": "footer-help",
+        "contact_heading": "Contact, social & legal",
+        "legal_menu": "footer-legal",
+        "trust_line": "Ships in [processing] · Delivered across India in [delivery] · Damaged? Free replacement within [replacement_window]",
+        "giant_word": "ZUVE BEAUTY"
+      }
+    },
+    "mobile-bottom-bar": {
+      "type": "mobile-bottom-bar",
+      "blocks": {
+        "home": { "type": "link", "settings": { "label": "Home", "link": "/", "icon": "house" } },
+        "shop": { "type": "link", "settings": { "label": "Shop", "link": "shopify://collections/all", "icon": "store" } },
+        "find-my-set": { "type": "link", "settings": { "label": "Find My Set", "link": "shopify://pages/find-my-set", "icon": "sparkles" } },
+        "cart": { "type": "link", "settings": { "label": "Cart", "link": "/cart", "icon": "shopping-bag" } }
+      },
+      "block_order": ["home", "shop", "find-my-set", "cart"],
+      "settings": {}
+    }
+  },
+  "order": ["footer", "mobile-bottom-bar"]
+}

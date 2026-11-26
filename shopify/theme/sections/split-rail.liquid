@@ -1,0 +1,59 @@
+{%- comment -%}
+  Photo beside a product carousel (New In, sitemap 1.13). Products come from the
+  collection first, then the hand-picked list tops the rail up to the limit,
+  so a small latest drop still fills the row (newest first, as in the Next.js newIn()).
+{%- endcomment -%}
+{%- liquid
+  assign products = section.settings.products
+  if section.settings.collection != blank
+    assign products = section.settings.collection.products
+    if section.settings.products != blank
+      assign products = products | concat: section.settings.products
+    endif
+  endif
+-%}
+{%- if products != blank -%}
+  <section>
+    {%- render 'split-rail',
+      image: section.settings.image,
+      image_asset: section.settings.image_asset,
+      image_side: section.settings.image_side,
+      first: section.settings.first,
+      second: section.settings.second,
+      products: products,
+      limit: section.settings.limit,
+      description: section.settings.description,
+      link_label: section.settings.link_label,
+      link_url: section.settings.link_url
+    -%}
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Photo + product rail",
+  "settings": [
+    { "type": "text", "id": "first", "label": "Heading (sans line)", "default": "New" },
+    { "type": "text", "id": "second", "label": "Heading (serif line)", "default": "In" },
+    { "type": "textarea", "id": "description", "label": "Description", "default": "The latest drop, straight from the studio. Follow along on Instagram to hear first." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop New In" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "product_list", "id": "products", "label": "Top-up products", "info": "Shown after the collection's products, up to the limit.", "limit": 24 },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 24, "step": 1, "default": 6 },
+    {
+      "type": "select",
+      "id": "image_side",
+      "label": "Photo side",
+      "default": "right",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Fallback image (theme asset)", "default": "lover-girl-edit.jpg" }
+  ],
+  "presets": [{ "name": "Photo + product rail" }]
+}
+{% endschema %}

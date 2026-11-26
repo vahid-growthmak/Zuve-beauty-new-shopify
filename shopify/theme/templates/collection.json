@@ -1,0 +1,34 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "show_filters": true,
+        "products_per_page": 24
+      }
+    },
+    "signup-when-empty": {
+      "type": "signup-prompt",
+      "settings": {
+        "title": "Hear when it lands",
+        "text": "Join our list and we’ll tell you as soon as new sets arrive.",
+        "show_when": "collection_empty"
+      }
+    },
+    "bestsellers-when-empty": {
+      "type": "product-rail",
+      "settings": {
+        "top": "Bestsellers",
+        "bottom": "start here",
+        "collection": "bestsellers",
+        "limit": 8,
+        "link_label": "Shop all bestsellers",
+        "link_url": "shopify://collections/bestsellers",
+        "padding": "default",
+        "background": "white",
+        "show_when": "collection_empty"
+      }
+    }
+  },
+  "order": ["main", "signup-when-empty", "bestsellers-when-empty"]
+}

@@ -1,0 +1,27 @@
+{%- comment -%}
+  Recently viewed (sitemap 14.15), kept on this device. product.js records the
+  product, then fills the rail with product-card markup through the Section
+  Rendering API. Stays hidden until there's a previous product to show.
+{%- endcomment -%}
+{%- capture title -%}{% render 'section-title', top: section.settings.top, bottom: section.settings.bottom %}{%- endcapture -%}
+{%- assign label = section.settings.top | append: ' ' | append: section.settings.bottom -%}
+<recently-viewed data-handle="{{ product.handle }}" data-limit="{{ section.settings.limit }}" hidden>
+  <section class="px-gutter overflow-hidden py-16 md:py-20 lg:py-[100px] pt-0 md:pt-0">
+    <div data-reveal>
+      {%- render 'carousel', title: title, items: '', label: label, track_class: 'bleed-right mt-8 md:mt-10 lg:mt-14' -%}
+    </div>
+  </section>
+</recently-viewed>
+
+{% schema %}
+{
+  "name": "Recently viewed",
+  "class": "section-recently-viewed",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Recently" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "viewed" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 10, "step": 1, "default": 6 }
+  ],
+  "presets": [{ "name": "Recently viewed" }]
+}
+{% endschema %}

@@ -1,0 +1,43 @@
+{%- comment -%}
+  The template's pinned full-bleed band: the photo stays put while the copy
+  scrolls over it (mood editorial, outfit pairing, occasion styling).
+  Ported from src/components/page/photo-band.tsx.
+{%- endcomment -%}
+<section class="relative text-white">
+  <div aria-hidden="true" class="absolute inset-0">
+    <div class="sticky top-0 h-svh overflow-hidden">
+      {%- render 'media-image', image: section.settings.image, asset: section.settings.image_asset, sizes: '100vw', class: 'absolute inset-0 size-full object-cover' -%}
+      <div class="absolute inset-0 bg-black/45"></div>
+    </div>
+  </div>
+  <div class="px-gutter relative flex min-h-[70svh] flex-col justify-end py-16 md:py-20 lg:min-h-svh lg:pb-[100px]">
+    <div data-reveal>
+      <h2 class="text-band">
+        {%- if section.settings.line_1 != blank %}<span class="block">{{ section.settings.line_1 }}</span>{% endif -%}
+        {%- if section.settings.line_2 != blank %}<span class="block">{{ section.settings.line_2 }}</span>{% endif -%}
+      </h2>
+    </div>
+    <div data-reveal style="--reveal-delay: 0.1s" class="mt-6 flex flex-col gap-4 md:mt-10 md:flex-row md:items-end md:justify-between md:gap-10">
+      <p class="text-lead max-w-[34rem]">{% render 'policy-text', text: section.settings.text %}</p>
+      {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+        <a href="{{ section.settings.link_url }}" class="text-link text-lead w-fit shrink-0">{{ section.settings.link_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Photo band",
+  "settings": [
+    { "type": "text", "id": "line_1", "label": "First line", "default": "Mix any two" },
+    { "type": "text", "id": "line_2", "label": "Second line", "default": "match any mood" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Pair a soft nude for workdays with a deep red for the weekend." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Fallback theme image", "default": "red-satin.jpg", "info": "Theme asset filename used when no image is picked." },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "presets": [{ "name": "Photo band" }]
+}
+{% endschema %}

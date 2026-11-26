@@ -1,0 +1,61 @@
+{%- comment -%}
+  Soft Muse vs Dark Siren (sitemap 1.6): the brand layer, one split rail per
+  mood. Each mood block points at its collection; the photo alternates sides.
+{%- endcomment -%}
+<section class="pt-14 md:pt-20 lg:pt-[110px]">
+  <div data-reveal>
+    {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom, align: 'center', class: 'px-gutter' -%}
+  </div>
+  <div class="mt-10 md:mt-12 lg:mt-[70px]">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign side = 'left'
+        assign odd = forloop.index0 | modulo: 2
+        if odd == 1
+          assign side = 'right'
+        endif
+        assign mood_products = block.settings.collection.products
+      -%}
+      <div {{ block.shopify_attributes }}>
+        {%- render 'split-rail',
+          image: block.settings.image,
+          image_asset: block.settings.image_asset,
+          image_side: side,
+          first: block.settings.first,
+          second: block.settings.second,
+          products: mood_products,
+          description: block.settings.description,
+          link_label: block.settings.link_label,
+          link_url: block.settings.link_url
+        -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Mood rails",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Pick your mood" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "Soft Muse or Dark Siren" }
+  ],
+  "blocks": [
+    {
+      "type": "mood",
+      "name": "Mood",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "first", "label": "Heading (sans line)", "default": "Soft" },
+        { "type": "text", "id": "second", "label": "Heading (serif line)", "default": "Muse" },
+        { "type": "textarea", "id": "description", "label": "Description" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop Soft Muse" },
+        { "type": "url", "id": "link_url", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Fallback image (theme asset)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Mood rails" }]
+}
+{% endschema %}

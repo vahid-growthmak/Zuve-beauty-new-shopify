@@ -1,0 +1,60 @@
+{%- comment -%}
+  Delivery cut-off calendar (Occasions 9.4). Until the client sets per-festival
+  order-by dates each season, this works them out from the stated shipping
+  times (Theme settings → Policies & claims) for any event date the shopper
+  picks: slowest processing + slowest delivery + one buffer day, counted in
+  business days (Mon–Sat).
+{%- endcomment -%}
+{%- liquid
+  assign metro_days = settings.processing_days_max | plus: settings.delivery_metro_max | plus: 1
+  assign other_days = settings.processing_days_max | plus: settings.delivery_other_max | plus: 1
+-%}
+<section class="px-gutter bg-cloud-soft py-16 md:py-20 lg:py-[100px]">
+  <div data-reveal class="mb-8 md:mb-12">
+    {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+  </div>
+  <div data-reveal>
+    <order-by-calculator class="grid gap-6 rounded-lg bg-black p-6 text-white md:grid-cols-2 md:gap-10 md:p-10">
+      <div>
+        {%- render 'icon', name: 'calendar-days', class: 'size-7', stroke: 1.5 -%}
+        <h3 class="text-h2 mt-5 font-semibold">{{ section.settings.heading }}</h3>
+        <p class="mt-3 max-w-[30rem] text-white/80">{% render 'policy-text', text: section.settings.text %}</p>
+        <label class="mt-6 block">
+          <span class="text-sm text-white/70">Event date</span>
+          <input type="date" data-event-date class="mt-2 block h-14 w-full rounded-xl border border-white/30 bg-transparent px-4 text-base text-white [color-scheme:dark] sm:max-w-[18rem]">
+        </label>
+      </div>
+      <dl aria-live="polite" class="grid content-end gap-3">
+        <div class="rounded-lg bg-white/10 p-5">
+          <dt class="text-sm text-white/70">Metro cities: order by</dt>
+          <dd class="mt-1 text-2xl font-medium" data-order-by="{{ metro_days }}">{{ metro_days }} business days before</dd>
+        </div>
+        <div class="rounded-lg bg-white/10 p-5">
+          <dt class="text-sm text-white/70">Rest of India: order by</dt>
+          <dd class="mt-1 text-2xl font-medium" data-order-by="{{ other_days }}">{{ other_days }} business days before</dd>
+        </div>
+        <p class="text-sm text-white/60">{{ section.settings.note }}</p>
+      </dl>
+    </order-by-calculator>
+  </div>
+</section>
+<script src="{{ 'order-by.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Order-by calculator",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Order by" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "arrive in time" },
+    { "type": "text", "id": "heading", "label": "Card heading", "default": "When’s the big day?" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Card text",
+      "default": "Orders are processed in [processing] and delivered in [delivery]. Pick your date and we’ll tell you the last day to order, with a day to spare."
+    },
+    { "type": "text", "id": "note", "label": "Note", "default": "Estimates only. Courier delays can happen around festivals, so earlier is always safer." }
+  ],
+  "presets": [{ "name": "Order-by calculator" }]
+}
+{% endschema %}

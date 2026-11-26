@@ -1,0 +1,40 @@
+{%- liquid
+  assign section_class = ''
+  if section.settings.background == 'cloud-soft'
+    assign section_class = 'bg-cloud-soft'
+  endif
+-%}
+{%- render 'help-options', top: section.settings.top, bottom: section.settings.bottom, intro: section.settings.intro, tag: section.settings.heading_tag, class: section_class -%}
+
+{% schema %}
+{
+  "name": "Help options",
+  "settings": [
+    { "type": "paragraph", "content": "WhatsApp, email, phone and hours come from Theme settings → Contact & social. WhatsApp shows once a number is set." },
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Still need" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "a hand?" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Heading level",
+      "default": "h2",
+      "options": [
+        { "value": "h2", "label": "H2" },
+        { "value": "h3", "label": "H3" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "cloud-soft", "label": "Soft grey" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Help options" }]
+}
+{% endschema %}

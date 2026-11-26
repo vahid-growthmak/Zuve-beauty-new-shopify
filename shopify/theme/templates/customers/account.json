@@ -1,0 +1,59 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-account",
+      "blocks": {
+        "track": {
+          "type": "option",
+          "settings": {
+            "icon": "package-search",
+            "title": "Track an order",
+            "text": "Use the tracking number from your shipping email.",
+            "action": "link",
+            "link": "shopify://pages/track-order"
+          }
+        },
+        "reorder": {
+          "type": "option",
+          "settings": {
+            "icon": "history",
+            "title": "Reorder a set",
+            "text": "Find a set you’ve worn before and add it to your bag again.",
+            "action": "link",
+            "link": "shopify://collections/all"
+          }
+        },
+        "help": {
+          "type": "option",
+          "settings": {
+            "icon": "mail",
+            "title": "Order help",
+            "text": "Email [email] with your order number.",
+            "action": "email"
+          }
+        }
+      },
+      "block_order": ["track", "reorder", "help"],
+      "settings": {
+        "heading_top": "Account",
+        "heading_bottom": "orders & reorders",
+        "intro": "Your orders, tracking and reorders, all in one place."
+      }
+    },
+    "bestsellers": {
+      "type": "product-rail",
+      "settings": {
+        "top": "Bestsellers",
+        "bottom": "wear again",
+        "collection": "bestsellers",
+        "limit": 8,
+        "link_label": "Shop all sets",
+        "link_url": "shopify://collections/all",
+        "padding": "default",
+        "background": "cloud-soft",
+        "show_when": "always"
+      }
+    }
+  },
+  "order": ["main", "bestsellers"]
+}

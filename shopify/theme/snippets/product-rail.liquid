@@ -1,0 +1,35 @@
+{%- comment -%}
+  Full-width product carousel with the template's title-and-arrows row.
+  In-stock products only (rails and cross-sells never show sold-out sets, Z-18).
+  Params: top, bottom, products (array), limit (default 12), exclude (product handle to skip),
+          link_label, link_url, class (section padding overrides), id
+{%- endcomment -%}
+{%- liquid
+  assign max = limit | default: 12
+  assign count = 0
+-%}
+{%- capture items -%}
+  {%- for p in products -%}
+    {%- if p.available and p.handle != exclude and count < max -%}
+      {%- assign count = count | plus: 1 -%}
+      {%- render 'product-card', product: p -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if count > 0 -%}
+  {%- capture title -%}{% render 'section-title', top: top, bottom: bottom %}{%- endcapture -%}
+  {%- capture footer -%}
+    {%- if link_label != blank and link_url != blank -%}
+      <a href="{{ link_url }}" class="group text-link mt-6 gap-2 text-lg lg:mt-10">
+        {{ link_label }}
+        {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
+      </a>
+    {%- endif -%}
+  {%- endcapture -%}
+  {%- assign label = top | append: ' ' | append: bottom -%}
+  <section {% if id %}id="{{ id }}" {% endif %}class="px-gutter overflow-hidden py-16 md:py-20 lg:py-[100px] {{ class }}">
+    <div data-reveal>
+      {%- render 'carousel', title: title, items: items, label: label, footer: footer, track_class: 'bleed-right mt-8 md:mt-10 lg:mt-14' -%}
+    </div>
+  </section>
+{%- endif -%}

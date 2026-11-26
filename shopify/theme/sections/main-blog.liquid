@@ -1,0 +1,85 @@
+{%- comment -%}
+  Journal index (port of app/blogs/news/page.tsx, sitemap 26): hero, the latest
+  article featured, then the grid, paginated.
+{%- endcomment -%}
+{%- assign crumbs = blog.title | append: '::' | append: blog.url -%}
+{%- render 'page-hero', crumbs: crumbs, top: section.settings.top, bottom: section.settings.bottom, intro: section.settings.intro -%}
+
+{%- paginate blog.articles by section.settings.per_page -%}
+  <section class="px-gutter py-12 md:py-16 lg:py-[100px]">
+    {%- if blog.articles.size == 0 -%}
+      <p class="text-lg">New articles are on their way.</p>
+    {%- endif -%}
+
+    {%- assign show_featured = false -%}
+    {%- if paginate.current_page == 1 and blog.articles.size > 0 -%}
+      {%- assign show_featured = true -%}
+      {%- assign featured = blog.articles.first -%}
+      {%- liquid
+        assign featured_category = featured.metafields.custom.category.value | default: featured.tags.first
+        assign featured_asset = featured.metafields.custom.image_asset.value
+        assign featured_excerpt = featured.excerpt | strip_html | strip
+      -%}
+      <div data-reveal>
+        <a href="{{ featured.url }}" class="group grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div class="relative aspect-[16/10] overflow-hidden rounded-lg bg-cloud lg:col-span-7">
+            {%- render 'media-image', image: featured.image, asset: featured_asset, priority: true, sizes: '(min-width: 1024px) 58vw, 100vw', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105' -%}
+          </div>
+          <div class="lg:col-span-5">
+            <p class="text-sm text-mist">
+              Latest{% if featured_category != blank %} · {{ featured_category }}{% endif %} · {{ featured.published_at | date: '%-d %B %Y' }}
+            </p>
+            <h2 class="text-h1 mt-3">{{ featured.title }}</h2>
+            {%- if featured_excerpt != blank -%}
+              <p class="mt-4">{% render 'policy-text', text: featured_excerpt %}</p>
+            {%- endif -%}
+            <span class="mt-4 inline-flex min-h-12 items-center underline underline-offset-4">Read the article</span>
+          </div>
+        </a>
+      </div>
+    {%- endif -%}
+
+    {%- capture grid -%}
+      {%- for article in blog.articles -%}
+        {%- if show_featured and forloop.first -%}{%- continue -%}{%- endif -%}
+        {%- assign delay = forloop.index0 | modulo: 3 | times: 0.08 -%}
+        <li>
+          <div data-reveal style="--reveal-delay: {{ delay }}s">
+            {%- render 'article-card', article: article -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if grid != blank -%}
+      <ul class="{% if show_featured %}mt-16 md:mt-20 lg:mt-[100px] {% endif %}grid gap-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3 lg:gap-10">
+        {{- grid -}}
+      </ul>
+    {%- endif -%}
+
+    {%- if paginate.pages > 1 -%}
+      <nav aria-label="Pagination" class="mt-14 flex flex-wrap items-center justify-center gap-2">
+        {%- for part in paginate.parts -%}
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}" class="grid size-12 place-items-center rounded-full border border-black/30 hover:border-black">{{ part.title }}</a>
+          {%- elsif part.title == paginate.current_page -%}
+            <span aria-current="page" class="grid size-12 place-items-center rounded-full border border-black bg-black text-white">{{ part.title }}</span>
+          {%- else -%}
+            <span class="grid size-12 place-items-center">{{ part.title }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  </section>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Journal",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "The journal" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "notes from the studio" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Guides, honest comparisons and practical fixes for wearing press-on nails in India." },
+    { "type": "range", "id": "per_page", "label": "Articles per page", "min": 4, "max": 24, "step": 1, "default": 13 }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "heading_top": "Your bag",
+        "heading_bottom": "almost yours",
+        "empty_title": "Your bag is empty",
+        "empty_text": "Start with a bestseller, or answer four quick questions and we’ll match you to a set.",
+        "empty_primary_label": "Shop bestsellers",
+        "empty_primary_link": "shopify://collections/bestsellers",
+        "empty_secondary_label": "Find My Set",
+        "empty_secondary_link": "shopify://pages/find-my-set",
+        "empty_rail": true,
+        "rail_top": "Bestsellers",
+        "rail_bottom": "start here",
+        "rail_link_label": "Shop all bestsellers",
+        "rail_link": "shopify://collections/bestsellers",
+        "show_addons": true,
+        "addons_heading_single": "Make it a bundle: [bundle_offer]",
+        "addons_heading": "Add another mood",
+        "summary_note": "Offers and cash on delivery ([cod_fee] fee) are applied at checkout.",
+        "checkout_label": "Checkout"
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,38 @@
+{%- comment -%}
+  Email sign-up. Uses Shopify's native customer form, so sign-ups land in
+  Customers with the 'newsletter' tag and email-marketing consent.
+  Params: tone ('dark'|'light'), class, form_id (unique per page)
+{%- endcomment -%}
+{%- liquid
+  assign dark = true
+  if tone == 'light'
+    assign dark = false
+  endif
+  assign fid = form_id | default: 'NewsletterForm'
+-%}
+{%- form 'customer', id: fid, class: class -%}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  <div class="flex items-end gap-4">
+    <label class="flex-1">
+      <span class="sr-only">Your email</span>
+      <input
+        type="email"
+        name="contact[email]"
+        required
+        autocomplete="email"
+        placeholder="Your email"
+        class="h-12 w-full border-b bg-transparent text-lg outline-none {% if dark %}border-white/80 text-white placeholder:text-white/80 focus:border-white{% else %}border-black/60 text-black placeholder:text-mist focus:border-black{% endif %}"
+      >
+    </label>
+    <button type="submit" class="h-12 shrink-0 cursor-pointer border-b text-lg transition-opacity hover:opacity-70 lg:text-xl {% if dark %}border-white{% else %}border-black{% endif %}">
+      Submit
+    </button>
+  </div>
+  <p aria-live="polite" class="mt-3 min-h-5 text-sm {% if dark %}text-white/70{% else %}text-mist{% endif %}">
+    {%- if form.posted_successfully? -%}
+      You’re on the list. We’ll be in touch with new drops and offers.
+    {%- elsif form.errors -%}
+      {{ form.errors | default_errors }}
+    {%- endif -%}
+  </p>
+{%- endform -%}

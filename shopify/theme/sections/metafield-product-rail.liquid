@@ -1,0 +1,67 @@
+{%- comment -%}
+  "Shop the guide" / "Shop this article": a product carousel from the page's
+  (or article's) custom.product_handles json (["slug", …]). In-stock products
+  only (Z-18). Markup matches the shared product-rail snippet.
+{%- endcomment -%}
+{%- liquid
+  assign resource = page
+  if article
+    assign resource = article
+  endif
+  assign handles = resource.metafields.custom.product_handles.value
+  assign max = section.settings.limit
+  assign count = 0
+-%}
+{%- if handles.size > 0 -%}
+  {%- capture items -%}
+    {%- for handle in handles -%}
+      {%- assign p = all_products[handle] -%}
+      {%- if p != blank and p.available and count < max -%}
+        {%- assign count = count | plus: 1 -%}
+        {%- render 'product-card', product: p -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if count > 0 -%}
+    {%- capture title -%}{% render 'section-title', top: section.settings.top, bottom: section.settings.bottom %}{%- endcapture -%}
+    {%- capture footer -%}
+      {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+        <a href="{{ section.settings.link_url }}" class="group text-link mt-6 gap-2 text-lg lg:mt-10">
+          {{ section.settings.link_label }}
+          {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
+        </a>
+      {%- endif -%}
+    {%- endcapture -%}
+    {%- assign label = section.settings.top | append: ' ' | append: section.settings.bottom -%}
+    <section class="px-gutter overflow-hidden py-16 md:py-20 lg:py-[100px] {% if section.settings.background == 'cloud-soft' %}bg-cloud-soft{% endif %}">
+      <div data-reveal>
+        {%- render 'carousel', title: title, items: items, label: label, footer: footer, track_class: 'bleed-right mt-8 md:mt-10 lg:mt-14' -%}
+      </div>
+    </section>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Products from page",
+  "settings": [
+    { "type": "paragraph", "content": "Shows the products listed in the page's or article's custom.product_handles metafield." },
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Shop" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "the guide" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 12, "step": 1, "default": 8 },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all sets" },
+    { "type": "url", "id": "link_url", "label": "Link", "default": "/collections/all" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "cloud-soft",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "cloud-soft", "label": "Soft grey" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Products from page" }]
+}
+{% endschema %}

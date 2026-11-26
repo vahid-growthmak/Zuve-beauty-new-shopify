@@ -1,0 +1,41 @@
+{%- if section.settings.organization_schema -%}
+  {%- liquid
+    assign address_lines = settings.address | newline_to_br | split: '<br />'
+    assign street = address_lines | slice: 0, 2 | join: ', ' | strip_newlines
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": {{ shop.name | json }},
+      "legalName": {{ settings.legal_name | json }},
+      "url": {{ request.origin | append: routes.root_url | json }},
+      "email": {{ settings.support_email | json }},
+      "telephone": {{ settings.phone_display | json }},
+      "sameAs": [{{ settings.instagram_url | json }}],
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": {{ street | json }},
+        "addressRegion": {{ section.settings.address_region | json }},
+        "postalCode": {{ section.settings.postal_code | json }},
+        "addressCountry": "IN"
+      }
+    }
+  </script>
+{%- endif -%}
+{%- render 'business-details', top: section.settings.top, bottom: section.settings.bottom -%}
+
+{% schema %}
+{
+  "name": "Business details",
+  "settings": [
+    { "type": "paragraph", "content": "Company, address, email, phone, WhatsApp and hours come from Theme settings → Contact & social." },
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Who you’re" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "buying from" },
+    { "type": "checkbox", "id": "organization_schema", "label": "Add Organization structured data", "default": false },
+    { "type": "text", "id": "address_region", "label": "Region (structured data)", "default": "Kerala" },
+    { "type": "text", "id": "postal_code", "label": "Postal code (structured data)", "default": "680656" }
+  ],
+  "presets": [{ "name": "Business details" }]
+}
+{% endschema %}

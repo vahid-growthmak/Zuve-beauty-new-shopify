@@ -1,0 +1,21 @@
+{%- comment -%} One lead paragraph with a text link beside it (About 20.4 "Why soft gel"). {%- endcomment -%}
+<section class="px-gutter py-12 md:py-16">
+  <div data-reveal class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-8">
+    <p class="text-lead max-w-[40rem]">{% render 'policy-text', text: section.settings.text %}</p>
+    {%- if section.settings.link_label != blank -%}
+      <a href="{{ section.settings.link_url }}" class="text-link shrink-0 text-lg">{{ section.settings.link_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lead text and link",
+  "settings": [
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Soft gel is flexible, so it bends with your nail instead of popping off, and holds a salon shine that cheap plastic can’t." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Press-ons vs extensions" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "presets": [{ "name": "Lead text and link" }]
+}
+{% endschema %}

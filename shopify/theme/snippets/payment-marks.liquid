@@ -1,0 +1,7 @@
+{%- comment -%} Payment methods accepted (Report 1, Z-06), from Settings → Policies & claims. Params: class {%- endcomment -%}
+{%- assign methods = settings.payment_methods | split: ',' -%}
+<ul aria-label="Payment methods" class="flex flex-wrap gap-2 {{ class }}">
+  {%- for method in methods -%}
+    <li class="rounded-md border border-current/30 px-3 py-1 text-sm font-semibold tracking-wide uppercase">{{ method | strip }}</li>
+  {%- endfor -%}
+</ul>

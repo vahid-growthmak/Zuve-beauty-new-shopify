@@ -1,0 +1,74 @@
+{%- comment -%}
+  Hero for metafield-driven pages (guides, cities, the keyword landing): the
+  page-hero snippet fed from page.metafields.custom.*:
+    heading_top, heading_bottom, intro, image_asset (or image, a file reference),
+    parent_label, parent_url, city.
+  The section's own heading settings win when set (city pages: "Press-on nails /
+  in [city]"); [city] is replaced with custom.city.
+{%- endcomment -%}
+{%- liquid
+  assign mf = page.metafields.custom
+  assign city = mf.city.value | default: page.title
+
+  assign top = mf.heading_top.value
+  assign bottom = mf.heading_bottom.value
+  if section.settings.top != blank
+    assign top = section.settings.top | replace: '[city]', city
+    assign bottom = section.settings.bottom | replace: '[city]', city
+  endif
+  if top == blank
+    assign top = page.title
+  endif
+
+  assign parent_label = mf.parent_label.value | default: section.settings.parent_label
+  assign parent_url = mf.parent_url.value | default: section.settings.parent_url
+  assign crumb_label = section.settings.crumb_label | default: page.title
+  assign crumbs = ''
+  if parent_label != blank and parent_url != blank
+    assign crumbs = parent_label | append: '::' | append: parent_url | append: '||'
+  endif
+  assign crumbs = crumbs | append: crumb_label | append: '::' | append: page.url
+
+  assign intro = mf.intro.value
+  assign hero_image = mf.image.value
+  assign image_asset = mf.image_asset.value | default: section.settings.image_asset
+-%}
+{%- capture extra -%}
+  {%- if section.settings.cta_label != blank -%}
+    <a
+      href="{{ section.settings.cta_link }}"
+      class="mt-6 inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-black px-6 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full"
+    >
+      {{ section.settings.cta_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}
+    </a>
+  {%- endif -%}
+{%- endcapture -%}
+{%- render 'page-hero',
+  crumbs: crumbs,
+  top: top,
+  bottom: bottom,
+  intro: intro,
+  image: hero_image,
+  image_asset: image_asset,
+  compact_on_mobile: section.settings.compact_on_mobile,
+  extra: extra
+-%}
+
+{% schema %}
+{
+  "name": "Page hero",
+  "settings": [
+    { "type": "paragraph", "content": "Heading, intro and photo come from the page's metafields (custom.heading_top, heading_bottom, intro, image_asset). Headings set here override them; [city] is replaced with custom.city." },
+    { "type": "text", "id": "top", "label": "Heading (sans line)" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)" },
+    { "type": "text", "id": "crumb_label", "label": "Breadcrumb label", "info": "Defaults to the page title." },
+    { "type": "text", "id": "parent_label", "label": "Breadcrumb parent label", "info": "Used when the page has no custom.parent_label metafield." },
+    { "type": "url", "id": "parent_url", "label": "Breadcrumb parent link" },
+    { "type": "text", "id": "image_asset", "label": "Fallback theme image", "info": "Theme asset filename used when the page has no image metafield." },
+    { "type": "checkbox", "id": "compact_on_mobile", "label": "Hide the photo on phones", "default": false },
+    { "type": "text", "id": "cta_label", "label": "Button label" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Page hero" }]
+}
+{% endschema %}

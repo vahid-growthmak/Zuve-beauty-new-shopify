@@ -1,0 +1,85 @@
+{%- comment -%}
+  Inner-page header for the hand-built pages (Next.js PageHero): breadcrumbs,
+  two-part H1, intro, optional photo, plus optional pill links and buttons
+  under the intro (blocks).
+{%- endcomment -%}
+{%- liquid
+  assign current_label = section.settings.crumb_label | default: page.title
+  assign current_url = page.url | default: request.path
+  assign crumbs = ''
+  if section.settings.parent_label != blank and section.settings.parent_url != blank
+    assign crumbs = section.settings.parent_label | append: '::' | append: section.settings.parent_url | append: '||'
+  endif
+  assign crumbs = crumbs | append: current_label | append: '::' | append: current_url
+  assign heading_top = section.settings.top | default: page.title
+  assign pills = section.blocks | where: 'type', 'pill'
+  assign buttons = section.blocks | where: 'type', 'button'
+-%}
+{%- capture extra -%}
+  {%- if pills.size > 0 -%}
+    <nav aria-label="{{ section.settings.pills_label | escape }}" class="mt-8 flex flex-wrap gap-2">
+      {%- for block in pills -%}
+        <a href="{{ block.settings.link }}" {{ block.shopify_attributes }} class="inline-flex min-h-11 items-center rounded-full border border-black bg-white px-5 text-sm transition-colors hover:bg-black hover:text-white touch:min-h-12">{{ block.settings.label }}</a>
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+  {%- if buttons.size > 0 -%}
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+      {%- for block in buttons -%}
+        {%- if forloop.first -%}
+          <a href="{{ block.settings.link }}" {{ block.shopify_attributes }} class="inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">{{ block.settings.label }}</a>
+        {%- else -%}
+          <a href="{{ block.settings.link }}" {{ block.shopify_attributes }} class="text-link">{{ block.settings.label }}</a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+{%- render 'page-hero',
+  crumbs: crumbs,
+  top: heading_top,
+  bottom: section.settings.bottom,
+  intro: section.settings.intro,
+  image: section.settings.image,
+  image_asset: section.settings.image_asset,
+  compact_on_mobile: section.settings.compact_on_mobile,
+  extra: extra
+-%}
+
+{% schema %}
+{
+  "name": "Page header",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "info": "Defaults to the page title." },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "info": "Tokens such as [free_shipping_from] come from Theme settings → Policies & claims." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Fallback theme image", "info": "Theme asset filename used when no image is picked. Leave both empty for a text-only header." },
+    { "type": "checkbox", "id": "compact_on_mobile", "label": "Hide the photo on phones", "default": false },
+    { "type": "header", "content": "Breadcrumb" },
+    { "type": "text", "id": "crumb_label", "label": "Current page label", "info": "Defaults to the page title." },
+    { "type": "text", "id": "parent_label", "label": "Parent label" },
+    { "type": "url", "id": "parent_url", "label": "Parent link" },
+    { "type": "text", "id": "pills_label", "label": "Pill links label (screen readers)", "default": "On this page" }
+  ],
+  "blocks": [
+    {
+      "type": "pill",
+      "name": "Pill link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "link", "label": "Link", "info": "The first button is solid; later ones are text links." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Page header" }]
+}
+{% endschema %}

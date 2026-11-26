@@ -1,0 +1,39 @@
+{%- comment -%}
+  Two-column note: section title left, copy and points right (shape explainer,
+  colour styling note, value framing, what you get, offer terms, safety, stock
+  and size notes). Ported from NoteBlock in src/components/page/prompts.tsx.
+{%- endcomment -%}
+{%- assign points = section.settings.points | newline_to_br | split: '<br />' -%}
+<section class="px-gutter py-16 md:py-20 lg:py-[100px]">
+  <div class="grid gap-6 lg:grid-cols-12 lg:gap-10">
+    <div data-reveal class="lg:col-span-5">
+      {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+    </div>
+    <div data-reveal style="--reveal-delay: 0.1s" class="lg:col-span-6 lg:col-start-7">
+      <p class="text-lead">{% render 'policy-text', text: section.settings.text %}</p>
+      {%- if section.settings.points != blank -%}
+        <ul class="mt-6 divide-y divide-cloud border-y border-cloud">
+          {%- for point in points -%}
+            {%- assign line = point | strip -%}
+            {%- if line != blank -%}
+              <li class="py-3">– {% render 'policy-text', text: line %}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Note",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Good to" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "know" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Every set comes in a range of sizes, with everything you need to apply it in the box.", "info": "Tokens such as [free_shipping_from] come from Theme settings → Policies & claims." },
+    { "type": "textarea", "id": "points", "label": "Points", "info": "One per line." }
+  ],
+  "presets": [{ "name": "Note" }]
+}
+{% endschema %}

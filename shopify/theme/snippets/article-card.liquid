@@ -1,0 +1,32 @@
+{%- comment -%}
+  Journal card in the home page's blog style (port of journal/article-card.tsx).
+  Meta line: category (custom.category, else the first tag) · date · read time.
+  Image: the article image, else the custom.image_asset theme asset.
+  Params: article, sizes
+{%- endcomment -%}
+{%- liquid
+  assign card_sizes = sizes | default: '(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw'
+  assign category = article.metafields.custom.category.value | default: article.tags.first
+  assign read_minutes = article.metafields.custom.read_minutes.value
+  assign image_asset = article.metafields.custom.image_asset.value
+  assign excerpt = article.excerpt | strip_html | strip
+-%}
+<article class="group">
+  <div class="relative aspect-[642/433] overflow-hidden rounded-lg bg-cloud">
+    {%- render 'media-image', image: article.image, asset: image_asset, sizes: card_sizes, class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105' -%}
+  </div>
+  <p class="mt-5 text-sm text-mist">
+    {%- if category != blank %}{{ category }} · {% endif -%}
+    {{ article.published_at | date: '%-d %B %Y' }}
+    {%- if read_minutes != blank %} · {{ read_minutes }} min read{% endif -%}
+  </p>
+  <h3 class="text-h2 mt-2 font-semibold">
+    <a href="{{ article.url }}" class="hover:underline">{{ article.title }}</a>
+  </h3>
+  {%- if excerpt != blank -%}
+    <p class="mt-3 max-w-[34rem]">{% render 'policy-text', text: excerpt %}</p>
+  {%- endif -%}
+  <a href="{{ article.url }}" class="text-link mt-2 lg:mt-5">
+    Read More<span class="sr-only">: {{ article.title }}</span>
+  </a>
+</article>

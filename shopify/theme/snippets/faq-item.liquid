@@ -1,0 +1,13 @@
+{%- comment -%}
+  One FAQ in the template's large-type accordion (replaces the Radix accordion).
+  Native <details>; a shared `group` name makes it single-open where supported.
+  Wrap a list of these in: <div class="border-t border-black/15">…</div>
+  Params: question, answer (tokens allowed, see policy-text), group (accordion name)
+{%- endcomment -%}
+<details class="faq-item group border-b border-black/15"{% if group != blank %} name="{{ group }}"{% endif %}>
+  <summary class="flex cursor-pointer items-center justify-between gap-4 py-5 text-left text-lg md:text-xl">
+    <span>{% render 'policy-text', text: question %}</span>
+    {%- render 'icon', name: 'chevron-down', class: 'faq-chevron size-4 shrink-0 text-mist' -%}
+  </summary>
+  <div class="max-w-[46rem] pb-6 text-base leading-relaxed">{% render 'policy-text', text: answer %}</div>
+</details>

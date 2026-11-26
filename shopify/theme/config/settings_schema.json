@@ -1,0 +1,144 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Zuve",
+    "theme_version": "1.0.0",
+    "theme_author": "Zuve Beauty",
+    "theme_documentation_url": "https://zuvebeauty.com",
+    "theme_support_url": "https://zuvebeauty.com/pages/contact"
+  },
+  {
+    "name": "Logo & favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo_light",
+        "label": "Logo on dark backgrounds",
+        "info": "Falls back to the white ZUVĒ monogram in theme assets."
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_dark",
+        "label": "Logo on light backgrounds",
+        "info": "Falls back to the black ZUVĒ monogram in theme assets."
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  },
+  {
+    "name": "Policies & claims",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Single source of truth for every figure, claim and offer on the site (CRO audit Z-12). Theme text uses tokens such as [free_shipping_from], [cod_fee] or [wear_time], which are filled in from these values everywhere."
+      },
+      { "type": "header", "content": "Shipping" },
+      { "type": "text", "id": "processing_time", "label": "Processing time [processing]", "default": "1–2 business days" },
+      { "type": "text", "id": "delivery_time", "label": "Delivery time [delivery]", "default": "4–7 business days (metros 4–5)" },
+      { "type": "number", "id": "processing_days_min", "label": "Processing days (min)", "default": 1 },
+      { "type": "number", "id": "processing_days_max", "label": "Processing days (max)", "default": 2 },
+      { "type": "number", "id": "delivery_metro_min", "label": "Metro delivery days (min)", "default": 4 },
+      { "type": "number", "id": "delivery_metro_max", "label": "Metro delivery days (max)", "default": 5 },
+      { "type": "number", "id": "delivery_other_min", "label": "Other delivery days (min)", "default": 4 },
+      { "type": "number", "id": "delivery_other_max", "label": "Other delivery days (max)", "default": 7 },
+      {
+        "type": "text",
+        "id": "metro_pincode_prefixes",
+        "label": "Metro pincode prefixes",
+        "default": "110,400,560,600,700,500",
+        "info": "Delhi, Mumbai, Bengaluru, Chennai, Kolkata, Hyderabad. Used by the delivery estimate until Shiprocket is connected."
+      },
+      { "type": "number", "id": "free_shipping_from", "label": "Free shipping from (₹) [free_shipping_from]", "default": 1500 },
+      { "type": "number", "id": "flat_shipping", "label": "Flat shipping (₹) [flat_shipping]", "default": 100 },
+      {
+        "type": "number",
+        "id": "cod_fee",
+        "label": "Cash on delivery fee (₹) [cod_fee]",
+        "default": 100,
+        "info": "[CONFIRM] The FAQ says COD carries a ₹100 fee; the Terms say orders must be paid in full."
+      },
+      { "type": "header", "content": "Replacements & payments" },
+      { "type": "text", "id": "replacement_window", "label": "Replacement window [replacement_window]", "default": "24 hours" },
+      { "type": "text", "id": "replacement_proof", "label": "Replacement proof [replacement_proof]", "default": "an unboxing video" },
+      {
+        "type": "text",
+        "id": "payment_methods",
+        "label": "Payment methods",
+        "default": "UPI, RuPay, Visa, Mastercard, COD",
+        "info": "Comma-separated. Shown as payment marks (Report 1, Z-06)."
+      },
+      { "type": "text", "id": "payment_gateway", "label": "Payment gateway [payment_gateway]", "default": "Razorpay" },
+      {
+        "type": "text",
+        "id": "in_the_box",
+        "label": "In the box [in_the_box]",
+        "default": "24 adhesive tabs, Nail file, Cuticle stick, Alcohol prep wipe",
+        "info": "Comma-separated."
+      },
+      { "type": "header", "content": "Product claims" },
+      { "type": "paragraph", "content": "[CONFIRM] The old site states several wear and reuse figures; until one is tested these are the most conservative the brand states." },
+      { "type": "text", "id": "apply_time", "label": "Application time [apply_time]", "default": "under 10 minutes" },
+      { "type": "text", "id": "wear_time", "label": "Wear time with tabs [wear_time]", "default": "5–7 days" },
+      { "type": "number", "id": "reuse_count", "label": "Reuse count [reuse_count]", "default": 5 },
+      { "type": "text", "id": "reuse_text", "label": "Reuse text [reuse]", "default": "5+ times" },
+      { "type": "number", "id": "price_from", "label": "Lowest set price (₹) [price_from]", "default": 599 },
+      { "type": "header", "content": "Offers" },
+      { "type": "paragraph", "content": "[CONFIRM] Offer values with the client before launch." },
+      { "type": "text", "id": "offer_first_order", "label": "First-order offer [first_order_offer]", "default": "10% off your first order" },
+      { "type": "text", "id": "offer_bundle", "label": "Bundle offer [bundle_offer]", "default": "any 2 sets" },
+      { "type": "header", "content": "Salon comparison" },
+      { "type": "text", "id": "salon_price", "label": "Salon price [salon_price]", "default": "₹800–3,000" },
+      { "type": "text", "id": "salon_time", "label": "Salon time [salon_time]", "default": "90–120 minutes" },
+      { "type": "header", "content": "Reviews" },
+      {
+        "type": "number",
+        "id": "rating_min_reviews",
+        "label": "Show a rating from this many reviews",
+        "default": 3,
+        "info": "Ratings never show below this count (sitemap 1.4, 14.4)."
+      }
+    ]
+  },
+  {
+    "name": "Contact & social",
+    "settings": [
+      { "type": "text", "id": "legal_name", "label": "Legal name", "default": "Zuve Beauty Private Limited" },
+      { "type": "text", "id": "tagline", "label": "Tagline", "default": "Soft today. Bold tomorrow." },
+      { "type": "text", "id": "support_email", "label": "Support email [email]", "default": "support@zuvebeauty.com" },
+      { "type": "text", "id": "phone_display", "label": "Phone (display)", "default": "+91 99953 62285" },
+      { "type": "text", "id": "phone_href", "label": "Phone (link)", "default": "tel:+919995362285" },
+      {
+        "type": "text",
+        "id": "whatsapp_number",
+        "label": "WhatsApp number",
+        "info": "[CONFIRM] Digits with country code, e.g. 919995362285. WhatsApp buttons stay hidden (falling back to email) until this is set (Report 1, Z-25)."
+      },
+      { "type": "text", "id": "hours", "label": "Support hours", "default": "Mon–Sat, 10:00–18:00 IST" },
+      { "type": "text", "id": "instagram_handle", "label": "Instagram handle [instagram]", "default": "@zuve.beauty" },
+      { "type": "url", "id": "instagram_url", "label": "Instagram URL", "default": "https://www.instagram.com/zuve.beauty/" },
+      {
+        "type": "textarea",
+        "id": "address",
+        "label": "Registered office",
+        "default": "TARA 128, Santhosh Bhavan, Bosco Nagar\nVellanikkara KAU P.O, Thrissur\nKerala 680656",
+        "info": "One line per row."
+      }
+    ]
+  },
+  {
+    "name": "Shiprocket",
+    "settings": [
+      {
+        "type": "text",
+        "id": "tracking_url",
+        "label": "Tracking URL",
+        "default": "https://shiprocket.co/tracking/",
+        "info": "The track-order page opens this URL with the AWB appended."
+      }
+    ]
+  }
+]

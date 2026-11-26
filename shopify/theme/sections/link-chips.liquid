@@ -1,0 +1,61 @@
+{%- comment -%}
+  Grouped pill links ("Shop by shape, length & colour" on the keyword landing,
+  port of landing-page.tsx). Each group block lists links one per line as
+  "Label | /url".
+{%- endcomment -%}
+<section class="px-gutter py-16 md:py-20 lg:py-[100px] {% if section.settings.background == 'cloud-soft' %}bg-cloud-soft{% endif %}">
+  <div data-reveal>
+    {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+  </div>
+  <div class="mt-8 space-y-6">
+    {%- for block in section.blocks -%}
+      {%- assign lines = block.settings.links | newline_to_br | split: '<br />' -%}
+      <div {{ block.shopify_attributes }}>
+        <p class="text-sm font-semibold uppercase">{{ block.settings.label }}</p>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          {%- for line in lines -%}
+            {%- assign parts = line | strip | split: '|' -%}
+            {%- assign link_label = parts[0] | strip -%}
+            {%- assign link_url = parts[1] | strip -%}
+            {%- if link_label != blank and link_url != blank -%}
+              <li>
+                <a href="{{ link_url }}" class="inline-flex min-h-11 items-center rounded-full border border-black px-5 transition-colors hover:bg-black hover:text-white touch:min-h-12">{{ link_label }}</a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Link chips",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Shop by shape," },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "length & colour" },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "cloud-soft",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "cloud-soft", "label": "Soft grey" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Link group",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Shape" },
+        { "type": "textarea", "id": "links", "label": "Links", "default": "Almond | /collections/shape-almond\nSquare | /collections/shape-square", "info": "One per line: Label | /url" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Link chips" }]
+}
+{% endschema %}

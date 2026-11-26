@@ -1,0 +1,105 @@
+{%- comment -%}
+  Photo cards that route to another page, in the home page's blog-card style
+  (Next.js LinkTiles): Nail School guides (21.3), occasion tiles (9.3). Optional
+  pill links underneath ("More edits").
+{%- endcomment -%}
+{%- liquid
+  assign columns = section.settings.columns | plus: 0
+  assign tiles = section.blocks | where: 'type', 'tile'
+  assign pills = section.blocks | where: 'type', 'pill'
+  assign tile_vw = 100 | divided_by: columns
+-%}
+<section class="px-gutter py-16 md:py-20 lg:py-[100px]">
+  {%- if section.settings.top != blank -%}
+    <div data-reveal>
+      {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+    </div>
+  {%- endif -%}
+  <ul class="mt-8 grid grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-6 md:mt-12 lg:gap-8 {% if columns == 3 %}lg:grid-cols-3{% elsif columns == 4 %}lg:grid-cols-4{% endif %}">
+    {%- for block in tiles -%}
+      {%- assign col = forloop.index0 | modulo: columns -%}
+      <li {{ block.shopify_attributes }}>
+        <div data-reveal style="--reveal-delay: {{ col | times: 0.06 }}s">
+          <a href="{{ block.settings.link }}" class="group block">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-lg lg:aspect-[642/500]">
+              {%- capture tile_sizes %}(min-width: 1024px) {{ tile_vw }}vw, (min-width: 640px) 50vw, 100vw{% endcapture -%}
+              {%- render 'media-image', image: block.settings.image, asset: block.settings.image_asset, sizes: tile_sizes, class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105' -%}
+            </div>
+            <div class="mt-5 flex items-start justify-between gap-4">
+              <div>
+                <h3 class="text-h2 font-semibold">{{ block.settings.title }}</h3>
+                {%- if block.settings.text != blank -%}
+                  <p class="mt-2 max-w-[34rem]">{% render 'policy-text', text: block.settings.text %}</p>
+                {%- endif -%}
+                {%- if block.settings.cta != blank -%}
+                  <span class="mt-2 inline-flex min-h-12 items-center underline underline-offset-4">{{ block.settings.cta }}</span>
+                {%- endif -%}
+              </div>
+              {%- render 'arrow-circle', class: 'mt-1 shrink-0 max-sm:hidden' -%}
+            </div>
+          </a>
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+  {%- if pills.size > 0 -%}
+    <div data-reveal class="mt-14 md:mt-16">
+      {%- if section.settings.pills_heading != blank -%}
+        <h3 class="text-lg font-semibold">{{ section.settings.pills_heading }}</h3>
+      {%- endif -%}
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {%- for block in pills -%}
+          <li {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link }}" class="inline-flex min-h-11 items-center rounded-full border border-black px-5 transition-colors hover:bg-black hover:text-white touch:min-h-12">{{ block.settings.label }}</a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Link tiles",
+  "max_blocks": 30,
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Shop by" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "occasion" },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "default": "3",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ]
+    },
+    { "type": "text", "id": "pills_heading", "label": "Pill links heading", "default": "More edits" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "cta", "label": "Link text" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Fallback theme image" }
+      ]
+    },
+    {
+      "type": "pill",
+      "name": "Pill link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Link tiles" }]
+}
+{% endschema %}

@@ -1,0 +1,127 @@
+{%- comment -%}
+  Standalone comparison table. Uses the page's (or article's) custom.table json
+  when "Use page metafield" is on and it exists; otherwise the settings below
+  (columns separated by |, one row block per row, cells separated by |).
+{%- endcomment -%}
+{%- liquid
+  assign resource = page
+  if article
+    assign resource = article
+  endif
+  assign table = nil
+  if section.settings.use_metafield
+    assign table = resource.metafields.custom.table.value
+  endif
+  case section.settings.width
+    when 'wide'
+      assign width = 'max-w-[64rem]'
+    else
+      assign width = 'max-w-[60rem]'
+  endcase
+-%}
+<section class="px-gutter pb-16 md:pb-20 lg:pb-[100px]">
+  <div class="{{ width }}">
+    {%- if table != blank -%}
+      {%- render 'data-table', table: table -%}
+    {%- else -%}
+      {%- liquid
+        assign columns = section.settings.columns | split: '|'
+        assign rows_text = ''
+        for block in section.blocks
+          if block.type == 'row'
+            assign rows_text = rows_text | append: block.settings.cells | append: '~~'
+          endif
+        endfor
+        assign row_strings = rows_text | split: '~~'
+      -%}
+      {%- if row_strings.size > 0 -%}
+        <div data-reveal style="--reveal-y: 30px">
+          <figure>
+            {%- if section.settings.caption != blank -%}
+              <figcaption class="text-h2 font-semibold">{% render 'policy-text', text: section.settings.caption %}</figcaption>
+            {%- endif -%}
+            <div class="mt-6 overflow-hidden rounded-lg border border-cloud max-md:hidden">
+              <table class="w-full border-collapse text-left">
+                <thead class="bg-cloud">
+                  <tr>
+                    {%- for column in columns -%}
+                      <th scope="col" class="px-5 py-4 font-semibold">{{ column | strip }}</th>
+                    {%- endfor -%}
+                  </tr>
+                </thead>
+                <tbody>
+                  {%- for row_string in row_strings -%}
+                    {%- assign cells = row_string | split: '|' -%}
+                    <tr class="border-t border-cloud align-top">
+                      {%- for cell in cells -%}
+                        {%- assign value = cell | strip -%}
+                        {%- if forloop.first -%}
+                          <th scope="row" class="px-5 py-4 font-semibold">{% render 'policy-text', text: value %}</th>
+                        {%- else -%}
+                          <td class="px-5 py-4">{% render 'policy-text', text: value %}</td>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+            <ul class="mt-6 space-y-3 md:hidden">
+              {%- for row_string in row_strings -%}
+                {%- assign cells = row_string | split: '|' -%}
+                {%- assign first_cell = cells | first | strip -%}
+                <li class="rounded-lg bg-cloud p-5">
+                  <p class="font-semibold">{% render 'policy-text', text: first_cell %}</p>
+                  <dl class="mt-3 space-y-2">
+                    {%- for column in columns offset: 1 -%}
+                      {%- assign value = cells[forloop.index] | strip -%}
+                      <div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3">
+                        <dt class="text-mist">{{ column | strip }}</dt>
+                        <dd>{% render 'policy-text', text: value %}</dd>
+                      </div>
+                    {%- endfor -%}
+                  </dl>
+                </li>
+              {%- endfor -%}
+            </ul>
+            {%- if section.settings.note != blank -%}
+              <p class="mt-4 text-sm text-mist">{% render 'policy-text', text: section.settings.note %}</p>
+            {%- endif -%}
+          </figure>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Comparison table",
+  "settings": [
+    { "type": "checkbox", "id": "use_metafield", "label": "Use page metafield", "default": true, "info": "Shows the page's custom.table when it exists; the settings below are the fallback." },
+    { "type": "text", "id": "caption", "label": "Caption", "default": "Salon extensions vs Zuve soft gel" },
+    { "type": "text", "id": "columns", "label": "Columns", "default": "| Salon extensions | Zuve soft gel", "info": "Separate columns with |. The first column labels each row." },
+    { "type": "textarea", "id": "note", "label": "Note" },
+    {
+      "type": "select",
+      "id": "width",
+      "label": "Width",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "wide", "label": "Wide" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Row",
+      "settings": [
+        { "type": "text", "id": "cells", "label": "Cells", "default": "Cost | [salon_price] per visit | From [price_from], reusable", "info": "Separate cells with |. Policy tokens allowed." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Comparison table" }]
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Two-part H1 for the account forms (same sizes as the cart and 404 headings),
+  with an optional intro. Params: top, bottom, intro
+{%- endcomment -%}
+<h1>
+  <span class="text-h1 block max-md:text-[2.125rem] md:max-lg:text-5xl">{{ top }}</span>
+  <span class="text-serif-xl block max-md:text-[2.5rem] md:max-lg:text-[3.5rem]">{{ bottom }}</span>
+</h1>
+{%- if intro != blank -%}
+  <div class="text-lead mt-5 max-w-[30rem]">{% render 'policy-text', text: intro %}</div>
+{%- endif -%}

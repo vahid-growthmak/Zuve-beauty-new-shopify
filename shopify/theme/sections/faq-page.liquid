@@ -1,0 +1,90 @@
+{%- comment -%}
+  FAQ page (sitemap page 28): header with jump links to each category, the
+  categories as accordions, and one FAQPage structured-data block for them all.
+  Blocks run in order: a "Category" block starts a group, and the "Question"
+  blocks after it belong to it. Answers may use policy tokens.
+{%- endcomment -%}
+{%- liquid
+  assign categories = section.blocks | where: 'type', 'category'
+  assign questions = section.blocks | where: 'type', 'faq'
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {%- for block in questions -%}
+        {%- capture question %}{% render 'policy-text', text: block.settings.question %}{% endcapture -%}
+        {%- capture answer %}{% render 'policy-text', text: block.settings.answer %}{% endcapture -%}
+        { "@type": "Question", "name": {{ question | strip | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ answer | strip | json }} } }{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ]
+  }
+</script>
+
+{%- capture extra -%}
+  {%- if categories.size > 0 -%}
+    <nav aria-label="FAQ categories" class="mt-8 flex flex-wrap gap-2">
+      {%- for block in categories -%}
+        <a href="#{{ block.settings.title | handleize }}" class="inline-flex min-h-11 items-center rounded-full border border-black bg-white px-5 text-sm transition-colors hover:bg-black hover:text-white touch:min-h-12">{{ block.settings.title }}</a>
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign crumbs = page.title | default: 'FAQ' | append: '::' | append: page.url -%}
+{%- render 'page-hero', crumbs: crumbs, top: section.settings.top, bottom: section.settings.bottom, intro: section.settings.intro, extra: extra -%}
+
+<div class="px-gutter py-16 md:py-20 lg:py-[100px]">
+  <div class="space-y-14 md:space-y-20">
+    {%- for category in categories -%}
+      {%- assign category_number = forloop.index -%}
+      <section id="{{ category.settings.title | handleize }}" class="grid scroll-mt-28 gap-6 lg:grid-cols-12 lg:gap-10" {{ category.shopify_attributes }}>
+        <div data-reveal class="lg:col-span-4">
+          <h2 class="text-h2 font-semibold">{{ category.settings.title }}</h2>
+        </div>
+        <div data-reveal style="--reveal-delay: 0.05s" class="lg:col-span-8">
+          <div class="border-t border-black/15">
+            {%- assign seen = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'category' -%}
+                {%- assign seen = seen | plus: 1 -%}
+              {%- elsif seen == category_number -%}
+                <div {{ block.shopify_attributes }}>
+                  {%- render 'faq-item', question: block.settings.question, answer: block.settings.answer, group: 'faq' -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </section>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "FAQ page",
+  "max_blocks": 50,
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "FAQ" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "questions, answered" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Fit, wear, application, delivery, cash on delivery and replacements, all in one place." }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [{ "type": "text", "id": "title", "label": "Title", "default": "Fit & sizing" }]
+    },
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "info": "Tokens such as [cod_fee] come from Theme settings → Policies & claims." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ page" }]
+}
+{% endschema %}

@@ -1,0 +1,96 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Gifting",
+        "top": "Gifting",
+        "bottom": "a set she’ll actually wear",
+        "intro": "Salon nails she can put on in minutes and wear again and again. Sets from [price_from], with free shipping from [free_shipping_from].",
+        "image_asset": "branded-set-velvet.jpg"
+      }
+    },
+    "reassurance": {
+      "type": "icon-cards",
+      "settings": {},
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "ruler",
+            "title": "No need to know her size",
+            "text": "Every set comes in a range of sizes, so it fits without asking for measurements and spoiling the surprise."
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "package",
+            "title": "Everything in the box",
+            "text": "[in_the_box], boxed and ready to give. Nothing else to buy."
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "gift",
+            "title": "Gift wrap",
+            "text": "A wrapped box with a message card is on its way. See what’s planned.",
+            "link_label": "About gift wrap",
+            "link_url": "/pages/gift-wrap"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ]
+    },
+    "picks": {
+      "type": "product-rail",
+      "settings": {
+        "top": "Gift picks",
+        "bottom": "easy to love",
+        "products": [
+          "toffee-french",
+          "cloud-french",
+          "crimson-french",
+          "burgundy-with-benefits",
+          "red-flag-energy",
+          "kiss-me-red",
+          "nude-chrome",
+          "soft-girl-pearl",
+          "glazed-blush",
+          "ethereal-bloom",
+          "eyes-that-lie",
+          "french-kissed",
+          "peach-french",
+          "royal-obsession",
+          "unapologetic-red",
+          "wine-me-up"
+        ],
+        "limit": 16,
+        "link_label": "Shop all gift sets",
+        "link_url": "/collections/gift-sets",
+        "padding": "default",
+        "background": "white",
+        "show_when": "always"
+      }
+    },
+    "group": {
+      "type": "group-prompt",
+      "settings": {
+        "title": "Gifting for a group?",
+        "text": "Bridesmaid boxes, corporate gifts or a set for every friend at the party: email us how many you need and by when, and we’ll help you plan.",
+        "button_label": "Email us"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "reassurance",
+    "picks",
+    "group"
+  ]
+}

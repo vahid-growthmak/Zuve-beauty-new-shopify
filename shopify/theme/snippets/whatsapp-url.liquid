@@ -1,0 +1,10 @@
+{%- comment -%}
+  wa.me link with a prefilled message, or nothing when Settings → Contact has no
+  WhatsApp number ([CONFIRM], Report 1 Z-25). Capture it and test for blank:
+  {% capture wa %}{% render 'whatsapp-url', text: 'Hi Zuve!' %}{% endcapture %}
+  Params: text
+{%- endcomment -%}
+{%- assign number = settings.whatsapp_number | remove: '+' | remove: ' ' | remove: '-' | remove: '(' | remove: ')' -%}
+{%- if number != blank -%}
+  https://wa.me/{{ number }}{% if text != blank %}?text={{ text | url_encode }}{% endif %}
+{%- endif -%}

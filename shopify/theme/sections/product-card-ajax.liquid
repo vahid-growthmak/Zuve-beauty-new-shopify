@@ -1,0 +1,17 @@
+{%- comment -%}
+  Not for templates. Rendered through the Section Rendering API by
+  Zuve.fetchCards() (theme.js) at /products/<handle>?section_id=product-card-ajax,
+  so the wishlist, recently viewed and Find My Set results reuse the exact
+  product-card snippet.
+{%- endcomment -%}
+{%- if product -%}
+  <div data-card-layout="rail" data-available="{{ product.available }}">{% render 'product-card', product: product %}</div>
+  <div data-card-layout="grid" data-available="{{ product.available }}">{% render 'product-card', product: product, layout: 'grid' %}</div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product card (AJAX)",
+  "settings": []
+}
+{% endschema %}

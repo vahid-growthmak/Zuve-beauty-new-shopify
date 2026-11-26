@@ -1,0 +1,22 @@
+{%- comment -%}
+  One line of oversized type that always spans its container's full width, like
+  the template's "ORGANIC". Letters rise in one by one (theme.css + theme.js
+  <giant-word>, which measures the word and sets an exact cqw font size).
+  `estimate` is the text's width in em, used until the real width is measured.
+  Params: text, estimate (default 7.1), trigger ('view'|'load'), delay (seconds), tag (default p), class
+{%- endcomment -%}
+{%- liquid
+  assign word_tag = tag | default: 'p'
+  assign width_em = estimate | default: 7.1
+  assign chars = text | split: ''
+-%}
+<giant-word data-trigger="{{ trigger | default: 'view' }}" style="--giant-delay: {{ delay | default: 0 }}s">
+  <span aria-hidden="true" class="pointer-events-none invisible absolute top-0 left-0 size-0 overflow-hidden">
+    <span data-measure class="text-giant inline-block text-[100px] whitespace-pre {{ class }}">{{ text }}</span>
+  </span>
+  <{{ word_tag }} aria-label="{{ text | escape }}" class="text-giant whitespace-pre {{ class }}" style="font-size: calc(100cqw / {{ width_em }})">
+    {%- for char in chars -%}
+      <span aria-hidden="true" class="giant-letter" style="--i: {{ forloop.index0 }}">{% if char == ' ' %}&nbsp;{% else %}{{ char }}{% endif %}</span>
+    {%- endfor -%}
+  </{{ word_tag }}>
+</giant-word>

@@ -1,0 +1,54 @@
+{%- comment -%} Reassurance cards with an icon (Gifting: no need to know her size, in the box, gift wrap). {%- endcomment -%}
+<section class="px-gutter py-12 md:py-16">
+  <ul class="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+    {%- for block in section.blocks -%}
+      <li {{ block.shopify_attributes }}>
+        <div data-reveal style="--reveal-delay: {{ forloop.index0 | times: 0.06 }}s" class="h-full rounded-lg bg-cloud p-6">
+          {%- render 'icon', name: block.settings.icon, class: 'size-6', stroke: 1.5 -%}
+          <h2 class="mt-5 text-lg font-semibold">{{ block.settings.title }}</h2>
+          <p class="mt-2">{% render 'policy-text', text: block.settings.text %}</p>
+          {%- if block.settings.link_label != blank -%}
+            <a href="{{ block.settings.link_url }}" class="text-link mt-2">{{ block.settings.link_label }}</a>
+          {%- endif -%}
+        </div>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Icon cards",
+  "max_blocks": 6,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "gift",
+          "options": [
+            { "value": "ruler", "label": "Ruler" },
+            { "value": "package", "label": "Package" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "sparkles", "label": "Sparkles" },
+            { "value": "heart", "label": "Heart" },
+            { "value": "mail", "label": "Mail" },
+            { "value": "shield-check", "label": "Shield" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link_url", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Icon cards" }]
+}
+{% endschema %}

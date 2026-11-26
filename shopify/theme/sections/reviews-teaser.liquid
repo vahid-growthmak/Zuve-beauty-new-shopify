@@ -1,0 +1,89 @@
+{%- comment -%}
+  Reviews & UGC (sitemap 1.11). Judge.me photo reviews and permissioned creator
+  UGC slot in here. Until they exist, say so plainly: never fabricate counts or ratings.
+{%- endcomment -%}
+{%- assign photos = section.blocks | where: 'type', 'photo' -%}
+{%- assign links = section.blocks | where: 'type', 'link' -%}
+<section class="px-gutter overflow-hidden bg-cloud-soft py-16 md:py-20 lg:py-[100px]">
+  <div class="grid items-center gap-10 lg:grid-cols-2 lg:gap-14">
+    <div data-reveal>
+      {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+      <p class="mt-6 max-w-[30rem]">{% render 'policy-text', text: section.settings.text %}</p>
+      {%- if links.size > 0 -%}
+        <div class="mt-4 flex flex-wrap gap-x-6 lg:mt-8 lg:gap-y-3">
+          {%- for block in links -%}
+            {%- if block.settings.external -%}
+              <a href="{{ block.settings.link }}" target="_blank" rel="noopener" class="text-link gap-1 text-lg" {{ block.shopify_attributes }}>
+                {{ block.settings.label }} {% render 'icon', name: 'arrow-up-right', class: 'size-4' %}
+              </a>
+            {%- else -%}
+              <a href="{{ block.settings.link }}" class="text-link text-lg" {{ block.shopify_attributes }}>{{ block.settings.label }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Tilted photo stack, echoing the template's review cards. {%- endcomment -%}
+    <div data-reveal style="--reveal-delay: 0.1s" class="relative mx-auto h-[18rem] w-full max-w-[26rem] min-[400px]:h-[22rem] md:h-[28rem] md:max-w-[30rem]">
+      <div aria-hidden="true" class="absolute inset-0">
+        {%- for block in photos limit: 3 -%}
+          {%- liquid
+            assign offset = forloop.index0 | minus: 1
+            assign tx = offset | times: 42 | minus: 50
+            assign rot = offset | times: 6
+            assign z = 1
+            if forloop.index0 == 1
+              assign z = 2
+            endif
+          -%}
+          <div
+            class="absolute top-1/2 left-1/2 aspect-[280/371] w-[48%] overflow-hidden rounded-lg shadow-sm"
+            style="transform: translate({{ tx }}%, -50%) rotate({{ rot }}deg); z-index: {{ z }}"
+            {{ block.shopify_attributes }}
+          >
+            {%- render 'media-image', image: block.settings.image, asset: block.settings.image_asset, sizes: '240px', class: 'absolute inset-0 size-full object-cover' -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews teaser",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Reviews" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "Real hands, real words" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Zuve launched in February 2026, so our reviews are just getting started. Every review you’ll see here comes from a real order. We’ll never invent one.",
+      "info": "Never add review quotes, ratings or counts the brand doesn't have."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Read reviews" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "checkbox", "id": "external", "label": "Opens another site", "default": false }
+      ]
+    },
+    {
+      "type": "photo",
+      "name": "Photo",
+      "limit": 3,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Fallback image (theme asset)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Reviews teaser" }]
+}
+{% endschema %}

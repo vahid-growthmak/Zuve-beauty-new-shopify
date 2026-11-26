@@ -1,0 +1,54 @@
+{%- comment -%}
+  Photo wall (Reviews 19.3). Brand photography until customers' photos are
+  shared with permission. [CONFIRM] creator content needs written permission.
+{%- endcomment -%}
+{%- assign link_url = section.settings.link_url | default: settings.instagram_url -%}
+<section class="px-gutter bg-cloud-soft py-16 md:py-20 lg:py-[100px]">
+  <div data-reveal class="flex flex-col items-start gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+    {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+    <a href="{{ link_url }}" target="_blank" rel="noreferrer" class="text-link shrink-0 text-lg sm:mb-2">{{ section.settings.link_label }} {{ settings.instagram_handle }}</a>
+  </div>
+  {%- if section.settings.text != blank -%}
+    <p class="mt-5 max-w-[40rem]">{{ section.settings.text }}</p>
+  {%- endif -%}
+  <ul class="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 md:mt-12 md:gap-3 lg:grid-cols-4">
+    {%- for block in section.blocks -%}
+      <li class="relative aspect-square overflow-hidden rounded-lg" {{ block.shopify_attributes }}>
+        {%- render 'media-image', image: block.settings.image, asset: block.settings.image_asset, alt: block.settings.alt, sizes: '(min-width: 1024px) 24vw, (min-width: 640px) 32vw, 48vw', class: 'absolute inset-0 size-full object-cover' -%}
+      </li>
+    {%- endfor -%}
+    <li class="grid aspect-square place-items-center rounded-lg bg-black p-4 text-center text-white">
+      <a href="{{ link_url }}" target="_blank" rel="noreferrer" class="grid justify-items-center gap-3">
+        {%- render 'icon', name: 'camera', class: 'size-7', stroke: 1.5 -%}
+        <span class="font-medium">{{ section.settings.share_label }}</span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Photo wall",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "The wall" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "your sets, your way" },
+    { "type": "text", "id": "link_label", "label": "Link label (the Instagram handle follows)", "default": "Tag" },
+    { "type": "url", "id": "link_url", "label": "Link", "info": "Defaults to the Instagram URL in Theme settings." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Photos from our own shoots for now. Tag us wearing your set and, with your permission, we’ll feature it here." },
+    { "type": "text", "id": "share_label", "label": "Last tile label", "default": "Share your set" }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Fallback theme image" },
+        { "type": "text", "id": "alt", "label": "Alt text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Photo wall" }]
+}
+{% endschema %}

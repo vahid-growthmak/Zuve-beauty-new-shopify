@@ -1,0 +1,81 @@
+{%- comment -%}
+  Bundle offer (sitemap 1.10) in the template's pinned full-bleed band: the
+  photo stays put while the copy scrolls over it. [CONFIRM] bundle price.
+{%- endcomment -%}
+<section class="relative text-white">
+  <div aria-hidden="true" class="absolute inset-0">
+    <div class="sticky top-0 h-svh overflow-hidden">
+      {%- render 'media-image', image: section.settings.image, asset: section.settings.image_asset, sizes: '100vw', class: 'absolute inset-0 size-full object-cover' -%}
+      <div class="absolute inset-0 bg-black/45"></div>
+    </div>
+  </div>
+
+  <div class="px-gutter relative py-16 md:py-20 lg:pt-[110px] lg:pb-[100px]">
+    <div class="lg:grid lg:grid-cols-12">
+      <div data-reveal style="--reveal-y: 30px" class="max-w-[20rem] lg:col-span-3 lg:col-start-10 lg:max-w-none">
+        <p>{% render 'policy-text', text: section.settings.aside %}</p>
+      </div>
+    </div>
+
+    <div data-reveal>
+      <h2 class="text-band mt-8 lg:-mt-6">
+        <span class="block">{{ section.settings.line_1 }}</span>
+        <span class="block">{{ section.settings.line_2 }}</span>
+      </h2>
+    </div>
+    <div data-reveal style="--reveal-delay: 0.1s">
+      <p class="text-h3 mt-6 max-w-[12ch] md:mt-8 lg:mt-[50px]">{{ section.settings.statement }}</p>
+      {%- if section.settings.cta_label != blank -%}
+        <a
+          href="{{ section.settings.cta_link }}"
+          class="mt-6 inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-white px-6 font-medium text-black transition-opacity hover:opacity-85 max-[479px]:w-full lg:mt-8 lg:h-auto lg:py-3.5 lg:text-lg lg:font-normal"
+        >
+          {{ section.settings.cta_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div data-reveal class="mt-16 md:mt-24 lg:mt-[30vh] lg:ml-[51%] lg:max-w-[26rem]">
+      <p class="text-h3 uppercase">
+        {{ section.settings.feature_before }} <span class="text-serif-lg normal-case">{{ section.settings.feature_italic }}</span>
+        {{ section.settings.feature_after }}
+      </p>
+      <p class="mt-4 lg:mt-8">{% render 'policy-text', text: section.settings.feature_text %}</p>
+    </div>
+
+    <div data-reveal class="mt-16 flex flex-col gap-2 md:mt-24 md:flex-row md:items-end md:justify-between md:gap-8 lg:mt-[20vh]">
+      <p class="text-h3">
+        <span class="text-serif-lg">{{ section.settings.closing_italic }}</span> {{ section.settings.closing_rest }}
+      </p>
+      {%- if section.settings.closing_link_label != blank -%}
+        <a href="{{ section.settings.cta_link }}" class="text-link text-lead w-fit">{{ section.settings.closing_link_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bundle band",
+  "settings": [
+    { "type": "textarea", "id": "aside", "label": "Aside", "default": "Two sets are the easiest way to reach free shipping, which starts at [free_shipping_from]." },
+    { "type": "text", "id": "line_1", "label": "Statement line 1", "default": "Mix any two" },
+    { "type": "text", "id": "line_2", "label": "Statement line 2", "default": "match any mood" },
+    { "type": "text", "id": "statement", "label": "Sub-statement", "default": "One for the week. One for the weekend." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Build a bundle" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "header", "content": "Feature" },
+    { "type": "text", "id": "feature_before", "label": "Before the italic", "default": "Mood changes," },
+    { "type": "text", "id": "feature_italic", "label": "Italic word", "default": "standards" },
+    { "type": "text", "id": "feature_after", "label": "After the italic", "default": "don’t." },
+    { "type": "textarea", "id": "feature_text", "label": "Text", "default": "Pair a Soft Muse nude for workdays with a Dark Siren red for Saturday night. Build a bundle of any two sets and switch whenever the mood does." },
+    { "type": "header", "content": "Closing line" },
+    { "type": "text", "id": "closing_italic", "label": "Italic part", "default": "Every shade" },
+    { "type": "text", "id": "closing_rest", "label": "Rest", "default": "of your femininity." },
+    { "type": "text", "id": "closing_link_label", "label": "Link label", "default": "Pick your two sets" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_asset", "label": "Fallback image (theme asset)", "default": "red-satin.jpg" }
+  ],
+  "presets": [{ "name": "Bundle band" }]
+}
+{% endschema %}

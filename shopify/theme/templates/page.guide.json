@@ -1,0 +1,47 @@
+{
+  "sections": {
+    "hero": {
+      "type": "content-hero",
+      "settings": {
+        "parent_label": "Nail School",
+        "parent_url": "shopify://pages/nail-school",
+        "compact_on_mobile": false
+      }
+    },
+    "steps": {
+      "type": "steps",
+      "settings": { "top": "Step", "bottom": "by step", "use_metafield": true }
+    },
+    "body": {
+      "type": "content-body",
+      "settings": { "source": "content", "show_table": true, "table_width": "default", "spacing": "guide" }
+    },
+    "products": {
+      "type": "metafield-product-rail",
+      "settings": {
+        "top": "Shop",
+        "bottom": "the guide",
+        "limit": 8,
+        "link_label": "Shop all sets",
+        "link_url": "shopify://collections/all",
+        "background": "cloud-soft"
+      }
+    },
+    "faqs": {
+      "type": "faq-section",
+      "settings": {
+        "top": "Questions",
+        "bottom": "answered",
+        "use_metafield": true,
+        "show_all_link": true,
+        "all_label": "All FAQs",
+        "all_link": "shopify://pages/faq"
+      }
+    },
+    "related": {
+      "type": "related-guides",
+      "settings": { "top": "Keep", "bottom": "learning", "cta_label": "Read the guide" }
+    }
+  },
+  "order": ["hero", "steps", "body", "products", "faqs", "related"]
+}

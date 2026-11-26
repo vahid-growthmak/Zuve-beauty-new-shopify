@@ -1,0 +1,39 @@
+{%- comment -%} Classic customer accounts: create an account. {%- endcomment -%}
+<section class="px-gutter pt-8 pb-16 md:pt-12 md:pb-20 lg:pt-16 lg:pb-[100px]">
+  <div class="grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      {%- render 'customer-heading', top: section.settings.heading_top, bottom: section.settings.heading_bottom, intro: section.settings.intro -%}
+    </div>
+    <div class="lg:col-span-6 lg:col-start-7">
+      {%- form 'create_customer', novalidate: 'novalidate', class: 'grid gap-5' -%}
+        {%- render 'customer-form-errors', form: form -%}
+        <div class="grid gap-5 sm:grid-cols-2">
+          {%- render 'customer-field', label: 'First name', name: 'customer[first_name]', id: 'RegisterFirstName', autocomplete: 'given-name' -%}
+          {%- render 'customer-field', label: 'Last name', name: 'customer[last_name]', id: 'RegisterLastName', autocomplete: 'family-name' -%}
+        </div>
+        {%- render 'customer-field', label: 'Email', name: 'customer[email]', id: 'RegisterEmail', type: 'email', autocomplete: 'email', required: true -%}
+        {%- render 'customer-field', label: 'Password', name: 'customer[password]', id: 'RegisterPassword', type: 'password', autocomplete: 'new-password', required: true -%}
+        <label class="flex min-h-12 cursor-pointer items-start gap-3">
+          <input type="checkbox" name="customer[accepts_marketing]" value="true" class="mt-1 size-5 shrink-0 accent-black">
+          <span>{% render 'policy-text', text: section.settings.marketing_label %}</span>
+        </label>
+        <button type="submit" class="inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85">
+          Create account
+        </button>
+      {%- endform -%}
+      <p class="mt-6">Already have an account? <a href="{{ routes.account_login_url }}" class="text-link">Sign in</a></p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Create account",
+  "settings": [
+    { "type": "text", "id": "heading_top", "label": "Heading (sans line)", "default": "Create an account" },
+    { "type": "text", "id": "heading_bottom", "label": "Heading (serif line)", "default": "for easy reorders" },
+    { "type": "textarea", "id": "intro", "label": "Intro", "default": "Keep your orders in one place and reorder a set you’ve worn before in a tap." },
+    { "type": "text", "id": "marketing_label", "label": "Email opt-in label", "default": "Email me new drops, restocks and festive order-by dates." }
+  ]
+}
+{% endschema %}

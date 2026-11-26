@@ -1,0 +1,33 @@
+{%- comment -%}
+  Inner-page header in the template's split "service" style: breadcrumbs,
+  two-part H1 and intro on a soft panel, photo beside it.
+  `compact_on_mobile` hides the photo on phones so a product grid follows sooner.
+  Params: crumbs (see breadcrumbs), top, bottom, intro (tokens allowed), image (Shopify image),
+          image_asset (theme asset fallback), compact_on_mobile, extra (html after the intro)
+{%- endcomment -%}
+{%- liquid
+  assign has_image = false
+  if image != blank or image_asset != blank
+    assign has_image = true
+  endif
+-%}
+<section class="grid grid-cols-1 bg-cloud-soft {% if has_image %}lg:grid-cols-12{% endif %}">
+  <div class="px-gutter flex flex-col justify-center py-10 md:py-14 lg:py-[70px] {% if has_image %}lg:col-span-7{% endif %}">
+    {%- render 'breadcrumbs', crumbs: crumbs -%}
+    <div data-reveal style="--reveal-y: 30px" class="mt-4 lg:mt-8">
+      <h1>
+        <span class="text-h1 block max-md:text-[2.125rem] md:max-lg:text-5xl">{{ top }}</span>
+        <span class="text-serif-xl block max-md:text-[2.5rem] md:max-lg:text-[3.5rem]">{{ bottom }}</span>
+      </h1>
+      {%- if intro != blank -%}
+        <div class="text-lead mt-5 max-w-[38rem]">{% render 'policy-text', text: intro %}</div>
+      {%- endif -%}
+      {{- extra -}}
+    </div>
+  </div>
+  {%- if has_image -%}
+    <div class="relative aspect-[16/9] md:aspect-[16/8] lg:col-span-5 lg:aspect-auto lg:min-h-[30rem] {% if compact_on_mobile %}max-md:hidden{% endif %}">
+      {%- render 'media-image', image: image, asset: image_asset, sizes: '(min-width: 1024px) 42vw, 100vw', priority: true, class: 'absolute inset-0 size-full object-cover' -%}
+    </div>
+  {%- endif -%}
+</section>

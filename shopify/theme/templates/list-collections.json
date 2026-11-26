@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-list-collections",
+      "settings": {
+        "top": "All collections",
+        "bottom": "find your mood"
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,35 @@
+{%- comment -%}
+  One image tag for both kinds of image source:
+  - `image`: a Shopify image (image_picker setting, product/collection/article image), resized by the CDN;
+  - `asset`: a theme asset filename (e.g. 'red-satin.jpg'), used when no image was picked.
+  Replaces next/image. For "fill" images pass class: 'absolute inset-0 size-full object-cover'.
+
+  Params: image, asset, alt, class, sizes (default 100vw), priority (true = eager + high fetch priority),
+          width / height (intrinsic size for un-sized images; defaults 1600 × 1200).
+{%- endcomment -%}
+{%- liquid
+  assign alt_text = alt | default: ''
+  assign img_sizes = sizes | default: '100vw'
+  assign load = 'lazy'
+  assign fetch = 'auto'
+  if priority
+    assign load = 'eager'
+    assign fetch = 'high'
+  endif
+-%}
+{%- if image != blank -%}
+  {{- image | image_url: width: 2400 | image_tag: alt: alt_text, class: class, sizes: img_sizes, loading: load, fetchpriority: fetch, widths: '360, 540, 720, 960, 1200, 1600, 2000, 2400' -}}
+{%- elsif asset != blank -%}
+  <img
+    src="{{ asset | asset_img_url: '1600x' }}"
+    srcset="{{ asset | asset_img_url: '480x' }} 480w, {{ asset | asset_img_url: '800x' }} 800w, {{ asset | asset_img_url: '1200x' }} 1200w, {{ asset | asset_img_url: '1600x' }} 1600w, {{ asset | asset_img_url: '2000x' }} 2000w"
+    sizes="{{ img_sizes }}"
+    alt="{{ alt_text | escape }}"
+    class="{{ class }}"
+    width="{{ width | default: 1600 }}"
+    height="{{ height | default: 1200 }}"
+    loading="{{ load }}"
+    fetchpriority="{{ fetch }}"
+    decoding="async"
+  >
+{%- endif -%}

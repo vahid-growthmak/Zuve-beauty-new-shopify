@@ -1,0 +1,146 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Our story",
+        "top": "Our story",
+        "bottom": "change your nails, not your standards",
+        "intro": "Zuve is an Indian press-on nail brand from Kerala and Bangalore, making reusable soft-gel sets for women who want salon nails without the salon.",
+        "image_asset": "lace-glove-portrait.jpg"
+      }
+    },
+    "story": {
+      "type": "about-story",
+      "settings": {
+        "image_asset": "mirror-standards.jpg",
+        "image_alt": "Mirror reading “Change your nails. Not your standards.”",
+        "top": "How it",
+        "bottom": "started",
+        "text": "<p>Zuve began with a frustration every salon regular knows: extensions that cost too much, take too long and can’t be worn twice.</p><p>We believe you shouldn’t have to choose between convenience and quality. So we made soft-gel press-ons that look salon-done, go on in minutes and come off without the damage, designed for Indian nail sizes and for every version of you.</p><p>Zuve launched in February 2026. Every set is designed in India, made in soft gel and shipped from Kerala to anywhere in the country.</p>",
+        "signoff": "The Zuve founders",
+        "place": "Kerala & Bangalore"
+      }
+    },
+    "values": {
+      "type": "tips-block",
+      "settings": {
+        "top": "What we",
+        "bottom": "stand for"
+      },
+      "blocks": {
+        "value-1": {
+          "type": "tip",
+          "settings": {
+            "title": "Confidence First",
+            "text": "Nails are the finishing touch on how you feel. Every set is designed to make you look twice at your own hands."
+          }
+        },
+        "value-2": {
+          "type": "tip",
+          "settings": {
+            "title": "Quality Over Hype",
+            "text": "Soft gel instead of thin plastic, a range of sizes in every box and honest figures on wear and reuse."
+          }
+        },
+        "value-3": {
+          "type": "tip",
+          "settings": {
+            "title": "Effortless Glam",
+            "text": "A salon look in minutes at home, with no drilling, no booking and no waiting for a slot."
+          }
+        },
+        "value-4": {
+          "type": "tip",
+          "settings": {
+            "title": "Modern Femininity",
+            "text": "Soft one day, bold the next. Two moods, Soft Muse and Dark Siren, for every version of you."
+          }
+        }
+      },
+      "block_order": [
+        "value-1",
+        "value-2",
+        "value-3",
+        "value-4"
+      ]
+    },
+    "comparison": {
+      "type": "comparison",
+      "blocks": {
+        "salon": {
+          "type": "card",
+          "settings": {
+            "label": "Salon extensions",
+            "price": "[salon_price]",
+            "unit": "per visit",
+            "text": "A new salon set, every single time you want new nails.",
+            "points": "[salon_time] plus travel and booking\nDrilling, filing and chemical removal\nLimited to the salon’s designs\nNot reusable",
+            "link": "/pages/press-on-nails-vs-nail-extensions",
+            "tone": "white"
+          }
+        },
+        "cheap": {
+          "type": "card",
+          "settings": {
+            "label": "Cheap press-ons",
+            "price": "Low upfront",
+            "unit": "",
+            "text": "Quick to put on, but they often look like plastic.",
+            "points": "Quick to apply\nOften look plastic\nFit and finish vary\nSometimes reusable",
+            "link": "/pages/press-on-nails-vs-nail-extensions",
+            "tone": "cloud"
+          }
+        },
+        "zuve": {
+          "type": "card",
+          "settings": {
+            "label": "Zuve soft gel",
+            "price": "From [price_from]",
+            "unit": "about [price_per_wear] a wear",
+            "text": "Salon shapes and finishes in soft gel, done at home.",
+            "points": "Done in [apply_time] at home\nAdhesive tabs, soak-off removal\nSoft gel, salon shapes and finishes\nReusable [reuse]",
+            "link": "/collections/bestsellers",
+            "tone": "slate"
+          }
+        }
+      },
+      "block_order": [
+        "salon",
+        "cheap",
+        "zuve"
+      ],
+      "settings": {
+        "top": "Salon vs Zuve",
+        "bottom": "You’ve seen the bill",
+        "image_asset": "floating-nail.jpg"
+      }
+    },
+    "soft-gel": {
+      "type": "lead-link",
+      "settings": {
+        "text": "Soft gel is flexible, so it bends with your nail instead of popping off, and holds a salon shine that cheap plastic can’t.",
+        "link_label": "Press-ons vs extensions",
+        "link_url": "/pages/press-on-nails-vs-nail-extensions"
+      }
+    },
+    "business": {
+      "type": "business-details",
+      "settings": {
+        "top": "Who you’re",
+        "bottom": "buying from",
+        "organization_schema": true,
+        "address_region": "Kerala",
+        "postal_code": "680656"
+      }
+    }
+  },
+  "order": [
+    "header",
+    "story",
+    "values",
+    "comparison",
+    "soft-gel",
+    "business"
+  ]
+}

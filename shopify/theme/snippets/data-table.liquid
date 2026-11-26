@@ -1,0 +1,72 @@
+{%- comment -%}
+  Comparison/data table (port of page/data-table.tsx). A real table from tablet
+  up; on phones each row becomes a card with labelled values, so nothing scrolls
+  sideways. Cells may contain policy tokens.
+
+  Params: either `table` (a json metafield value: { caption, columns: [], rows: [[]], note })
+          or `caption`, `columns` (array), `rows` (array of arrays), `note`.
+{%- endcomment -%}
+{%- liquid
+  assign t_caption = caption | default: table.caption
+  assign t_columns = columns | default: table.columns
+  assign t_rows = rows | default: table.rows
+  assign t_note = note | default: table.note
+  assign first_column = t_columns | first
+-%}
+{%- if t_rows.size > 0 -%}
+  <div data-reveal style="--reveal-y: 30px">
+    <figure>
+      {%- if t_caption != blank -%}
+        <figcaption class="text-h2 font-semibold">{% render 'policy-text', text: t_caption %}</figcaption>
+      {%- endif -%}
+
+      <div class="mt-6 overflow-hidden rounded-lg border border-cloud max-md:hidden">
+        <table class="w-full border-collapse text-left">
+          <thead class="bg-cloud">
+            <tr>
+              {%- for column in t_columns -%}
+                <th scope="col" class="px-5 py-4 font-semibold">{% render 'policy-text', text: column %}</th>
+              {%- endfor -%}
+            </tr>
+          </thead>
+          <tbody>
+            {%- for row in t_rows -%}
+              <tr class="border-t border-cloud align-top">
+                {%- for cell in row -%}
+                  {%- if forloop.first -%}
+                    <th scope="row" class="px-5 py-4 font-semibold">{% render 'policy-text', text: cell %}</th>
+                  {%- else -%}
+                    <td class="px-5 py-4">{% render 'policy-text', text: cell %}</td>
+                  {%- endif -%}
+                {%- endfor -%}
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+
+      <ul class="mt-6 space-y-3 md:hidden">
+        {%- for row in t_rows -%}
+          <li class="rounded-lg bg-cloud p-5">
+            <p class="font-semibold">
+              {%- if first_column != blank %}<span class="sr-only">{{ first_column }}: </span>{% endif -%}
+              {%- render 'policy-text', text: row[0] -%}
+            </p>
+            <dl class="mt-3 space-y-2">
+              {%- for column in t_columns offset: 1 -%}
+                <div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3">
+                  <dt class="text-mist">{% render 'policy-text', text: column %}</dt>
+                  <dd>{% render 'policy-text', text: row[forloop.index] %}</dd>
+                </div>
+              {%- endfor -%}
+            </dl>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if t_note != blank -%}
+        <p class="mt-4 text-sm text-mist">{% render 'policy-text', text: t_note %}</p>
+      {%- endif -%}
+    </figure>
+  </div>
+{%- endif -%}

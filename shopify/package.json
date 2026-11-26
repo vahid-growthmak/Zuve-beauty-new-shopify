@@ -1,0 +1,21 @@
+{
+  "name": "zuve-shopify",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:css": "tailwindcss -i src/theme.css -o theme/assets/theme.css --minify",
+    "watch:css": "tailwindcss -i src/theme.css -o theme/assets/theme.css --watch",
+    "export": "tsx --tsconfig ../tsconfig.json scripts/export-content.ts",
+    "seed": "node scripts/seed.mjs",
+    "check": "shopify theme check --path theme",
+    "verify": "node scripts/verify.mjs",
+    "dev": "shopify theme dev --path theme",
+    "push": "shopify theme push --unpublished --path theme"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "tailwindcss": "^4.1.0",
+    "tsx": "^4.19.0",
+    "lucide-static": "^0.460.0"
+  }
+}

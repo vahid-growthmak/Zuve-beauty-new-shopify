@@ -1,0 +1,179 @@
+{%- comment -%}
+  Search (sitemap page 35): search box with suggestion chips, product results
+  as cards, pages and journal articles as links, filters from Search & Discovery,
+  and the no-results fallback (35.3). Ported from src/app/search/page.tsx and
+  src/components/search/search-results.tsx. Shopify noindexes /search itself.
+{%- endcomment -%}
+{%- liquid
+  assign suggestions = section.settings.suggestions | split: ','
+  assign product_count = 0
+  for item in search.results
+    if item.object_type == 'product'
+      assign product_count = product_count | plus: 1
+    endif
+  endfor
+  assign fallback = section.settings.fallback_collection
+-%}
+<section class="px-gutter pt-8 pb-16 md:pt-12 md:pb-20 lg:pt-16 lg:pb-[100px]">
+  <h1 class="mb-8">
+    <span class="text-h1 block max-md:text-[2.125rem] md:max-lg:text-5xl">{{ section.settings.top }}</span>
+    <span class="text-serif-lg block">{{ section.settings.bottom }}</span>
+  </h1>
+
+  <form action="{{ routes.search_url }}" method="get" role="search" class="flex max-w-[44rem] items-center gap-3 border-b border-black">
+    {%- render 'icon', name: 'search', class: 'size-6 shrink-0', stroke: 1.5 -%}
+    <label class="flex-1">
+      <span class="sr-only">Search sets</span>
+      <input
+        type="search"
+        name="q"
+        value="{{ search.terms | escape }}"
+        placeholder="{{ section.settings.placeholder | escape }}"
+        {% unless search.performed %}autofocus{% endunless %}
+        class="h-16 w-full bg-transparent text-xl outline-none placeholder:text-mist md:text-2xl"
+      >
+    </label>
+    <input type="hidden" name="options[prefix]" value="last">
+    <button type="submit" class="h-12 shrink-0 cursor-pointer text-lg underline underline-offset-4">Search</button>
+  </form>
+  <div class="mt-5 flex flex-wrap gap-2">
+    {%- for suggestion in suggestions -%}
+      {%- assign term = suggestion | strip -%}
+      {%- if term != blank -%}
+        <a
+          href="{{ routes.search_url }}?q={{ term | url_encode }}&options%5Bprefix%5D=last"
+          class="inline-flex min-h-10 items-center rounded-full bg-cloud px-4 text-sm transition-colors hover:bg-black hover:text-white touch:min-h-12"
+        >
+          {{ term }}
+        </a>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+
+  {%- if search.performed -%}
+    {%- paginate search.results by 24 -%}
+      <div class="mt-12">
+        <p aria-live="polite" class="text-mist">
+          {{ search.results_count }} {% if search.results_count == 1 %}result{% else %}results{% endif %} for “{{ search.terms | escape }}”
+        </p>
+
+        {%- for filter in search.filters -%}
+          {%- if filter.type == 'list' -%}
+            {%- if filter.values.size > 1 or filter.active_values.size > 0 -%}
+              <div role="group" aria-label="Filter by {{ filter.label | downcase | escape }}" class="mt-4 flex flex-wrap gap-2">
+                {%- if filter.active_values.size > 0 -%}
+                  <a href="{{ filter.url_to_remove }}" class="inline-flex min-h-10 items-center rounded-full border border-black/20 px-4 text-sm hover:border-black touch:min-h-12">Any {{ filter.label | downcase }}</a>
+                {%- else -%}
+                  <span aria-current="true" class="inline-flex min-h-10 items-center rounded-full border border-black bg-black px-4 text-sm text-white touch:min-h-12">Any {{ filter.label | downcase }}</span>
+                {%- endif -%}
+                {%- for value in filter.values -%}
+                  {%- if value.active -%}
+                    <a href="{{ value.url_to_remove }}" aria-current="true" class="inline-flex min-h-10 items-center rounded-full border border-black bg-black px-4 text-sm text-white touch:min-h-12">{{ value.label }}</a>
+                  {%- elsif value.count > 0 -%}
+                    <a href="{{ value.url_to_add }}" class="inline-flex min-h-10 items-center rounded-full border border-black/20 px-4 text-sm hover:border-black touch:min-h-12">{{ value.label }}</a>
+                  {%- endif -%}
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+
+        {%- if product_count > 0 -%}
+          <ul class="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                <li class="min-w-0">{% render 'product-card', product: item, layout: 'grid' %}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- assign other_count = search.results.size | minus: product_count -%}
+        {%- if other_count > 0 -%}
+          <div class="mt-12 max-w-[46rem]">
+            <h2 class="text-lg font-semibold">Guides &amp; journal</h2>
+            <ul class="mt-4 divide-y divide-cloud border-y border-cloud">
+              {%- for item in search.results -%}
+                {%- unless item.object_type == 'product' -%}
+                  <li>
+                    <a href="{{ item.url }}" class="group flex min-h-12 items-center justify-between gap-4 py-3">
+                      <span>
+                        <span class="block text-sm text-mist">{% if item.object_type == 'article' %}Journal{% else %}Page{% endif %}</span>
+                        <span class="block text-lg group-hover:underline">{{ item.title }}</span>
+                      </span>
+                      {%- render 'icon', name: 'arrow-right', class: 'size-4 shrink-0 transition-transform group-hover:translate-x-1' -%}
+                    </a>
+                  </li>
+                {%- endunless -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if search.results_count == 0 -%}
+          <div class="mt-6 rounded-lg bg-cloud p-6 md:p-10">
+            <h2 class="text-h2 font-semibold">{{ section.settings.empty_title }}</h2>
+            <p class="mt-3 max-w-[34rem]">{{ section.settings.empty_text }}</p>
+            <a
+              href="{{ section.settings.empty_link | default: '/pages/find-my-set' }}"
+              class="mt-6 inline-flex h-[52px] items-center justify-center rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full"
+            >
+              {{ section.settings.empty_label }}
+            </a>
+          </div>
+        {%- endif -%}
+
+        {%- if paginate.pages > 1 -%}
+          <nav aria-label="Pagination" class="mt-10 flex flex-wrap items-center justify-center gap-2">
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}
+                <a href="{{ part.url }}" class="grid size-12 place-items-center rounded-full border border-black/30 hover:border-black">{{ part.title }}</a>
+              {%- elsif part.title == paginate.current_page -%}
+                <span aria-current="page" class="grid size-12 place-items-center rounded-full border border-black bg-black text-white">{{ part.title }}</span>
+              {%- else -%}
+                <span aria-hidden="true" class="grid size-12 place-items-center text-mist">{{ part.title }}</span>
+              {%- endif -%}
+            {%- endfor -%}
+          </nav>
+        {%- endif -%}
+      </div>
+    {%- endpaginate -%}
+  {%- endif -%}
+
+  {%- if search.performed == false or search.results_count == 0 -%}
+    {%- if fallback != blank and fallback.products_count > 0 -%}
+      <div class="mt-14">
+        <h2 class="text-lg font-semibold">{{ section.settings.fallback_heading }}</h2>
+        <ul class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4">
+          {%- assign shown = 0 -%}
+          {%- for product in fallback.products -%}
+            {%- if product.available and shown < 4 -%}
+              {%- assign shown = shown | plus: 1 -%}
+              <li class="min-w-0">{% render 'product-card', product: product, layout: 'grid' %}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Search" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "find your set" },
+    { "type": "text", "id": "placeholder", "label": "Placeholder", "default": "Try “red almond” or “French”" },
+    { "type": "text", "id": "suggestions", "label": "Suggestions", "default": "French, Almond, Red, Nude, Chrome, Short, Bridal, Cat-eye", "info": "Comma-separated." },
+    { "type": "header", "content": "No results" },
+    { "type": "text", "id": "empty_title", "label": "Title", "default": "No sets match that yet" },
+    { "type": "textarea", "id": "empty_text", "label": "Text", "default": "Try a colour, shape or finish, or let us match you with four quick questions." },
+    { "type": "text", "id": "empty_label", "label": "Button label", "default": "Find My Set" },
+    { "type": "url", "id": "empty_link", "label": "Button link", "info": "Defaults to /pages/find-my-set." },
+    { "type": "header", "content": "Suggested products" },
+    { "type": "text", "id": "fallback_heading", "label": "Heading", "default": "Bestsellers" },
+    { "type": "collection", "id": "fallback_collection", "label": "Collection", "info": "Shown before a search and when nothing matches." }
+  ]
+}
+{% endschema %}

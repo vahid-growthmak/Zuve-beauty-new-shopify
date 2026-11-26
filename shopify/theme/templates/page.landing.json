@@ -1,0 +1,187 @@
+{
+  "sections": {
+    "hero": {
+      "type": "content-hero",
+      "settings": {
+        "crumb_label": "Press-on nails India",
+        "compact_on_mobile": false,
+        "cta_label": "Shop Bestsellers",
+        "cta_link": "shopify://collections/bestsellers"
+      }
+    },
+    "body": {
+      "type": "content-body",
+      "settings": {
+        "source": "landing",
+        "show_table": true,
+        "table_width": "wide",
+        "spacing": "landing"
+      }
+    },
+    "steps": {
+      "type": "steps",
+      "blocks": {
+        "prep": {
+          "type": "step",
+          "settings": {
+            "title": "Prep",
+            "text": "Push back your cuticles, buff lightly and wipe each nail with the alcohol pad."
+          }
+        },
+        "size": {
+          "type": "step",
+          "settings": {
+            "title": "Size",
+            "text": "Match a nail to each finger. The size guide shows you how."
+          }
+        },
+        "stick": {
+          "type": "step",
+          "settings": {
+            "title": "Stick",
+            "text": "Press an adhesive tab onto your natural nail, or use nail glue for longer wear."
+          }
+        },
+        "press": {
+          "type": "step",
+          "settings": {
+            "title": "Press",
+            "text": "Press from cuticle to tip and hold firmly for a few seconds. Done."
+          }
+        }
+      },
+      "block_order": [
+        "prep",
+        "size",
+        "stick",
+        "press"
+      ],
+      "settings": {
+        "top": "On in",
+        "bottom": "ten minutes",
+        "use_metafield": false
+      }
+    },
+    "chips": {
+      "type": "link-chips",
+      "blocks": {
+        "shape": {
+          "type": "group",
+          "settings": {
+            "label": "Shape",
+            "links": "Almond | /collections/shape-almond\nSquare | /collections/shape-square\nCoffin | /collections/shape-coffin\nOval | /collections/shape-oval\nSquoval | /collections/shape-squoval"
+          }
+        },
+        "length": {
+          "type": "group",
+          "settings": {
+            "label": "Length",
+            "links": "Short | /collections/length-short\nMedium | /collections/length-medium\nLong | /collections/length-long"
+          }
+        },
+        "colour": {
+          "type": "group",
+          "settings": {
+            "label": "Colour",
+            "links": "All colours | /collections/shop-by-colour"
+          }
+        }
+      },
+      "block_order": [
+        "shape",
+        "length",
+        "colour"
+      ],
+      "settings": {
+        "top": "Shop by shape,",
+        "bottom": "length & colour",
+        "background": "cloud-soft"
+      }
+    },
+    "bestsellers": {
+      "type": "product-rail",
+      "settings": {
+        "top": "Bestsellers",
+        "bottom": "start here",
+        "collection": "bestsellers",
+        "limit": 8,
+        "link_label": "Shop all bestsellers",
+        "link_url": "shopify://collections/bestsellers",
+        "padding": "default",
+        "background": "white",
+        "show_when": "always"
+      }
+    },
+    "faqs": {
+      "type": "faq-section",
+      "settings": {
+        "top": "Questions",
+        "bottom": "answered",
+        "use_metafield": true,
+        "show_all_link": true,
+        "all_label": "All FAQs",
+        "all_link": "shopify://pages/faq"
+      }
+    },
+    "reviews": {
+      "type": "reviews-teaser",
+      "blocks": {
+        "link-reviews": {
+          "type": "link",
+          "settings": {
+            "label": "Read reviews",
+            "link": "/pages/reviews",
+            "external": false
+          }
+        },
+        "link-instagram": {
+          "type": "link",
+          "settings": {
+            "label": "Share your set on Instagram",
+            "link": "https://www.instagram.com/zuve.beauty/",
+            "external": true
+          }
+        },
+        "photo-1": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "nude-glass.jpg"
+          }
+        },
+        "photo-2": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "red-clutch.jpg"
+          }
+        },
+        "photo-3": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "mauve-gold-rings.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "link-reviews",
+        "link-instagram",
+        "photo-1",
+        "photo-2",
+        "photo-3"
+      ],
+      "settings": {
+        "top": "Reviews",
+        "bottom": "Real hands, real words",
+        "text": "Zuve launched in February 2026, so our reviews are just getting started. Every review you’ll see here comes from a real order. We’ll never invent one."
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "body",
+    "steps",
+    "chips",
+    "bestsellers",
+    "reviews",
+    "faqs"
+  ]
+}

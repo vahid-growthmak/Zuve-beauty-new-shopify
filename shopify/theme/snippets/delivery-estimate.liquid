@@ -1,0 +1,42 @@
+{%- comment -%}
+  Delivery estimate by pincode (port of product/pincode-check.tsx, sitemap 14.6
+  and the city pages). Until the Shiprocket serviceability API is connected,
+  dates are worked out in assets/delivery-estimate.js from Theme settings →
+  Policies & claims (processing days, metro and other delivery days, metro prefixes).
+  Shared by the product page (main-product) and the city pages (city-delivery).
+  Params: class, heading, note, metro_note, error (copy; defaults below)
+{%- endcomment -%}
+{%- liquid
+  assign estimate_heading = heading | default: 'When will it arrive?'
+  assign estimate_note = note | default: 'Estimated from our usual shipping times; your exact date is confirmed when your order ships.'
+  assign estimate_metro = metro_note | default: 'Metro delivery. '
+  assign estimate_error = error | default: 'Enter a valid 6-digit pincode.'
+-%}
+<script src="{{ 'delivery-estimate.js' | asset_url }}" defer="defer"></script>
+<delivery-estimate
+  class="block rounded-lg bg-cloud-soft p-5 {{ class }}"
+  data-note="{{ estimate_note | escape }}"
+  data-metro-note="{{ estimate_metro | escape }}"
+  data-error="{{ estimate_error | escape }}"
+>
+  <p class="flex items-center gap-2 font-semibold">
+    {%- render 'icon', name: 'truck', class: 'size-5', stroke: 1.5 %} {{ estimate_heading }}
+  </p>
+  <form class="mt-3 flex gap-2" novalidate>
+    <label class="flex-1">
+      <span class="sr-only">Pincode</span>
+      <input
+        name="pincode"
+        inputmode="numeric"
+        autocomplete="postal-code"
+        maxlength="6"
+        placeholder="Enter pincode"
+        class="h-12 w-full rounded-xl border border-black/30 bg-white px-4 outline-none focus:border-black"
+      >
+    </label>
+    <button type="submit" class="h-12 shrink-0 cursor-pointer rounded-xl border border-black px-5 font-medium transition-colors hover:bg-black hover:text-white">
+      Check
+    </button>
+  </form>
+  <div aria-live="polite" class="mt-2 text-sm" data-result></div>
+</delivery-estimate>

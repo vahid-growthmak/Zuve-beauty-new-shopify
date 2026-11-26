@@ -1,0 +1,85 @@
+{%- comment -%}
+  Reserved and early pages (sitemap 40–45, 77): custom sets, wholesale, Nail
+  Club, stockists, collabs, gift wrap, gift card. Each states plainly what
+  exists today and routes to email or a sign-up instead of a dead end.
+  Content comes from the page's metafields (custom.heading_top, heading_bottom,
+  intro, image_asset, points, enquiry, signup_title, signup_text, parent_label,
+  parent_url). [CONFIRM] Scope, pricing and launch dates with the client.
+{%- endcomment -%}
+{%- liquid
+  assign mf = page.metafields.custom
+  assign heading_top = mf.heading_top.value | default: page.title
+  assign heading_bottom = mf.heading_bottom.value
+  assign intro = mf.intro.value
+  if intro == blank
+    assign intro = page.content | strip_html
+  endif
+  assign enquiry = mf.enquiry.value
+  assign points = mf.points.value
+  assign crumbs = ''
+  if mf.parent_label.value != blank and mf.parent_url.value != blank
+    assign crumbs = mf.parent_label.value | append: '::' | append: mf.parent_url.value | append: '||'
+  endif
+  assign crumbs = crumbs | append: page.title | append: '::' | append: page.url
+-%}
+{%- capture extra -%}
+  {%- if enquiry != blank -%}
+    {%- capture mail -%}mailto:{{ settings.support_email }}?subject={{ enquiry | url_encode }}{%- endcapture -%}
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
+      <a href="{{ mail }}" class="inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
+        {%- render 'icon', name: 'mail', class: 'size-4' %} Email us
+      </a>
+      <a href="{{ mail }}" class="text-link">{{ settings.support_email }}</a>
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+{%- render 'page-hero', crumbs: crumbs, top: heading_top, bottom: heading_bottom, intro: intro, image_asset: mf.image_asset.value, extra: extra -%}
+
+{%- if points.size > 0 -%}
+  <section class="px-gutter py-16 md:py-20 lg:py-[100px]">
+    <div class="grid gap-6 lg:grid-cols-12 lg:gap-10">
+      <div data-reveal class="lg:col-span-5">
+        <h2>
+          <span class="text-h1 block">{{ section.settings.points_top }}</span>
+          <span class="text-serif-xl block">{% if enquiry != blank %}{{ section.settings.points_bottom_enquiry }}{% else %}{{ section.settings.points_bottom_planned }}{% endif %}</span>
+        </h2>
+      </div>
+      <div data-reveal style="--reveal-delay: 0.1s" class="lg:col-span-6 lg:col-start-7">
+        <ul class="divide-y divide-cloud border-y border-cloud">
+          {%- for point in points -%}
+            <li class="text-lead py-4">{% render 'policy-text', text: point %}</li>
+          {%- endfor -%}
+        </ul>
+        {%- if page.handle == 'stockists' -%}
+          <a href="/pages/wholesale" class="group text-link mt-4 gap-2 text-lg">
+            Wholesale &amp; salon partners {% render 'icon', name: 'arrow-right', class: 'size-4' %}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{%- if mf.signup_title.value != blank -%}
+  <section class="px-gutter py-10 md:py-14">
+    <div data-reveal class="grid gap-6 rounded-lg bg-cloud-soft p-6 md:grid-cols-2 md:items-end md:gap-10 md:p-10">
+      <div>
+        <h2 class="text-h2 font-semibold">{{ mf.signup_title.value }}</h2>
+        <p class="mt-3 max-w-[32rem]">{% render 'policy-text', text: mf.signup_text.value %}</p>
+      </div>
+      {%- render 'newsletter-form', tone: 'light', form_id: 'ReservedNewsletter' -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Reserved page",
+  "settings": [
+    { "type": "paragraph", "content": "Heading, intro, image, points, email subject and sign-up copy come from this page's metafields (custom.*)." },
+    { "type": "text", "id": "points_top", "label": "Points heading (sans line)", "default": "What’s" },
+    { "type": "text", "id": "points_bottom_enquiry", "label": "Points heading when enquiries are open", "default": "possible" },
+    { "type": "text", "id": "points_bottom_planned", "label": "Points heading for sign-up-only pages", "default": "planned" }
+  ]
+}
+{% endschema %}

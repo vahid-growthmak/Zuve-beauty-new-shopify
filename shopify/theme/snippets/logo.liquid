@@ -1,0 +1,17 @@
+{%- comment -%} ZUVĒ monogram. tone 'light' = white artwork, 'dark' = black. Params: tone, class {%- endcomment -%}
+{%- liquid
+  if tone == 'dark'
+    assign logo_image = settings.logo_dark
+    assign logo_asset = 'logo-black.png'
+  else
+    assign logo_image = settings.logo_light
+    assign logo_asset = 'logo-white.png'
+  endif
+-%}
+<a href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} home" class="block shrink-0 {{ class }}">
+  {%- if logo_image != blank -%}
+    {{ logo_image | image_url: width: 352 | image_tag: alt: '', class: 'size-full object-contain', loading: 'eager', widths: '176, 352' }}
+  {%- else -%}
+    <img src="{{ logo_asset | asset_url }}" alt="" width="176" height="176" class="size-full object-contain" loading="eager">
+  {%- endif -%}
+</a>

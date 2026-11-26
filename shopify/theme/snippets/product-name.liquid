@@ -1,0 +1,21 @@
+{%- comment -%}
+  Product names in the template's heading style: every word but the last in
+  uppercase sans, the last in italic serif ("CRIMSON / French").
+  Params: name, tag (default h2), class
+{%- endcomment -%}
+{%- liquid
+  assign heading_tag = tag | default: 'h2'
+  assign words = name | split: ' '
+  assign last = words | last
+-%}
+<{{ heading_tag }} class="{{ class }}">
+  {%- if words.size > 1 -%}
+    {%- assign head_count = words.size | minus: 1 -%}
+    <span class="text-h1 block max-md:text-[1.75rem] shorter:text-2xl">
+      {%- for word in words limit: head_count -%}{{ word }}{% unless forloop.last %} {% endunless %}{%- endfor -%}
+    </span>
+    <span class="text-serif-xl block max-md:text-[2.25rem] shorter:text-[1.875rem]">{{ last }}</span>
+  {%- else -%}
+    <span class="text-h1 block max-md:text-[1.75rem] shorter:text-2xl">{{ name }}</span>
+  {%- endif -%}
+</{{ heading_tag }}>

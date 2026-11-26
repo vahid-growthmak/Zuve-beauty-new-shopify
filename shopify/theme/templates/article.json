@@ -1,0 +1,45 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "settings": {
+        "shape_links_article": "nail-shape-guide-almond-coffin-square",
+        "shape_links": "Shop almond nails | /collections/shape-almond\nShop square nails | /collections/shape-square\nShop coffin nails | /collections/shape-coffin\nShop oval nails | /collections/shape-oval\nShop squoval nails | /collections/shape-squoval"
+      }
+    },
+    "products": {
+      "type": "metafield-product-rail",
+      "settings": {
+        "top": "Shop",
+        "bottom": "this article",
+        "limit": 8,
+        "link_label": "Shop all sets",
+        "link_url": "shopify://collections/all",
+        "background": "cloud-soft"
+      }
+    },
+    "faqs": {
+      "type": "faq-section",
+      "settings": {
+        "top": "Questions",
+        "bottom": "answered",
+        "use_metafield": true,
+        "show_all_link": true,
+        "all_label": "All FAQs",
+        "all_link": "shopify://pages/faq"
+      }
+    },
+    "related": {
+      "type": "related-articles",
+      "settings": {
+        "top": "Keep",
+        "bottom": "reading",
+        "link_label": "Nail School",
+        "link_url": "shopify://pages/nail-school",
+        "limit": 3,
+        "fallback_latest": false
+      }
+    }
+  },
+  "order": ["main", "products", "faqs", "related"]
+}

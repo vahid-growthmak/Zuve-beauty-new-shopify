@@ -1,0 +1,57 @@
+{%- comment -%} All collections (/collections): a simple tile grid in the colour-hub style. {%- endcomment -%}
+<section class="px-gutter pt-8 pb-16 md:pt-12 md:pb-20 lg:pt-16 lg:pb-[100px]">
+  {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom, tag: 'h1', class: 'mb-8 md:mb-10' -%}
+  {%- paginate collections by 24 -%}
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-4 lg:gap-4">
+      {%- for item in collections -%}
+        {%- liquid
+          assign tile_image = item.image | default: item.products.first.featured_image
+          assign delay = forloop.index0 | modulo: 4 | times: 0.05
+        -%}
+        <li>
+          <div data-reveal style="--reveal-y: 30px; --reveal-delay: {{ delay }}s">
+            <a href="{{ item.url }}" class="group block overflow-hidden rounded-lg bg-cloud">
+              <div class="relative aspect-square bg-cloud-soft">
+                {%- if tile_image -%}
+                  {%- render 'media-image', image: tile_image, sizes: '(min-width: 768px) 25vw, 50vw', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105' -%}
+                {%- elsif item.metafields.custom.image_asset.value != blank -%}
+                  {%- render 'media-image', asset: item.metafields.custom.image_asset.value, sizes: '(min-width: 768px) 25vw, 50vw', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105' -%}
+                {%- endif -%}
+              </div>
+              <div class="flex items-center justify-between gap-2 p-3 md:p-4">
+                <span class="truncate">{{ item.title }}</span>
+                <span class="flex shrink-0 items-center gap-1 text-sm text-mist">
+                  {{ item.products_count }}
+                  {%- render 'icon', name: 'arrow-right', class: 'size-3.5' -%}
+                </span>
+              </div>
+            </a>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if paginate.pages > 1 -%}
+      <nav aria-label="Pagination" class="mt-10 flex flex-wrap items-center justify-center gap-2">
+        {%- for part in paginate.parts -%}
+          {%- if part.is_link -%}
+            <a href="{{ part.url }}" class="grid size-12 place-items-center rounded-full border border-black/30 hover:border-black">{{ part.title }}</a>
+          {%- elsif part.title == paginate.current_page -%}
+            <span aria-current="page" class="grid size-12 place-items-center rounded-full border border-black bg-black text-white">{{ part.title }}</span>
+          {%- else -%}
+            <span aria-hidden="true" class="grid size-12 place-items-center text-mist">{{ part.title }}</span>
+          {%- endif -%}
+        {%- endfor -%}
+      </nav>
+    {%- endif -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "Collections list",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "All collections" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "find your mood" }
+  ]
+}
+{% endschema %}

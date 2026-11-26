@@ -1,0 +1,133 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Nail School",
+        "top": "Nail School",
+        "bottom": "learn the ritual",
+        "intro": "Everything you need to wear press-ons well: how to size, apply, remove and reuse a set, and how they compare with salon extensions.",
+        "image_asset": "white-french-black-bag.jpg"
+      }
+    },
+    "guides": {
+      "type": "link-tiles",
+      "settings": {
+        "top": "The guides",
+        "bottom": "start here",
+        "columns": "2",
+        "pills_heading": ""
+      },
+      "blocks": {
+        "guide-1": {
+          "type": "tile",
+          "settings": {
+            "title": "How to Apply Press-On Nails",
+            "text": "How to apply soft-gel press-on nails at home in [apply_time]: prep, sizing, adhesive tabs or glue, and how to make your set last.",
+            "link": "/pages/how-to-apply-press-on-nails",
+            "image_asset": "leopard-tips-black-jacket.jpg"
+          }
+        },
+        "guide-2": {
+          "type": "tile",
+          "settings": {
+            "title": "How to Remove and Reuse Press-On Nails",
+            "text": "How to take soft-gel press-on nails off without damage, clean them up and store them to wear again, [reuse].",
+            "link": "/pages/how-to-reuse-press-on-nails",
+            "image_asset": "branded-set-velvet.jpg"
+          }
+        },
+        "guide-3": {
+          "type": "tile",
+          "settings": {
+            "title": "Nail Size & Fit Guide",
+            "text": "How to find your press-on nail size: the hold-and-check method, what to do between sizes, and how to get photo help from Zuve.",
+            "link": "/pages/nail-size-guide",
+            "image_asset": "white-french-gold-rings.jpg"
+          }
+        },
+        "guide-4": {
+          "type": "tile",
+          "settings": {
+            "title": "Press-On Nails vs Nail Extensions",
+            "text": "Press-on nails vs salon nail extensions: cost ([salon_price] per salon visit vs from [price_from]), time, nail health and reuse compared.",
+            "link": "/pages/press-on-nails-vs-nail-extensions",
+            "image_asset": "red-clutch.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "guide-1",
+        "guide-2",
+        "guide-3",
+        "guide-4"
+      ]
+    },
+    "tutorials": {
+      "type": "tutorial-reels",
+      "settings": {
+        "top": "Watch",
+        "bottom": "short tutorials",
+        "link_label": "More on Instagram"
+      },
+      "blocks": {
+        "reel-1": {
+          "type": "reel",
+          "settings": {
+            "title": "Applying a full set",
+            "image_asset": "leopard-tips-black-jacket.jpg"
+          }
+        },
+        "reel-2": {
+          "type": "reel",
+          "settings": {
+            "title": "Sizing each finger",
+            "image_asset": "box-set-red-tips.jpg"
+          }
+        },
+        "reel-3": {
+          "type": "reel",
+          "settings": {
+            "title": "Soak-off removal",
+            "image_asset": "ceramic-cup.jpg"
+          }
+        },
+        "reel-4": {
+          "type": "reel",
+          "settings": {
+            "title": "Storing for next time",
+            "image_asset": "branded-set-velvet.jpg"
+          }
+        }
+      },
+      "block_order": [
+        "reel-1",
+        "reel-2",
+        "reel-3",
+        "reel-4"
+      ]
+    },
+    "journal": {
+      "type": "journal-latest",
+      "settings": {
+        "blog_handle": "news",
+        "top": "The journal",
+        "bottom": "latest reads",
+        "count": 3,
+        "link_label": "View all",
+        "link_url": "/blogs/news"
+      }
+    },
+    "find-my-set": {
+      "type": "find-my-set-prompt",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "guides",
+    "tutorials",
+    "journal",
+    "find-my-set"
+  ]
+}

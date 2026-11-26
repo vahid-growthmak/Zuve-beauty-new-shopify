@@ -1,0 +1,17 @@
+{%- comment -%}
+  One numbered step in the template's feature-card style (port of page/steps.tsx).
+  Params: index (1-based), title, text (tokens allowed), attributes (block.shopify_attributes)
+{%- endcomment -%}
+{%- liquid
+  assign number = index | prepend: '0' | slice: -2, 2
+  assign delay = index | minus: 1 | times: 0.05
+-%}
+<li {{ attributes }}>
+  <div data-reveal style="--reveal-y: 30px; --reveal-delay: {{ delay }}s" class="h-full">
+    <div class="flex h-full flex-col rounded-lg bg-cloud p-6">
+      <span class="text-serif-xl">{{ number }}</span>
+      <h3 class="mt-5 text-lg font-semibold uppercase">{% render 'policy-text', text: title %}</h3>
+      <p class="mt-2">{% render 'policy-text', text: text %}</p>
+    </div>
+  </div>
+</li>

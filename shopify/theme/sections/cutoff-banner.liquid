@@ -1,0 +1,33 @@
+{%- comment -%}
+  Delivery cut-off banner. Order-by dates are added once the client confirms
+  them ([CONFIRM]); until then the copy explains the shipping timeline.
+  Ported from CutoffBanner in src/components/page/prompts.tsx.
+{%- endcomment -%}
+<section class="px-gutter py-6">
+  <div class="flex flex-col gap-3 rounded-lg bg-black p-5 text-white sm:flex-row sm:items-center sm:gap-5 md:p-6">
+    {%- render 'icon', name: 'truck', class: 'size-6 shrink-0', stroke: 1.5 -%}
+    <p class="flex-1">
+      {%- if section.settings.event != blank -%}<span class="font-semibold">{{ section.settings.event }}: </span>{%- endif -%}
+      {% render 'policy-text', text: section.settings.text %}
+    </p>
+    <a href="{{ section.settings.link_url | default: '/policies/shipping-policy' }}" class="text-link shrink-0 text-white">{{ section.settings.link_label | default: 'Shipping times' }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Delivery cut-off",
+  "settings": [
+    { "type": "text", "id": "event", "label": "Event", "default": "Diwali" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Orders are processed in [processing] and delivered in [delivery]. Order at least two weeks before Diwali to leave room for sizing and a practice fit."
+    },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shipping times" },
+    { "type": "url", "id": "link_url", "label": "Link", "info": "Defaults to /policies/shipping-policy." }
+  ],
+  "presets": [{ "name": "Delivery cut-off" }]
+}
+{% endschema %}

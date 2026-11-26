@@ -1,0 +1,91 @@
+{%- comment -%}
+  FAQs in the home page's split layout, with FAQPage structured data (port of
+  page/faq-section.tsx). Uses the page's (or article's) custom.faqs json
+  ([{ q, a }]) when "Use page metafield" is on and it has entries; otherwise the
+  section's faq blocks. Renders nothing when there are no FAQs.
+  [city] in the headings is replaced with the page's custom.city.
+{%- endcomment -%}
+{%- liquid
+  assign resource = page
+  if article
+    assign resource = article
+  endif
+  assign faqs = nil
+  if section.settings.use_metafield
+    assign faqs = resource.metafields.custom.faqs.value
+  endif
+  assign faq_blocks = section.blocks | where: 'type', 'faq'
+  assign use_items = false
+  if faqs.size > 0
+    assign use_items = true
+  endif
+  assign city = page.metafields.custom.city.value | default: page.title
+  assign top = section.settings.top | replace: '[city]', city
+  assign bottom = section.settings.bottom | replace: '[city]', city
+-%}
+{%- if use_items or faq_blocks.size > 0 -%}
+  <section class="px-gutter py-16 md:py-20 lg:py-[100px]">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- if use_items -%}
+            {%- for faq in faqs -%}
+              {%- capture q %}{% render 'policy-text', text: faq.q %}{% endcapture -%}
+              {%- capture a %}{% render 'policy-text', text: faq.a %}{% endcapture -%}
+              { "@type": "Question", "name": {{ q | strip_html | strip | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ a | strip_html | strip | json }} } }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          {%- else -%}
+            {%- for block in faq_blocks -%}
+              {%- capture q %}{% render 'policy-text', text: block.settings.question %}{% endcapture -%}
+              {%- capture a %}{% render 'policy-text', text: block.settings.answer %}{% endcapture -%}
+              { "@type": "Question", "name": {{ q | strip_html | strip | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ a | strip_html | strip | json }} } }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          {%- endif -%}
+        ]
+      }
+    </script>
+    <div class="grid gap-6 lg:grid-cols-12 lg:gap-10">
+      <div data-reveal class="lg:col-span-4">
+        {%- render 'section-title', top: top, bottom: bottom -%}
+        {%- if section.settings.show_all_link and section.settings.all_link != blank -%}
+          <a href="{{ section.settings.all_link }}" class="text-link mt-2 text-lg lg:mt-6">{{ section.settings.all_label }}</a>
+        {%- endif -%}
+      </div>
+      <div data-reveal style="--reveal-delay: 0.1s" class="lg:col-span-8">
+        {%- assign group = 'faq-' | append: section.id -%}
+        {%- if use_items -%}
+          {%- render 'faq-list', items: faqs, group: group -%}
+        {%- else -%}
+          {%- render 'faq-list', blocks: faq_blocks, group: group -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQs",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Questions", "info": "[city] is replaced with the page's custom.city." },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "answered" },
+    { "type": "checkbox", "id": "use_metafield", "label": "Use page metafield", "default": true, "info": "Shows the page's custom.faqs when it has any; the blocks below are the fallback." },
+    { "type": "checkbox", "id": "show_all_link", "label": "Show the All FAQs link", "default": true },
+    { "type": "text", "id": "all_label", "label": "Link label", "default": "All FAQs" },
+    { "type": "url", "id": "all_link", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How long do press-on nails last?" },
+        { "type": "textarea", "id": "answer", "label": "Answer", "default": "About [wear_time] with the adhesive tabs in the box. Nail glue holds longer for weddings and long events.", "info": "Policy tokens such as [wear_time] are filled from Theme settings." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQs" }]
+}
+{% endschema %}

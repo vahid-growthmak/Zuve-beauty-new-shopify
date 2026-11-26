@@ -1,0 +1,155 @@
+{%- comment -%}
+  Find My Set (sitemap page 15): four questions, matched in-stock results, and
+  an optional capture offer. Runs client-side (assets/find-my-set.js) on the
+  catalogue emitted below; results reuse the product-card snippet through
+  Zuve.fetchCards().
+
+  Blocks run in order: a "Question" block, then its "Option" blocks. Option
+  values must match product data: occasion → custom.occasions ("everyday",
+  "work", "party", "festive", "bridal"), mood → "soft-muse" | "dark-siren",
+  length / shape → custom.length / custom.shape ("Short", "Almond"…), and
+  "any" for no preference.
+{%- endcomment -%}
+{%- liquid
+  assign questions = section.blocks | where: 'type', 'question'
+  assign catalogue = collections.all.products | sort: 'created_at'
+-%}
+<script type="application/json" data-find-my-set-catalogue>
+  [
+    {%- for product in catalogue -%}
+      {
+        "handle": {{ product.handle | json }},
+        "available": {{ product.available | json }},
+        "mood": {{ product.metafields.custom.mood.value | handleize | json }},
+        "shape": {{ product.metafields.custom.shape.value | json }},
+        "length": {{ product.metafields.custom.length.value | json }},
+        "occasions": {{ product.metafields.custom.occasions.value | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+</script>
+<script type="application/json" data-find-my-set-bestsellers>
+  {{ collections.bestsellers.products | map: 'handle' | json }}
+</script>
+
+<find-my-set class="block">
+  <section class="px-gutter py-12 md:py-16 lg:py-[100px]">
+    <div data-quiz class="mx-auto max-w-[52rem]">
+      <div class="flex items-center justify-between gap-4">
+        <p class="text-sm text-mist">Question <span data-step-number>1</span> of {{ questions.size }}</p>
+        <button type="button" data-back hidden class="inline-flex min-h-12 cursor-pointer items-center gap-2 text-sm underline underline-offset-4">
+          {%- render 'icon', name: 'arrow-left', class: 'size-4' %} Back
+        </button>
+      </div>
+      <div class="mt-3 h-1 rounded-full bg-cloud" aria-hidden="true">
+        <div data-progress class="h-1 rounded-full bg-black transition-[width] duration-500" style="width: 0%"></div>
+      </div>
+      {%- assign question_number = 0 -%}
+      {%- for question in questions -%}
+        {%- assign question_number = forloop.index -%}
+        <fieldset data-question="{{ question.settings.key }}" class="mt-10" {% unless forloop.first %}hidden{% endunless %} {{ question.shopify_attributes }}>
+          <legend class="text-h1 max-md:text-[2rem]">{{ question.settings.title }}</legend>
+          <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {%- assign seen = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'question' -%}
+                {%- assign seen = seen | plus: 1 -%}
+              {%- elsif seen == question_number -%}
+                <button
+                  type="button"
+                  aria-pressed="false"
+                  data-option="{{ block.settings.value | escape }}"
+                  {{ block.shopify_attributes }}
+                  class="group flex min-h-[4.5rem] cursor-pointer flex-col items-start justify-center rounded-xl border border-black/20 bg-white px-5 py-4 text-left transition-colors hover:border-black aria-pressed:border-black aria-pressed:bg-black aria-pressed:text-white"
+                >
+                  <span class="text-lg font-medium">{{ block.settings.label }}</span>
+                  {%- if block.settings.hint != blank -%}
+                    <span class="text-sm text-mist group-aria-pressed:text-white/75">{{ block.settings.hint }}</span>
+                  {%- endif -%}
+                </button>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </fieldset>
+      {%- endfor -%}
+    </div>
+
+    <div data-results hidden>
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h2>
+          <span class="text-h1 block">{{ section.settings.results_top }}</span>
+          <span class="text-serif-xl block">{{ section.settings.results_bottom }}</span>
+        </h2>
+        <button type="button" data-restart class="inline-flex min-h-12 cursor-pointer items-center gap-2 underline underline-offset-4">
+          {%- render 'icon', name: 'rotate-ccw', class: 'size-4' %} Start again
+        </button>
+      </div>
+      <ul data-matches aria-live="polite" class="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 md:mt-12 lg:gap-4"></ul>
+      <a href="{{ section.settings.browse_url | default: '/collections/all' }}" class="text-link mt-6 text-lg">{{ section.settings.browse_label }}</a>
+    </div>
+  </section>
+
+  {%- comment -%} 15.5 Capture offer, shown with the results. {%- endcomment -%}
+  <section data-capture hidden class="px-gutter pb-16 md:pb-20">
+    <div class="grid gap-6 rounded-lg bg-slate p-6 text-white md:grid-cols-2 md:items-end md:gap-10 md:p-10">
+      <div>
+        <h2 class="text-h2 font-semibold">{{ section.settings.capture_title }}</h2>
+        <p class="mt-3 max-w-[32rem] text-white/85">{% render 'policy-text', text: section.settings.capture_text %}</p>
+      </div>
+      {%- render 'newsletter-form', tone: 'dark', form_id: 'FindMySetNewsletter' -%}
+    </div>
+  </section>
+</find-my-set>
+<script src="{{ 'find-my-set.js' | asset_url }}" defer="defer"></script>
+
+{% schema %}
+{
+  "name": "Find My Set quiz",
+  "max_blocks": 40,
+  "settings": [
+    { "type": "text", "id": "results_top", "label": "Results heading (sans line)", "default": "Your matches" },
+    { "type": "text", "id": "results_bottom", "label": "Results heading (serif line)", "default": "made for you" },
+    { "type": "text", "id": "browse_label", "label": "Browse link label", "default": "Browse every set" },
+    { "type": "url", "id": "browse_url", "label": "Browse link" },
+    { "type": "header", "content": "Capture offer" },
+    { "type": "text", "id": "capture_title", "label": "Title", "default": "Save your matches" },
+    {
+      "type": "textarea",
+      "id": "capture_text",
+      "label": "Text",
+      "default": "Get your results by email, plus [first_order_offer]. You can unsubscribe at any time, and we’ll only email you about Zuve."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "select",
+          "id": "key",
+          "label": "Matches on",
+          "default": "occasion",
+          "options": [
+            { "value": "occasion", "label": "Occasion" },
+            { "value": "mood", "label": "Mood" },
+            { "value": "length", "label": "Length" },
+            { "value": "shape", "label": "Shape" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Question", "default": "What are they for?" }
+      ]
+    },
+    {
+      "type": "option",
+      "name": "Option",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Value", "info": "Must match product data, or 'any' for no preference. See the section notes." },
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "text", "id": "hint", "label": "Hint" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Find My Set quiz" }]
+}
+{% endschema %}

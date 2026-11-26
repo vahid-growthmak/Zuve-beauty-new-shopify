@@ -1,0 +1,25 @@
+{%- comment -%} 404 page (port of src/app/not-found.tsx). {%- endcomment -%}
+<section class="px-gutter pt-14 pb-20 md:pt-20 md:pb-24 lg:pt-[120px] lg:pb-[160px]">
+  <p class="text-sm text-mist">404</p>
+  <h1 class="mt-3">
+    <span class="text-h1 block max-md:text-[2.125rem] md:max-lg:text-5xl">{{ section.settings.heading_top }}</span>
+    <span class="text-serif-xl block max-md:text-[2.5rem] md:max-lg:text-[3.5rem]">{{ section.settings.heading_bottom }}</span>
+  </h1>
+  <p class="mt-5 max-w-prose text-mist">{{ section.settings.text }}</p>
+  <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="mt-8 inline-flex h-[52px] items-center justify-center rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-80 max-[479px]:w-full">
+    {{ section.settings.button_label }}
+  </a>
+</section>
+
+{% schema %}
+{
+  "name": "404 page",
+  "settings": [
+    { "type": "text", "id": "heading_top", "label": "Heading (sans line)", "default": "Page not found" },
+    { "type": "text", "id": "heading_bottom", "label": "Heading (serif line)", "default": "try another mood" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "It may have moved, or the link may be out of date." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop bestsellers" },
+    { "type": "url", "id": "button_link", "label": "Button link", "default": "/collections/all" }
+  ]
+}
+{% endschema %}

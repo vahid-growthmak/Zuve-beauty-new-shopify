@@ -1,0 +1,71 @@
+{%- comment -%}
+  Contact routes: WhatsApp (only once a number is set in Theme settings),
+  email, phone and hours. Used by FAQ "Still need help" (28.3), Contact
+  options (29.2) and Track order.
+  Params: top (default 'Still need'), bottom (default 'a hand?'), intro, tag ('h2'|'h3'), class
+{%- endcomment -%}
+{%- liquid
+  assign heading_top = top | default: 'Still need'
+  assign heading_bottom = bottom | default: 'a hand?'
+  assign heading_tag = tag | default: 'h2'
+-%}
+{%- capture whatsapp_href -%}{% render 'whatsapp-url', text: 'Hi Zuve, I have a question about' %}{%- endcapture -%}
+{%- assign whatsapp_href = whatsapp_href | strip -%}
+<section class="px-gutter py-16 md:py-20 lg:py-[100px] {{ class }}">
+  <div class="grid gap-8 lg:grid-cols-12 lg:gap-10">
+    <div data-reveal class="lg:col-span-5">
+      {%- render 'section-title', top: heading_top, bottom: heading_bottom, tag: heading_tag -%}
+      {%- if intro != blank -%}
+        <p class="mt-5 max-w-[30rem]">{% render 'policy-text', text: intro %}</p>
+      {%- endif -%}
+    </div>
+    <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7 lg:gap-4">
+      {%- assign delay = 0 -%}
+      {%- if whatsapp_href != blank -%}
+        <li>
+          <div data-reveal style="--reveal-delay: {{ delay }}s" class="h-full">
+            <a href="{{ whatsapp_href }}" target="_blank" rel="noopener" class="block h-full rounded-lg bg-cloud p-6 transition-colors hover:bg-cloud/70">
+              <span class="grid size-12 place-items-center rounded-full bg-white">{% render 'icon', name: 'message-circle', class: 'size-5', stroke: 1.5 %}</span>
+              <span class="mt-6 block text-sm text-mist">WhatsApp</span>
+              <span class="mt-1 block text-lg font-medium break-words">Message us</span>
+              <span class="mt-2 block text-sm">Quickest for order questions</span>
+            </a>
+          </div>
+        </li>
+        {%- assign delay = delay | plus: 0.05 -%}
+      {%- endif -%}
+      <li>
+        <div data-reveal style="--reveal-delay: {{ delay }}s" class="h-full">
+          <a href="mailto:{{ settings.support_email }}" class="block h-full rounded-lg bg-cloud p-6 transition-colors hover:bg-cloud/70">
+            <span class="grid size-12 place-items-center rounded-full bg-white">{% render 'icon', name: 'mail', class: 'size-5', stroke: 1.5 %}</span>
+            <span class="mt-6 block text-sm text-mist">Email</span>
+            <span class="mt-1 block text-lg font-medium break-words">{{ settings.support_email }}</span>
+            <span class="mt-2 block text-sm">Include your order number if you have one</span>
+          </a>
+        </div>
+      </li>
+      {%- assign delay = delay | plus: 0.05 -%}
+      <li>
+        <div data-reveal style="--reveal-delay: {{ delay }}s" class="h-full">
+          <a href="{{ settings.phone_href }}" class="block h-full rounded-lg bg-cloud p-6 transition-colors hover:bg-cloud/70">
+            <span class="grid size-12 place-items-center rounded-full bg-white">{% render 'icon', name: 'phone', class: 'size-5', stroke: 1.5 %}</span>
+            <span class="mt-6 block text-sm text-mist">Phone</span>
+            <span class="mt-1 block text-lg font-medium break-words">{{ settings.phone_display }}</span>
+            <span class="mt-2 block text-sm">{{ settings.hours }}</span>
+          </a>
+        </div>
+      </li>
+      {%- assign delay = delay | plus: 0.05 -%}
+      <li>
+        <div data-reveal style="--reveal-delay: {{ delay }}s" class="h-full">
+          <div class="h-full rounded-lg bg-cloud p-6">
+            <span class="grid size-12 place-items-center rounded-full bg-white">{% render 'icon', name: 'clock', class: 'size-5', stroke: 1.5 %}</span>
+            <span class="mt-6 block text-sm text-mist">Hours</span>
+            <span class="mt-1 block text-lg font-medium break-words">{{ settings.hours }}</span>
+            <span class="mt-2 block text-sm">We reply to every message</span>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>

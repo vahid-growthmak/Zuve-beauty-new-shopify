@@ -1,0 +1,60 @@
+{%- comment -%}
+  Numbered visual steps in the template's feature-card style (port of page/steps.tsx).
+  Uses the page's (or article's) custom.steps json ([{ title, text }]) when
+  "Use page metafield" is on and it has steps; otherwise the section's blocks.
+{%- endcomment -%}
+{%- liquid
+  assign resource = page
+  if article
+    assign resource = article
+  endif
+  assign steps = nil
+  if section.settings.use_metafield
+    assign steps = resource.metafields.custom.steps.value
+  endif
+  assign step_blocks = section.blocks | where: 'type', 'step'
+  assign count = step_blocks.size
+  if steps.size > 0
+    assign count = steps.size
+  endif
+-%}
+{%- if count > 0 -%}
+  <section class="px-gutter py-16 md:py-20 lg:py-[100px]">
+    <div data-reveal>
+      {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+    </div>
+    <ol class="mt-8 grid gap-4 sm:grid-cols-2 md:mt-12 lg:grid-cols-4">
+      {%- if steps.size > 0 -%}
+        {%- for step in steps -%}
+          {%- render 'step-card', index: forloop.index, title: step.title, text: step.text -%}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in step_blocks -%}
+          {%- render 'step-card', index: forloop.index, title: block.settings.title, text: block.settings.text, attributes: block.shopify_attributes -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </ol>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Steps",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Step" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "by step" },
+    { "type": "checkbox", "id": "use_metafield", "label": "Use page metafield", "default": true, "info": "Shows the page's custom.steps when it has any; the blocks below are the fallback." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Prep" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Push back your cuticles, buff lightly and wipe each nail with the alcohol pad." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Steps" }]
+}
+{% endschema %}

@@ -1,0 +1,38 @@
+{%- comment -%}
+  Breadcrumb trail with BreadcrumbList structured data. "Home" is added first;
+  the last crumb is the current page.
+  Params: crumbs — 'Label::/url||Label 2::/url-2' (Liquid can't build arrays of objects), class
+{%- endcomment -%}
+{%- assign trail = 'Home::' | append: routes.root_url | append: '||' | append: crumbs | split: '||' -%}
+<nav aria-label="Breadcrumb" class="{{ class }}">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {%- for crumb in trail -%}
+          {%- assign parts = crumb | split: '::' -%}
+          {
+            "@type": "ListItem",
+            "position": {{ forloop.index }},
+            "name": {{ parts[0] | json }},
+            "item": {{ request.origin | append: parts[1] | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+  <ol class="flex flex-wrap items-center gap-x-2 text-sm text-mist">
+    {%- for crumb in trail -%}
+      {%- assign parts = crumb | split: '::' -%}
+      <li class="flex items-center gap-2">
+        {%- unless forloop.first %}<span aria-hidden="true">/</span>{% endunless -%}
+        {%- if forloop.last -%}
+          <span aria-current="page" class="text-current">{{ parts[0] }}</span>
+        {%- else -%}
+          <a href="{{ parts[1] }}" class="hover:text-black touch:inline-flex touch:min-h-12 touch:min-w-12 touch:items-center">{{ parts[0] }}</a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ol>
+</nav>

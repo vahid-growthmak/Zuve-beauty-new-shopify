@@ -1,0 +1,26 @@
+{%- comment -%}
+  Default page: header (title, or the custom.heading_* metafields when set)
+  and the page body from the admin editor.
+{%- endcomment -%}
+{%- liquid
+  assign mf = page.metafields.custom
+  assign heading_top = mf.heading_top.value | default: page.title
+  assign crumbs = ''
+  if mf.parent_label.value != blank and mf.parent_url.value != blank
+    assign crumbs = mf.parent_label.value | append: '::' | append: mf.parent_url.value | append: '||'
+  endif
+  assign crumbs = crumbs | append: page.title | append: '::' | append: page.url
+-%}
+{%- render 'page-hero', crumbs: crumbs, top: heading_top, bottom: mf.heading_bottom.value, intro: mf.intro.value, image_asset: mf.image_asset.value -%}
+{%- if page.content != blank -%}
+  <section class="px-gutter py-12 md:py-16 lg:py-[100px]">
+    <div class="rte max-w-[46rem]">{% render 'policy-text', text: page.content %}</div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

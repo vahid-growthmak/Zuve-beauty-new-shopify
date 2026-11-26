@@ -1,0 +1,61 @@
+{%- comment -%}
+  Half-width photo beside a product carousel (the template's "PURE Brilliance"
+  and "VARNAYA Blends" rows). `image_side` alternates the layout.
+  In-stock products only, de-duplicated, up to `limit` (default 24).
+  Params: image (Shopify image), image_asset, image_alt, image_side ('left'|'right'), first, second,
+          products (array), limit, description (tokens allowed), link_label, link_url
+{%- endcomment -%}
+{%- liquid
+  assign max = limit | default: 24
+  assign left = true
+  if image_side == 'right'
+    assign left = false
+  endif
+  assign count = 0
+  assign seen = '|'
+-%}
+{%- capture items -%}
+  {%- for p in products -%}
+    {%- assign key = '|' | append: p.handle | append: '|' -%}
+    {%- if p.available and count < max -%}
+      {%- unless seen contains key -%}
+        {%- assign seen = seen | append: p.handle | append: '|' -%}
+        {%- assign count = count | plus: 1 -%}
+        {%- render 'product-card', product: p -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- capture title -%}
+  {%- if left -%}
+    {%- render 'section-title', tag: 'h3', size: 'md', top: first, bottom: second -%}
+  {%- else -%}
+    {%- render 'section-title', tag: 'h3', size: 'md', top: first, bottom: second, class: 'lg:pl-[var(--gutter)]' -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign label = first | append: ' ' | append: second | append: ' sets' -%}
+
+<div class="grid grid-cols-1 lg:grid-cols-2">
+  {%- comment -%} Square on phones, landscape on tablets so a stacked photo never fills more than a screen. {%- endcomment -%}
+  <div class="relative aspect-square sm:aspect-[4/3] md:aspect-[16/10] lg:aspect-auto lg:min-h-[57.5rem] {% unless left %}lg:order-2{% endunless %}">
+    {%- render 'media-image', image: image, asset: image_asset, alt: image_alt, sizes: '(min-width: 1024px) 50vw, 100vw', class: 'absolute inset-0 size-full object-cover' -%}
+  </div>
+
+  <div class="flex flex-col justify-center py-14 md:py-16 lg:py-[100px] {% if left %}px-gutter lg:pr-0 lg:pl-[60px]{% else %}px-gutter lg:pr-[60px] lg:pl-0{% endif %}">
+    <div data-reveal style="--reveal-y: 40px">
+      {%- if left -%}
+        {%- render 'carousel', title: title, items: items, label: label, class: 'lg:pr-[var(--gutter)]', track_class: 'mt-8 lg:mt-11 bleed-right' -%}
+      {%- else -%}
+        {%- render 'carousel', title: title, items: items, label: label, track_class: 'mt-8 lg:mt-11 max-lg:bleed-right lg:scroll-pl-[var(--gutter)] lg:pl-[var(--gutter)]' -%}
+      {%- endif -%}
+    </div>
+    <div data-reveal style="--reveal-y: 30px; --reveal-delay: 0.1s" class="mt-8 md:mt-10 lg:mt-[70px] {% unless left %}lg:pl-[var(--gutter)]{% endunless %}">
+      {%- if description != blank -%}
+        <p class="max-w-[18.5rem] md:max-w-md lg:max-w-[18.5rem]">{% render 'policy-text', text: description %}</p>
+      {%- endif -%}
+      {%- if link_label != blank and link_url != blank -%}
+        <a href="{{ link_url }}" class="text-link mt-2 text-lg lg:mt-5">{{ link_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>

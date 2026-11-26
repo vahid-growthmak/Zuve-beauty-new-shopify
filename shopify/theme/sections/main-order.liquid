@@ -1,0 +1,124 @@
+{%- comment -%} Classic customer accounts: one order, with tracking and a reorder path. {%- endcomment -%}
+{%- assign placed = order.created_at | date: '%d %B %Y' -%}
+<section class="px-gutter pt-8 pb-16 md:pt-12 md:pb-20 lg:pt-16 lg:pb-[100px]">
+  <a href="{{ routes.account_url }}" class="text-link text-sm">← Back to your account</a>
+  <h1 class="mt-4">
+    <span class="text-h1 block max-md:text-[2.125rem] md:max-lg:text-5xl">Order {{ order.name }}</span>
+    <span class="text-serif-lg block">placed {{ placed }}</span>
+  </h1>
+
+  {%- if order.cancelled -%}
+    <p role="status" class="mt-6 rounded-lg bg-cloud p-4">
+      This order was cancelled on {{ order.cancelled_at | date: '%d %B %Y' }}{% if order.cancel_reason_label != blank %} ({{ order.cancel_reason_label | downcase }}){% endif %}.
+    </p>
+  {%- endif -%}
+
+  <div class="mt-8 grid gap-10 md:mt-10 lg:grid-cols-12">
+    <div class="lg:col-span-7">
+      <div class="flex flex-wrap gap-2 text-sm">
+        <span class="rounded-full bg-cloud px-3 py-1">Payment: {{ order.financial_status_label }}</span>
+        <span class="rounded-full bg-cloud px-3 py-1">Delivery: {{ order.fulfillment_status_label }}</span>
+      </div>
+
+      <ul class="mt-6 divide-y divide-cloud border-y border-cloud">
+        {%- for line_item in order.line_items -%}
+          <li class="flex gap-4 py-5">
+            <div class="relative size-24 shrink-0 overflow-hidden rounded-md bg-cloud">
+              {%- if line_item.image -%}
+                {{ line_item.image | image_url: width: 192 | image_tag: alt: '', sizes: '96px', widths: '96, 192', class: 'absolute inset-0 size-full object-cover', loading: 'lazy' }}
+              {%- endif -%}
+            </div>
+            <div class="flex min-w-0 flex-1 flex-col">
+              <div class="flex items-start justify-between gap-3">
+                {%- if line_item.product.url != blank -%}
+                  <a href="{{ line_item.product.url }}" class="min-w-0 font-medium hover:underline">{{ line_item.title }}</a>
+                {%- else -%}
+                  <span class="min-w-0 font-medium">{{ line_item.title }}</span>
+                {%- endif -%}
+                <span class="shrink-0 whitespace-nowrap tabular-nums">{{ line_item.final_line_price | money_without_trailing_zeros }}</span>
+              </div>
+              <p class="mt-1 text-sm text-mist">Quantity {{ line_item.quantity }} · {{ line_item.final_price | money_without_trailing_zeros }} each</p>
+              {%- for discount in line_item.line_level_discount_allocations -%}
+                <p class="mt-1 text-sm">{{ discount.discount_application.title }} (−{{ discount.amount | money_without_trailing_zeros }})</p>
+              {%- endfor -%}
+              {%- if line_item.fulfillment -%}
+                <p class="mt-2 text-sm">
+                  Shipped {{ line_item.fulfillment.created_at | date: '%d %b %Y' }}
+                  {%- if line_item.fulfillment.tracking_url -%}
+                    · <a href="{{ line_item.fulfillment.tracking_url }}" target="_blank" rel="noopener" class="underline underline-offset-4">Track with {{ line_item.fulfillment.tracking_company | default: 'the courier' }}</a>
+                  {%- elsif line_item.fulfillment.tracking_number -%}
+                    · Tracking {{ line_item.fulfillment.tracking_number }}
+                  {%- endif -%}
+                </p>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      <div class="mt-6 flex flex-wrap gap-x-6">
+        {%- if order.order_status_url != blank -%}
+          <a href="{{ order.order_status_url }}" class="text-link">Order status and tracking</a>
+        {%- endif -%}
+        <a href="{{ routes.all_products_collection_url }}" class="text-link">Reorder a set</a>
+        <a href="mailto:{{ settings.support_email }}?subject={{ 'Order ' | append: order.name | url_encode }}" class="text-link">Get help with this order</a>
+      </div>
+    </div>
+
+    <aside class="lg:col-span-5">
+      <div class="rounded-lg bg-slate p-6 text-white md:p-8">
+        <h2 class="text-h2 font-semibold">Summary</h2>
+        <dl class="mt-5 grid gap-2">
+          <div class="flex justify-between gap-4">
+            <dt>Subtotal</dt>
+            <dd class="tabular-nums">{{ order.line_items_subtotal_price | money_without_trailing_zeros }}</dd>
+          </div>
+          {%- for discount in order.cart_level_discount_applications -%}
+            <div class="flex justify-between gap-4">
+              <dt>{{ discount.title }}</dt>
+              <dd class="tabular-nums">−{{ discount.total_allocated_amount | money_without_trailing_zeros }}</dd>
+            </div>
+          {%- endfor -%}
+          {%- for shipping_method in order.shipping_methods -%}
+            <div class="flex justify-between gap-4">
+              <dt>Shipping ({{ shipping_method.title }})</dt>
+              <dd class="tabular-nums">{% if shipping_method.price == 0 %}Free{% else %}{{ shipping_method.price | money_without_trailing_zeros }}{% endif %}</dd>
+            </div>
+          {%- endfor -%}
+          {%- for tax_line in order.tax_lines -%}
+            <div class="flex justify-between gap-4">
+              <dt>{{ tax_line.title }} ({{ tax_line.rate_percentage }}%)</dt>
+              <dd class="tabular-nums">{{ tax_line.price | money_without_trailing_zeros }}</dd>
+            </div>
+          {%- endfor -%}
+          <div class="flex justify-between gap-4 border-t border-white/20 pt-3 text-lg font-medium">
+            <dt>Total</dt>
+            <dd class="tabular-nums">{{ order.total_price | money_without_trailing_zeros }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="mt-6 grid gap-6 rounded-lg bg-cloud-soft p-6 sm:grid-cols-2 md:p-8 lg:grid-cols-1">
+        {%- if order.shipping_address -%}
+          <div>
+            <h2 class="text-sm font-semibold uppercase">Delivery address</h2>
+            <div class="mt-2 text-sm leading-relaxed">{{ order.shipping_address | format_address }}</div>
+          </div>
+        {%- endif -%}
+        {%- if order.billing_address -%}
+          <div>
+            <h2 class="text-sm font-semibold uppercase">Billing address</h2>
+            <div class="mt-2 text-sm leading-relaxed">{{ order.billing_address | format_address }}</div>
+          </div>
+        {%- endif -%}
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Order",
+  "settings": []
+}
+{% endschema %}

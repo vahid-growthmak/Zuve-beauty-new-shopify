@@ -1,0 +1,38 @@
+{%- comment -%}
+  "Mix any two" prompt (sitemap "Bundle Prompt").
+  Ported from BundlePrompt in src/components/page/prompts.tsx.
+{%- endcomment -%}
+{%- assign button = 'inline-flex h-[52px] items-center justify-center gap-2 rounded-xl px-6 font-medium transition-opacity hover:opacity-85 max-[479px]:w-full' -%}
+<section class="px-gutter py-10 md:py-14">
+  <div data-reveal class="flex flex-col gap-6 rounded-lg bg-slate p-6 text-white md:flex-row md:items-center md:justify-between md:p-10">
+    <div>
+      <h2>
+        <span class="text-h2 block font-semibold">{{ section.settings.top }}</span>
+        <span class="text-serif-lg block">{{ section.settings.bottom }}</span>
+      </h2>
+      <p class="mt-3 max-w-[32rem] text-white/85">{% render 'policy-text', text: section.settings.text %}</p>
+    </div>
+    <a href="{{ section.settings.button_link | default: '/pages/build-your-bundle' }}" class="{{ button }} shrink-0 bg-white text-black">
+      {{ section.settings.button_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bundle prompt",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Mix any two" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "match any mood" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Build a bundle of [bundle_offer]. Two sets are the easiest way to free shipping, which starts at [free_shipping_from]."
+    },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Build a bundle" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Defaults to /pages/build-your-bundle." }
+  ],
+  "presets": [{ "name": "Bundle prompt" }]
+}
+{% endschema %}

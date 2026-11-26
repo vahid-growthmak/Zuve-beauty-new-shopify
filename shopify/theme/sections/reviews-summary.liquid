@@ -1,0 +1,73 @@
+{%- comment -%}
+  Ratings summary (Reviews 19.2): a rail of sets that have enough real reviews
+  (reviews.rating_count ≥ Theme settings → Reviews), and until there are any,
+  the review promise instead. Never shows invented counts or averages (G4).
+{%- endcomment -%}
+{%- liquid
+  assign count = 0
+-%}
+{%- capture items -%}
+  {%- for product in collections.all.products -%}
+    {%- assign rating_count = product.metafields.reviews.rating_count.value | default: 0 -%}
+    {%- if product.available and rating_count >= settings.rating_min_reviews -%}
+      {%- assign count = count | plus: 1 -%}
+      {%- render 'product-card', product: product -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if count > 0 -%}
+  {%- capture title -%}{% render 'section-title', top: section.settings.rail_top, bottom: section.settings.rail_bottom %}{%- endcapture -%}
+  {%- assign label = section.settings.rail_top | append: ' ' | append: section.settings.rail_bottom -%}
+  <section class="px-gutter overflow-hidden py-16 md:py-20 lg:py-[100px]">
+    <div data-reveal>
+      {%- render 'carousel', title: title, items: items, label: label, track_class: 'bleed-right mt-8 md:mt-10 lg:mt-14' -%}
+    </div>
+  </section>
+{%- else -%}
+  <section class="px-gutter py-16 md:py-20 lg:py-[100px]">
+    <div class="grid gap-6 lg:grid-cols-12 lg:gap-10">
+      <div data-reveal class="lg:col-span-5">
+        {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+      </div>
+      <div data-reveal style="--reveal-delay: 0.1s" class="lg:col-span-6 lg:col-start-7">
+        <p class="text-lead">{% render 'policy-text', text: section.settings.text %}</p>
+        {%- if section.blocks.size > 0 -%}
+          <ul class="mt-6 divide-y divide-cloud border-y border-cloud">
+            {%- for block in section.blocks -%}
+              <li class="py-3" {{ block.shopify_attributes }}>– {{ block.settings.text }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ratings summary",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "header", "content": "Once sets have enough reviews" },
+    { "type": "text", "id": "rail_top", "label": "Rail heading (sans line)", "default": "Most reviewed" },
+    { "type": "text", "id": "rail_bottom", "label": "Rail heading (serif line)", "default": "loved sets" },
+    { "type": "header", "content": "Until then" },
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Our review" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "promise" },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "We don’t show star ratings or review counts until we have enough real ones to be useful. When we do, they’ll appear here and on each set."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Point",
+      "settings": [{ "type": "text", "id": "text", "label": "Text" }]
+    }
+  ],
+  "presets": [{ "name": "Ratings summary" }]
+}
+{% endschema %}

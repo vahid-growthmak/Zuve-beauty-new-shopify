@@ -1,0 +1,95 @@
+{%- comment -%}
+  Long-form copy (port of page/prose.tsx) plus the page's data table.
+  source 'content': the page or article body (HTML from the admin, with policy tokens).
+  source 'landing': the custom.what_are and custom.why_soft_gel json sections
+  ({ heading, paragraphs, list }), falling back to the body.
+  Table: custom.table json ({ caption, columns, rows, note }).
+{%- endcomment -%}
+{%- liquid
+  assign resource = page
+  if article
+    assign resource = article
+  endif
+  assign mf = resource.metafields.custom
+  assign table = mf.table.value
+  assign what_are = mf.what_are.value
+  assign why_soft_gel = mf.why_soft_gel.value
+
+  assign use_landing = false
+  if section.settings.source == 'landing'
+    if what_are != blank or why_soft_gel != blank
+      assign use_landing = true
+    endif
+  endif
+
+  case section.settings.spacing
+    when 'landing'
+      assign spacing = 'py-16 md:py-20 lg:py-[100px]'
+    else
+      assign spacing = 'pb-16 md:pb-20 lg:pb-[100px]'
+  endcase
+  case section.settings.table_width
+    when 'wide'
+      assign table_width = 'max-w-[64rem]'
+    else
+      assign table_width = 'max-w-[60rem]'
+  endcase
+-%}
+<section class="px-gutter {{ spacing }}">
+  {%- if use_landing -%}
+    <div class="max-w-[44rem] space-y-12 lg:space-y-14">
+      {%- if what_are != blank %}{% render 'prose-section', section: what_are %}{% endif -%}
+      {%- if why_soft_gel != blank %}{% render 'prose-section', section: why_soft_gel %}{% endif -%}
+    </div>
+  {%- elsif resource.content != blank -%}
+    <div class="rte prose-body" data-reveal style="--reveal-y: 30px">
+      {%- render 'policy-text', text: resource.content -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.show_table and table != blank -%}
+    <div class="mt-14 {{ table_width }}">
+      {%- render 'data-table', table: table -%}
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Page copy",
+  "settings": [
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Copy",
+      "default": "content",
+      "options": [
+        { "value": "content", "label": "Page content" },
+        { "value": "landing", "label": "\"What are\" and \"Why soft gel\" metafields" }
+      ]
+    },
+    { "type": "checkbox", "id": "show_table", "label": "Show the custom.table metafield", "default": true },
+    {
+      "type": "select",
+      "id": "table_width",
+      "label": "Table width",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "wide", "label": "Wide" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "spacing",
+      "label": "Spacing",
+      "default": "guide",
+      "options": [
+        { "value": "guide", "label": "Bottom only (after steps)" },
+        { "value": "landing", "label": "Top and bottom" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Page copy" }]
+}
+{% endschema %}

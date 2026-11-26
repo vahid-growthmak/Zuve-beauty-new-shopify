@@ -1,0 +1,20 @@
+/* Header, footer, menus and other global chrome. */
+
+/* Mobile menu drawer: slides in from the right (Motion's x: 8% → 0). */
+.mobile-menu-panel {
+  opacity: 0;
+  transform: translateX(8%);
+  transition:
+    opacity 0.3s var(--ease-out-soft),
+    transform 0.3s var(--ease-out-soft);
+}
+.mobile-menu-panel.is-open {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-panel {
+    transition: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,112 @@
+{%- comment -%}
+  Contact form (sitemap 29.3) + quick answers (29.4). Uses Shopify's native
+  contact form, so messages reach the store's sender email (Settings → Notifications)
+  instead of opening the shopper's email app as the Next.js stand-in did.
+{%- endcomment -%}
+{%- liquid
+  assign field = 'mt-2 block w-full rounded-xl border border-black/20 bg-white px-4 text-base transition-colors focus:border-black focus:outline-none'
+  assign topics = section.settings.topics | newline_to_br | split: '<br />'
+  assign links = section.blocks | where: 'type', 'link'
+-%}
+<section class="px-gutter bg-cloud-soft py-16 md:py-20 lg:py-[100px]">
+  <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
+    <div data-reveal class="lg:col-span-7">
+      {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+      <div class="mt-8 md:mt-10">
+        {%- form 'contact', id: 'ContactForm', class: 'grid gap-5' -%}
+          {%- if form.posted_successfully? -%}
+            <p role="status" class="rounded-xl bg-white p-4">{{ section.settings.success }}</p>
+          {%- elsif form.errors -%}
+            <div role="alert" class="rounded-xl border border-destructive bg-white p-4 text-destructive">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-sm text-mist">Name</span>
+              <input name="contact[name]" required autocomplete="name" value="{{ form.name }}" class="{{ field }} h-14">
+            </label>
+            <label class="block">
+              <span class="text-sm text-mist">Email</span>
+              <input name="contact[email]" type="email" required autocomplete="email" value="{{ form.email }}" class="{{ field }} h-14">
+            </label>
+          </div>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="block">
+              <span class="text-sm text-mist">Order number (optional)</span>
+              <input name="contact[Order number]" inputmode="numeric" placeholder="#1001" class="{{ field }} h-14">
+            </label>
+            <label class="block">
+              <span class="text-sm text-mist">Topic</span>
+              <select name="contact[Topic]" class="{{ field }} h-14 appearance-none">
+                {%- for topic in topics -%}
+                  {%- assign topic_label = topic | strip -%}
+                  {%- if topic_label != blank -%}
+                    <option>{{ topic_label }}</option>
+                  {%- endif -%}
+                {%- endfor -%}
+              </select>
+            </label>
+          </div>
+          <label class="block">
+            <span class="text-sm text-mist">Message</span>
+            <textarea name="contact[body]" required rows="5" class="{{ field }} py-3">{{ form.body }}</textarea>
+          </label>
+          <p class="text-sm text-mist">{% render 'policy-text', text: section.settings.note %}</p>
+          <button type="submit" class="inline-flex h-[52px] w-fit cursor-pointer items-center justify-center gap-2 rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
+            {%- render 'icon', name: 'send', class: 'size-4' %} Send message
+          </button>
+        {%- endform -%}
+      </div>
+    </div>
+    {%- if links.size > 0 -%}
+      <div data-reveal style="--reveal-delay: 0.1s" class="lg:col-span-4 lg:col-start-9">
+        <h2 class="text-h2 font-semibold">{{ section.settings.links_heading }}</h2>
+        <ul class="mt-5 divide-y divide-black/10 border-y border-black/10">
+          {%- for block in links -%}
+            <li {{ block.shopify_attributes }}>
+              <a href="{{ block.settings.link }}" class="flex min-h-14 items-center justify-between gap-4 py-3 hover:underline">
+                {{ block.settings.label }} <span aria-hidden="true">→</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Send us" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "a message" },
+    {
+      "type": "textarea",
+      "id": "topics",
+      "label": "Topics",
+      "info": "One per line.",
+      "default": "Order or delivery\nDamaged or wrong set\nSizing help\nBulk or bridal order\nSomething else"
+    },
+    {
+      "type": "textarea",
+      "id": "note",
+      "label": "Note under the form",
+      "default": "For a damaged or wrong set, we’ll reply asking for your unboxing video. We only use your details to reply."
+    },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks, we’ve got your message and will reply by email." },
+    { "type": "text", "id": "links_heading", "label": "Quick links heading", "default": "Quick answers" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Quick link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Contact form" }]
+}
+{% endschema %}

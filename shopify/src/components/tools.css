@@ -1,0 +1,92 @@
+/* Tools and content-type pages (Find My Set, bundle builder, track order, wishlist, guides, journal). */
+
+/*
+ * Long-form copy from the admin (page and article bodies) styled like the
+ * Next.js <Prose>: uppercase sans section headings, 44rem line length, 18px
+ * relaxed body, dot bullets. `.rte.prose-body` outranks the generic .rte rules.
+ */
+.rte.prose-body > :where(:not(table)) {
+  max-width: 44rem;
+}
+.rte.prose-body > * + * {
+  margin-top: 1rem;
+}
+.rte.prose-body h2 {
+  @apply text-h2;
+  font-weight: 600;
+  margin-top: 3rem;
+}
+@media (width >= 1024px) {
+  .rte.prose-body h2 {
+    margin-top: 3.5rem;
+  }
+}
+.rte.prose-body > h2:first-child {
+  margin-top: 0;
+}
+.rte.prose-body h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 2rem;
+}
+.rte.prose-body p,
+.rte.prose-body li {
+  font-size: 1.125rem;
+  line-height: 1.625;
+}
+.rte.prose-body ul {
+  list-style: none;
+  padding-left: 0;
+  margin-top: 1.25rem;
+}
+.rte.prose-body ul > li {
+  display: flex;
+  gap: 0.75rem;
+}
+.rte.prose-body ul > li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-top: 0.75rem;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+}
+.rte.prose-body li + li {
+  margin-top: 0.5rem;
+}
+/* Tables written into a body (articles without a custom.table metafield). */
+.rte.prose-body table {
+  width: 100%;
+  max-width: 60rem;
+  margin-top: 3.5rem;
+  border: 1px solid var(--color-cloud);
+  border-radius: var(--radius);
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+.rte.prose-body thead {
+  background-color: var(--color-cloud);
+}
+.rte.prose-body th,
+.rte.prose-body td {
+  padding: 1rem 1.25rem;
+  border-bottom: 0;
+  border-top: 1px solid var(--color-cloud);
+}
+.rte.prose-body thead th {
+  border-top: 0;
+  font-weight: 600;
+}
+.rte.prose-body tbody th {
+  font-weight: 600;
+}
+@media (width < 768px) {
+  .rte.prose-body th,
+  .rte.prose-body td {
+    padding: 0.75rem;
+    font-size: 0.9375rem;
+  }
+}

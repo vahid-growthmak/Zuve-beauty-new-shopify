@@ -1,0 +1,14 @@
+/* Cart, customer accounts and system pages. */
+
+/* Sign-in page: the recovery form shows at #recover (or after an error) and replaces the login form. No JS. */
+.account-recover {
+  display: none;
+}
+.account-recover:target,
+.account-recover.is-open {
+  display: block;
+}
+.account-recover:target ~ .account-login,
+.account-recover.is-open ~ .account-login {
+  display: none;
+}

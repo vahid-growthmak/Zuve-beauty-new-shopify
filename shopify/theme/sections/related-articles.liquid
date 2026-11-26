@@ -1,0 +1,57 @@
+{%- comment -%}
+  "Keep reading" (port of the related list in journal/article-page.tsx): the
+  articles in custom.related_handles json (["article-handle", …], same blog).
+  With no metafield, falls back to the latest other articles when enabled.
+{%- endcomment -%}
+{%- liquid
+  assign handles = article.metafields.custom.related_handles.value
+  assign max = section.settings.limit
+  assign count = 0
+-%}
+{%- capture cards -%}
+  {%- if handles.size > 0 -%}
+    {%- for handle in handles -%}
+      {%- assign key = blog.handle | append: '/' | append: handle -%}
+      {%- assign related = articles[key] -%}
+      {%- if related != blank and related.id != article.id and count < max -%}
+        {%- assign count = count | plus: 1 -%}
+        <li>{% render 'article-card', article: related %}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- elsif section.settings.fallback_latest -%}
+    {%- for related in blog.articles -%}
+      {%- if related.id != article.id and count < max -%}
+        {%- assign count = count | plus: 1 -%}
+        <li>{% render 'article-card', article: related %}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if count > 0 -%}
+  <section class="px-gutter pb-16 md:pb-20 lg:pb-[100px]">
+    <div data-reveal class="flex flex-col items-start gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+      {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+      {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+        <a href="{{ section.settings.link_url }}" class="text-link shrink-0 text-lg sm:mb-2">{{ section.settings.link_label }}</a>
+      {%- endif -%}
+    </div>
+    <ul class="mt-8 grid gap-12 md:mt-12 md:grid-cols-2 md:gap-8 lg:grid-cols-3">
+      {{- cards -}}
+    </ul>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Related articles",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Keep" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "reading" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Nail School" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "range", "id": "limit", "label": "Articles to show", "min": 1, "max": 6, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "fallback_latest", "label": "Show the latest articles when none are picked", "default": true }
+  ],
+  "presets": [{ "name": "Related articles" }]
+}
+{% endschema %}

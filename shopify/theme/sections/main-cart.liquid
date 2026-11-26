@@ -1,0 +1,321 @@
+{%- comment -%}
+  Cart page (sitemap 36.1–36.5) on Shopify's real cart: line items with correct
+  option labels (Z-20), free-shipping progress, one-tap add-ons, trust and
+  payments, and a single checkout button with no checkbox gate (Z-01).
+
+  Works without JS: steppers and Remove are GET /cart/change links and Checkout
+  is a {% form 'cart' %} submit. assets/cart.js (<cart-items>) intercepts the
+  links, calls Zuve.cart.change and re-renders this section through the Section
+  Rendering API, so the markup below is the only source of truth.
+{%- endcomment -%}
+{%- liquid
+  assign threshold = settings.free_shipping_from | times: 100
+  assign subtotal = cart.total_price
+  assign sets = cart.item_count
+  assign free = false
+  if threshold <= 0 or subtotal >= threshold
+    assign free = true
+  endif
+  assign shipping = settings.flat_shipping | times: 100
+  if sets == 0 or free
+    assign shipping = 0
+  endif
+  assign total = subtotal | plus: shipping
+  assign remaining = threshold | minus: subtotal | money_without_trailing_zeros
+  assign progress = 100
+  if threshold > 0
+    assign progress = subtotal | times: 100 | divided_by: threshold | at_most: 100
+  endif
+  assign cart_product_ids = cart.items | map: 'product_id'
+  assign addon_source = section.settings.addon_collection
+  if addon_source == blank
+    assign addon_source = collections['bestsellers']
+  endif
+  assign bestsellers = addon_source.products
+-%}
+
+<script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+
+<cart-items data-section-id="{{ section.id }}" class="block">
+  <section class="px-gutter pt-8 pb-16 md:pt-12 md:pb-20 lg:pt-16 lg:pb-[100px]">
+    <h1 class="mb-8 md:mb-10">
+      <span class="text-h1 block max-md:text-[2.125rem] md:max-lg:text-5xl">{{ section.settings.heading_top }}</span>
+      <span class="text-serif-lg block">{{ section.settings.heading_bottom }}</span>
+    </h1>
+
+    <p data-cart-error role="alert" class="mb-6 text-sm text-destructive empty:hidden"></p>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="rounded-lg bg-cloud p-8 text-center md:p-12">
+        <h2 class="text-h2 font-semibold">{{ section.settings.empty_title }}</h2>
+        <p class="mx-auto mt-3 max-w-[30rem]">{{ section.settings.empty_text }}</p>
+        <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <a href="{{ section.settings.empty_primary_link | default: routes.all_products_collection_url }}" class="inline-flex h-[52px] items-center justify-center rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85">
+            {{ section.settings.empty_primary_label }}
+          </a>
+          {%- if section.settings.empty_secondary_label != blank -%}
+            <a href="{{ section.settings.empty_secondary_link }}" class="inline-flex h-[52px] items-center justify-center rounded-xl border border-black px-7 font-medium">
+              {{ section.settings.empty_secondary_label }}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- else -%}
+      <div class="grid gap-10 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          {%- comment -%} 36.2 Free-shipping progress {%- endcomment -%}
+          <div class="rounded-lg bg-cloud p-5">
+            <p class="flex items-center gap-2 font-medium">
+              {%- render 'icon', name: 'truck', class: 'size-5 shrink-0', stroke: 1.5 -%}
+              {%- if free -%}
+                You’ve unlocked free shipping.
+              {%- else -%}
+                Add {{ remaining }} more for free shipping.
+              {%- endif -%}
+            </p>
+            <div class="mt-3 h-1.5 rounded-full bg-white" aria-hidden="true">
+              <div class="h-1.5 rounded-full bg-black transition-[width] duration-500" style="width: {{ progress }}%"></div>
+            </div>
+          </div>
+
+          {%- comment -%} 36.1 Line items {%- endcomment -%}
+          <ul class="mt-6 divide-y divide-cloud border-y border-cloud">
+            {%- for item in cart.items -%}
+              {%- liquid
+                assign line = forloop.index
+                assign p = item.product
+                assign shape = p.metafields.custom.shape.value
+                assign length = p.metafields.custom.length.value
+                assign finish = p.metafields.custom.finish.value
+                assign nails = p.metafields.custom.nails.value
+                assign sizes = p.metafields.custom.sizes.value
+                assign chips = ''
+                if shape != blank
+                  assign chips = chips | append: shape | append: ' · '
+                endif
+                if length != blank
+                  assign chips = chips | append: length | append: ' · '
+                endif
+                if finish != blank
+                  assign chips = chips | append: finish | append: ' · '
+                endif
+                if nails != blank
+                  assign chips = chips | append: nails | append: ' nails'
+                  if sizes != blank
+                    assign chips = chips | append: ', ' | append: sizes | append: ' sizes'
+                  endif
+                endif
+                assign chips = chips | remove_last: ' · '
+                assign minus_qty = item.quantity | minus: 1
+                assign plus_qty = item.quantity | plus: 1
+              -%}
+              <li class="flex gap-4 py-5">
+                <a href="{{ item.url }}" tabindex="-1" aria-hidden="true" class="relative size-24 shrink-0 overflow-hidden rounded-md bg-cloud sm:size-28">
+                  {%- if item.image -%}
+                    {{ item.image | image_url: width: 224 | image_tag: alt: '', sizes: '112px', widths: '112, 224', class: 'absolute inset-0 size-full object-cover', loading: 'lazy' }}
+                  {%- endif -%}
+                </a>
+                <div class="flex min-w-0 flex-1 flex-col">
+                  <div class="flex items-start justify-between gap-3">
+                    <a href="{{ item.url }}" class="min-w-0 font-medium hover:underline">{{ p.title }}</a>
+                    <span class="shrink-0 whitespace-nowrap tabular-nums">{{ item.final_line_price | money_without_trailing_zeros }}</span>
+                  </div>
+                  {%- if chips != blank -%}
+                    <p class="mt-1 text-sm text-mist">{{ chips }}</p>
+                  {%- endif -%}
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="mt-1 text-sm text-mist">
+                      {%- for option in item.options_with_values -%}{{ option.name }}: {{ option.value }}{% unless forloop.last %} · {% endunless %}{%- endfor -%}
+                    </p>
+                  {%- endunless -%}
+                  {%- for discount in item.line_level_discount_allocations -%}
+                    <p class="mt-1 text-sm">{{ discount.discount_application.title }} (−{{ discount.amount | money_without_trailing_zeros }})</p>
+                  {%- endfor -%}
+                  <div class="mt-auto flex items-center justify-between gap-3 pt-3">
+                    <div class="flex h-12 items-center rounded-xl border border-black/20">
+                      <a
+                        href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity={{ minus_qty }}"
+                        data-cart-change
+                        data-line="{{ line }}"
+                        data-quantity="{{ minus_qty }}"
+                        data-focus-key="minus-{{ item.key }}"
+                        aria-label="Decrease {{ p.title | escape }} quantity"
+                        class="grid size-12 place-items-center"
+                      >
+                        {%- render 'icon', name: 'minus', class: 'size-4' -%}
+                      </a>
+                      <output aria-label="{{ p.title | escape }} quantity" class="w-6 text-center tabular-nums">{{ item.quantity }}</output>
+                      {%- if item.quantity >= 10 -%}
+                        <span role="button" aria-disabled="true" aria-label="Increase {{ p.title | escape }} quantity" class="grid size-12 place-items-center opacity-30">
+                          {%- render 'icon', name: 'plus', class: 'size-4' -%}
+                        </span>
+                      {%- else -%}
+                        <a
+                          href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity={{ plus_qty }}"
+                          data-cart-change
+                          data-line="{{ line }}"
+                          data-quantity="{{ plus_qty }}"
+                          data-focus-key="plus-{{ item.key }}"
+                            aria-label="Increase {{ p.title | escape }} quantity"
+                          class="grid size-12 place-items-center"
+                        >
+                          {%- render 'icon', name: 'plus', class: 'size-4' -%}
+                        </a>
+                      {%- endif -%}
+                    </div>
+                    <a
+                      href="{{ item.url_to_remove }}"
+                      data-cart-change
+                      data-line="{{ line }}"
+                      data-quantity="0"
+                      class="inline-flex min-h-12 items-center text-sm underline underline-offset-4"
+                    >
+                      Remove<span class="sr-only"> {{ p.title }}</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- comment -%} 36.3 One-tap add-ons: in-stock bestsellers not already in the bag (Z-18). {%- endcomment -%}
+          {%- liquid
+            assign addon_count = 0
+            for addon in bestsellers
+              if addon.available and addon_count < 3
+                unless cart_product_ids contains addon.id
+                  assign addon_count = addon_count | plus: 1
+                endunless
+              endif
+            endfor
+          -%}
+          {%- if section.settings.show_addons and addon_count > 0 -%}
+            <div class="mt-10">
+              <h2 class="text-lg font-semibold">
+                {%- if sets == 1 -%}
+                  {% render 'policy-text', text: section.settings.addons_heading_single %}
+                {%- else -%}
+                  {% render 'policy-text', text: section.settings.addons_heading %}
+                {%- endif -%}
+              </h2>
+              <ul class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {%- assign shown = 0 -%}
+                {%- for addon in bestsellers -%}
+                  {%- if addon.available and shown < 3 -%}
+                    {%- unless cart_product_ids contains addon.id -%}
+                      {%- assign shown = shown | plus: 1 -%}
+                      {%- assign addon_variant = addon.selected_or_first_available_variant -%}
+                      <li class="flex items-center gap-3 rounded-lg bg-cloud p-2 sm:flex-col sm:items-stretch sm:p-3">
+                        <a href="{{ addon.url }}" tabindex="-1" aria-hidden="true" class="relative size-16 shrink-0 overflow-hidden rounded-md sm:aspect-square sm:size-auto">
+                          {%- if addon.featured_image -%}
+                            {{ addon.featured_image | image_url: width: 480 | image_tag: alt: '', sizes: '(min-width: 640px) 18vw, 64px', widths: '128, 240, 360, 480', class: 'absolute inset-0 size-full object-cover', loading: 'lazy' }}
+                          {%- endif -%}
+                        </a>
+                        <div class="flex min-w-0 flex-1 items-center justify-between gap-2">
+                          <span class="min-w-0">
+                            <a href="{{ addon.url }}" class="block truncate text-sm font-medium hover:underline">{{ addon.title }}</a>
+                            <span class="block text-sm whitespace-nowrap tabular-nums">{{ addon.price | money_without_trailing_zeros }}</span>
+                          </span>
+                          <quick-add data-variant-id="{{ addon_variant.id }}" data-name="{{ addon.title | escape }}">
+                            <button type="button" aria-label="Add {{ addon.title | escape }} to bag" class="group/add grid size-12 cursor-pointer place-items-center">
+                              <span class="grid size-8 place-items-center rounded-full bg-white text-black shadow-sm transition-transform group-hover/add:scale-110">
+                                <span data-icon-default>{% render 'icon', name: 'shopping-bag', class: 'size-4', stroke: 1.5 %}</span>
+                                <span data-icon-added hidden>{% render 'icon', name: 'check', class: 'size-4', stroke: 2 %}</span>
+                              </span>
+                            </button>
+                          </quick-add>
+                        </div>
+                      </li>
+                    {%- endunless -%}
+                  {%- endif -%}
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- comment -%} 36.4 Trust & payments + 36.5 checkout {%- endcomment -%}
+        <aside class="lg:col-span-5">
+          {%- form 'cart', cart, class: 'rounded-lg bg-slate p-6 text-white md:p-8 lg:sticky lg:top-28' -%}
+            <h2 class="text-h2 font-semibold">Order summary</h2>
+            <dl class="mt-5 grid gap-2">
+              <div class="flex justify-between gap-4">
+                <dt>Subtotal ({{ sets }} {% if sets == 1 %}set{% else %}sets{% endif %})</dt>
+                <dd class="tabular-nums">{{ cart.items_subtotal_price | money_without_trailing_zeros }}</dd>
+              </div>
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <div class="flex justify-between gap-4">
+                  <dt>{{ discount.title }}</dt>
+                  <dd class="tabular-nums">−{{ discount.total_allocated_amount | money_without_trailing_zeros }}</dd>
+                </div>
+              {%- endfor -%}
+              <div class="flex justify-between gap-4">
+                <dt>Shipping</dt>
+                <dd>{% if shipping == 0 %}Free{% else %}{{ shipping | money_without_trailing_zeros }}{% endif %}</dd>
+              </div>
+              <div class="flex justify-between gap-4 border-t border-white/20 pt-3 text-lg font-medium">
+                <dt>Total</dt>
+                <dd class="tabular-nums">{{ total | money_without_trailing_zeros }}</dd>
+              </div>
+            </dl>
+            <p class="mt-2 text-sm text-white/70">{% render 'policy-text', text: section.settings.summary_note %}</p>
+
+            <button type="submit" name="checkout" class="mt-6 inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white text-lg font-medium text-black transition-opacity hover:opacity-85">
+              {%- render 'icon', name: 'lock', class: 'size-4' -%}
+              {{ section.settings.checkout_label }}
+            </button>
+
+            <ul class="mt-6 space-y-2 border-t border-white/20 pt-5 text-sm text-white/85">
+              <li>Ships in {{ settings.processing_time }}, delivered in {{ settings.delivery_time }}</li>
+              <li>Damaged or wrong set? Replaced if you tell us within {{ settings.replacement_window }} with {{ settings.replacement_proof }}</li>
+              <li>Secure payments by {{ settings.payment_gateway }}</li>
+            </ul>
+            {%- render 'payment-marks', class: 'mt-5' -%}
+          {%- endform -%}
+        </aside>
+      </div>
+    {%- endif -%}
+  </section>
+
+  {%- if cart.item_count == 0 and section.settings.empty_rail -%}
+    {%- render 'product-rail',
+      top: section.settings.rail_top,
+      bottom: section.settings.rail_bottom,
+      products: bestsellers,
+      link_label: section.settings.rail_link_label,
+      link_url: section.settings.rail_link,
+      class: 'pt-0 md:pt-0 lg:pt-0'
+    -%}
+  {%- endif -%}
+</cart-items>
+<p data-cart-status class="sr-only" aria-live="polite"></p>
+
+{% schema %}
+{
+  "name": "Cart",
+  "settings": [
+    { "type": "text", "id": "heading_top", "label": "Heading (sans line)", "default": "Your bag" },
+    { "type": "text", "id": "heading_bottom", "label": "Heading (serif line)", "default": "almost yours" },
+    { "type": "header", "content": "Empty bag" },
+    { "type": "text", "id": "empty_title", "label": "Title", "default": "Your bag is empty" },
+    { "type": "textarea", "id": "empty_text", "label": "Text", "default": "Start with a bestseller, or answer four quick questions and we’ll match you to a set." },
+    { "type": "text", "id": "empty_primary_label", "label": "Primary button", "default": "Shop bestsellers" },
+    { "type": "url", "id": "empty_primary_link", "label": "Primary link", "default": "/collections/all" },
+    { "type": "text", "id": "empty_secondary_label", "label": "Secondary button", "default": "Find My Set" },
+    { "type": "url", "id": "empty_secondary_link", "label": "Secondary link" },
+    { "type": "checkbox", "id": "empty_rail", "label": "Show a bestsellers rail when empty", "default": true },
+    { "type": "text", "id": "rail_top", "label": "Rail heading (sans line)", "default": "Bestsellers" },
+    { "type": "text", "id": "rail_bottom", "label": "Rail heading (serif line)", "default": "start here" },
+    { "type": "text", "id": "rail_link_label", "label": "Rail link label", "default": "Shop all bestsellers" },
+    { "type": "url", "id": "rail_link", "label": "Rail link" },
+    { "type": "header", "content": "Add-ons" },
+    { "type": "checkbox", "id": "show_addons", "label": "Show one-tap add-ons", "default": true },
+    { "type": "collection", "id": "addon_collection", "label": "Add-on collection", "info": "Defaults to the bestsellers collection. Products already in the bag and sold-out sets are skipped." },
+    { "type": "text", "id": "addons_heading_single", "label": "Heading with one set in the bag", "default": "Make it a bundle: [bundle_offer]" },
+    { "type": "text", "id": "addons_heading", "label": "Heading otherwise", "default": "Add another mood" },
+    { "type": "header", "content": "Summary" },
+    { "type": "text", "id": "summary_note", "label": "Note under the total", "default": "Offers and cash on delivery ([cod_fee] fee) are applied at checkout." },
+    { "type": "text", "id": "checkout_label", "label": "Checkout button", "default": "Checkout" }
+  ]
+}
+{% endschema %}

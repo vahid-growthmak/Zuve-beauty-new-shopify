@@ -1,0 +1,107 @@
+{%- comment -%}
+  Salon vs Zuve (sitemap 1.7), in the template's staggered pricing cards over a
+  full-bleed photo. Brand-verified figures only, all from Policies & claims tokens.
+  Each card sits 130px lower than the last on desktop, as in the template.
+{%- endcomment -%}
+<section class="relative overflow-hidden">
+  {%- render 'media-image', image: section.settings.image, asset: section.settings.image_asset, sizes: '100vw', class: 'absolute inset-0 size-full object-cover' -%}
+  <div aria-hidden="true" class="absolute inset-0 bg-black/30"></div>
+
+  <div class="px-gutter relative py-16 md:py-24 lg:pt-[200px] lg:pb-[220px]">
+    <div data-reveal>
+      {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom, align: 'center', class: 'text-white' -%}
+    </div>
+
+    <ul class="mx-auto mt-10 grid max-w-xl gap-4 md:mt-14 md:gap-5 lg:mt-20 lg:max-w-none lg:grid-cols-3 lg:gap-[3.9vw] lg:px-[3.1vw]">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign i = forloop.index0
+          case i
+            when 0
+              assign offset = 'lg:mt-0'
+            when 1
+              assign offset = 'lg:mt-[130px]'
+            else
+              assign offset = 'lg:mt-[260px]'
+          endcase
+          assign distance = forloop.index | times: 60
+          case block.settings.tone
+            when 'cloud'
+              assign tone = 'bg-cloud text-black'
+            when 'slate'
+              assign tone = 'bg-slate text-white'
+            else
+              assign tone = 'bg-white text-black'
+          endcase
+          assign points = block.settings.points | newline_to_br | split: '<br />'
+        -%}
+        <li class="{{ offset }}" {{ block.shopify_attributes }}>
+          <div data-parallax="{{ distance }}">
+            <div data-reveal style="--reveal-y: 50px; --reveal-delay: {{ i | times: 0.1 }}s">
+              <a href="{{ block.settings.link }}" class="group relative flex flex-col rounded-lg p-6 pb-20 md:p-10 md:pb-20 lg:min-h-[34rem] lg:p-[60px] lg:pb-[70px] {{ tone }}">
+                <span>{{ block.settings.label }}</span>
+                <span class="mt-5 text-[2.25rem] leading-none md:text-[2.5rem] lg:mt-6 lg:text-5xl">{% render 'policy-text', text: block.settings.price %}</span>
+                {%- if block.settings.unit != blank -%}
+                  <span class="mt-2 text-sm {% if block.settings.tone == 'slate' %}text-white/70{% else %}text-mist{% endif %}">{% render 'policy-text', text: block.settings.unit %}</span>
+                {%- endif -%}
+                <span class="text-lead mt-5 lg:mt-8">{% render 'policy-text', text: block.settings.text %}</span>
+                <ul class="text-lead mt-auto space-y-1.5 pt-8 lg:pt-12">
+                  {%- for point in points -%}
+                    {%- assign point_text = point | strip -%}
+                    {%- if point_text != blank -%}
+                      <li>– {% render 'policy-text', text: point_text %}</li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+                {%- if block.settings.tone == 'slate' -%}
+                  {%- render 'arrow-circle', class: 'absolute right-4 bottom-4 bg-white text-black' -%}
+                {%- else -%}
+                  {%- render 'arrow-circle', class: 'absolute right-4 bottom-4' -%}
+                {%- endif -%}
+              </a>
+            </div>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Salon comparison",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Salon vs Zuve" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "You’ve seen the bill" },
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "image_asset", "label": "Fallback image (theme asset)", "default": "floating-nail.jpg" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Zuve soft gel" },
+        { "type": "text", "id": "price", "label": "Price", "default": "From [price_from]", "info": "Tokens: [salon_price], [price_from], [price_per_wear]…" },
+        { "type": "text", "id": "unit", "label": "Price note", "default": "about [price_per_wear] a wear" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "textarea", "id": "points", "label": "Points", "info": "One per line." },
+        { "type": "url", "id": "link", "label": "Link" },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Colour",
+          "default": "white",
+          "options": [
+            { "value": "white", "label": "White" },
+            { "value": "cloud", "label": "Grey" },
+            { "value": "slate", "label": "Slate" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Salon comparison" }]
+}
+{% endschema %}

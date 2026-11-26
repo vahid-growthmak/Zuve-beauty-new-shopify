@@ -1,0 +1,30 @@
+[
+  {
+    "handle": "shipping-policy",
+    "type": "SHIPPING_POLICY",
+    "title": "Shipping & Delivery",
+    "bodyHtml": "<h2>The short version</h2><ul><li>Orders are processed in 1–2 business days.</li><li>Delivery takes 4–7 business days (metros 4–5).</li><li>Free shipping on orders from ₹1,500; a flat ₹100 below that.</li><li>Cash on delivery is available for a ₹100 handling fee.</li><li>We ship within India only.</li></ul><h2>Where we deliver</h2><p>We deliver to addresses across India through our courier partner Shiprocket. We don't ship outside India at the moment.</p><h2>Processing time</h2><p>Orders are packed and handed to the courier within 1–2 business days.</p><h2>Delivery time</h2><p>Once dispatched, orders are delivered in 4–7 business days (metros 4–5). Delivery to remote areas can take a little longer.</p><p>You'll receive a tracking link when your order ships, and you can follow it on our Track Order page.</p><h2>Shipping charges</h2><p>Shipping is free on orders of ₹1,500 or more. Orders below ₹1,500 carry a flat shipping charge of ₹100.</p><h2>Cash on delivery</h2><p>Cash on delivery is available with a handling fee of ₹100, added at checkout.</p><h2>Cancellations</h2><p>Orders can't be cancelled once they enter processing. If something's wrong, email support@zuvebeauty.com as soon as possible.</p><h2>Damaged or incorrect deliveries</h2><p>If your parcel arrives damaged or contains the wrong item, tell us within 24 hours of delivery with an unboxing video. See our Replacement &amp; Refund Policy for details.</p>",
+    "pendingLegalText": false
+  },
+  {
+    "handle": "refund-policy",
+    "type": "REFUND_POLICY",
+    "title": "Replacement & Refund Policy",
+    "bodyHtml": "<h2>The short version</h2><ul><li>For hygiene reasons, we can't accept returns or exchanges on press-on nails.</li><li>Damaged, defective or incorrect items are replaced free of charge.</li><li>Report it within 24 hours of delivery with an unboxing video.</li><li>Email support@zuvebeauty.com to start a replacement.</li></ul><h2>Why we can't accept returns</h2><p>Press-on nails are a personal-care product. To keep every set hygienic for the next customer, we can't accept returns or exchanges once an order is delivered.</p><h2>Damaged, defective or incorrect items</h2><p>If your set arrives damaged, is defective or isn't what you ordered, we'll replace it free of charge. Please contact us within 24 hours of delivery.</p><h2>How to request a replacement</h2><p>Email us with:</p><ul><li>Your order number.</li><li>An unboxing video showing the parcel being opened.</li><li>A short description and photos of the issue.</li></ul><h2>Contact</h2><p>Email support@zuvebeauty.com (Mon–Sat, 10:00–18:00 IST). We reply within 24–48 hours.</p>",
+    "pendingLegalText": false
+  },
+  {
+    "handle": "privacy-policy",
+    "type": "PRIVACY_POLICY",
+    "title": "Privacy Policy",
+    "bodyHtml": "<h2>The short version</h2><ul><li>Zuve Beauty Private Limited runs this store and is responsible for your data.</li><li>We use your details to process and deliver orders and to answer your questions.</li><li>Payments are handled by Razorpay; we never see or store your card details.</li><li>Questions about your data? Email support@zuvebeauty.com.</li></ul><h2>Who we are</h2><p>Zuve Beauty Private Limited, registered at TARA 128, Santhosh Bhavan, Bosco Nagar, Vellanikkara KAU P.O, Thrissur, Kerala 680656.</p><h2>Contact</h2><p>For any privacy question or request, email support@zuvebeauty.com.</p><p><em>The full text of this policy is being moved over from our current store. For anything not covered here, email <a href=\"mailto:support@zuvebeauty.com\">support@zuvebeauty.com</a>.</em></p>",
+    "pendingLegalText": true
+  },
+  {
+    "handle": "terms-of-service",
+    "type": "TERMS_OF_SERVICE",
+    "title": "Terms of Service",
+    "bodyHtml": "<h2>The short version</h2><ul><li>This store is run by Zuve Beauty Private Limited.</li><li>You must be 18 or over, or use the site under the supervision of a parent or guardian.</li><li>We sell and deliver within India only.</li><li>Payments are processed by Razorpay.</li><li>Returns, replacements and shipping are covered by our Shipping and Replacement &amp; Refund policies.</li></ul><h2>About us</h2><p>Zuve Beauty Private Limited, registered at TARA 128, Santhosh Bhavan, Bosco Nagar, Vellanikkara KAU P.O, Thrissur, Kerala 680656. Contact: support@zuvebeauty.com.</p><p><em>The full text of this policy is being moved over from our current store. For anything not covered here, email <a href=\"mailto:support@zuvebeauty.com\">support@zuvebeauty.com</a>.</em></p>",
+    "pendingLegalText": true
+  }
+]

@@ -1,0 +1,103 @@
+{%- comment -%}
+  Occasion tiles (sitemap 1.8) in the template's orbit slider: the current photo
+  inside an outlined ellipse, the neighbours peeking in from the edges, joined by
+  a thin line. Every occasion is rendered once per slot and <occasion-orbit>
+  (assets/home.js) swaps which one is visible. Phones and tablets stack the orbit
+  (ellipse, arrows, copy); desktop keeps the template layout.
+{%- endcomment -%}
+{%- liquid
+  assign total = section.blocks.size
+  assign last_index = total | minus: 1
+  assign next_index = 0
+  if total > 1
+    assign next_index = 1
+  endif
+-%}
+<script src="{{ 'home.js' | asset_url }}" defer="defer"></script>
+<section class="overflow-hidden bg-cloud-soft py-16 md:py-20 lg:pt-[100px] lg:pb-[120px]">
+  <div data-reveal class="px-gutter text-center">
+    {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom, align: 'center' -%}
+    {%- if section.settings.link_label != blank -%}
+      <a href="{{ section.settings.link_url }}" class="text-link mt-2 text-lg lg:mt-6">{{ section.settings.link_label }}</a>
+    {%- endif -%}
+  </div>
+
+  {%- if total > 0 -%}
+    <occasion-orbit class="relative mt-10 block md:mt-12 lg:mt-[150px] lg:h-[40rem]">
+      {%- comment -%} Thread connecting the side photos through the ellipse. {%- endcomment -%}
+      <svg aria-hidden="true" viewBox="0 0 1440 120" preserveAspectRatio="none" class="absolute top-[190px] left-0 hidden h-[110px] w-full lg:block" fill="none">
+        <path d="M60 10C260 40 420 90 590 96M850 96C1020 90 1180 40 1380 10" stroke="currentColor" stroke-width="1"/>
+      </svg>
+
+      <div aria-hidden="true" data-orbit-side="previous" class="absolute top-[63px] -left-[5.5%] hidden aspect-[187/252] w-[13%] rotate-[5deg] overflow-hidden rounded-lg lg:block">
+        {%- for block in section.blocks -%}
+          <div data-orbit-item class="absolute inset-0" {% unless forloop.index0 == last_index %}hidden{% endunless %}>
+            {%- render 'media-image', image: block.settings.image, asset: block.settings.image_asset, sizes: '13vw', class: 'absolute inset-0 size-full object-cover' -%}
+          </div>
+        {%- endfor -%}
+      </div>
+      <div aria-hidden="true" data-orbit-side="next" class="absolute top-[63px] -right-[5.5%] hidden aspect-[187/252] w-[13%] -rotate-[5deg] overflow-hidden rounded-lg lg:block">
+        {%- for block in section.blocks -%}
+          <div data-orbit-item class="absolute inset-0" {% unless forloop.index0 == next_index %}hidden{% endunless %}>
+            {%- render 'media-image', image: block.settings.image, asset: block.settings.image_asset, sizes: '13vw', class: 'absolute inset-0 size-full object-cover' -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="relative mx-auto h-[23rem] w-[15rem] min-[390px]:h-[26rem] min-[390px]:w-[16.5rem] md:h-[32rem] md:w-[21rem] lg:absolute lg:top-0 lg:left-1/2 lg:h-[40rem] lg:w-[28rem] lg:-translate-x-1/2">
+        <div aria-hidden="true" class="absolute inset-0 rounded-[50%] border border-black"></div>
+        <div class="absolute top-[12%] left-1/2 aspect-[280/371] w-[62%] -translate-x-1/2">
+          {%- for block in section.blocks -%}
+            <div data-orbit-photo class="orbit-photo absolute inset-0 overflow-hidden rounded-lg" {% unless forloop.first %}hidden{% endunless %}>
+              {%- render 'media-image', image: block.settings.image, asset: block.settings.image_asset, sizes: '(min-width: 1024px) 280px, 200px', class: 'absolute inset-0 size-full object-cover' -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="px-gutter mt-6 flex justify-center gap-3 md:mt-8 lg:absolute lg:top-[354px] lg:left-[13.5%] lg:mt-0 lg:gap-2.5 lg:px-0">
+        {%- render 'arrow-button', direction: 'left', label: 'Previous occasion', attr: 'data-orbit-prev' -%}
+        {%- render 'arrow-button', direction: 'right', label: 'Next occasion', attr: 'data-orbit-next' -%}
+      </div>
+
+      <div aria-live="polite" class="px-gutter mx-auto mt-6 max-w-[28rem] text-center md:mt-8 lg:absolute lg:top-[440px] lg:left-[67.4%] lg:mx-0 lg:mt-0 lg:w-[26%] lg:max-w-none lg:px-0 lg:text-left">
+        {%- for block in section.blocks -%}
+          <div data-orbit-copy {{ block.shopify_attributes }} {% unless forloop.first %}hidden{% endunless %}>
+            <h3 class="text-h2 normal-case">{{ block.settings.name }}</h3>
+            <p class="mt-3 lg:mt-5">{% render 'policy-text', text: block.settings.text %}</p>
+            {%- if block.settings.cta != blank -%}
+              <a href="{{ block.settings.link }}" class="text-link mt-1 lg:mt-5">{{ block.settings.cta }}</a>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </occasion-orbit>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Occasions orbit",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Occasions" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "Dressed for every moment" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "All occasions" },
+    { "type": "url", "id": "link_url", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "occasion",
+      "name": "Occasion",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Name", "default": "Bridal" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "cta", "label": "Link label", "default": "Shop bridal" },
+        { "type": "url", "id": "link", "label": "Link" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_asset", "label": "Fallback image (theme asset)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Occasions orbit" }]
+}
+{% endschema %}

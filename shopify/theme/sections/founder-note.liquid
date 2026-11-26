@@ -1,0 +1,51 @@
+{%- comment -%}
+  Founder note (sitemap 1.12) in the template's split panel. [CONFIRM] Swap the
+  photo for real founder photography and add names once the client confirms.
+{%- endcomment -%}
+<section class="grid grid-cols-1 lg:grid-cols-2">
+  <div class="relative aspect-square sm:aspect-[4/3] md:aspect-[16/10] lg:aspect-auto lg:min-h-[44rem]">
+    {%- render 'media-image', image: section.settings.image, asset: section.settings.image_asset, alt: section.settings.image_alt, sizes: '(min-width: 1024px) 50vw, 100vw', class: 'absolute inset-0 size-full object-cover' -%}
+  </div>
+  <div class="px-gutter flex flex-col justify-center py-14 md:py-16 lg:py-[70px] lg:pl-[60px]">
+    <div data-reveal>
+      <h2>
+        <span class="text-h1 block">{{ section.settings.top }}</span>
+        <span class="text-serif-xl block">{{ section.settings.bottom }}</span>
+      </h2>
+    </div>
+    <div data-reveal style="--reveal-delay: 0.1s" class="text-lead mt-6 max-w-[34rem] space-y-4 lg:mt-8 lg:space-y-5">
+      {%- render 'policy-text', text: section.settings.text -%}
+    </div>
+    <div data-reveal style="--reveal-delay: 0.2s" class="mt-8 lg:mt-10">
+      <p class="text-serif-lg">{{ section.settings.signoff }}</p>
+      <p class="mt-1 text-mist">{{ section.settings.place }}</p>
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link_url }}" class="text-link mt-4 text-lg lg:mt-8">{{ section.settings.link_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Founder note",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "A note from" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "our founders" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Note",
+      "default": "<p>Zuve began with a frustration every salon regular knows: extensions that cost too much, take too long and can’t be worn twice.</p><p>We believe you shouldn’t have to choose between convenience and quality. So we made soft-gel press-ons that look salon-done, go on in minutes and come off without the damage, designed for Indian nail sizes and for every version of you.</p>"
+    },
+    { "type": "text", "id": "signoff", "label": "Sign-off", "default": "The Zuve founders", "info": "[CONFIRM] founder names." },
+    { "type": "text", "id": "place", "label": "Place", "default": "Kerala & Bangalore" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read our story" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "[CONFIRM] founder photography." },
+    { "type": "text", "id": "image_asset", "label": "Fallback image (theme asset)", "default": "mirror-standards.jpg" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Mirror reading “Change your nails. Not your standards.”" }
+  ],
+  "presets": [{ "name": "Founder note" }]
+}
+{% endschema %}

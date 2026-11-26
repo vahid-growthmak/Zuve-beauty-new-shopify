@@ -1,0 +1,31 @@
+{%- comment -%} Shop the Feed header (16.2), mirroring an Instagram profile: avatar, handle as the H1, one line of copy. {%- endcomment -%}
+{%- assign crumbs = page.title | default: 'Shop the feed' | append: '::' | append: page.url -%}
+<section class="px-gutter pt-8 pb-10 md:pt-12 md:pb-14 lg:pt-16">
+  {%- render 'breadcrumbs', crumbs: crumbs -%}
+  <div data-reveal style="--reveal-y: 30px" class="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <div class="flex items-center gap-5">
+      <span class="relative size-20 shrink-0 overflow-hidden rounded-full border border-black md:size-24">
+        {%- render 'media-image', image: section.settings.image, asset: section.settings.image_asset, sizes: '96px', width: 192, height: 192, class: 'absolute inset-0 size-full object-cover' -%}
+      </span>
+      <h1>
+        <span class="text-h1 block max-md:text-[2.125rem] md:max-lg:text-5xl">{{ settings.instagram_handle }}</span>
+        <span class="text-serif-lg block">{{ section.settings.bottom }}</span>
+      </h1>
+    </div>
+    <p class="max-w-[30rem]">{{ section.settings.text }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Feed header",
+  "settings": [
+    { "type": "paragraph", "content": "The heading is the Instagram handle from Theme settings → Contact & social." },
+    { "type": "image_picker", "id": "image", "label": "Avatar" },
+    { "type": "text", "id": "image_asset", "label": "Fallback theme image", "default": "floating-nails-logo.jpg" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "shop the feed" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Saw a set on Instagram? Tap any photo to shop it, or add it straight to your bag." }
+  ],
+  "presets": [{ "name": "Feed header" }]
+}
+{% endschema %}

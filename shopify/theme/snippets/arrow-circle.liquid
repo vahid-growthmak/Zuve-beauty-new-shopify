@@ -1,0 +1,9 @@
+{%- comment -%}
+  Same look as arrow-button, for links (decorative; the link carries the label).
+  Params: direction (default 'up-right'), class
+{%- endcomment -%}
+{%- assign dir = direction | default: 'up-right' -%}
+{%- assign icon_name = 'arrow-' | append: dir -%}
+<span class="grid size-12 shrink-0 place-items-center rounded-full bg-black text-white transition-transform group-hover:scale-105 md:size-[50px] {{ class }}">
+  {%- render 'icon', name: icon_name, class: 'size-5', stroke: 1.75 -%}
+</span>

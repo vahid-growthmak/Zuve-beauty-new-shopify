@@ -1,0 +1,96 @@
+{%- comment -%}
+  Pairs well with (sitemap 14.11). [CONFIRM] Zuve doesn't sell accessories yet,
+  so each card shows "Coming soon" with no price. Pick a product on a card once
+  it's in the catalogue: the card then links to it and shows its price.
+{%- endcomment -%}
+{%- assign accessories_url = section.settings.link_url | default: '/collections/accessories' -%}
+<div class="pt-16 md:pt-20 lg:pt-[100px]">
+  <section class="px-gutter pb-16 md:pb-20 lg:pb-[100px]">
+    <div data-reveal class="flex flex-col items-start gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+      {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ accessories_url }}" class="group inline-flex shrink-0 items-center gap-2 text-lg touch:min-h-12 sm:mb-2">
+          <span class="border-b border-black">{{ section.settings.link_label }}</span>
+          {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
+        </a>
+      {%- endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 md:mt-10 md:grid-cols-3 lg:mt-14">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign delay = forloop.index0 | times: 0.06
+            assign accessory = block.settings.product
+            assign card_url = accessories_url
+            assign badge = section.settings.badge
+            if accessory != blank and accessory.available
+              assign card_url = accessory.url
+              assign badge = accessory.price | money_without_trailing_zeros
+            endif
+          -%}
+          <li {{ block.shopify_attributes }}>
+            <div data-reveal style="--reveal-y: 40px; --reveal-delay: {{ delay }}s" class="h-full">
+              <a href="{{ card_url }}" class="relative flex h-full flex-col items-center rounded-lg bg-cloud px-6 pt-6 pb-7 text-center transition-colors hover:bg-cloud/70">
+                <span class="absolute top-3 right-3 rounded-full bg-white px-3 py-1 text-sm">{{ badge }}</span>
+                <span class="grid size-[58px] place-items-center rounded-full bg-white">
+                  {%- render 'icon', name: block.settings.icon, class: 'size-7', stroke: 1.5 -%}
+                </span>
+                <h3 class="mt-5 font-semibold">{{ block.settings.title }}</h3>
+                <p class="mt-4">{{ block.settings.text }}</p>
+              </a>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "Pairs well with",
+  "class": "section-pairs-well-with",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Pairs well" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "with" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop accessories" },
+    { "type": "url", "id": "link_url", "label": "Link", "info": "Defaults to /collections/accessories." },
+    { "type": "text", "id": "badge", "label": "Badge for accessories not yet on sale", "default": "Coming soon" }
+  ],
+  "blocks": [
+    {
+      "type": "accessory",
+      "name": "Accessory",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "droplet",
+          "options": [
+            { "value": "droplet", "label": "Droplet" },
+            { "value": "flask-conical", "label": "Flask" },
+            { "value": "droplets", "label": "Droplets" },
+            { "value": "sparkles", "label": "Sparkles" },
+            { "value": "package", "label": "Box" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title", "default": "Nail glue" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "For longer wear at weddings, functions and long events." },
+        { "type": "product", "id": "product", "label": "Product", "info": "Once it's for sale, the card links to it and shows its price." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pairs well with",
+      "blocks": [
+        { "type": "accessory", "settings": { "icon": "droplet", "title": "Nail glue", "text": "For longer wear at weddings, functions and long events." } },
+        { "type": "accessory", "settings": { "icon": "flask-conical", "title": "Glue remover", "text": "Helps glued nails come off gently, without pulling." } },
+        { "type": "accessory", "settings": { "icon": "droplets", "title": "Cuticle oil", "text": "Keeps natural nails and cuticles conditioned between sets." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,18 @@
+{%- comment -%}
+  The template's two-part heading: an uppercase sans line over an italic serif
+  line ("EXPLORE / pure potency"). size: 'md' is the smaller carousel variant.
+  Params: top, bottom, tag ('h1'|'h2'|'h3', default h2), size ('lg'|'md'), align ('left'|'center'), class
+{%- endcomment -%}
+{%- liquid
+  assign heading_tag = tag | default: 'h2'
+  assign top_class = 'text-h1'
+  assign bottom_class = 'text-serif-xl'
+  if size == 'md'
+    assign top_class = 'text-h2'
+    assign bottom_class = 'text-serif-lg'
+  endif
+-%}
+<{{ heading_tag }} class="{% if align == 'center' %}text-center {% endif %}{{ class }}">
+  <span class="{{ top_class }} block">{{ top }}</span>
+  <span class="{{ bottom_class }} block">{{ bottom }}</span>
+</{{ heading_tag }}>

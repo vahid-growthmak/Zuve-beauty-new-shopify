@@ -1,0 +1,68 @@
+{%- comment -%}
+  Product FAQ (sitemap 14.13): fit, wear and events, from the shared figures.
+  Questions and answers accept product placeholders ([product], [nails] …) and
+  policy tokens ([wear_time], [processing] …).
+{%- endcomment -%}
+{%- assign faq_group = 'product-faq-' | append: section.id -%}
+<section class="px-gutter py-16 md:py-20 lg:py-[100px]">
+  <div class="grid gap-10 lg:grid-cols-12">
+    <div data-reveal class="lg:col-span-4">
+      {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+      {%- if section.settings.link_label != blank -%}
+        <a href="{{ section.settings.link_url | default: '/pages/faq' }}" class="text-link mt-2 text-lg lg:mt-6">{{ section.settings.link_label }}</a>
+      {%- endif -%}
+    </div>
+    <div data-reveal style="--reveal-delay: 0.1s" class="lg:col-span-8">
+      <div class="border-t border-black/15">
+        {%- for block in section.blocks -%}
+          {%- capture question -%}{% render 'product-text', text: block.settings.question, product: product %}{%- endcapture -%}
+          {%- capture answer -%}{% render 'product-text', text: block.settings.answer, product: product %}{%- endcapture -%}
+          <div {{ block.shopify_attributes }}>
+            {%- render 'faq-item', question: question, answer: answer, group: faq_group -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product FAQ",
+  "class": "section-product-faq",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Good to" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "know" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "All FAQs" },
+    { "type": "url", "id": "link_url", "label": "Link", "info": "Defaults to /pages/faq." }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Will [product] fit my nails?" },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer",
+          "default": "The set has [nails] nails in a range of sizes, designed for Indian nail sizes. Match one to each finger with the Size & Fit Guide, or send us a photo and we’ll help you choose.",
+          "info": "Product placeholders: [product] [shape] [length] [finish] [nails] [sizes] [mood] [price] [product_per_wear], plus the policy tokens."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product FAQ",
+      "blocks": [
+        { "type": "faq", "settings": { "question": "Will [product] fit my nails?", "answer": "The set has [nails] nails in a range of sizes, designed for Indian nail sizes. Match one to each finger with the Size & Fit Guide, or send us a photo and we’ll help you choose." } },
+        { "type": "faq", "settings": { "question": "How long will they stay on?", "answer": "About [wear_time] with the adhesive tabs in the box. For longer wear, use nail glue instead of tabs." } },
+        { "type": "faq", "settings": { "question": "Can I wear them for a wedding or a long event?", "answer": "Yes. For long functions, use nail glue rather than tabs, and order early: orders are processed in [processing] and delivered in [delivery]." } },
+        { "type": "faq", "settings": { "question": "Can I reuse this set?", "answer": "Yes, [reuse]. Soak, ease the nails off with the cuticle stick, clean off the adhesive and store them in the box." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

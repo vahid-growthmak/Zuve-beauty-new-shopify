@@ -1,0 +1,26 @@
+{%- comment -%}
+  Outline icons for the five nail shapes (sitemap 1.5: "visual shape icons").
+  Params: shape ('Almond'|'Square'|'Coffin'|'Oval'|'Squoval'), class
+{%- endcomment -%}
+{%- liquid
+  case shape
+    when 'Almond'
+      assign d = 'M20 3C29 11 33 24 33 38V57H7V38C7 24 11 11 20 3Z'
+    when 'Square'
+      assign d = 'M8 5H32C32.6 5 33 5.4 33 6V57H7V6C7 5.4 7.4 5 8 5Z'
+    when 'Coffin'
+      assign d = 'M13 3H27L33 30V57H7V30L13 3Z'
+    when 'Oval'
+      assign d = 'M7 22C7 10 13 3 20 3C27 3 33 10 33 22V57H7V22Z'
+    when 'Squoval'
+      assign d = 'M7 15C7 7 10 5 17 5H23C30 5 33 7 33 15V57H7V15Z'
+    else
+      assign d = ''
+  endcase
+-%}
+{%- if d != blank -%}
+  <svg viewBox="0 0 40 60" fill="none" aria-hidden="true" focusable="false" class="{{ class }}">
+    <path d="{{ d }}" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M7 49C13 46 27 46 33 49" stroke="currentColor" stroke-width="1" opacity="0.5"/>
+  </svg>
+{%- endif -%}

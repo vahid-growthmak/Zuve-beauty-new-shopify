@@ -1,0 +1,92 @@
+{%- comment -%}
+  Product carousel section (home bestsellers 1.4, collection-page rails, the
+  Account page). Products come from a collection or a hand-picked list.
+  In-stock products only (Z-18).
+{%- endcomment -%}
+{%- liquid
+  assign products = section.settings.products
+  if section.settings.collection != blank
+    assign products = section.settings.collection.products
+  endif
+  assign padding = ''
+  case section.settings.padding
+    when 'no-top'
+      assign padding = 'pt-0 md:pt-0 lg:pt-0'
+    when 'tight'
+      assign padding = 'pt-0 md:pt-0'
+  endcase
+  if section.settings.background == 'cloud-soft'
+    assign padding = padding | append: ' bg-cloud-soft'
+  endif
+-%}
+{%- liquid
+  assign show = true
+  if section.settings.show_when == 'collection_empty'
+    assign show = false
+    comment
+      all_products_count ignores storefront filters, so a filter that matches
+      nothing doesn't make an empty-collection rail appear.
+    endcomment
+    if collection and collection.all_products_count == 0
+      assign show = true
+    endif
+  endif
+-%}
+{%- if show and products != blank -%}
+  {%- render 'product-rail',
+    top: section.settings.top,
+    bottom: section.settings.bottom,
+    products: products,
+    limit: section.settings.limit,
+    link_label: section.settings.link_label,
+    link_url: section.settings.link_url,
+    class: padding
+  -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product rail",
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Bestsellers" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "start here" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Used instead of the product list when set." },
+    { "type": "product_list", "id": "products", "label": "Products", "limit": 24 },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 2, "max": 24, "step": 1, "default": 8 },
+    { "type": "text", "id": "link_label", "label": "Link label" },
+    { "type": "url", "id": "link_url", "label": "Link" },
+    {
+      "type": "select",
+      "id": "padding",
+      "label": "Spacing",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "no-top", "label": "No top padding" },
+        { "value": "tight", "label": "No top padding below desktop" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "default": "white",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "cloud-soft", "label": "Soft grey" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "show_when",
+      "label": "Show",
+      "default": "always",
+      "options": [
+        { "value": "always", "label": "Always" },
+        { "value": "collection_empty", "label": "Only when this collection has no products" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Product rail" }]
+}
+{% endschema %}

@@ -1,0 +1,58 @@
+{%- comment -%}
+  Video tutorials (Nail School 21.4). [CONFIRM] Swap for the brand's real how-to
+  reels once they're picked; until then each tile opens Instagram.
+{%- endcomment -%}
+{%- assign more_url = section.settings.link_url | default: settings.instagram_url -%}
+<section class="overflow-hidden bg-cloud-soft py-16 md:py-20 lg:py-[100px]">
+  <div data-reveal class="px-gutter flex flex-col items-start gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+    {%- render 'section-title', top: section.settings.top, bottom: section.settings.bottom -%}
+    {%- if section.settings.link_label != blank -%}
+      <a href="{{ more_url }}" target="_blank" rel="noreferrer" class="text-link shrink-0 text-lg sm:mb-2">{{ section.settings.link_label }}</a>
+    {%- endif -%}
+  </div>
+  <ul class="no-scrollbar px-gutter mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto md:mt-12 lg:grid lg:grid-cols-4 lg:gap-4 lg:overflow-visible">
+    {%- for block in section.blocks -%}
+      {%- assign reel_url = block.settings.link | default: settings.instagram_url -%}
+      <li {{ block.shopify_attributes }} class="w-[min(64vw,16rem)] shrink-0 snap-start lg:w-auto">
+        <a href="{{ reel_url }}" target="_blank" rel="noreferrer" class="group block">
+          <div class="relative aspect-[9/14] overflow-hidden rounded-lg">
+            {%- render 'media-image', image: block.settings.image, asset: block.settings.image_asset, sizes: '(min-width: 1024px) 24vw, 64vw', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105' -%}
+            <span class="absolute inset-0 grid place-items-center bg-black/15">
+              <span class="grid size-14 place-items-center rounded-full bg-white/90 text-black">
+                {%- render 'icon', name: 'play', class: 'size-5 translate-x-0.5 fill-current' -%}
+              </span>
+            </span>
+          </div>
+          <p class="mt-4 font-medium">{{ block.settings.title }}</p>
+          <p class="text-sm text-mist">Reel on {{ settings.instagram_handle }}</p>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Tutorial reels",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "top", "label": "Heading (sans line)", "default": "Watch" },
+    { "type": "text", "id": "bottom", "label": "Heading (serif line)", "default": "short tutorials" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "More on Instagram" },
+    { "type": "url", "id": "link_url", "label": "Link", "info": "Defaults to the Instagram URL in Theme settings." }
+  ],
+  "blocks": [
+    {
+      "type": "reel",
+      "name": "Reel",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "url", "id": "link", "label": "Reel link", "info": "Defaults to the Instagram profile." },
+        { "type": "image_picker", "id": "image", "label": "Cover image" },
+        { "type": "text", "id": "image_asset", "label": "Fallback theme image" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Tutorial reels" }]
+}
+{% endschema %}

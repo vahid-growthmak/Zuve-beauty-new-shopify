@@ -1,0 +1,27 @@
+{%- comment -%}
+  Horizontal, swipeable track with the template's arrow pair beside the title.
+  Arrows move by one card (theme.js <carousel-rail>); touch and trackpads scroll natively with snapping.
+  Liquid snippets can't wrap children, so callers capture the pieces first:
+
+    {% capture title %}{% render 'section-title', top: 'Bestsellers', bottom: 'start here' %}{% endcapture %}
+    {% capture items %}{% for p in products %}{% render 'product-card', product: p %}{% endfor %}{% endcapture %}
+    {% render 'carousel', title: title, items: items, label: 'Bestsellers', track_class: 'bleed-right mt-8', footer: footer %}
+
+  Params: title (html), items (html), label, footer (html), class, track_class
+{%- endcomment -%}
+<carousel-rail class="block min-w-0 {{ class }}">
+  {%- comment -%} On narrow phones the arrows wrap under a long title rather than squeezing it mid-word. {%- endcomment -%}
+  <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 md:gap-x-6">
+    <div class="max-w-full min-w-0 flex-auto">{{ title }}</div>
+    <div class="ml-auto flex shrink-0 gap-2 pb-1 md:gap-2.5">
+      {%- assign prev_label = 'Previous ' | append: label -%}
+      {%- assign next_label = 'Next ' | append: label -%}
+      {%- render 'arrow-button', direction: 'left', label: prev_label, attr: 'data-carousel-prev' -%}
+      {%- render 'arrow-button', direction: 'right', label: next_label, attr: 'data-carousel-next' -%}
+    </div>
+  </div>
+  <div data-carousel-track role="region" aria-label="{{ label | escape }}" tabindex="0" class="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain outline-none {{ track_class }}">
+    {{- items -}}
+  </div>
+  {{- footer -}}
+</carousel-rail>

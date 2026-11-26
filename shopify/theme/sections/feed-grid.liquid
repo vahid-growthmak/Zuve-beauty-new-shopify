@@ -1,0 +1,72 @@
+{%- comment -%}
+  Shoppable grid (Shop the Feed 16.3), the Instagram bio-link destination (Z-24).
+  [CONFIRM] Map each tile to the real post or reel once the feed is picked;
+  until then each tile is a set's own photo, latest drop first ('new-in' tag),
+  then the rest in catalogue order. In-stock sets only.
+{%- endcomment -%}
+{%- liquid
+  assign source = collections.all.products
+  if section.settings.collection != blank
+    assign source = section.settings.collection.products
+  endif
+  assign sorted = source | sort: 'created_at'
+-%}
+<section class="px-gutter pb-16 md:pb-20 lg:pb-[100px]">
+  <ul class="grid grid-cols-2 gap-1 sm:grid-cols-3 md:gap-2">
+    {%- for pass in (1..2) -%}
+      {%- for product in sorted -%}
+        {%- liquid
+          assign is_new = false
+          if product.tags contains 'new-in'
+            assign is_new = true
+          endif
+          if pass == 1 and is_new == false
+            continue
+          endif
+          if pass == 2 and is_new
+            continue
+          endif
+          unless product.available
+            continue
+          endunless
+          assign variant = product.selected_or_first_available_variant
+          assign image_alt = product.title | append: ' press-on nails'
+        -%}
+        <li class="group relative aspect-[4/5] overflow-hidden rounded-md">
+          <a href="{{ product.url }}" class="absolute inset-0">
+            {%- if product.featured_image -%}
+              {%- render 'media-image', image: product.featured_image, alt: image_alt, sizes: '(min-width: 640px) 33vw, 50vw', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 group-hover:scale-105' -%}
+            {%- endif -%}
+            <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-linear-to-t from-black/60 to-transparent p-3 pr-14 text-white md:p-4 md:pr-16">
+              <span class="min-w-0">
+                <span class="block truncate text-sm font-medium md:text-base">{{ product.title }}</span>
+                <span class="block text-sm whitespace-nowrap tabular-nums">{{ product.price | money_without_trailing_zeros }}</span>
+              </span>
+            </span>
+            {%- if is_new -%}
+              <span class="absolute top-2 left-2 rounded-full bg-white px-2.5 py-0.5 text-sm font-medium text-black">New</span>
+            {%- endif -%}
+          </a>
+          <quick-add data-variant-id="{{ variant.id }}" data-name="{{ product.title | escape }}" class="absolute right-1 bottom-1 md:right-2 md:bottom-2">
+            <button type="button" aria-label="Add {{ product.title | escape }} to bag" class="group/add grid size-12 cursor-pointer place-items-center">
+              <span class="grid size-8 place-items-center rounded-full bg-white text-black shadow-sm transition-transform group-hover/add:scale-110">
+                <span data-icon-default>{% render 'icon', name: 'shopping-bag', class: 'size-4', stroke: 1.5 %}</span>
+                <span data-icon-added hidden>{% render 'icon', name: 'check', class: 'size-4', stroke: 2 %}</span>
+              </span>
+            </button>
+          </quick-add>
+        </li>
+      {%- endfor -%}
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Shoppable feed",
+  "settings": [
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Defaults to every product." }
+  ],
+  "presets": [{ "name": "Shoppable feed" }]
+}
+{% endschema %}
