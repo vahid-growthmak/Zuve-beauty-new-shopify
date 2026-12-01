@@ -6,7 +6,7 @@
         "crumb_label": "Occasions",
         "top": "Occasions",
         "bottom": "dressed for every moment",
-        "intro": "From Diwali and Karwa Chauth to weddings, office days and nights out: find the set for the date in your calendar, and order in time for it.",
+        "intro": "Weddings, festivals, office days and nights out: find the set for the date in your calendar.",
         "image_asset": "flatlay.jpg"
       }
     },
@@ -15,135 +15,87 @@
       "settings": {
         "top": "Shop by",
         "bottom": "occasion",
-        "columns": "3",
-        "pills_heading": "More edits"
+        "columns": "4"
       },
       "blocks": {
         "tile-1": {
           "type": "tile",
           "settings": {
-            "title": "The Festive Edit",
-            "text": "Rich reds, chrome and a little shine for Diwali, Karwa Chauth and every celebration in between.",
-            "cta": "Shop the Festive Edit",
-            "link": "/collections/festive-edit",
-            "image_asset": "flatlay.jpg"
+            "title": "Festive Wear",
+            "text": "Reds, gold and a little shine for Diwali, Eid and every celebration in between.",
+            "cta": "Shop festive nails",
+            "link": "/collections/festive-nails",
+            "image_asset": "gold-chrome-satin.jpg"
           }
         },
         "tile-2": {
           "type": "tile",
           "settings": {
-            "title": "Bridal",
-            "text": "Soft nudes, pearls and French tips for the bride, the mehndi and the whole bridal party.",
-            "cta": "Shop bridal",
-            "link": "/collections/occasion-bridal",
-            "image_asset": "white-silk.jpg"
+            "title": "Brides and Bridesmaids",
+            "text": "Sets for the mehndi, the sangeet and the big day. Reds, golds and soft florals that sit well with your jewellery.",
+            "cta": "Shop bridal nails",
+            "link": "/collections/bridal-nails",
+            "image_asset": "lace-glove-portrait.jpg"
           }
         },
         "tile-3": {
           "type": "tile",
           "settings": {
-            "title": "Party",
-            "text": "Deep reds and glossy burgundies that hold their own under the lights.",
-            "cta": "Shop party",
-            "link": "/collections/occasion-party",
-            "image_asset": "red-clutch.jpg"
+            "title": "Wedding Guest Wear",
+            "text": "Pretty sets that go with a lehenga or a saree. Soft pinks, pearls and florals.",
+            "cta": "Shop wedding guest nails",
+            "link": "/collections/wedding-guest-nails",
+            "image_asset": "lace-glove.jpg"
           }
         },
         "tile-4": {
           "type": "tile",
           "settings": {
-            "title": "Everyday",
-            "text": "Easy shades and comfortable lengths that keep up with errands, coffee and everything after.",
-            "cta": "Shop everyday",
-            "link": "/collections/occasion-everyday",
-            "image_asset": "blue-white-bag.jpg"
+            "title": "Party Wear",
+            "text": "Deep reds and burgundy for late nights, Christmas dinners and the New Year countdown.",
+            "cta": "Shop party nails",
+            "link": "/collections/party-nails",
+            "image_asset": "champagne-wine.jpg"
           }
         },
         "tile-5": {
           "type": "tile",
           "settings": {
-            "title": "Work",
-            "text": "Polished, practical lengths for presentations, meetings and the long drive home.",
-            "cta": "Shop work",
-            "link": "/collections/occasion-work",
-            "image_asset": "burgundy-car.jpg"
+            "title": "Office Wear",
+            "text": "Clean French tips and soft neutrals that look neat in a meeting and still feel like you on the weekend.",
+            "cta": "Shop office nails",
+            "link": "/collections/office-nails",
+            "image_asset": "white-french-black-bag.jpg"
           }
         },
         "tile-6": {
-          "type": "pill",
+          "type": "tile",
           "settings": {
-            "label": "Karwa Chauth",
-            "link": "/collections/karwa-chauth-nails"
+            "title": "Everyday Wear",
+            "text": "Easy shades and comfortable lengths that keep up with errands, coffee runs and everything after.",
+            "cta": "Shop everyday nails",
+            "link": "/collections/everyday-nails",
+            "image_asset": "ceramic-cup.jpg"
           }
         },
         "tile-7": {
-          "type": "pill",
+          "type": "tile",
           "settings": {
-            "label": "Diwali",
-            "link": "/collections/diwali-nails"
+            "title": "Date Night Wear",
+            "text": "Glossy reds and burgundy that look rich in soft evening light.",
+            "cta": "Shop date night nails",
+            "link": "/collections/date-night-nails",
+            "image_asset": "red-clutch.jpg"
           }
         },
         "tile-8": {
-          "type": "pill",
+          "type": "tile",
           "settings": {
-            "label": "Navratri",
-            "link": "/collections/navratri-nails"
-          }
-        },
-        "tile-9": {
-          "type": "pill",
-          "settings": {
-            "label": "Brides & bridesmaids",
-            "link": "/collections/brides-and-bridesmaids"
-          }
-        },
-        "tile-10": {
-          "type": "pill",
-          "settings": {
-            "label": "Office & workwear",
-            "link": "/collections/office-nails"
-          }
-        },
-        "tile-11": {
-          "type": "pill",
-          "settings": {
-            "label": "Christmas & Secret Santa",
-            "link": "/collections/christmas-nails"
-          }
-        },
-        "tile-12": {
-          "type": "pill",
-          "settings": {
-            "label": "Valentine’s",
-            "link": "/collections/valentines-nails"
-          }
-        },
-        "tile-13": {
-          "type": "pill",
-          "settings": {
-            "label": "Summer & vacation",
-            "link": "/collections/summer-nails"
-          }
-        },
-        "tile-14": {
-          "type": "pill",
-          "settings": {
-            "label": "Monsoon",
-            "link": "/collections/monsoon-nails"
-          }
-        },
-        "tile-15": {
-          "type": "pill",
-          "settings": {
-            "label": "Winter",
-            "link": "/collections/winter-nails"
-          }
-        },
-        "tile-16": {
-          "type": "pill",
-          "settings": {
-            "label": "Gift sets",
-            "link": "/collections/gift-sets"
+            "title": "Valentine Wear",
+            "text": "Reds and pinks for date night or a night in.",
+            "cta": "Shop Valentine's nails",
+            "link": "/collections/valentines-nails",
+            "image_asset": "burgundy-car.jpg"
           }
         }
       },
@@ -155,15 +107,7 @@
         "tile-5",
         "tile-6",
         "tile-7",
-        "tile-8",
-        "tile-9",
-        "tile-10",
-        "tile-11",
-        "tile-12",
-        "tile-13",
-        "tile-14",
-        "tile-15",
-        "tile-16"
+        "tile-8"
       ]
     },
     "order-by": {

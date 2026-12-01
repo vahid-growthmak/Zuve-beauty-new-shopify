@@ -4,237 +4,141 @@
       "type": "main-product",
       "settings": {
         "show_breadcrumb": true,
-        "free_shipping_note": "Free shipping from [free_shipping_from]",
+        "shop_label": "Shop",
+        "mrp_note": "MRP inclusive of all taxes",
         "add_label": "Add to bag",
         "added_label": "Added to bag",
-        "sold_out_label": "Sold out",
         "size_guide_prompt": "Not sure of your size?",
-        "size_guide_label": "Size & Fit Guide",
+        "size_guide_label": "Size Guide",
         "size_guide_url": "/pages/nail-size-guide",
-        "show_sticky_bar": true,
+        "whatsapp_label": "WhatsApp us a photo",
+        "whatsapp_message": "Hi Zuve! Can you help me pick a size for [product]? I will attach a photo of my nails.",
         "pincode_heading": "When will it arrive?",
-        "pincode_note": "Estimated from our usual shipping times; your exact date is confirmed when your order ships.",
-        "pincode_metro_note": "Metro delivery. ",
+        "pincode_note": "Your exact delivery date is confirmed when your order ships.",
         "pincode_error": "Enter a valid 6-digit pincode.",
-        "bundle_heading": "Make it two",
-        "bundle_text": "Add a second set. Orders from [free_shipping_from] ship free.",
-        "bundle_count": 3,
-        "bundle_ships_free": "This pair ships free.",
-        "bundle_short_by": "[amount] away from free shipping.",
-        "bundle_add_label": "Add both to bag",
-        "bundle_added_label": "Both added to bag",
-        "bundle_link_label": "Build your own bundle",
-        "bundle_url": "/pages/build-your-bundle",
-        "size_heading": "Size & fit",
-        "size_steps": "Hold each nail against your natural nail before you apply it.\nChoose the one that covers your nail from side to side without touching the skin.\nNot sure? Send us a photo of your nails and we’ll help you choose.",
-        "size_message": "Hi Zuve! Can you help me pick a size for [product]? I've attached a photo of my nails."
+        "notify_label": "Notify me",
+        "notify_text": "This set is sold out. Leave your email and we will tell you when it is back.",
+        "notify_placeholder": "Your email",
+        "notify_success": "Thank you. We will email you when [product] is back.",
+        "show_pair": true,
+        "pair_heading": "Make it two",
+        "pair_text": "Add a second set and your order ships free.",
+        "show_sticky_bar": true
       }
     },
-    "details": {
-      "type": "product-details",
+    "tabs": {
+      "type": "product-tabs",
       "blocks": {
-        "soft-gel": {
-          "type": "card",
+        "shipping": {
+          "type": "group",
           "settings": {
-            "icon": "hand-sparkles",
-            "title": "Soft gel",
-            "text": "Flexible soft gel in salon shapes and finishes, so it looks salon-done rather than plastic."
+            "heading": "Shipping",
+            "text": "<p>We pack your order within [processing].</p><p>Delivery takes [delivery] across India.</p><p>Orders of [free_shipping_from] and above ship free. Orders below [free_shipping_from] have a [flat_shipping] shipping charge.</p><p>We ship within India only.</p>"
           }
         },
-        "wear-time": {
-          "type": "card",
+        "payment": {
+          "type": "group",
           "settings": {
-            "icon": "circle-check-solid",
-            "title": "Wear time",
-            "text": "About [wear_time] with the adhesive tabs in the box. Nail glue holds longer for big events."
+            "heading": "Payment",
+            "text": "<p>UPI, cards, net banking and wallets through [payment_gateway].</p><p>Cash on delivery is available. [CONFIRM: COD fee, if any]</p>"
           }
         },
-        "reuse": {
-          "type": "card",
+        "returns": {
+          "type": "group",
           "settings": {
-            "icon": "hand-sparkles",
-            "title": "Reuse",
-            "text": "Remove them gently and wear the set again, [reuse]. That’s about [product_per_wear] a wear."
+            "heading": "Returns",
+            "text": "<p>For hygiene reasons we do not take back delivered orders.</p><p>Shipping charges are not refunded.</p>"
           }
         },
-        "in-the-box": {
-          "type": "card",
+        "damaged": {
+          "type": "group",
           "settings": {
-            "icon": "package",
-            "title": "In the box",
-            "text": "[nails] nails, [in_the_box]. Nail glue isn’t included."
+            "heading": "Damaged, faulty or wrong item?",
+            "text": "<ol><li>Contact us within [replacement_window] of delivery.</li><li>Share your order number and a clear unboxing video that shows the problem.</li><li>We will offer a replacement, store credit or a refund.</li></ol>"
           }
+        },
+        "cancelling": {
+          "type": "group",
+          "settings": {
+            "heading": "Cancelling an order",
+            "text": "<p>Orders cannot be cancelled once we start packing them.</p>"
+          }
+        },
+        "help": {
+          "type": "contact",
+          "settings": { "heading": "Need help?" }
         }
       },
-      "block_order": ["soft-gel", "wear-time", "reuse", "in-the-box"],
+      "block_order": ["shipping", "payment", "returns", "damaged", "cancelling", "help"],
       "settings": {
-        "top": "The details",
-        "bottom": "soft gel, explained",
-        "intro": "[product] is a [length] [shape] set of [nails] reusable soft-gel press-on nails in a [finish] finish, from the [mood] collection. On in [apply_time].",
-        "link_label": "Press-on nails vs extensions",
-        "link_url": "/pages/press-on-nails-vs-nail-extensions"
+        "tab_description": "Description",
+        "tab_specs": "Specifications",
+        "tab_shipping": "Shipping and Returns",
+        "label_shape": "Shape",
+        "label_length": "Length",
+        "label_style": "Style",
+        "label_colour": "Colour",
+        "label_material": "Material",
+        "label_nails": "Nails in a set",
+        "label_sizes": "Sizes in the set",
+        "label_sticks": "How it sticks",
+        "sticks_text": "24 adhesive tabs in the box. Nail glue is not included.",
+        "label_apply": "Time to apply",
+        "label_box": "In the box",
+        "box_text": "[nails] press on nails, [in_the_box]",
+        "label_sku": "SKU",
+        "specs_note": "Colours may look a little different on your screen.",
+        "policy_label": "Read our full Refund and Replacement Policy",
+        "policy_url": "/policies/refund-policy"
       }
     },
-    "how-to-wear": {
-      "type": "how-to-wear",
-      "blocks": {
-        "apply-prep": {
-          "type": "apply_step",
-          "settings": { "title": "Prep", "text": "Push back your cuticles, buff lightly and wipe each nail with the alcohol pad." }
-        },
-        "apply-size": {
-          "type": "apply_step",
-          "settings": { "title": "Size", "text": "Lay the set out and match a nail to each finger." }
-        },
-        "apply-stick": {
-          "type": "apply_step",
-          "settings": { "title": "Stick", "text": "Press an adhesive tab onto your natural nail and peel off the backing, or use nail glue." }
-        },
-        "apply-press": {
-          "type": "apply_step",
-          "settings": { "title": "Press", "text": "Press the nail on from cuticle to tip and hold firmly for a few seconds." }
-        },
-        "remove-soak": {
-          "type": "remove_step",
-          "settings": { "title": "Soak", "text": "Soak your fingertips in warm, soapy water for a few minutes." }
-        },
-        "remove-ease": {
-          "type": "remove_step",
-          "settings": { "title": "Ease off", "text": "Lift the edges gently with the cuticle stick. Never pull or pry." }
-        },
-        "remove-store": {
-          "type": "remove_step",
-          "settings": { "title": "Store", "text": "Clean off the adhesive and keep the nails in their box for next time." }
-        },
-        "link-apply": {
-          "type": "link",
-          "settings": { "label": "Full application guide", "url": "/pages/how-to-apply-press-on-nails" }
-        },
-        "link-reuse": {
-          "type": "link",
-          "settings": { "label": "How to remove and reuse", "url": "/pages/how-to-reuse-press-on-nails" }
-        }
-      },
-      "block_order": [
-        "apply-prep",
-        "apply-size",
-        "apply-stick",
-        "apply-press",
-        "remove-soak",
-        "remove-ease",
-        "remove-store",
-        "link-apply",
-        "link-reuse"
-      ],
+    "also-like": {
+      "type": "product-related",
       "settings": {
-        "italic": "Wear it in",
-        "top": "ten minutes",
-        "image_asset": "white-french-black-bag.jpg",
-        "apply_heading": "Apply",
-        "remove_heading": "Remove & reuse"
+        "heading": "You may also like",
+        "limit": 4
       }
     },
-    "pairs-well-with": {
-      "type": "pairs-well-with",
+    "explore": {
+      "type": "product-collections",
       "blocks": {
-        "nail-glue": {
-          "type": "accessory",
-          "settings": { "icon": "droplet", "title": "Nail glue", "text": "For longer wear at weddings, functions and long events." }
+        "dark-feminine": {
+          "type": "tile",
+          "settings": { "collection": "dark-feminine", "text": "Deep reds, burgundy, cat eye and animal print" }
         },
-        "glue-remover": {
-          "type": "accessory",
-          "settings": { "icon": "flask-conical", "title": "Glue remover", "text": "Helps glued nails come off gently, without pulling." }
+        "soft-feminine": {
+          "type": "tile",
+          "settings": { "collection": "soft-feminine", "text": "Nudes, pearls, pastels and florals" }
         },
-        "cuticle-oil": {
-          "type": "accessory",
-          "settings": { "icon": "droplets", "title": "Cuticle oil", "text": "Keeps natural nails and cuticles conditioned between sets." }
+        "bare-necessities": {
+          "type": "tile",
+          "settings": { "collection": "bare-necessities", "text": "[CONFIRM: one short line]" }
+        },
+        "everyday-essentials": {
+          "type": "tile",
+          "settings": { "collection": "everyday-essentials", "text": "[CONFIRM: one short line]" }
         }
       },
-      "block_order": ["nail-glue", "glue-remover", "cuticle-oil"],
+      "block_order": ["dark-feminine", "soft-feminine", "bare-necessities", "everyday-essentials"],
       "settings": {
-        "top": "Pairs well",
-        "bottom": "with",
-        "link_label": "Shop accessories",
-        "link_url": "/collections/accessories",
-        "badge": "Coming soon"
+        "heading": "Explore other collections",
+        "limit": 3
+      }
+    },
+    "faq": {
+      "type": "product-faq",
+      "settings": {
+        "heading": "[product] questions"
       }
     },
     "reviews": {
       "type": "product-reviews",
       "settings": {
-        "top": "Reviews",
-        "bottom_empty": "be the first",
-        "bottom_with_reviews": "real hands, real words",
-        "empty_text": "[product] doesn’t have any reviews yet. We’ll ask for yours once your order has been delivered.",
+        "heading": "[product] reviews",
+        "empty_text": "No reviews yet. We will ask for yours once your order arrives.",
         "instagram_label": "See sets on real hands at [instagram]"
-      }
-    },
-    "faq": {
-      "type": "product-faq",
-      "blocks": {
-        "fit": {
-          "type": "faq",
-          "settings": {
-            "question": "Will [product] fit my nails?",
-            "answer": "The set has [nails] nails in a range of sizes, designed for Indian nail sizes. Match one to each finger with the Size & Fit Guide, or send us a photo and we’ll help you choose."
-          }
-        },
-        "stay-on": {
-          "type": "faq",
-          "settings": {
-            "question": "How long will they stay on?",
-            "answer": "About [wear_time] with the adhesive tabs in the box. For longer wear, use nail glue instead of tabs."
-          }
-        },
-        "events": {
-          "type": "faq",
-          "settings": {
-            "question": "Can I wear them for a wedding or a long event?",
-            "answer": "Yes. For long functions, use nail glue rather than tabs, and order early: orders are processed in [processing] and delivered in [delivery]."
-          }
-        },
-        "reuse": {
-          "type": "faq",
-          "settings": {
-            "question": "Can I reuse this set?",
-            "answer": "Yes, [reuse]. Soak, ease the nails off with the cuticle stick, clean off the adhesive and store them in the box."
-          }
-        }
-      },
-      "block_order": ["fit", "stay-on", "events", "reuse"],
-      "settings": {
-        "top": "Good to",
-        "bottom": "know",
-        "link_label": "All FAQs",
-        "link_url": "/pages/faq"
-      }
-    },
-    "complete-the-mood": {
-      "type": "related-products",
-      "settings": {
-        "top": "Complete",
-        "bottom": "the mood",
-        "limit": 4,
-        "link_label": "Shop all [mood]"
-      }
-    },
-    "recently-viewed": {
-      "type": "recently-viewed",
-      "settings": {
-        "top": "Recently",
-        "bottom": "viewed",
-        "limit": 6
       }
     }
   },
-  "order": [
-    "main",
-    "details",
-    "how-to-wear",
-    "pairs-well-with",
-    "reviews",
-    "faq",
-    "complete-the-mood",
-    "recently-viewed"
-  ]
+  "order": ["main", "tabs", "also-like", "explore", "faq", "reviews"]
 }

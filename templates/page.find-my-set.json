@@ -37,7 +37,7 @@
         "quiz-3": {
           "type": "option",
           "settings": {
-            "value": "work",
+            "value": "office",
             "label": "Work"
           }
         },
@@ -79,17 +79,17 @@
         "quiz-9": {
           "type": "option",
           "settings": {
-            "value": "soft-muse",
-            "label": "Soft Muse",
-            "hint": "Nudes, pastels, florals"
+            "value": "soft-feminine",
+            "label": "Soft Feminine",
+            "hint": "Nudes, pearls, pastels and florals"
           }
         },
         "quiz-10": {
           "type": "option",
           "settings": {
-            "value": "dark-siren",
-            "label": "Dark Siren",
-            "hint": "Crimson, burgundy, black"
+            "value": "dark-feminine",
+            "label": "Dark Feminine",
+            "hint": "Deep reds, burgundy, cat eye and animal print"
           }
         },
         "quiz-11": {

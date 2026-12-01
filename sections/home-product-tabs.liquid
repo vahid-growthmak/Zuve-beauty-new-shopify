@@ -1,0 +1,143 @@
+{%- comment -%}
+  Homepage §5 Bestsellers and New In. H2 with two tabs beside it, a "Shop all"
+  link that follows the tab, and a rail of up to 8 product cards with arrows
+  (4 visible on desktop, 2 on phones: the product card's 'rail' layout).
+  Both rails are rendered on the server; the second starts hidden and
+  assets/home.js <home-tabs> switches them. In-stock sets first, sold-out last.
+  A tab whose collection is empty is left out; with one tab left there's no tab list.
+  Bestsellers uses the manual order of the bestsellers collection. [CONFIRM]
+  Switch it to real sales order once there is enough data.
+{%- endcomment -%}
+{%- liquid
+  assign limit = section.settings.limit
+  assign tab_count = 0
+  for block in section.blocks
+    if block.settings.collection != blank and block.settings.collection.all_products_count > 0
+      assign tab_count = tab_count | plus: 1
+    endif
+  endfor
+-%}
+{%- if tab_count > 0 -%}
+  <script src="{{ 'home.js' | asset_url }}" defer="defer"></script>
+  <section aria-labelledby="{{ section.id }}-title" class="px-gutter overflow-hidden py-16 md:py-20 lg:py-24">
+    <home-tabs class="block">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-5">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+          <h2 id="{{ section.id }}-title" class="text-h2">{{ section.settings.heading }}</h2>
+          {%- if tab_count > 1 -%}
+            <div role="tablist" aria-label="{{ section.settings.heading | escape }}" class="flex flex-wrap gap-2">
+              {%- assign n = 0 -%}
+              {%- for block in section.blocks -%}
+                {%- if block.settings.collection == blank or block.settings.collection.all_products_count == 0 -%}{%- continue -%}{%- endif -%}
+                {%- assign n = n | plus: 1 -%}
+                <button
+                  type="button"
+                  role="tab"
+                  id="{{ section.id }}-tab-{{ block.id }}"
+                  aria-controls="{{ section.id }}-panel-{{ block.id }}"
+                  aria-selected="{% if n == 1 %}true{% else %}false{% endif %}"
+                  tabindex="{% if n == 1 %}0{% else %}-1{% endif %}"
+                  class="chip"
+                  {{ block.shopify_attributes }}
+                >
+                  {{- block.settings.label -}}
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+        <div class="flex w-full items-center justify-between gap-4 sm:w-auto sm:justify-end">
+          {%- assign n = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.settings.collection == blank or block.settings.collection.all_products_count == 0 -%}{%- continue -%}{%- endif -%}
+            {%- assign n = n | plus: 1 -%}
+            {%- if block.settings.link_label != blank -%}
+              <a
+                href="{{ block.settings.collection.url }}"
+                data-tab-link="{{ section.id }}-panel-{{ block.id }}"
+                class="group text-link gap-2 font-semibold"
+                {% if n > 1 %}hidden{% endif %}
+              >
+                {{- block.settings.link_label -}}
+                {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+          <div class="ml-auto flex shrink-0 gap-2 md:gap-2.5">
+            {%- assign prev_label = 'Previous ' | append: section.settings.heading -%}
+            {%- assign next_label = 'Next ' | append: section.settings.heading -%}
+            {%- render 'arrow-button', direction: 'left', label: prev_label, attr: 'data-tabs-prev' -%}
+            {%- render 'arrow-button', direction: 'right', label: next_label, attr: 'data-tabs-next' -%}
+          </div>
+        </div>
+      </div>
+
+      {%- assign n = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- assign c = block.settings.collection -%}
+        {%- if c == blank or c.all_products_count == 0 -%}{%- continue -%}{%- endif -%}
+        {%- assign n = n | plus: 1 -%}
+        <div
+          id="{{ section.id }}-panel-{{ block.id }}"
+          {% if tab_count > 1 -%}
+            role="tabpanel" aria-labelledby="{{ section.id }}-tab-{{ block.id }}"
+          {%- else -%}
+            role="region" aria-label="{{ block.settings.label | escape }}"
+          {%- endif %}
+          tabindex="0"
+          data-carousel-track
+          class="no-scrollbar bleed-right mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain md:mt-10 md:gap-4 lg:gap-5"
+          {% if n > 1 %}hidden{% endif %}
+        >
+          {%- assign count = 0 -%}
+          {%- for p in c.products -%}
+            {%- if count >= limit -%}{%- break -%}{%- endif -%}
+            {%- if p.available -%}
+              {%- assign count = count | plus: 1 -%}
+              {%- render 'product-card', product: p, layout: 'rail' -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- for p in c.products -%}
+            {%- if count >= limit -%}{%- break -%}{%- endif -%}
+            {%- unless p.available -%}
+              {%- assign count = count | plus: 1 -%}
+              {%- render 'product-card', product: p, layout: 'rail' -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </home-tabs>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Home: product tabs",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "paragraph", "content": "Homepage §5. Each tab shows a collection: in-stock sets first, sold-out last." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop press on nails" },
+    { "type": "range", "id": "limit", "label": "Sets per tab", "min": 4, "max": 12, "step": 1, "default": 8 }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Tab label", "default": "Bestsellers" },
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Bestsellers: the manual order of the collection. Empty collections are left out." },
+        { "type": "text", "id": "link_label", "label": "\"Shop all\" link label", "default": "Shop all bestsellers" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home: product tabs",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "Bestsellers", "link_label": "Shop all bestsellers" } },
+        { "type": "tab", "settings": { "label": "New In", "link_label": "Shop all new in" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

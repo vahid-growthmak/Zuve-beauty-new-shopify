@@ -2,5 +2,25 @@
   {
     "path": "/products/gift-card",
     "target": "/pages/gift-card"
+  },
+  {
+    "path": "/products/red-affair",
+    "target": "/products/red-flag-energy"
+  },
+  {
+    "path": "/products/burgundy-with-benefits-copy",
+    "target": "/collections/dark-feminine"
+  },
+  {
+    "path": "/pages/size-guide",
+    "target": "/pages/nail-size-guide"
+  },
+  {
+    "path": "/pages/wishlist",
+    "target": "/collections/all"
+  },
+  {
+    "path": "/pages/build-your-bundle",
+    "target": "/collections/all"
   }
 ]

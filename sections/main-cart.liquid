@@ -1,5 +1,5 @@
 {%- comment -%}
-  Cart page (sitemap 36.1–36.5) on Shopify's real cart: line items with correct
+  Cart page (sitemap 36.1 to 36.5) on Shopify's real cart: line items with correct
   option labels (Z-20), free-shipping progress, one-tap add-ons, trust and
   payments, and a single checkout button with no checkbox gate (Z-01).
 
@@ -50,11 +50,11 @@
         <h2 class="text-h2 font-semibold">{{ section.settings.empty_title }}</h2>
         <p class="mx-auto mt-3 max-w-[30rem]">{{ section.settings.empty_text }}</p>
         <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-          <a href="{{ section.settings.empty_primary_link | default: routes.all_products_collection_url }}" class="inline-flex h-[52px] items-center justify-center rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85">
+          <a href="{{ section.settings.empty_primary_link | default: routes.all_products_collection_url }}" class="inline-flex h-[52px] items-center justify-center rounded-full bg-black px-7 font-medium text-white transition-opacity hover:opacity-85">
             {{ section.settings.empty_primary_label }}
           </a>
           {%- if section.settings.empty_secondary_label != blank -%}
-            <a href="{{ section.settings.empty_secondary_link }}" class="inline-flex h-[52px] items-center justify-center rounded-xl border border-black px-7 font-medium">
+            <a href="{{ section.settings.empty_secondary_link }}" class="inline-flex h-[52px] items-center justify-center rounded-full border border-black px-7 font-medium">
               {{ section.settings.empty_secondary_label }}
             </a>
           {%- endif -%}
@@ -132,7 +132,7 @@
                     <p class="mt-1 text-sm">{{ discount.discount_application.title }} (−{{ discount.amount | money_without_trailing_zeros }})</p>
                   {%- endfor -%}
                   <div class="mt-auto flex items-center justify-between gap-3 pt-3">
-                    <div class="flex h-12 items-center rounded-xl border border-black/20">
+                    <div class="flex h-12 items-center rounded-full border border-black/20">
                       <a
                         href="{{ routes.cart_change_url }}?id={{ item.key }}&quantity={{ minus_qty }}"
                         data-cart-change
@@ -260,7 +260,7 @@
             </dl>
             <p class="mt-2 text-sm text-white/70">{% render 'policy-text', text: section.settings.summary_note %}</p>
 
-            <button type="submit" name="checkout" class="mt-6 inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-white text-lg font-medium text-black transition-opacity hover:opacity-85">
+            <button type="submit" name="checkout" class="mt-6 inline-flex h-14 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-white text-lg font-medium text-black transition-opacity hover:opacity-85">
               {%- render 'icon', name: 'lock', class: 'size-4' -%}
               {{ section.settings.checkout_label }}
             </button>
@@ -311,10 +311,10 @@
     { "type": "header", "content": "Add-ons" },
     { "type": "checkbox", "id": "show_addons", "label": "Show one-tap add-ons", "default": true },
     { "type": "collection", "id": "addon_collection", "label": "Add-on collection", "info": "Defaults to the bestsellers collection. Products already in the bag and sold-out sets are skipped." },
-    { "type": "text", "id": "addons_heading_single", "label": "Heading with one set in the bag", "default": "Make it a bundle: [bundle_offer]" },
+    { "type": "text", "id": "addons_heading_single", "label": "Heading with one set in the bag", "default": "Add a second set and your order ships free" },
     { "type": "text", "id": "addons_heading", "label": "Heading otherwise", "default": "Add another mood" },
     { "type": "header", "content": "Summary" },
-    { "type": "text", "id": "summary_note", "label": "Note under the total", "default": "Offers and cash on delivery ([cod_fee] fee) are applied at checkout." },
+    { "type": "text", "id": "summary_note", "label": "Note under the total", "default": "Offers and any cash on delivery fee are applied at checkout." },
     { "type": "text", "id": "checkout_label", "label": "Checkout button", "default": "Checkout" }
   ]
 }

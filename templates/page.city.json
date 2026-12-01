@@ -3,7 +3,7 @@
     "hero": {
       "type": "content-hero",
       "settings": {
-        "top": "Press-on nails",
+        "top": "Press on nails",
         "bottom": "in [city]",
         "compact_on_mobile": false
       }
@@ -24,7 +24,7 @@
           "settings": {
             "icon": "banknote",
             "title": "Cash on delivery",
-            "text": "Available in [city] for a [cod_fee] handling fee."
+            "text": "Available in [city]. Pay when your order arrives."
           }
         },
         "payments": {

@@ -5,56 +5,49 @@
     "header": {
       "type": "header",
       "blocks": {
+        "announcement-offer": {
+          "type": "announcement",
+          "settings": {
+            "text": "[first_order_offer]. Join the list",
+            "short_text": "[first_order_offer]. Join the list",
+            "link": "#signup"
+          }
+        },
         "announcement-shipping": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on orders from [free_shipping_from]",
-            "short_text": "Free shipping from [free_shipping_from]",
+            "text": "Free shipping on orders of [free_shipping_from] and above",
+            "short_text": "Free shipping on orders of [free_shipping_from]+",
             "link": "/policies/shipping-policy"
           }
         },
         "announcement-cod": {
           "type": "announcement",
           "settings": {
-            "text": "Cash on delivery available ([cod_fee] fee)",
-            "short_text": "COD available · [cod_fee] fee",
-            "link": "/policies/shipping-policy"
-          }
-        },
-        "announcement-offer": {
-          "type": "announcement",
-          "settings": {
-            "text": "[first_order_offer] when you join our list",
-            "short_text": "[first_order_offer]",
-            "link": "#signup"
+            "text": "Cash on delivery available",
+            "short_text": "Cash on delivery available",
+            "link": ""
           }
         },
         "promo-shop": {
           "type": "promo",
-          "settings": { "menu_title": "Shop", "image_asset": "box-set-red-tips.jpg", "label": "Shop all sets" }
-        },
-        "promo-occasions": {
-          "type": "promo",
-          "settings": { "menu_title": "Occasions", "image_asset": "flatlay.jpg", "label": "All occasions" }
-        },
-        "promo-nail-school": {
-          "type": "promo",
-          "settings": { "menu_title": "Nail School", "image_asset": "leopard-tips-black-jacket.jpg", "label": "Visit Nail School" }
+          "settings": {
+            "menu_title": "Shop",
+            "image_asset": "box-set-red-tips.jpg",
+            "label": "New In",
+            "link": "shopify://collections/new-in"
+          }
         }
       },
-      "block_order": [
-        "announcement-shipping",
-        "announcement-cod",
-        "announcement-offer",
-        "promo-shop",
-        "promo-occasions",
-        "promo-nail-school"
-      ],
+      "block_order": ["announcement-offer", "announcement-shipping", "announcement-cod", "promo-shop"],
       "settings": {
         "menu": "main-menu",
-        "overlay_on_home": true,
-        "cta_label": "Shop Bestsellers",
-        "cta_link": "shopify://collections/bestsellers"
+        "size_help_text": "Not sure of your size?",
+        "size_help_label": "Size Guide",
+        "size_help_link": "shopify://pages/nail-size-guide",
+        "drawer_size_label": "Size & Fit Guide",
+        "drawer_menu": "mobile-help",
+        "whatsapp_message": "Hi Zuve! I have a question."
       }
     }
   },

@@ -62,10 +62,10 @@
               type="text"
               readonly
               value="{{ gift_card.code | format_code }}"
-              class="h-12 w-full min-w-0 rounded-xl border border-black/30 bg-white px-4 font-semibold tracking-wider tabular-nums outline-none"
+              class="h-12 w-full min-w-0 rounded-full border border-black/30 bg-white px-4 font-semibold tracking-wider tabular-nums outline-none"
               onclick="this.select()"
             >
-            <button type="button" data-copy-code="{{ gift_card.code | format_code }}" class="h-12 shrink-0 cursor-pointer rounded-xl border border-black px-5 font-medium transition-colors hover:bg-black hover:text-white print:hidden">
+            <button type="button" data-copy-code="{{ gift_card.code | format_code }}" class="h-12 shrink-0 cursor-pointer rounded-full border border-black px-5 font-medium transition-colors hover:bg-black hover:text-white print:hidden">
               Copy
             </button>
           </div>
@@ -86,8 +86,8 @@
         </div>
 
         <div class="mt-8 flex flex-col gap-3 sm:flex-row print:hidden">
-          <a href="{{ shop.url }}" class="inline-flex h-[52px] items-center justify-center rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85">Start shopping</a>
-          <button type="button" onclick="window.print()" class="inline-flex h-[52px] cursor-pointer items-center justify-center rounded-xl border border-black px-7 font-medium">Print</button>
+          <a href="{{ shop.url }}" class="inline-flex h-[52px] items-center justify-center rounded-full bg-black px-7 font-medium text-white transition-opacity hover:opacity-85">Start shopping</a>
+          <button type="button" onclick="window.print()" class="inline-flex h-[52px] cursor-pointer items-center justify-center rounded-full border border-black px-7 font-medium">Print</button>
         </div>
       </div>
     </main>

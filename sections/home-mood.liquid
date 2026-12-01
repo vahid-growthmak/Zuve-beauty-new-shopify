@@ -1,0 +1,149 @@
+{%- comment -%}
+  Homepage §8 Soft Feminine or Dark Feminine. A full-width band with a
+  two-option toggle (aria-pressed buttons, assets/home.js <mood-toggle>): Blush
+  for Soft, Deep wine with cream text for Dark. Left: a big mood photo. Right:
+  the text, 4 small product cards and the button. Phones: heading and toggle,
+  then the photo, then the rest.
+  Cards: the picked products that are in stock, topped up with the first
+  in-stock sets of the mood's collection, 4 at most.
+{%- endcomment -%}
+<script src="{{ 'home.js' | asset_url }}" defer="defer"></script>
+<mood-toggle data-mood="soft" class="group block bg-blush text-ink transition-colors duration-500 data-[mood=dark]:bg-deep-wine data-[mood=dark]:text-cream">
+  <section aria-labelledby="{{ section.id }}-title" class="px-gutter grid grid-cols-1 gap-8 py-16 md:gap-10 md:py-20 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8 lg:py-24">
+    <div class="lg:col-start-2 lg:row-start-1">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow group-data-[mood=dark]:text-blush">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 id="{{ section.id }}-title" class="text-h2 mt-3">{{ section.settings.heading }}</h2>
+      <div role="group" aria-label="{{ section.settings.toggle_label | escape }}" class="mt-6 flex flex-wrap gap-2">
+        <button type="button" data-mood-button="soft" aria-pressed="true" class="chip group-data-[mood=dark]:border-cream group-data-[mood=dark]:aria-pressed:bg-cream group-data-[mood=dark]:aria-pressed:text-ink">
+          {{- section.settings.soft_label -}}
+        </button>
+        <button type="button" data-mood-button="dark" aria-pressed="false" class="chip group-data-[mood=dark]:border-cream group-data-[mood=dark]:aria-pressed:bg-cream group-data-[mood=dark]:aria-pressed:text-ink">
+          {{- section.settings.dark_label -}}
+        </button>
+      </div>
+    </div>
+
+    <div class="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+      {%- for mood in (1..2) -%}
+        {%- liquid
+          if mood == 1
+            assign key = 'soft'
+            assign photo = section.settings.soft_image
+            assign asset = section.settings.soft_image_asset
+            assign alt = section.settings.soft_image_alt
+          else
+            assign key = 'dark'
+            assign photo = section.settings.dark_image
+            assign asset = section.settings.dark_image_asset
+            assign alt = section.settings.dark_image_alt
+          endif
+        -%}
+        <div data-mood-panel="{{ key }}" class="relative aspect-square overflow-hidden rounded-2xl bg-line sm:aspect-[4/3] md:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[36rem]"{% if mood == 2 %} hidden{% endif %}>
+          {%- render 'media-image', image: photo, asset: asset, alt: alt, sizes: '(min-width: 1024px) 46vw, 100vw', width: 1200, height: 1500, class: 'absolute inset-0 size-full object-cover' -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="lg:col-start-2 lg:row-start-2">
+      {%- for mood in (1..2) -%}
+        {%- liquid
+          if mood == 1
+            assign key = 'soft'
+            assign text = section.settings.soft_text
+            assign picks = section.settings.soft_products
+            assign c = section.settings.soft_collection
+            assign button_label = section.settings.soft_button
+          else
+            assign key = 'dark'
+            assign text = section.settings.dark_text
+            assign picks = section.settings.dark_products
+            assign c = section.settings.dark_collection
+            assign button_label = section.settings.dark_button
+          endif
+          assign picked = 0
+          assign seen = '|'
+          capture cards
+            for p in picks
+              if picked >= 4
+                break
+              endif
+              assign handle_key = '|' | append: p.handle | append: '|'
+              if p.available
+                unless seen contains handle_key
+                  assign seen = seen | append: p.handle | append: '|'
+                  assign picked = picked | plus: 1
+                  echo '<li class="rounded-2xl bg-cream p-2 text-ink sm:p-2.5">'
+                  render 'product-card', product: p, layout: 'grid'
+                  echo '</li>'
+                endunless
+              endif
+            endfor
+            if c != blank
+              for p in c.products
+                if picked >= 4
+                  break
+                endif
+                assign handle_key = '|' | append: p.handle | append: '|'
+                if p.available
+                  unless seen contains handle_key
+                    assign seen = seen | append: p.handle | append: '|'
+                    assign picked = picked | plus: 1
+                    echo '<li class="rounded-2xl bg-cream p-2 text-ink sm:p-2.5">'
+                    render 'product-card', product: p, layout: 'grid'
+                    echo '</li>'
+                  endunless
+                endif
+              endfor
+            endif
+          endcapture
+        -%}
+        <div data-mood-panel="{{ key }}"{% if mood == 2 %} hidden{% endif %}>
+          {%- if text != blank -%}
+            <p class="max-w-[34rem] text-[15px] leading-relaxed sm:text-base {% if mood == 2 %}text-cream/85{% else %}text-mist{% endif %}">{{ text }}</p>
+          {%- endif -%}
+          {%- if picked > 0 -%}
+            <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+              {{- cards -}}
+            </ul>
+          {%- endif -%}
+          {%- if button_label != blank and c != blank -%}
+            <a href="{{ c.url }}" class="btn {% if mood == 2 %}btn-light{% else %}btn-primary{% endif %} mt-7 w-full sm:w-auto">{{ button_label }}</a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+</mood-toggle>
+
+{% schema %}
+{
+  "name": "Home: mood toggle",
+  "settings": [
+    { "type": "paragraph", "content": "Homepage §8. Cards: the picked products in stock, then the first in-stock sets of the collection, 4 at most." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Pick your mood" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Soft Feminine or Dark Feminine" },
+    { "type": "text", "id": "toggle_label", "label": "Toggle accessible label", "default": "Pick your mood" },
+    { "type": "header", "content": "Soft Feminine" },
+    { "type": "text", "id": "soft_label", "label": "Toggle label", "default": "Soft Feminine" },
+    { "type": "textarea", "id": "soft_text", "label": "Text", "default": "Nudes, pearls, pastels and florals. Made for everyday wear, brunches, mehndi and bridal mornings." },
+    { "type": "product_list", "id": "soft_products", "label": "Products", "limit": 4 },
+    { "type": "collection", "id": "soft_collection", "label": "Collection", "info": "Fills the cards and is the button's link." },
+    { "type": "text", "id": "soft_button", "label": "Button label", "default": "Shop Soft Feminine" },
+    { "type": "image_picker", "id": "soft_image", "label": "Mood photo" },
+    { "type": "text", "id": "soft_image_asset", "label": "Fallback photo (theme asset)", "default": "pink-french-sweater.jpg" },
+    { "type": "text", "id": "soft_image_alt", "label": "Photo alt text", "default": "Soft pink French tip press on nails with a cream sweater" },
+    { "type": "header", "content": "Dark Feminine" },
+    { "type": "text", "id": "dark_label", "label": "Toggle label", "default": "Dark Feminine" },
+    { "type": "textarea", "id": "dark_text", "label": "Text", "default": "Deep reds, burgundy, cat eye and animal print. Made for evenings out, parties and date nights." },
+    { "type": "product_list", "id": "dark_products", "label": "Products", "limit": 4 },
+    { "type": "collection", "id": "dark_collection", "label": "Collection" },
+    { "type": "text", "id": "dark_button", "label": "Button label", "default": "Shop Dark Feminine" },
+    { "type": "image_picker", "id": "dark_image", "label": "Mood photo" },
+    { "type": "text", "id": "dark_image_asset", "label": "Fallback photo (theme asset)", "default": "lace-glove.jpg" },
+    { "type": "text", "id": "dark_image_alt", "label": "Photo alt text", "default": "Deep wine cat eye press on nails with a black lace glove" }
+  ],
+  "presets": [{ "name": "Home: mood toggle" }]
+}
+{% endschema %}

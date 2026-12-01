@@ -1,0 +1,30 @@
+{%- comment -%}
+  Collection reviews block (Collection Page doc: "only when the collection has
+  3 or more real reviews, above the FAQs"). It holds app blocks only, such as a
+  reviews app's collection widget, set to show from 3 reviews in that app.
+  With no app block it renders nothing. Never fake reviews, ratings or counts,
+  and no review markup from the theme.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+  <section class="px-gutter py-16 md:py-20 lg:py-24">
+    {%- for block in section.blocks -%}
+      {% render block %}
+    {%- endfor -%}
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection reviews",
+  "class": "section-collection-reviews",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Add your reviews app's block here. Show it only when the collection has 3 or more real reviews."
+    }
+  ],
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "Collection reviews" }],
+  "enabled_on": { "templates": ["collection"] }
+}
+{% endschema %}

@@ -19,7 +19,7 @@
         {%- form 'customer_address', customer.new_address, class: 'grid gap-5' -%}
           {%- render 'customer-form-errors', form: form -%}
           {%- render 'customer-address-fields', form: form, suffix: 'New' -%}
-          <button type="submit" class="inline-flex h-[52px] cursor-pointer items-center justify-center rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
+          <button type="submit" class="inline-flex h-[52px] cursor-pointer items-center justify-center rounded-full bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
             Save address
           </button>
         {%- endform -%}
@@ -54,7 +54,7 @@
                 {%- form 'customer_address', address, class: 'grid gap-5' -%}
                   {%- render 'customer-form-errors', form: form -%}
                   {%- render 'customer-address-fields', form: form, suffix: address.id -%}
-                  <button type="submit" class="inline-flex h-[52px] cursor-pointer items-center justify-center rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
+                  <button type="submit" class="inline-flex h-[52px] cursor-pointer items-center justify-center rounded-full bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
                     Update address
                   </button>
                 {%- endform -%}

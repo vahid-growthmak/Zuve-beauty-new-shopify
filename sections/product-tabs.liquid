@@ -1,0 +1,333 @@
+{%- comment -%}
+  Product §5 Tabs: Description · Specifications · Shipping and Returns.
+  Desktop: three tabs in one row (active = bold and underlined), Description open.
+  Phones and tablets: three stacked accordions, Description open.
+  All three panels are in the page code on load and only hidden with CSS
+  (src/components/product.css), so search engines read them. Each title is an H2.
+  Without JavaScript every panel simply shows.
+
+  Specifications come from the product metafields (custom.shape, length, style,
+  colour, colour_name, material, nails, sizes) and Theme settings → Policies &
+  claims. Shape, Length, Style and Colour link to their collection pages when
+  the collection has at least Theme settings → menu_min_products sets.
+  Shipping and Returns text is in the blocks below and uses the policy tokens.
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign name = product.title | remove: ' Press On Nails' | remove: ' press on nails' | strip
+  assign shape = product.metafields.custom.shape.value
+  assign length = product.metafields.custom.length.value
+  assign styles = product.metafields.custom.style.value
+  assign colour = product.metafields.custom.colour.value
+  assign colour_name = product.metafields.custom.colour_name.value | default: colour
+  assign material = product.metafields.custom.material.value
+  assign nails = product.metafields.custom.nails.value
+  assign sizes = product.metafields.custom.sizes.value
+  assign min_products = settings.menu_min_products | default: 4
+  assign link_class = 'underline underline-offset-4 hover:text-wine touch:-my-3 touch:inline-flex touch:min-h-12 touch:items-center'
+
+  assign tab_labels = section.settings.tab_description | append: '||' | append: section.settings.tab_specs | append: '||' | append: section.settings.tab_shipping | split: '||'
+  assign tab_keys = 'description,specs,shipping' | split: ','
+-%}
+
+<section class="px-gutter pb-14 md:pb-16 lg:pt-4 lg:pb-24">
+  <product-tabs class="block">
+    <div role="tablist" aria-label="{{ name | escape }} details" data-tablist class="flex gap-10 border-b border-line max-lg:hidden">
+      {%- for label in tab_labels -%}
+        {%- assign key = tab_keys[forloop.index0] -%}
+        <button
+          type="button"
+          role="tab"
+          id="Tab-{{ key }}-{{ section.id }}"
+          aria-controls="Panel-{{ key }}-{{ section.id }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+          class="product-tab-button -mb-px cursor-pointer border-b-2 py-5 text-xl"
+        >
+          {{- label -}}
+        </button>
+      {%- endfor -%}
+    </div>
+
+    {%- for label in tab_labels -%}
+      {%- assign key = tab_keys[forloop.index0] -%}
+      <div
+        id="Panel-{{ key }}-{{ section.id }}"
+        data-panel
+        class="product-tab border-b border-line lg:border-0"
+        {% if forloop.first %}
+          data-open data-active
+        {% endif %}
+      >
+        <h2>
+          <button
+            type="button"
+            data-accordion
+            aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="PanelBody-{{ key }}-{{ section.id }}"
+            class="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-4 text-left text-[17px] font-semibold lg:hidden"
+          >
+            {{ label }}
+            {%- render 'icon', name: 'chevron-down', class: 'product-tab-chevron size-5 shrink-0 text-mist' -%}
+          </button>
+          <span class="sr-only max-lg:hidden">{{ label }}</span>
+        </h2>
+
+        <div id="PanelBody-{{ key }}-{{ section.id }}" class="product-tab-body pb-6 lg:pt-8 lg:pb-0">
+          {%- case key -%}
+            {%- when 'description' -%}
+              <div class="rte max-w-[46rem] text-[15px] leading-relaxed md:text-base">
+                {{- product.description -}}
+              </div>
+
+            {%- when 'specs' -%}
+              {%- comment -%} Two-column table. Blank rows are hidden (Sizes in the set stays hidden until the client confirms it). {%- endcomment -%}
+              <table class="w-full max-w-[46rem] border-collapse text-left text-[15px]">
+                <tbody>
+                  {%- if shape != blank -%}
+                    {%- liquid
+                      assign handle = shape | handleize | append: '-nails'
+                      assign target = collections[handle]
+                    -%}
+                    <tr class="border-b border-line">
+                      <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium text-mist">{{ section.settings.label_shape }}</th>
+                      <td class="py-3">
+                        {%- if target and target.all_products_count >= min_products -%}
+                          <a href="{{ target.url }}" class="{{ link_class }}">{{ shape }}</a>
+                        {%- else -%}
+                          {{- shape -}}
+                        {%- endif -%}
+                      </td>
+                    </tr>
+                  {%- endif -%}
+                  {%- if length != blank -%}
+                    {%- liquid
+                      assign handle = length | handleize | append: '-nails'
+                      assign target = collections[handle]
+                    -%}
+                    <tr class="border-b border-line">
+                      <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium text-mist">{{ section.settings.label_length }}</th>
+                      <td class="py-3">
+                        {%- if target and target.all_products_count >= min_products -%}
+                          <a href="{{ target.url }}" class="{{ link_class }}">{{ length }}</a>
+                        {%- else -%}
+                          {{- length -}}
+                        {%- endif -%}
+                      </td>
+                    </tr>
+                  {%- endif -%}
+                  {%- if styles != blank -%}
+                    <tr class="border-b border-line">
+                      <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium text-mist">{{ section.settings.label_style }}</th>
+                      <td class="py-3">
+                        {%- for style in styles -%}
+                          {%- liquid
+                            assign handle = style | handleize | append: '-nails'
+                            assign target = collections[handle]
+                          -%}
+                          {%- if target and target.all_products_count >= min_products -%}
+                            <a href="{{ target.url }}" class="{{ link_class }}">{{ style }}</a>
+                          {%- else -%}
+                            {{- style -}}
+                          {%- endif -%}
+                          {%- unless forloop.last %}, {% endunless -%}
+                        {%- endfor -%}
+                      </td>
+                    </tr>
+                  {%- endif -%}
+                  {%- if colour_name != blank -%}
+                    {%- liquid
+                      assign handle = colour | split: ' ' | first | handleize
+                      if handle == 'pastels'
+                        assign handle = 'pastel'
+                      endif
+                      assign handle = handle | append: '-nails'
+                      assign target = collections[handle]
+                    -%}
+                    <tr class="border-b border-line">
+                      <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium text-mist">{{ section.settings.label_colour }}</th>
+                      <td class="py-3">
+                        {%- if colour != blank and target and target.all_products_count >= min_products -%}
+                          <a href="{{ target.url }}" class="{{ link_class }}">{{ colour_name }}</a>
+                        {%- else -%}
+                          {{- colour_name -}}
+                        {%- endif -%}
+                      </td>
+                    </tr>
+                  {%- endif -%}
+                  {%- if material != blank -%}
+                    <tr class="border-b border-line">
+                      <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium text-mist">{{ section.settings.label_material }}</th>
+                      <td class="py-3">{{ material }}</td>
+                    </tr>
+                  {%- endif -%}
+                  {%- if nails != blank -%}
+                    <tr class="border-b border-line">
+                      <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium text-mist">{{ section.settings.label_nails }}</th>
+                      <td class="py-3 tabular-nums">{{ nails }}</td>
+                    </tr>
+                  {%- endif -%}
+                  {%- if sizes != blank -%}
+                    <tr class="border-b border-line">
+                      <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium text-mist">{{ section.settings.label_sizes }}</th>
+                      <td class="py-3">{{ sizes }}</td>
+                    </tr>
+                  {%- endif -%}
+                  {%- if section.settings.sticks_text != blank -%}
+                    <tr class="border-b border-line">
+                      <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium text-mist">{{ section.settings.label_sticks }}</th>
+                      <td class="py-3">{% render 'policy-text', text: section.settings.sticks_text %}</td>
+                    </tr>
+                  {%- endif -%}
+                  {%- if settings.apply_time != blank -%}
+                    {%- liquid
+                      assign apply_first = settings.apply_time | slice: 0 | upcase
+                      assign apply_rest = settings.apply_time | slice: 1, 200
+                    -%}
+                    <tr class="border-b border-line">
+                      <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium text-mist">{{ section.settings.label_apply }}</th>
+                      <td class="py-3">{{ apply_first }}{{ apply_rest }}</td>
+                    </tr>
+                  {%- endif -%}
+                  {%- if section.settings.box_text != blank -%}
+                    {%- liquid
+                      if nails != blank
+                        assign box_text = section.settings.box_text | replace: '[nails]', nails
+                      else
+                        assign box_text = section.settings.box_text | replace: '[nails] press on nails', 'Press on nails' | replace: '[nails] ', ''
+                      endif
+                    -%}
+                    <tr class="border-b border-line">
+                      <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium text-mist">{{ section.settings.label_box }}</th>
+                      <td class="py-3">{% render 'policy-text', text: box_text %}</td>
+                    </tr>
+                  {%- endif -%}
+                  {%- if current_variant.sku != blank -%}
+                    <tr class="border-b border-line">
+                      <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium text-mist">{{ section.settings.label_sku }}</th>
+                      <td class="py-3 tabular-nums">{{ current_variant.sku }}</td>
+                    </tr>
+                  {%- endif -%}
+                </tbody>
+              </table>
+              {%- if section.settings.specs_note != blank -%}
+                <p class="mt-4 text-sm text-mist">{{ section.settings.specs_note }}</p>
+              {%- endif -%}
+
+            {%- when 'shipping' -%}
+              <div class="grid max-w-[64rem] grid-cols-1 gap-x-12 gap-y-7 md:grid-cols-2">
+                {%- for block in section.blocks -%}
+                  <div class="min-w-0" {{ block.shopify_attributes }}>
+                    {%- if block.settings.heading != blank -%}
+                      <h3 class="font-semibold">{{ block.settings.heading }}</h3>
+                    {%- endif -%}
+                    {%- case block.type -%}
+                      {%- when 'group' -%}
+                        <div class="rte shipping-copy mt-2 text-[15px] leading-relaxed text-mist">
+                          {%- render 'policy-text', text: block.settings.text -%}
+                        </div>
+                      {%- when 'contact' -%}
+                        {%- liquid
+                          assign phone_href = settings.phone_href | default: settings.phone_display | remove: ' '
+                          unless phone_href contains 'tel:'
+                            assign phone_href = 'tel:' | append: phone_href
+                          endunless
+                        -%}
+                        <p class="mt-2 flex flex-wrap items-center gap-x-2 text-[15px] leading-relaxed text-mist">
+                          {%- if settings.support_email != blank -%}
+                            <a href="mailto:{{ settings.support_email }}" class="text-ink underline underline-offset-4 hover:text-wine touch:inline-flex touch:min-h-12 touch:items-center">{{ settings.support_email }}</a>
+                          {%- endif -%}
+                          {%- if settings.phone_display != blank -%}
+                            <span aria-hidden="true">·</span>
+                            <a href="{{ phone_href }}" class="whitespace-nowrap text-ink underline underline-offset-4 hover:text-wine touch:inline-flex touch:min-h-12 touch:items-center">{{ settings.phone_display }}</a>
+                          {%- endif -%}
+                          {%- if settings.hours != blank -%}
+                            <span aria-hidden="true">·</span>
+                            <span>{{ settings.hours }}</span>
+                          {%- endif -%}
+                        </p>
+                    {%- endcase -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+              {%- if section.settings.policy_label != blank -%}
+                <a href="{{ section.settings.policy_url | default: '/policies/refund-policy' }}" class="text-link mt-6 font-semibold hover:text-wine">
+                  {{- section.settings.policy_label -}}
+                </a>
+              {%- endif -%}
+          {%- endcase -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </product-tabs>
+</section>
+
+{% schema %}
+{
+  "name": "Product tabs",
+  "class": "section-product-tabs",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "header", "content": "Tab titles" },
+    { "type": "text", "id": "tab_description", "label": "Description tab", "default": "Description", "info": "Shows the product description from the admin." },
+    { "type": "text", "id": "tab_specs", "label": "Specifications tab", "default": "Specifications" },
+    { "type": "text", "id": "tab_shipping", "label": "Shipping tab", "default": "Shipping and Returns", "info": "Its text is in the blocks below." },
+    { "type": "header", "content": "Specifications" },
+    { "type": "text", "id": "label_shape", "label": "Shape row", "default": "Shape" },
+    { "type": "text", "id": "label_length", "label": "Length row", "default": "Length" },
+    { "type": "text", "id": "label_style", "label": "Style row", "default": "Style" },
+    { "type": "text", "id": "label_colour", "label": "Colour row", "default": "Colour" },
+    { "type": "text", "id": "label_material", "label": "Material row", "default": "Material", "info": "Hidden when the product has no material." },
+    { "type": "text", "id": "label_nails", "label": "Nail count row", "default": "Nails in a set" },
+    { "type": "text", "id": "label_sizes", "label": "Sizes row", "default": "Sizes in the set", "info": "Hidden while the product's Sizes in the set field is blank." },
+    { "type": "text", "id": "label_sticks", "label": "How it sticks row", "default": "How it sticks" },
+    { "type": "text", "id": "sticks_text", "label": "How it sticks", "default": "24 adhesive tabs in the box. Nail glue is not included." },
+    { "type": "text", "id": "label_apply", "label": "Time to apply row", "default": "Time to apply", "info": "Value from Theme settings → Policies & claims → Time to apply." },
+    { "type": "text", "id": "label_box", "label": "In the box row", "default": "In the box" },
+    { "type": "text", "id": "box_text", "label": "In the box", "default": "[nails] press on nails, [in_the_box]", "info": "[nails] is the product's nail count; [in_the_box] comes from Theme settings." },
+    { "type": "text", "id": "label_sku", "label": "SKU row", "default": "SKU" },
+    { "type": "text", "id": "specs_note", "label": "Note under the table", "default": "Colours may look a little different on your screen." },
+    { "type": "header", "content": "Shipping and Returns" },
+    { "type": "text", "id": "policy_label", "label": "Policy link label", "default": "Read our full Refund and Replacement Policy" },
+    { "type": "url", "id": "policy_url", "label": "Policy link", "info": "Defaults to /policies/refund-policy." }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Shipping text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shipping" },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>We pack your order within [processing].</p>",
+          "info": "Tokens: [processing] [delivery] [free_shipping_from] [flat_shipping] [cod_fee] [replacement_window] [payment_gateway] [email] [phone]."
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact details",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Need help?" },
+        { "type": "paragraph", "content": "Shows the support email, phone and hours from Theme settings → Contact & social." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product tabs",
+      "blocks": [
+        { "type": "group", "settings": { "heading": "Shipping", "text": "<p>We pack your order within [processing].</p><p>Delivery takes [delivery] across India.</p><p>Orders of [free_shipping_from] and above ship free. Orders below [free_shipping_from] have a [flat_shipping] shipping charge.</p><p>We ship within India only.</p>" } },
+        { "type": "group", "settings": { "heading": "Payment", "text": "<p>UPI, cards, net banking and wallets through [payment_gateway].</p><p>Cash on delivery is available. [CONFIRM: COD fee, if any]</p>" } },
+        { "type": "group", "settings": { "heading": "Returns", "text": "<p>For hygiene reasons we do not take back delivered orders.</p><p>Shipping charges are not refunded.</p>" } },
+        { "type": "group", "settings": { "heading": "Damaged, faulty or wrong item?", "text": "<ol><li>Contact us within [replacement_window] of delivery.</li><li>Share your order number and a clear unboxing video that shows the problem.</li><li>We will offer a replacement, store credit or a refund.</li></ol>" } },
+        { "type": "group", "settings": { "heading": "Cancelling an order", "text": "<p>Orders cannot be cancelled once we start packing them.</p>" } },
+        { "type": "contact", "settings": { "heading": "Need help?" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

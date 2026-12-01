@@ -3,7 +3,7 @@
   order-by dates each season, this works them out from the stated shipping
   times (Theme settings → Policies & claims) for any event date the shopper
   picks: slowest processing + slowest delivery + one buffer day, counted in
-  business days (Mon–Sat).
+  business days (Monday to Saturday).
 {%- endcomment -%}
 {%- liquid
   assign metro_days = settings.processing_days_max | plus: settings.delivery_metro_max | plus: 1
@@ -21,7 +21,7 @@
         <p class="mt-3 max-w-[30rem] text-white/80">{% render 'policy-text', text: section.settings.text %}</p>
         <label class="mt-6 block">
           <span class="text-sm text-white/70">Event date</span>
-          <input type="date" data-event-date class="mt-2 block h-14 w-full rounded-xl border border-white/30 bg-transparent px-4 text-base text-white [color-scheme:dark] sm:max-w-[18rem]">
+          <input type="date" data-event-date class="mt-2 block h-14 w-full rounded-full border border-white/30 bg-transparent px-4 text-base text-white [color-scheme:dark] sm:max-w-[18rem]">
         </label>
       </div>
       <dl aria-live="polite" class="grid content-end gap-3">

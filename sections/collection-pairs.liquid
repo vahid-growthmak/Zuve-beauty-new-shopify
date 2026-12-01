@@ -1,0 +1,191 @@
+{%- comment -%}
+  Collection §10: Pairs that ship free. Small label, H2, one line, then up to 3
+  pair cards (snippets/pair-card). Phones: the cards scroll sideways.
+
+  Pairs come from collection.metafields.custom.pairs (json):
+    [{ "label": "Date night pair", "a": "crimson-french", "b": "burgundy-with-benefits",
+       "a_label": "optional small label over a", "b_label": "…" }, …]
+  A listed pair shows when both sets are in stock, at least one of them is in
+  this collection and their live prices reach Theme settings → Free shipping
+  from. When a listed pair doesn't qualify, its in-stock set from this
+  collection keeps the label and gets an automatic partner; collections with no
+  list get automatic pairs. Automatic partners are in-stock sets from this
+  collection first, then from /collections/all, with a total of at least the
+  free shipping amount. No set appears twice. The section hides when no pair qualifies.
+{%- endcomment -%}
+{%- liquid
+  assign threshold = settings.free_shipping_from | default: 0 | times: 100
+  assign max_pairs = section.settings.max_pairs | default: 3
+  assign listed = collection.metafields.custom.pairs.value
+  assign used = '|'
+  assign pair_count = 0
+  assign anchor_jobs = ''
+  assign cards = ''
+
+  comment
+    1. Listed pairs that qualify as they are. The others leave an anchor job: "handle::label".
+  endcomment
+  if threshold > 0 and collection.all_products_count > 0
+    for entry in listed
+      if pair_count >= max_pairs
+        break
+      endif
+      assign a = all_products[entry.a]
+      assign b = all_products[entry.b]
+      assign a_ok = false
+      assign b_ok = false
+      assign a_here = false
+      assign b_here = false
+      if a.available
+        assign key = '|' | append: a.handle | append: '|'
+        unless used contains key
+          assign a_ok = true
+          assign a_cols = a.collections | map: 'handle'
+          if a_cols contains collection.handle
+            assign a_here = true
+          endif
+        endunless
+      endif
+      if b.available
+        assign key = '|' | append: b.handle | append: '|'
+        unless used contains key
+          assign b_ok = true
+          assign b_cols = b.collections | map: 'handle'
+          if b_cols contains collection.handle
+            assign b_here = true
+          endif
+        endunless
+      endif
+      assign pair_ok = false
+      if a_ok and b_ok and a.id != b.id
+        if a_here or b_here
+          assign total = a.selected_or_first_available_variant.price | plus: b.selected_or_first_available_variant.price
+          if total >= threshold
+            assign pair_ok = true
+          endif
+        endif
+      endif
+      if pair_ok
+        capture card
+          render 'pair-card', a: a, b: b, label: entry.label, a_label: entry.a_label, b_label: entry.b_label, button_label: section.settings.button_label, class: 'h-full'
+        endcapture
+        if card != blank
+          assign cards = cards | append: '<li class="w-[86%] max-w-[26rem] shrink-0 snap-start sm:w-[60%] md:w-[44%] lg:w-auto lg:max-w-none">' | append: card | append: '</li>'
+          assign pair_count = pair_count | plus: 1
+          assign used = used | append: a.handle | append: '|' | append: b.handle | append: '|'
+        endif
+      elsif a_here
+        assign anchor_jobs = anchor_jobs | append: a.handle | append: '::' | append: entry.label | append: '||'
+      elsif b_here
+        assign anchor_jobs = anchor_jobs | append: b.handle | append: '::' | append: entry.label | append: '||'
+      endif
+    endfor
+  endif
+
+  comment
+    2. Automatic partners: first for the anchors left by listed pairs, then for this
+       collection's in-stock sets in order (best selling first).
+  endcomment
+  assign jobs = anchor_jobs | split: '||'
+  for round in (1..2)
+    if pair_count >= max_pairs or threshold == 0
+      break
+    endif
+    if round == 1
+      assign anchors = jobs
+    else
+      assign anchors = collection.products
+    endif
+    for anchor_item in anchors
+      if pair_count >= max_pairs
+        break
+      endif
+      if round == 1
+        assign job = anchor_item | split: '::'
+        assign anchor = all_products[job[0]]
+        assign pair_label = job[1]
+      else
+        assign anchor = anchor_item
+        assign pair_label = section.settings.auto_label
+      endif
+      unless anchor.available
+        continue
+      endunless
+      assign key = '|' | append: anchor.handle | append: '|'
+      if used contains key
+        continue
+      endif
+      assign anchor_price = anchor.selected_or_first_available_variant.price
+      assign partner = nil
+      for pool_round in (1..2)
+        if pool_round == 1
+          assign pool = collection.products
+        else
+          assign pool = collections.all.products
+        endif
+        for candidate in pool
+          if candidate.available and candidate.id != anchor.id
+            assign key = '|' | append: candidate.handle | append: '|'
+            unless used contains key
+              assign total = candidate.selected_or_first_available_variant.price | plus: anchor_price
+              if total >= threshold
+                assign partner = candidate
+                break
+              endif
+            endunless
+          endif
+        endfor
+        if partner
+          break
+        endif
+      endfor
+      if partner
+        capture card
+          render 'pair-card', a: anchor, b: partner, label: pair_label, button_label: section.settings.button_label, class: 'h-full'
+        endcapture
+        if card != blank
+          assign cards = cards | append: '<li class="w-[86%] max-w-[26rem] shrink-0 snap-start sm:w-[60%] md:w-[44%] lg:w-auto lg:max-w-none">' | append: card | append: '</li>'
+          assign pair_count = pair_count | plus: 1
+          assign used = used | append: anchor.handle | append: '|' | append: partner.handle | append: '|'
+        endif
+      endif
+    endfor
+  endfor
+-%}
+{%- if pair_count > 0 -%}
+  {%- capture eyebrow -%}{% render 'policy-text', text: section.settings.eyebrow %}{%- endcapture -%}
+  <section class="bg-blush py-16 md:py-20 lg:py-24">
+    <div class="px-gutter">
+      <div class="max-w-[40rem]">
+        {%- render 'section-title', top: section.settings.heading, eyebrow: eyebrow -%}
+        {%- if section.settings.text != blank -%}
+          <p class="mt-3 text-[15px] text-mist md:text-base">{% render 'policy-text', text: section.settings.text %}</p>
+        {%- endif -%}
+      </div>
+      <ul class="no-scrollbar bleed-right mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain md:gap-4 lg:mt-10 lg:grid lg:grid-cols-3 lg:gap-5 lg:overflow-visible">
+        {{- cards -}}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection pairs",
+  "class": "section-collection-pairs",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Pairs come from the collection metafield custom.pairs. Pairs that don't qualify (sold out, missing, or under the free shipping amount) are filled automatically from in-stock sets. The section hides when no pair qualifies."
+    },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Orders of [free_shipping_from] and above ship free" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pairs that ship free" },
+    { "type": "text", "id": "text", "label": "Line", "default": "Two sets. One order. No shipping fee." },
+    { "type": "range", "id": "max_pairs", "label": "Pairs to show", "min": 1, "max": 3, "step": 1, "default": 3 },
+    { "type": "text", "id": "auto_label", "label": "Label on automatic pairs", "info": "Optional. Listed pairs use their own label." },
+    { "type": "text", "id": "button_label", "label": "Button", "default": "Add both to bag" }
+  ],
+  "presets": [{ "name": "Collection pairs" }],
+  "enabled_on": { "templates": ["collection"] }
+}
+{% endschema %}

@@ -49,7 +49,7 @@
                   {%- for point in points -%}
                     {%- assign point_text = point | strip -%}
                     {%- if point_text != blank -%}
-                      <li>– {% render 'policy-text', text: point_text %}</li>
+                      <li>· {% render 'policy-text', text: point_text %}</li>
                     {%- endif -%}
                   {%- endfor -%}
                 </ul>

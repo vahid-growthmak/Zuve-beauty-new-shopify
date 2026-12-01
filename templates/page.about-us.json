@@ -6,7 +6,7 @@
         "crumb_label": "Our story",
         "top": "Our story",
         "bottom": "change your nails, not your standards",
-        "intro": "Zuve is an Indian press-on nail brand from Kerala and Bangalore, making reusable soft-gel sets for women who want salon nails without the salon.",
+        "intro": "Zuve is an Indian press on nail brand from Kerala and Bangalore, making reusable sets for women who want salon nails without the salon.",
         "image_asset": "lace-glove-portrait.jpg"
       }
     },
@@ -17,7 +17,7 @@
         "image_alt": "Mirror reading “Change your nails. Not your standards.”",
         "top": "How it",
         "bottom": "started",
-        "text": "<p>Zuve began with a frustration every salon regular knows: extensions that cost too much, take too long and can’t be worn twice.</p><p>We believe you shouldn’t have to choose between convenience and quality. So we made soft-gel press-ons that look salon-done, go on in minutes and come off without the damage, designed for Indian nail sizes and for every version of you.</p><p>Zuve launched in February 2026. Every set is designed in India, made in soft gel and shipped from Kerala to anywhere in the country.</p>",
+        "text": "<p>Zuve began with a frustration every salon regular knows: extensions that cost too much, take too long and can’t be worn twice.</p><p>We believe you shouldn’t have to choose between convenience and quality. So we made press ons that look salon-done, go on in minutes and come off without the damage, designed for Indian nail sizes and for every version of you.</p><p>Zuve launched in February 2026. Every set is designed in India, made in soft gel and shipped from Kerala to anywhere in the country.</p>",
         "signoff": "The Zuve founders",
         "place": "Kerala & Bangalore"
       }
@@ -83,7 +83,7 @@
         "cheap": {
           "type": "card",
           "settings": {
-            "label": "Cheap press-ons",
+            "label": "Cheap press ons",
             "price": "Low upfront",
             "unit": "",
             "text": "Quick to put on, but they often look like plastic.",
@@ -120,7 +120,7 @@
       "type": "lead-link",
       "settings": {
         "text": "Soft gel is flexible, so it bends with your nail instead of popping off, and holds a salon shine that cheap plastic can’t.",
-        "link_label": "Press-ons vs extensions",
+        "link_label": "Press ons vs extensions",
         "link_url": "/pages/press-on-nails-vs-nail-extensions"
       }
     },

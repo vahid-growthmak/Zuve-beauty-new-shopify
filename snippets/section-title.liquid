@@ -1,18 +1,22 @@
 {%- comment -%}
-  The template's two-part heading: an uppercase sans line over an italic serif
-  line ("EXPLORE / pure potency"). size: 'md' is the smaller carousel variant.
-  Params: top, bottom, tag ('h1'|'h2'|'h3', default h2), size ('lg'|'md'), align ('left'|'center'), class
+  Section heading in Instrument Serif (Global Layout §2: section H2 about 36px).
+  `top` is the heading; `bottom`, when set, follows it in italic as an accent
+  ("Explore *pure potency*"). size 'md' is the smaller carousel variant.
+  Params: top, bottom, eyebrow, tag ('h1'|'h2'|'h3', default h2), size ('lg'|'md'), align ('left'|'center'), class
 {%- endcomment -%}
 {%- liquid
   assign heading_tag = tag | default: 'h2'
-  assign top_class = 'text-h1'
-  assign bottom_class = 'text-serif-xl'
+  assign heading_class = 'text-h2'
   if size == 'md'
-    assign top_class = 'text-h2'
-    assign bottom_class = 'text-serif-lg'
+    assign heading_class = 'text-h3'
   endif
 -%}
-<{{ heading_tag }} class="{% if align == 'center' %}text-center {% endif %}{{ class }}">
-  <span class="{{ top_class }} block">{{ top }}</span>
-  <span class="{{ bottom_class }} block">{{ bottom }}</span>
-</{{ heading_tag }}>
+<div class="{% if align == 'center' %}text-center {% endif %}{{ class }}">
+  {%- if eyebrow != blank -%}
+    <p class="eyebrow mb-3">{{ eyebrow }}</p>
+  {%- endif -%}
+  <{{ heading_tag }} class="{{ heading_class }} text-balance">
+    {{- top -}}
+    {%- if bottom != blank %} <em class="italic">{{ bottom }}</em>{% endif -%}
+  </{{ heading_tag }}>
+</div>

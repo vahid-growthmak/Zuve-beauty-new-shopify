@@ -26,6 +26,24 @@ for (const file of list(join(theme, "sections"), ".liquid")) {
   }
 }
 
+// --- setting defaults Shopify rejects (Theme Check doesn't catch these; a
+// rejected config/settings_schema.json reaches the store, and GitHub, as `[]`)
+const resourceTypes = ["product", "collection", "blog", "page", "product_list", "collection_list", "image_picker", "video", "metaobject", "metaobject_list"]
+const checkDefaults = (where, settings = []) => {
+  for (const s of settings) {
+    if (!("default" in s)) continue
+    if (s.type === "url" && !["/collections", "/collections/all"].includes(s.default)) fail(`${where}: url setting "${s.id}" can only default to /collections or /collections/all`)
+    if (s.type === "link_list" && !["main-menu", "footer"].includes(s.default)) fail(`${where}: link_list setting "${s.id}" can only default to main-menu or footer`)
+    if (resourceTypes.includes(s.type)) fail(`${where}: ${s.type} setting "${s.id}" can't have a default`)
+    if (["text", "textarea", "richtext", "inline_richtext", "html"].includes(s.type) && String(s.default).trim() === "") fail(`${where}: "${s.id}" has an empty default`)
+  }
+}
+for (const group of json(join(theme, "config", "settings_schema.json"))) checkDefaults("config/settings_schema.json", group.settings)
+for (const [name, schema] of Object.entries(schemas)) {
+  checkDefaults(`sections/${name}.liquid`, schema.settings)
+  for (const block of schema.blocks || []) checkDefaults(`sections/${name}.liquid block ${block.type}`, block.settings)
+}
+
 // --- templates and section groups: section types, setting IDs, block types
 const templateFiles = [
   ...list(join(theme, "templates"), ".json").map((f) => join("templates", f)),

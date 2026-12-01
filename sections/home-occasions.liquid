@@ -1,0 +1,187 @@
+{%- comment -%}
+  Homepage §10 Shop by occasion. H2, then up to 4 tabs (assets/home.js
+  <home-tabs>). Each tab: small label, title, 1 or 2 lines of text, a short
+  note, a button to its occasion collection and 4 product cards.
+  Seasons: each tab has a "months" setting (1 = January). The tabs in season
+  this month are shown, in block order, up to "Tabs to show", so with the
+  default order:
+    September to November  Festive · Brides · Wedding guest · Party
+    December               Brides · Wedding guest · Party · Office
+    January to February    Brides · Wedding guest · Party · Valentine
+    March to August        Brides · Wedding guest · Party · Office
+  Cards: the picked products that are in stock, topped up with the first
+  in-stock sets of the tab's collection, 4 at most.
+  [CONFIRM] [ORDER BY DATE] for the current season stays a visible placeholder.
+{%- endcomment -%}
+{%- liquid
+  assign month = 'now' | date: '%-m'
+  assign max_tabs = section.settings.max_tabs
+  assign shown = 0
+  assign visible = '|'
+  for block in section.blocks
+    if shown >= max_tabs
+      break
+    endif
+    assign months = block.settings.months | remove: ' ' | split: ','
+    assign in_season = true
+    if months.size > 0
+      unless months contains month
+        assign in_season = false
+      endunless
+    endif
+    if in_season
+      assign visible = visible | append: block.id | append: '|'
+      assign shown = shown | plus: 1
+    endif
+  endfor
+-%}
+{%- if shown > 0 -%}
+  <script src="{{ 'home.js' | asset_url }}" defer="defer"></script>
+  <section aria-labelledby="{{ section.id }}-title" class="px-gutter border-t border-line py-16 md:py-20 lg:py-24">
+    <home-tabs class="block">
+      <h2 id="{{ section.id }}-title" class="text-h2" data-reveal>{{ section.settings.heading }}</h2>
+      {%- if shown > 1 -%}
+        <div role="tablist" aria-label="{{ section.settings.heading | escape }}" class="mt-6 flex flex-wrap gap-2 md:mt-8">
+          {%- assign n = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- assign block_key = '|' | append: block.id | append: '|' -%}
+            {%- unless visible contains block_key -%}{%- continue -%}{%- endunless -%}
+            {%- assign n = n | plus: 1 -%}
+            <button
+              type="button"
+              role="tab"
+              id="{{ section.id }}-tab-{{ block.id }}"
+              aria-controls="{{ section.id }}-panel-{{ block.id }}"
+              aria-selected="{% if n == 1 %}true{% else %}false{% endif %}"
+              tabindex="{% if n == 1 %}0{% else %}-1{% endif %}"
+              class="chip"
+            >
+              {{- block.settings.tab_label -}}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- assign n = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign block_key = '|' | append: block.id | append: '|'
+          unless visible contains block_key
+            continue
+          endunless
+          assign n = n | plus: 1
+          assign c = block.settings.collection
+          assign picked = 0
+          assign seen = '|'
+          capture cards
+            for p in block.settings.products
+              if picked >= 4
+                break
+              endif
+              assign handle_key = '|' | append: p.handle | append: '|'
+              if p.available
+                unless seen contains handle_key
+                  assign seen = seen | append: p.handle | append: '|'
+                  assign picked = picked | plus: 1
+                  echo '<li class="min-w-0">'
+                  render 'product-card', product: p, layout: 'grid', heading_tag: 'h4'
+                  echo '</li>'
+                endunless
+              endif
+            endfor
+            if c != blank
+              for p in c.products
+                if picked >= 4
+                  break
+                endif
+                assign handle_key = '|' | append: p.handle | append: '|'
+                if p.available
+                  unless seen contains handle_key
+                    assign seen = seen | append: p.handle | append: '|'
+                    assign picked = picked | plus: 1
+                    echo '<li class="min-w-0">'
+                    render 'product-card', product: p, layout: 'grid', heading_tag: 'h4'
+                    echo '</li>'
+                  endunless
+                endif
+              endfor
+            endif
+          endcapture
+        -%}
+        <div
+          id="{{ section.id }}-panel-{{ block.id }}"
+          {% if shown > 1 %}role="tabpanel" aria-labelledby="{{ section.id }}-tab-{{ block.id }}" tabindex="0"{% endif %}
+          class="mt-8 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-12"
+          {{ block.shopify_attributes }}
+          {% if n > 1 %}hidden{% endif %}
+        >
+          <div class="max-w-[32rem]">
+            {%- if block.settings.eyebrow != blank -%}
+              <p class="eyebrow">{{ block.settings.eyebrow }}</p>
+            {%- endif -%}
+            <h3 class="text-h3 mt-3">{{ block.settings.title }}</h3>
+            {%- if block.settings.text != blank -%}
+              <p class="mt-3 text-[15px] leading-relaxed text-mist sm:text-base">{{ block.settings.text }}</p>
+            {%- endif -%}
+            {%- if block.settings.note != blank -%}
+              <p class="mt-4 flex items-start gap-2 text-sm font-medium">
+                {%- render 'icon', name: 'calendar-days', class: 'mt-px size-[18px] shrink-0 text-wine', stroke: 1.5 -%}
+                <span>{% render 'policy-text', text: block.settings.note %}</span>
+              </p>
+            {%- endif -%}
+            {%- if block.settings.button_label != blank and c != blank -%}
+              <a href="{{ c.url }}" class="btn btn-primary mt-6 w-full sm:w-auto">{{ block.settings.button_label }}</a>
+            {%- endif -%}
+          </div>
+          {%- if picked > 0 -%}
+            <ul class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:gap-5">
+              {{- cards -}}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </home-tabs>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Home: occasions",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Homepage §10. Tabs whose months include this month show, in block order. Out-of-season tabs aren't shown, in the editor too."
+    },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Nails for every occasion" },
+    { "type": "range", "id": "max_tabs", "label": "Tabs to show", "min": 2, "max": 6, "step": 1, "default": 4 }
+  ],
+  "blocks": [
+    {
+      "type": "occasion",
+      "name": "Occasion tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "months",
+          "label": "Months in season",
+          "info": "Month numbers separated by commas (1 = January, 12 = December), e.g. 9,10,11. Leave blank for all year."
+        },
+        { "type": "text", "id": "tab_label", "label": "Tab label", "default": "Brides and Bridesmaids" },
+        { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Wedding season" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Brides and Bridesmaids" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "note", "label": "Note", "default": "Order by [ORDER BY DATE] to get it before your function." },
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Fills the cards and is the button's link." },
+        { "type": "product_list", "id": "products", "label": "Starting picks", "limit": 4, "info": "In-stock picks show first; the collection fills the rest." },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop bridal nails" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home: occasions",
+      "blocks": [{ "type": "occasion" }]
+    }
+  ]
+}
+{% endschema %}

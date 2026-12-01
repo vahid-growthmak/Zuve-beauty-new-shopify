@@ -1,0 +1,15 @@
+{%- comment -%}
+  Prints "true" when a menu link should show. Collection links stay hidden until
+  the collection has Theme settings → Navigation → menu_min_products (4)
+  products (Global Layout §1: "Item *" links). Other links always show.
+  Usage: {% capture visible %}{% render 'menu-link-visible', link: link %}{% endcapture %}
+  Params: link
+{%- endcomment -%}
+{%- liquid
+  assign min_products = settings.menu_min_products | default: 4
+  if link.type == 'collection_link' and link.object.all_products_count < min_products
+    echo 'false'
+  else
+    echo 'true'
+  endif
+-%}

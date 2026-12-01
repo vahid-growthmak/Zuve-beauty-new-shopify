@@ -1,21 +1,29 @@
 {%- comment -%}
-  Product names in the template's heading style: every word but the last in
-  uppercase sans, the last in italic serif ("CRIMSON / French").
-  Params: name, tag (default h2), class
+  Product page H1 (Product §3): one heading in two weights. The set's name is
+  large in Instrument Serif and "Press On Nails" sits under it, lighter
+  ("Toffee French" / "Press On Nails"). A title without that ending is shown
+  whole in the large style. The space between the two spans keeps the
+  heading's text "Toffee French Press On Nails" for search and screen readers.
+  Params: name (the product title), tag (default h1), class
 {%- endcomment -%}
 {%- liquid
-  assign heading_tag = tag | default: 'h2'
-  assign words = name | split: ' '
-  assign last = words | last
+  assign heading_tag = tag | default: 'h1'
+  assign suffix = 'Press On Nails'
+  assign ending = ' ' | append: suffix
+  assign base = name
+  assign has_suffix = false
+  assign lowered = name | downcase
+  assign lowered_ending = ending | downcase
+  assign tail_start = name.size | minus: ending.size
+  if tail_start > 0
+    assign tail = lowered | slice: tail_start, ending.size
+    if tail == lowered_ending
+      assign has_suffix = true
+      assign base = name | slice: 0, tail_start
+    endif
+  endif
 -%}
 <{{ heading_tag }} class="{{ class }}">
-  {%- if words.size > 1 -%}
-    {%- assign head_count = words.size | minus: 1 -%}
-    <span class="text-h1 block max-md:text-[1.75rem] shorter:text-2xl">
-      {%- for word in words limit: head_count -%}{{ word }}{% unless forloop.last %} {% endunless %}{%- endfor -%}
-    </span>
-    <span class="text-serif-xl block max-md:text-[2.25rem] shorter:text-[1.875rem]">{{ last }}</span>
-  {%- else -%}
-    <span class="text-h1 block max-md:text-[1.75rem] shorter:text-2xl">{{ name }}</span>
-  {%- endif -%}
+  <span class="text-h1 block text-balance max-md:text-[2rem] shorter:text-[1.75rem]">{{ base }}</span>
+  {%- if has_suffix %} <span class="mt-1 block font-sans text-lg leading-snug font-normal text-mist md:text-xl lg:text-[1.375rem]">{{ suffix }}</span>{% endif -%}
 </{{ heading_tag }}>

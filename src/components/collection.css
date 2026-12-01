@@ -1,1 +1,70 @@
 /* collection area styles. Plain CSS or @apply; utilities live in the Liquid markup. */
+
+/*
+ * Filter panel (Collection §7): a native <dialog> opened with showModal().
+ * Phones and tablets: a bottom sheet. Desktop: a panel from the left side.
+ * Closed by default; Esc, the X button and a click on the backdrop close it.
+ */
+.filter-panel {
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: min(88dvh, calc(100% - 2rem));
+  border-radius: 1.25rem 1.25rem 0 0;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  overflow: hidden;
+  transform: translateY(100%);
+  transition:
+    transform 0.3s var(--ease-out-soft),
+    overlay 0.3s allow-discrete,
+    display 0.3s allow-discrete;
+}
+.filter-panel[open] {
+  transform: none;
+}
+@starting-style {
+  .filter-panel[open] {
+    transform: translateY(100%);
+  }
+}
+.filter-panel::backdrop {
+  background-color: rgb(20 16 18 / 0.45);
+}
+.filter-panel-form {
+  height: 100%;
+  max-height: inherit;
+}
+@media (width >= 1024px) {
+  .filter-panel {
+    inset: 0 auto 0 0;
+    width: min(26rem, 100vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0 1.25rem 1.25rem 0;
+    transform: translateX(-100%);
+  }
+  .filter-panel[open] {
+    transform: none;
+  }
+  @starting-style {
+    .filter-panel[open] {
+      transform: translateX(-100%);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .filter-panel {
+    transition: none;
+  }
+}
+
+/* The page behind the open panel doesn't scroll. */
+html.filter-panel-open {
+  overflow: hidden;
+}

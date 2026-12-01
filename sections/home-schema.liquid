@@ -1,0 +1,141 @@
+{%- comment -%}
+  Homepage structured data (Homepage "SEO set up"). Nothing visible.
+  Organization (OnlineStore): name, logo, URL, Instagram, contact, return
+  policy and shipping policy, all from Theme settings so it always matches the
+  site; WebSite with site search. No review or rating markup until real
+  reviews are shown. The FAQPage markup lives in the FAQ section.
+  The meta title and description are set in Online Store → Preferences.
+{%- endcomment -%}
+{%- liquid
+  assign origin = request.origin
+  assign home_url = origin | append: routes.root_url
+  if settings.logo_dark != blank
+    assign logo_url = settings.logo_dark | image_url: width: 600 | prepend: 'https:'
+  else
+    assign logo_url = 'logo-black.png' | asset_url | prepend: 'https:'
+  endif
+  assign place = settings.address_short | split: ','
+  assign locality = place.first | strip
+  assign region = place.last | strip
+  assign free_from = settings.free_shipping_from | default: 0
+  assign below_free = free_from | minus: 1
+  assign flat_rate = settings.flat_shipping | default: 0
+  assign refund_url = origin | append: '/policies/refund-policy'
+  if shop.refund_policy != blank
+    assign refund_url = origin | append: shop.refund_policy.url
+  endif
+  assign shipping_url = origin | append: '/policies/shipping-policy'
+  if shop.shipping_policy != blank
+    assign shipping_url = origin | append: shop.shipping_policy.url
+  endif
+-%}
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "OnlineStore",
+        "@id": {{ home_url | append: '#organization' | json }},
+        "name": {{ shop.name | json }},
+        {%- if settings.legal_name != blank %}
+        "legalName": {{ settings.legal_name | json }},
+        {%- endif %}
+        "url": {{ home_url | json }},
+        "logo": {{ logo_url | json }},
+        {%- if settings.instagram_url != blank %}
+        "sameAs": [{{ settings.instagram_url | json }}],
+        {%- endif %}
+        {%- if settings.support_email != blank %}
+        "email": {{ settings.support_email | json }},
+        {%- endif %}
+        {%- if settings.phone_display != blank %}
+        "telephone": {{ settings.phone_display | json }},
+        {%- endif %}
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          {%- if settings.support_email != blank %}
+          "email": {{ settings.support_email | json }},
+          {%- endif %}
+          {%- if settings.phone_display != blank %}
+          "telephone": {{ settings.phone_display | json }},
+          {%- endif %}
+          "areaServed": "IN",
+          "availableLanguage": ["en"]
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": {{ locality | json }},
+          "addressRegion": {{ region | json }},
+          "addressCountry": "IN"
+        },
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": "IN",
+          "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted",
+          "merchantReturnLink": {{ refund_url | json }}
+        },
+        "hasShippingService": {
+          "@type": "ShippingService",
+          "name": "Delivery across India",
+          "url": {{ shipping_url | json }},
+          "handlingTime": {
+            "@type": "ServicePeriod",
+            "duration": { "@type": "QuantitativeValue", "minValue": {{ settings.processing_days_min | default: 1 }}, "maxValue": {{ settings.processing_days_max | default: 2 }}, "unitCode": "DAY" }
+          },
+          "shippingConditions": [
+            {
+              "@type": "ShippingConditions",
+              "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "IN" },
+              "orderValue": { "@type": "MonetaryAmount", "minValue": {{ free_from }}, "currency": "INR" },
+              "shippingRate": { "@type": "MonetaryAmount", "value": 0, "currency": "INR" },
+              "transitTime": {
+                "@type": "ServicePeriod",
+                "duration": { "@type": "QuantitativeValue", "minValue": {{ settings.delivery_other_min | default: 4 }}, "maxValue": {{ settings.delivery_other_max | default: 7 }}, "unitCode": "DAY" }
+              }
+            },
+            {
+              "@type": "ShippingConditions",
+              "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "IN" },
+              "orderValue": { "@type": "MonetaryAmount", "minValue": 0, "maxValue": {{ below_free }}, "currency": "INR" },
+              "shippingRate": { "@type": "MonetaryAmount", "value": {{ flat_rate }}, "currency": "INR" },
+              "transitTime": {
+                "@type": "ServicePeriod",
+                "duration": { "@type": "QuantitativeValue", "minValue": {{ settings.delivery_other_min | default: 4 }}, "maxValue": {{ settings.delivery_other_max | default: 7 }}, "unitCode": "DAY" }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": {{ home_url | append: '#website' | json }},
+        "url": {{ home_url | json }},
+        "name": {{ shop.name | json }},
+        "publisher": { "@id": {{ home_url | append: '#organization' | json }} },
+        "inLanguage": "en-IN",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": {{ origin | append: routes.search_url | append: '?q={search_term_string}' | json }}
+          },
+          "query-input": "required name=search_term_string"
+        }
+      }
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "Home: structured data",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Adds Organization (OnlineStore) and WebSite structured data from Theme settings. Shows nothing on the page."
+    }
+  ],
+  "presets": [{ "name": "Home: structured data" }]
+}
+{% endschema %}

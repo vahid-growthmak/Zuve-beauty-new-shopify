@@ -20,7 +20,7 @@
       {%- render 'arrow-button', direction: 'right', label: next_label, attr: 'data-carousel-next' -%}
     </div>
   </div>
-  <div data-carousel-track role="region" aria-label="{{ label | escape }}" tabindex="0" class="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain outline-none {{ track_class }}">
+  <div data-carousel-track role="region" aria-label="{{ label | escape }}" tabindex="0" class="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto md:gap-4 lg:gap-5 overscroll-x-contain outline-none {{ track_class }}">
     {{- items -}}
   </div>
   {{- footer -}}

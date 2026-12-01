@@ -1,5 +1,5 @@
 {%- comment -%}
-  Reserved and early pages (sitemap 40–45, 77): custom sets, wholesale, Nail
+  Reserved and early pages (sitemap 40 to 45, 77): custom sets, wholesale, Nail
   Club, stockists, collabs, gift wrap, gift card. Each states plainly what
   exists today and routes to email or a sign-up instead of a dead end.
   Content comes from the page's metafields (custom.heading_top, heading_bottom,
@@ -26,7 +26,7 @@
   {%- if enquiry != blank -%}
     {%- capture mail -%}mailto:{{ settings.support_email }}?subject={{ enquiry | url_encode }}{%- endcapture -%}
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-      <a href="{{ mail }}" class="inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
+      <a href="{{ mail }}" class="inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
         {%- render 'icon', name: 'mail', class: 'size-4' %} Email us
       </a>
       <a href="{{ mail }}" class="text-link">{{ settings.support_email }}</a>

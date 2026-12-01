@@ -1,238 +1,397 @@
 {%- comment -%}
-  Global header (sitemap 1.1): rotating announcement bar, logo, attribute
-  mega-menu, search, wishlist and bag. On the home page it overlays the hero
-  with white text and scrolls away with the page, as in the template; other
-  pages get a solid bar. Menus open on hover and keyboard focus (focus-within),
-  and every top-level label is itself a live link (Z-07).
+  Global header (Global Layout §3 to 9, Homepage §1 to 2).
 
-  Menu: a 3-level Shopify menu (Online Store → Navigation, default main-menu):
-  top items → column groups → links. Group titles render as column headings.
+  Announcement bar: every message on one line on desktop, one at a time on
+  phones (rotates every 4 seconds, pauses on tap).
+  Header: sticky. Desktop = logo left, navbar centre, Search / Account / Bag
+  right. Phones = menu left, logo centre, Search / Bag right.
+  Navbar: the main-menu. A top item whose children have children opens the
+  full-width mega menu (Shop, 7 columns); one with plain children opens a small
+  dropdown (Nail School). Both open on hover and on the chevron button, and
+  close on mouse-out, a click outside or Esc. The current page shows in Wine.
+  Collection links with fewer than Theme settings → Navigation → minimum
+  products stay hidden (Coffin, Short, Long, Green until they have 4 sets).
+
+  Phones: a drawer from the left. Home, Shop (accordion; its groups are smaller
+  accordions), Nail School, Blog, About Us, the size guide link, then Track
+  Order, Contact Us and WhatsApp. One accordion is open at a time. The bottom
+  quick bar opens it at Shop or at the shape list (menu:open event).
 {%- endcomment -%}
 {%- liquid
-  assign overlay = false
-  if section.settings.overlay_on_home and request.page_type == 'index'
-    assign overlay = true
-  endif
   assign menu = section.settings.menu
-  assign icon_link = 'grid size-12 place-items-center rounded-full transition-opacity hover:opacity-60 lg:size-11 touch:size-12'
+  assign icon_link = 'relative grid size-11 place-items-center rounded-full transition-colors hover:text-wine touch:size-12'
   assign announcements = section.blocks | where: 'type', 'announcement'
   assign promos = section.blocks | where: 'type', 'promo'
 -%}
+{%- capture whatsapp_href -%}{% render 'whatsapp-url', text: section.settings.whatsapp_message %}{%- endcapture -%}
+{%- assign whatsapp_href = whatsapp_href | strip -%}
 
-<header class="inset-x-0 top-0 z-50 {% if overlay %}absolute text-white{% else %}relative border-b border-cloud bg-white text-black{% endif %}">
-  {%- if announcements.size > 0 -%}
-    <div class="bg-black pt-[env(safe-area-inset-top)] text-white">
-      <announcement-rotator class="relative flex h-10 items-center justify-center overflow-hidden px-4 text-center text-sm touch:h-12">
+{%- if announcements.size > 0 -%}
+  <div class="bg-ink pt-[env(safe-area-inset-top)] text-cream">
+    {%- comment -%} Desktop and tablets: all messages in one line. {%- endcomment -%}
+    <ul class="px-gutter flex h-9 items-center justify-center gap-3 text-[13px] max-md:hidden">
+      {%- for block in announcements -%}
+        {%- unless forloop.first -%}<li aria-hidden="true" class="opacity-60">·</li>{%- endunless -%}
+        <li {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" class="underline-offset-4 hover:underline">{% render 'policy-text', text: block.settings.text %}</a>
+          {%- else -%}
+            {%- render 'policy-text', text: block.settings.text -%}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- comment -%} Phones: one message at a time. {%- endcomment -%}
+    <announcement-rotator class="relative flex h-9 items-center justify-center overflow-hidden px-4 text-center text-[13px] md:hidden touch:h-10">
+      {%- for block in announcements -%}
+        {%- assign short_text = block.settings.short_text | default: block.settings.text -%}
+        <div data-announcement class="flex h-full min-w-0 items-center" {% unless forloop.first %}hidden{% endunless %}>
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" class="flex h-full items-center truncate">{% render 'policy-text', text: short_text %}</a>
+          {%- else -%}
+            <span class="truncate">{% render 'policy-text', text: short_text %}</span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+      <ul class="sr-only">
         {%- for block in announcements -%}
-          {%- assign short_text = block.settings.short_text | default: block.settings.text -%}
-          <div data-announcement {{ block.shopify_attributes }} class="flex h-full min-w-0 items-center" {% unless forloop.first %}hidden{% endunless %}>
-            <a href="{{ block.settings.link | default: '#' }}" class="flex h-full items-center truncate hover:underline">
-              <span class="sm:hidden">{% render 'policy-text', text: short_text %}</span>
-              <span class="max-sm:hidden">{% render 'policy-text', text: block.settings.text %}</span>
-            </a>
-          </div>
+          <li>{% render 'policy-text', text: block.settings.text %}</li>
         {%- endfor -%}
-        {%- comment -%} All messages for screen readers, since the visible one rotates. {%- endcomment -%}
-        <ul class="sr-only">
-          {%- for block in announcements -%}
-            <li>{% render 'policy-text', text: block.settings.text %}</li>
-          {%- endfor -%}
-        </ul>
-      </announcement-rotator>
+      </ul>
+    </announcement-rotator>
+  </div>
+{%- endif -%}
+
+<header data-site-header class="sticky top-0 z-50 border-b border-line bg-cream text-ink">
+  <div class="px-gutter grid h-16 grid-cols-[1fr_auto_1fr] items-center gap-3 lg:h-[76px] lg:gap-6">
+    {%- comment -%} Left: menu button (phones) and logo (desktop). {%- endcomment -%}
+    <div class="flex items-center">
+      <button type="button" data-menu-open aria-label="Open menu" aria-expanded="false" aria-controls="MobileMenu" class="-ml-2 grid size-12 cursor-pointer place-items-center lg:hidden">
+        {%- render 'icon', name: 'menu', class: 'size-6', stroke: 1.5 -%}
+      </button>
+      {%- render 'logo', tone: 'dark', class: 'size-14 max-lg:hidden' -%}
     </div>
-  {%- endif -%}
 
-  <div class="px-gutter flex h-16 items-center gap-4 md:h-[88px] lg:gap-6">
-    {%- if overlay -%}
-      {%- render 'logo', tone: 'light', class: 'size-12 shrink-0 md:size-[68px]' -%}
-    {%- else -%}
-      {%- render 'logo', tone: 'dark', class: 'size-12 shrink-0 md:size-[68px]' -%}
-    {%- endif -%}
+    {%- comment -%} Centre: logo (phones), navbar (desktop). {%- endcomment -%}
+    <div class="flex h-full items-center justify-center">
+      {%- render 'logo', tone: 'dark', class: 'size-11 lg:hidden' -%}
 
-    {%- if menu != blank -%}
-      <nav aria-label="Main" class="ml-[min(4vw,4rem)] h-full max-lg:hidden">
-        <ul class="flex h-full items-center gap-5 text-lg xl:text-xl">
-          {%- for link in menu.links -%}
-            <li class="group/nav flex h-full items-center">
-              <a href="{{ link.url }}" class="inline-flex items-center gap-1 opacity-90 transition-opacity hover:opacity-60 touch:min-h-12"{% if link.current %} aria-current="page"{% endif %}>
-                {{ link.title }}
-                {%- if link.links.size > 0 -%}
-                  {%- render 'icon', name: 'chevron-down', class: 'size-4 transition-transform group-hover/nav:rotate-180' -%}
-                {%- endif -%}
-              </a>
-              {%- if link.links.size > 0 -%}
+      {%- if menu != blank -%}
+        <site-nav class="h-full max-lg:hidden">
+          <nav aria-label="Main" class="h-full">
+            <ul class="flex h-full items-center gap-1 text-[15px] font-medium xl:gap-3">
+              {%- for link in menu.links -%}
                 {%- liquid
-                  assign promo = nil
-                  for block in promos
-                    if block.settings.menu_title == link.title
-                      assign promo = block
-                    endif
-                  endfor
-                  assign columns = link.links.size | at_least: 3
+                  assign has_children = false
+                  assign is_mega = false
+                  if link.links.size > 0
+                    assign has_children = true
+                    for group in link.links
+                      if group.links.size > 0
+                        assign is_mega = true
+                      endif
+                    endfor
+                  endif
+                  assign is_current = false
+                  if link.active or link.child_active
+                    assign is_current = true
+                  endif
+                  assign panel_id = 'NavPanel-' | append: forloop.index
                 -%}
-                <div class="invisible absolute inset-x-0 top-full z-50 translate-y-1 opacity-0 transition duration-200 group-focus-within/nav:visible group-focus-within/nav:translate-y-0 group-focus-within/nav:opacity-100 group-hover/nav:visible group-hover/nav:translate-y-0 group-hover/nav:opacity-100">
-                  <div class="border-t border-cloud bg-white text-black shadow-[0_30px_40px_-30px_rgb(0_0_0/0.3)]">
-                    <div class="px-gutter grid grid-cols-12 gap-8 py-10">
-                      <div class="col-span-9 grid gap-8" style="grid-template-columns: repeat({{ columns }}, minmax(0, 1fr))">
-                        {%- for group in link.links -%}
-                          <div>
-                            <p class="text-sm font-semibold uppercase">{{ group.title }}</p>
-                            <ul class="mt-4 space-y-2.5 text-lg">
-                              {%- for child in group.links -%}
-                                <li>
-                                  <a href="{{ child.url }}" class="transition-opacity hover:opacity-60 touch:inline-flex touch:min-h-12 touch:items-center">{{ child.title }}</a>
-                                </li>
-                              {%- endfor -%}
-                            </ul>
-                          </div>
-                        {%- endfor -%}
-                      </div>
-                      {%- if promo -%}
-                        <a href="{{ link.url }}" class="group/promo relative col-span-3 block aspect-[4/3] overflow-hidden rounded-lg" {{ promo.shopify_attributes }}>
-                          {%- render 'media-image', image: promo.settings.image, asset: promo.settings.image_asset, sizes: '25vw', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 group-hover/promo:scale-105' -%}
-                          <span class="absolute inset-x-3 bottom-3 inline-flex items-center justify-between rounded-md bg-white px-4 py-2.5">
-                            {{ promo.settings.label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}
-                          </span>
-                        </a>
-                      {%- endif -%}
-                    </div>
-                  </div>
-                </div>
-              {%- endif -%}
-            </li>
-          {%- endfor -%}
-        </ul>
-      </nav>
-    {%- endif -%}
+                <li data-nav-item class="{% unless is_mega %}relative {% endunless %}flex h-full items-center">
+                  <a href="{{ link.url }}" class="inline-flex min-h-11 items-center px-2 transition-colors hover:text-wine{% if is_current %} text-wine{% endif %}"{% if link.current %} aria-current="page"{% endif %}>
+                    {{- link.title -}}
+                  </a>
+                  {%- if has_children -%}
+                    <button type="button" data-nav-toggle aria-expanded="false" aria-controls="{{ panel_id }}" class="-ml-1 grid size-8 cursor-pointer place-items-center rounded-full transition-colors hover:text-wine{% if is_current %} text-wine{% endif %}">
+                      <span class="sr-only">Show {{ link.title }} menu</span>
+                      {%- render 'icon', name: 'chevron-down', class: 'size-4 transition-transform', stroke: 2 -%}
+                    </button>
+                  {%- endif -%}
 
-    <div class="ml-auto flex shrink-0 items-center gap-0 lg:gap-1.5">
-      <a href="{{ routes.search_url }}" aria-label="Search" class="{{ icon_link }}">
-        {%- render 'icon', name: 'search', class: 'size-[22px]', stroke: 1.5 -%}
-      </a>
-      <a href="{{ section.settings.wishlist_url | default: '/pages/wishlist' }}" aria-label="Wishlist" class="{{ icon_link }} max-sm:hidden">
-        {%- render 'icon', name: 'heart', class: 'size-[22px]', stroke: 1.5 -%}
-      </a>
+                  {%- if is_mega -%}
+                    {%- liquid
+                      assign promo = nil
+                      for block in promos
+                        if block.settings.menu_title == link.title
+                          assign promo = block
+                        endif
+                      endfor
+                    -%}
+                    <div id="{{ panel_id }}" data-nav-panel hidden class="absolute inset-x-0 top-full z-50 border-t border-line bg-cream shadow-[0_30px_40px_-30px_rgb(20_16_18/0.35)]">
+                      <div class="px-gutter py-9">
+                        <div class="flex gap-8">
+                          <div class="grid flex-1 gap-x-6 gap-y-8" style="grid-template-columns: repeat({{ link.links.size | at_most: 7 }}, minmax(0, 1fr))">
+                            {%- for group in link.links -%}
+                              {%- liquid
+                                assign is_shape = false
+                                assign is_colour = false
+                                assign group_title = group.title | downcase
+                                if group_title contains 'shape'
+                                  assign is_shape = true
+                                elsif group_title contains 'colour'
+                                  assign is_colour = true
+                                endif
+                              -%}
+                              <div class="min-w-0">
+                                <p class="eyebrow text-mist">{{ group.title }}</p>
+                                <ul class="mt-4 space-y-2.5 text-[15px] font-normal">
+                                  {%- for child in group.links -%}
+                                    {%- capture visible %}{% render 'menu-link-visible', link: child %}{% endcapture -%}
+                                    {%- if visible contains 'true' -%}
+                                      <li>
+                                        <a href="{{ child.url }}" class="inline-flex items-center gap-2 transition-colors hover:text-wine{% if child.active %} text-wine{% endif %}"{% if child.current %} aria-current="page"{% endif %}>
+                                          {%- if is_shape -%}
+                                            {%- assign shape_name = child.title | split: ' ' | first -%}
+                                            {%- render 'nail-shape', shape: shape_name, class: 'h-5 w-3.5 shrink-0' -%}
+                                          {%- elsif is_colour and child.type == 'collection_link' -%}
+                                            {%- render 'colour-swatch', handle: child.object.handle -%}
+                                          {%- endif -%}
+                                          {{- child.title -}}
+                                        </a>
+                                      </li>
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                </ul>
+                              </div>
+                            {%- endfor -%}
+                          </div>
+                          {%- if promo -%}
+                            <a href="{{ promo.settings.link | default: link.url }}" class="group/promo relative block aspect-[4/5] w-[200px] shrink-0 overflow-hidden rounded-2xl max-xl:hidden" {{ promo.shopify_attributes }}>
+                              {%- render 'media-image', image: promo.settings.image, asset: promo.settings.image_asset, sizes: '200px', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 group-hover/promo:scale-105' -%}
+                              <span class="absolute inset-x-3 bottom-3 inline-flex items-center justify-between rounded-full bg-cream px-4 py-2.5 text-sm font-semibold">
+                                {{ promo.settings.label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}
+                              </span>
+                            </a>
+                          {%- endif -%}
+                        </div>
+                        {%- if section.settings.size_help_link != blank -%}
+                          <p class="mt-8 border-t border-line pt-5 text-[15px] font-normal">
+                            {{ section.settings.size_help_text }}
+                            <a href="{{ section.settings.size_help_link }}" class="font-semibold text-wine underline underline-offset-4">{{ section.settings.size_help_label }}</a>
+                          </p>
+                        {%- endif -%}
+                      </div>
+                    </div>
+                  {%- elsif has_children -%}
+                    <div id="{{ panel_id }}" data-nav-panel hidden class="absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 rounded-b-2xl border border-t-0 border-line bg-cream p-3 shadow-[0_30px_40px_-30px_rgb(20_16_18/0.35)]">
+                      <ul class="text-[15px] font-normal">
+                        {%- for child in link.links -%}
+                          {%- capture visible %}{% render 'menu-link-visible', link: child %}{% endcapture -%}
+                          {%- if visible contains 'true' -%}
+                            <li>
+                              <a href="{{ child.url }}" class="flex min-h-11 items-center rounded-xl px-3 transition-colors hover:bg-blush hover:text-wine{% if child.active %} text-wine{% endif %}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a>
+                            </li>
+                          {%- endif -%}
+                        {%- endfor -%}
+                      </ul>
+                    </div>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </nav>
+        </site-nav>
+      {%- endif -%}
+    </div>
+
+    {%- comment -%} Right: Search, Account (desktop), Bag. {%- endcomment -%}
+    <div class="-mr-2 flex items-center justify-end gap-0.5">
+      <predictive-search class="contents">
+        <button type="button" data-search-open aria-label="Search" aria-expanded="false" aria-controls="SearchPanel" class="{{ icon_link }} cursor-pointer">
+          {%- render 'icon', name: 'search', class: 'size-[22px]', stroke: 1.5 -%}
+        </button>
+        <div id="SearchPanel" data-search-panel hidden class="absolute inset-x-0 top-full z-50 border-t border-line bg-cream shadow-[0_30px_40px_-30px_rgb(20_16_18/0.35)]">
+          <div class="px-gutter mx-auto max-w-3xl py-6">
+            <form action="{{ routes.search_url }}" method="get" role="search" class="flex items-center gap-3 border-b border-ink pb-2">
+              {%- render 'icon', name: 'search', class: 'size-5 shrink-0', stroke: 1.5 -%}
+              <label for="HeaderSearch" class="sr-only">Search press on nails</label>
+              <input id="HeaderSearch" data-search-input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search sets, shapes, colours" autocomplete="off" class="min-h-12 flex-1 bg-transparent outline-none placeholder:text-mist">
+              <input type="hidden" name="type" value="product">
+              <button type="button" data-search-close aria-label="Close search" class="grid size-11 cursor-pointer place-items-center">
+                {%- render 'icon', name: 'x', class: 'size-5', stroke: 1.5 -%}
+              </button>
+            </form>
+            <div data-search-results aria-live="polite" class="mt-4"></div>
+          </div>
+        </div>
+      </predictive-search>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}" aria-label="Account" class="{{ icon_link }} max-lg:hidden">
+          {%- render 'icon', name: 'user', class: 'size-[22px]', stroke: 1.5 -%}
+        </a>
+      {%- endif -%}
       <a
         href="{{ routes.cart_url }}"
         data-cart-link
         aria-label="{% if cart.item_count > 0 %}Bag, {{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}{% else %}Bag{% endif %}"
-        class="relative {{ icon_link }}"
+        class="{{ icon_link }}"
       >
-        {%- render 'icon', name: 'shopping-bag', class: 'size-6', stroke: 1.5 -%}
-        <span class="absolute top-1 right-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-current px-1 text-sm leading-none font-semibold tabular-nums" data-cart-count-wrap {% if cart.item_count == 0 %}hidden{% endif %}>
-          <span class="text-white mix-blend-difference" data-cart-count>{{ cart.item_count }}</span>
+        {%- render 'icon', name: 'shopping-bag', class: 'size-[22px]', stroke: 1.5 -%}
+        <span class="absolute top-1 right-0 grid h-5 min-w-5 place-items-center rounded-full bg-wine px-1 text-[11px] leading-none font-semibold text-cream tabular-nums" data-cart-count-wrap {% if cart.item_count == 0 %}hidden{% endif %}>
+          <span data-cart-count>{{ cart.item_count }}</span>
         </span>
       </a>
-      {%- if section.settings.cta_label != blank -%}
-        <a
-          href="{{ section.settings.cta_link }}"
-          class="ml-3 inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-lg transition-colors max-xl:hidden {% if overlay %}border-white/70 hover:bg-white hover:text-black{% else %}border-black hover:bg-black hover:text-white{% endif %}"
-        >
-          {{ section.settings.cta_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}
-        </a>
-      {%- endif -%}
-
-      <mobile-menu class="contents">
-        <button type="button" data-menu-open aria-label="Open menu" aria-expanded="false" class="grid size-12 cursor-pointer place-items-center lg:hidden">
-          {%- render 'icon', name: 'menu', class: 'size-7', stroke: 1.5 -%}
-        </button>
-        <div
-          data-menu-panel
-          role="dialog"
-          aria-modal="true"
-          aria-label="Menu"
-          hidden
-          class="mobile-menu-panel fixed inset-0 z-[100] flex h-dvh flex-col bg-black/95 pt-[env(safe-area-inset-top)] text-white backdrop-blur-xl lg:hidden"
-        >
-          <div class="px-gutter flex h-16 shrink-0 items-center justify-between">
-            {%- render 'logo', tone: 'light', class: 'size-12' -%}
-            <button type="button" data-menu-close aria-label="Close menu" class="grid size-12 cursor-pointer place-items-center">
-              {%- render 'icon', name: 'x', class: 'size-7', stroke: 1.5 -%}
-            </button>
-          </div>
-
-          {%- if menu != blank -%}
-            <nav aria-label="Mobile" class="px-gutter mt-4 flex-1 overflow-y-auto overscroll-contain pb-6">
-              <ul class="divide-y divide-white/15 border-y border-white/15">
-                {%- for link in menu.links -%}
-                  {%- if link.links.size > 0 -%}
-                    <li>
-                      <details class="group">
-                        <summary class="text-h2 flex min-h-14 cursor-pointer items-center justify-between gap-4 py-3">
-                          {{ link.title }}
-                          {%- render 'icon', name: 'chevron-down', class: 'size-6 shrink-0 transition-transform group-open:rotate-180' -%}
-                        </summary>
-                        <div class="space-y-6 pb-6">
-                          <a href="{{ link.url }}" class="text-link gap-2 text-lg">
-                            All {{ link.title | downcase }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}
-                          </a>
-                          {%- for group in link.links -%}
-                            <div>
-                              <p class="text-sm font-semibold text-white/60 uppercase">{{ group.title }}</p>
-                              <ul class="mt-1 grid grid-cols-1 gap-x-4 min-[400px]:grid-cols-2">
-                                {%- for child in group.links -%}
-                                  <li><a href="{{ child.url }}" class="flex min-h-12 items-center text-lg">{{ child.title }}</a></li>
-                                {%- endfor -%}
-                              </ul>
-                            </div>
-                          {%- endfor -%}
-                        </div>
-                      </details>
-                    </li>
-                  {%- else -%}
-                    <li>
-                      <a href="{{ link.url }}" class="text-h2 flex min-h-14 items-center py-3">{{ link.title }}</a>
-                    </li>
-                  {%- endif -%}
-                {%- endfor -%}
-              </ul>
-            </nav>
-          {%- endif -%}
-
-          <div class="px-gutter shrink-0 space-y-3 border-t border-white/15 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-            {%- if section.settings.cta_label != blank -%}
-              <a href="{{ section.settings.cta_link }}" class="flex h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-white px-6 font-medium text-black">
-                {{ section.settings.cta_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}
-              </a>
-            {%- endif -%}
-            <a href="mailto:{{ settings.support_email }}" class="flex min-h-12 items-center justify-center text-sm text-white/70">{{ settings.support_email }}</a>
-          </div>
-        </div>
-      </mobile-menu>
     </div>
   </div>
 </header>
+
+{%- comment -%} Phone and tablet menu drawer. {%- endcomment -%}
+<mobile-menu>
+  <div data-menu-panel id="MobileMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden class="mobile-menu-panel fixed inset-0 z-[100] lg:hidden">
+    <div data-menu-backdrop class="mobile-menu-backdrop absolute inset-0 bg-ink/50"></div>
+    <div class="mobile-menu-drawer absolute inset-y-0 left-0 flex w-[min(88vw,420px)] flex-col bg-cream pt-[env(safe-area-inset-top)] text-ink shadow-2xl">
+      <div class="px-gutter flex h-16 shrink-0 items-center justify-between border-b border-line">
+        {%- render 'logo', tone: 'dark', class: 'size-11' -%}
+        <button type="button" data-menu-close aria-label="Close menu" class="-mr-2 grid size-12 cursor-pointer place-items-center">
+          {%- render 'icon', name: 'x', class: 'size-6', stroke: 1.5 -%}
+        </button>
+      </div>
+
+      <nav aria-label="Mobile" class="px-gutter flex-1 overflow-y-auto overscroll-contain pb-6">
+        {%- if menu != blank -%}
+          <ul class="divide-y divide-line">
+            {%- for link in menu.links -%}
+              {%- liquid
+                assign is_mega = false
+                for group in link.links
+                  if group.links.size > 0
+                    assign is_mega = true
+                  endif
+                endfor
+                assign section_key = link.title | handleize
+              -%}
+              {%- if link.links.size > 0 -%}
+                <li>
+                  <details name="mobile-nav" data-menu-section="{{ section_key }}" class="group/top">
+                    <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 text-lg font-medium{% if link.active or link.child_active %} text-wine{% endif %}">
+                      {{ link.title }}
+                      {%- render 'icon', name: 'chevron-down', class: 'size-5 shrink-0 transition-transform group-open/top:rotate-180' -%}
+                    </summary>
+                    <div class="pb-4">
+                      <a href="{{ link.url }}" class="flex min-h-12 items-center gap-2 font-semibold text-wine">
+                        {%- if is_mega -%}All products{%- else -%}{{ link.title }} home{%- endif -%}
+                        {%- render 'icon', name: 'arrow-right', class: 'size-4' -%}
+                      </a>
+                      {%- if is_mega -%}
+                        <ul class="border-l border-line pl-4">
+                          {%- for group in link.links -%}
+                            {%- liquid
+                              assign group_key = group.title | handleize
+                              assign group_title = group.title | downcase
+                              assign is_shape = false
+                              assign is_colour = false
+                              if group_title contains 'shape'
+                                assign is_shape = true
+                              elsif group_title contains 'colour'
+                                assign is_colour = true
+                              endif
+                            -%}
+                            <li>
+                              <details name="mobile-nav-{{ section_key }}" data-menu-group="{{ group_key }}"{% if is_shape %} data-menu-shapes{% endif %} class="group/sub">
+                                <summary class="flex min-h-12 cursor-pointer items-center justify-between gap-4">
+                                  {{ group.title }}
+                                  {%- render 'icon', name: 'plus', class: 'size-4 shrink-0 transition-transform group-open/sub:rotate-45' -%}
+                                </summary>
+                                <ul class="pb-2">
+                                  {%- for child in group.links -%}
+                                    {%- capture visible %}{% render 'menu-link-visible', link: child %}{% endcapture -%}
+                                    {%- if visible contains 'true' -%}
+                                      <li>
+                                        <a href="{{ child.url }}" class="flex min-h-12 items-center gap-3 text-mist{% if child.active %} text-wine{% endif %}">
+                                          {%- if is_shape -%}
+                                            {%- assign shape_name = child.title | split: ' ' | first -%}
+                                            {%- render 'nail-shape', shape: shape_name, class: 'h-5 w-3.5 shrink-0' -%}
+                                          {%- elsif is_colour and child.type == 'collection_link' -%}
+                                            {%- render 'colour-swatch', handle: child.object.handle -%}
+                                          {%- endif -%}
+                                          {{- child.title -}}
+                                        </a>
+                                      </li>
+                                    {%- endif -%}
+                                  {%- endfor -%}
+                                </ul>
+                              </details>
+                            </li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- else -%}
+                        <ul>
+                          {%- for child in link.links -%}
+                            {%- capture visible %}{% render 'menu-link-visible', link: child %}{% endcapture -%}
+                            {%- if visible contains 'true' -%}
+                              <li><a href="{{ child.url }}" class="flex min-h-12 items-center text-mist{% if child.active %} text-wine{% endif %}">{{ child.title }}</a></li>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </div>
+                  </details>
+                </li>
+              {%- else -%}
+                <li>
+                  <a href="{{ link.url }}" class="flex min-h-14 items-center text-lg font-medium{% if link.active %} text-wine{% endif %}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if section.settings.size_help_link != blank -%}
+          <a href="{{ section.settings.size_help_link }}" class="mt-4 flex min-h-12 items-center gap-2 rounded-2xl bg-blush px-4 font-medium">
+            {%- render 'icon', name: 'ruler', class: 'size-5 shrink-0', stroke: 1.5 -%}
+            {{ section.settings.drawer_size_label }}
+          </a>
+        {%- endif -%}
+
+        <ul class="mt-6 grid gap-x-4 text-sm text-mist">
+          {%- for link in section.settings.drawer_menu.links -%}
+            <li><a href="{{ link.url }}" class="flex min-h-12 items-center">{{ link.title }}</a></li>
+          {%- endfor -%}
+          {%- if whatsapp_href != blank -%}
+            <li><a href="{{ whatsapp_href }}" target="_blank" rel="noopener" class="flex min-h-12 items-center">WhatsApp</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</mobile-menu>
 
 {% schema %}
 {
   "name": "Header",
   "class": "section-header",
-  "max_blocks": 12,
+  "max_blocks": 8,
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Three levels: top items, column groups, links." },
-    { "type": "checkbox", "id": "overlay_on_home", "label": "Overlay the home hero", "default": true },
-    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop Bestsellers" },
-    { "type": "url", "id": "cta_link", "label": "Button link", "default": "/collections/all" },
-    { "type": "url", "id": "wishlist_url", "label": "Wishlist page", "info": "Defaults to /pages/wishlist." }
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Top items; an item whose children have their own links opens the mega menu, one with plain links opens a dropdown." },
+    { "type": "header", "content": "Size help" },
+    { "type": "text", "id": "size_help_text", "label": "Mega menu line", "default": "Not sure of your size?" },
+    { "type": "text", "id": "size_help_label", "label": "Mega menu link label", "default": "Size Guide" },
+    { "type": "url", "id": "size_help_link", "label": "Size guide link" },
+    { "type": "text", "id": "drawer_size_label", "label": "Mobile menu link label", "default": "Size & Fit Guide" },
+    { "type": "header", "content": "Mobile menu" },
+    { "type": "link_list", "id": "drawer_menu", "label": "Small links at the bottom", "info": "Track Order, Contact Us. WhatsApp is added when a number is set in Theme settings." },
+    { "type": "text", "id": "whatsapp_message", "label": "WhatsApp message", "default": "Hi Zuve! I have a question." }
   ],
   "blocks": [
     {
       "type": "announcement",
       "name": "Announcement",
       "settings": [
-        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping on orders from [free_shipping_from]", "info": "Tokens such as [free_shipping_from] or [cod_fee] come from Theme settings → Policies & claims." },
+        { "type": "text", "id": "text", "label": "Text", "default": "Free shipping on orders of [free_shipping_from] and above", "info": "Tokens such as [free_shipping_from] come from Theme settings → Policies & claims." },
         { "type": "text", "id": "short_text", "label": "Short text for phones", "info": "Keep it to one line at 320px." },
         { "type": "url", "id": "link", "label": "Link" }
       ]
     },
     {
       "type": "promo",
-      "name": "Menu photo card",
+      "name": "Mega menu photo",
       "settings": [
-        { "type": "text", "id": "menu_title", "label": "Menu item", "info": "Shown beside the dropdown of the top-level item with this exact title." },
+        { "type": "text", "id": "menu_title", "label": "Menu item", "info": "Shown in the mega menu of the top-level item with this exact title." },
         { "type": "image_picker", "id": "image", "label": "Image" },
         { "type": "text", "id": "image_asset", "label": "Fallback theme image", "info": "Theme asset filename used when no image is picked." },
-        { "type": "text", "id": "label", "label": "Label", "default": "Shop all sets" }
+        { "type": "text", "id": "label", "label": "Label", "default": "New In" },
+        { "type": "url", "id": "link", "label": "Link" }
       ]
     }
   ]

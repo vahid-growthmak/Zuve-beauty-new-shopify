@@ -1,0 +1,143 @@
+{%- comment -%}
+  Homepage §3 Hero. Text on the left, a soft and a bold photo side by side on
+  the right; phones get the text first, then the two photos, with full-width
+  buttons. The H1 is the page's only H1. "Shop by shape" scrolls to §6
+  (#shop-by-shape). No video any more.
+  The first photo is the LCP image: loaded eagerly with high fetch priority and
+  never hidden behind a reveal animation.
+  Each photo: image picker, else the picked product's photo, else a theme asset.
+  [TO SHOOT] The Glossy Rose Gold and Roses, No Rules photos don't exist yet, so
+  the theme assets are stand-ins; the captions keep the doc's names.
+{%- endcomment -%}
+<section aria-labelledby="{{ section.id }}-title" class="px-gutter pt-10 pb-16 md:pt-14 md:pb-20 lg:pt-16 lg:pb-24">
+  <div class="grid grid-cols-1 items-center gap-10 md:gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-16">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h1 id="{{ section.id }}-title" class="text-hero mt-4 lg:mt-5">
+        <span class="block">{{ section.settings.heading_first }}</span>
+        {%- if section.settings.heading_second != blank -%}
+          <span class="block italic">{{ section.settings.heading_second }}</span>
+        {%- endif -%}
+      </h1>
+      {%- if section.settings.subline != blank -%}
+        <p class="mt-4 font-serif text-2xl leading-tight italic md:text-[1.75rem] lg:mt-5">{{ section.settings.subline }}</p>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="mt-4 max-w-[32rem] text-[15px] leading-relaxed text-mist sm:text-base lg:text-[17px]">{% render 'policy-text', text: section.settings.text %}</p>
+      {%- endif -%}
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:mt-8">
+        {%- if section.settings.primary_label != blank and section.settings.primary_link != blank -%}
+          <a href="{{ section.settings.primary_link }}" class="btn btn-primary w-full sm:w-auto">{{ section.settings.primary_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.secondary_label != blank and section.settings.secondary_link != blank -%}
+          <a href="{{ section.settings.secondary_link | escape }}" class="btn btn-secondary w-full sm:w-auto">{{ section.settings.secondary_label }}</a>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.small_line != blank -%}
+        <p class="mt-5 text-[13px] text-mist sm:text-sm">{% render 'policy-text', text: section.settings.small_line %}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="grid grid-cols-2 items-start gap-3 sm:gap-4 lg:gap-5">
+      {%- for i in (1..2) -%}
+        {%- liquid
+          assign image_key = 'image_' | append: i
+          assign product_key = 'product_' | append: i
+          assign asset_key = 'image_' | append: i | append: '_asset'
+          assign label_key = 'label_' | append: i
+          assign name_key = 'name_' | append: i
+          assign alt_key = 'alt_' | append: i
+          assign photo = section.settings[image_key]
+          assign asset = section.settings[asset_key]
+          assign label = section.settings[label_key]
+          assign p = section.settings[product_key]
+          if photo == blank and p != blank
+            assign photo = p.featured_image
+          endif
+          assign name = section.settings[name_key]
+          if name == blank and p != blank
+            assign name = p.title | remove: ' Press On Nails'
+          endif
+          assign alt = section.settings[alt_key]
+          if alt == blank
+            assign alt = name | append: ' press on nails'
+          endif
+          assign first = false
+          if forloop.first
+            assign first = true
+          endif
+        -%}
+        <figure class="min-w-0{% unless first %} lg:mt-16{% endunless %}">
+          {%- if p != blank -%}<a href="{{ p.url }}" class="group block">{%- endif -%}
+          <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-blush">
+            {%- if photo != blank or asset != blank -%}
+              {%- render 'media-image',
+                image: photo,
+                asset: asset,
+                alt: alt,
+                sizes: '(min-width: 1024px) 24vw, 50vw',
+                priority: first,
+                width: 1200,
+                height: 1500,
+                class: 'absolute inset-0 size-full object-cover'
+              -%}
+            {%- else -%}
+              <span class="absolute inset-0 grid place-items-center p-4 text-center text-xs font-semibold tracking-widest text-mist uppercase">[TO SHOOT: {{ name }}]</span>
+            {%- endif -%}
+          </div>
+          {%- if p != blank -%}</a>{%- endif -%}
+          {%- if label != blank or name != blank -%}
+            <figcaption class="mt-2.5 text-[13px] sm:text-sm">
+              {%- if label != blank -%}<span class="font-semibold">{{ label }}</span>{%- endif -%}
+              {%- if label != blank and name != blank %} · {% endif -%}
+              {{- name -}}
+            </figcaption>
+          {%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home: hero",
+  "class": "section-home-hero",
+  "settings": [
+    { "type": "paragraph", "content": "Homepage §3. The heading is the page's only H1." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Reusable press on nails · Designed in India" },
+    { "type": "text", "id": "heading_first", "label": "Heading, line 1", "default": "Soft today." },
+    { "type": "text", "id": "heading_second", "label": "Heading, line 2 (italic)", "default": "Bold tomorrow." },
+    { "type": "text", "id": "subline", "label": "Sub line", "default": "Press on nails for every mood." },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Get a salon look at home in [apply_time]. Choose from 54 designs starting at [price_from]. We deliver across India.",
+      "info": "[CONFIRM] \"54 designs\" needs all 54 sets live. Tokens such as [apply_time] come from Theme settings → Policies & claims."
+    },
+    { "type": "text", "id": "primary_label", "label": "Button 1 label", "default": "Shop bestsellers" },
+    { "type": "url", "id": "primary_link", "label": "Button 1 link" },
+    { "type": "text", "id": "secondary_label", "label": "Button 2 label", "default": "Shop by shape" },
+    { "type": "text", "id": "secondary_link", "label": "Button 2 link", "default": "#shop-by-shape", "info": "#shop-by-shape scrolls to the Shop by shape section." },
+    { "type": "text", "id": "small_line", "label": "Small line under the buttons", "default": "Ships in [processing] · Cash on delivery · Secure payments" },
+    { "type": "header", "content": "Photo 1 (soft look)" },
+    { "type": "image_picker", "id": "image_1", "label": "Image" },
+    { "type": "product", "id": "product_1", "label": "Product", "info": "Links the photo; its photo is used when no image is picked." },
+    { "type": "text", "id": "image_1_asset", "label": "Fallback image (theme asset)", "default": "gold-chrome-satin.jpg" },
+    { "type": "text", "id": "label_1", "label": "Caption label", "default": "Soft" },
+    { "type": "text", "id": "name_1", "label": "Caption name", "default": "Glossy Rose Gold" },
+    { "type": "text", "id": "alt_1", "label": "Alt text", "info": "Defaults to the caption name." },
+    { "type": "header", "content": "Photo 2 (bold look)" },
+    { "type": "image_picker", "id": "image_2", "label": "Image" },
+    { "type": "product", "id": "product_2", "label": "Product" },
+    { "type": "text", "id": "image_2_asset", "label": "Fallback image (theme asset)", "default": "champagne-wine.jpg" },
+    { "type": "text", "id": "label_2", "label": "Caption label", "default": "Bold" },
+    { "type": "text", "id": "name_2", "label": "Caption name", "default": "Roses, No Rules" },
+    { "type": "text", "id": "alt_2", "label": "Alt text" }
+  ],
+  "presets": [{ "name": "Home: hero" }]
+}
+{% endschema %}

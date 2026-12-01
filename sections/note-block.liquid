@@ -16,7 +16,7 @@
           {%- for point in points -%}
             {%- assign line = point | strip -%}
             {%- if line != blank -%}
-              <li class="py-3">– {% render 'policy-text', text: line %}</li>
+              <li class="py-3">· {% render 'policy-text', text: line %}</li>
             {%- endif -%}
           {%- endfor -%}
         </ul>

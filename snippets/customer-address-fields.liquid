@@ -29,7 +29,7 @@
       data-province-container="AddressProvinceContainer{{ suffix }}"
       data-default="{{ form.country | default: 'India' }}"
       autocomplete="country"
-      class="h-12 w-full rounded-xl border border-black/30 bg-white px-3 outline-none focus:border-black"
+      class="h-12 w-full rounded-full border border-black/30 bg-white px-3 outline-none focus:border-black"
     >
       {{ all_country_option_tags }}
     </select>
@@ -41,7 +41,7 @@
       name="address[province]"
       data-default="{{ form.province }}"
       autocomplete="address-level1"
-      class="h-12 w-full rounded-xl border border-black/30 bg-white px-3 outline-none focus:border-black"
+      class="h-12 w-full rounded-full border border-black/30 bg-white px-3 outline-none focus:border-black"
     ></select>
   </div>
 

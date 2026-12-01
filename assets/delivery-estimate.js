@@ -1,37 +1,16 @@
 /*
- * <delivery-estimate>: estimated delivery dates by pincode (sitemap 14.6, city
- * pages). Until the Shiprocket serviceability API is connected, dates come from
- * the stated shipping times in Theme settings (window.Zuve.policy): processing
- * days, then metro or other delivery days. Couriers deliver Monday to Saturday.
- * Swap estimate() for the API call; show nothing if it fails (Z-05).
+ * <delivery-estimate>: delivery check by pincode (Product §3, the occasion
+ * collection pages and the city pages).
+ *
+ * "Never a guessed date" (Collection §6, Product §3): until the Shiprocket
+ * serviceability API is connected, the check validates the pincode and states
+ * the shipping policy from Theme settings (window.Zuve.policy), with no
+ * calendar date. To show the courier's real date, define
+ *   window.Zuve.deliveryLookup = async (pincode) => ({ serviceable, date })
+ * (for example from a Shiprocket app proxy). If it throws, the policy line shows.
  */
 (() => {
   if (customElements.get("delivery-estimate")) return
-
-  const addBusinessDays = (from, days) => {
-    const date = new Date(from)
-    let added = 0
-    while (added < days) {
-      date.setDate(date.getDate() + 1)
-      if (date.getDay() !== 0) added++
-    }
-    return date
-  }
-
-  const estimate = (pincode) => {
-    const policy = (window.Zuve && window.Zuve.policy) || {}
-    const prefixes = (policy.metroPrefixes || []).filter(Boolean)
-    const metro = prefixes.some((prefix) => pincode.startsWith(prefix))
-    const [shipMin, shipMax] = metro ? policy.metroDays || [4, 5] : policy.otherDays || [4, 7]
-    const [procMin, procMax] = policy.processingDays || [1, 2]
-    const today = new Date()
-    const format = (d) => d.toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short" })
-    return {
-      metro,
-      from: format(addBusinessDays(today, procMin + shipMin)),
-      to: format(addBusinessDays(today, procMax + shipMax)),
-    }
-  }
 
   class DeliveryEstimate extends HTMLElement {
     connectedCallback() {
@@ -46,26 +25,43 @@
       })
     }
 
-    check() {
+    line(text, className = "") {
+      const p = document.createElement("p")
+      p.className = className
+      p.textContent = text
+      return p
+    }
+
+    async check() {
       const pincode = this.input.value
       this.output.textContent = ""
       if (!/^[1-9][0-9]{5}$/.test(pincode)) {
-        const error = document.createElement("p")
-        error.className = "text-destructive"
-        error.textContent = this.dataset.error || "Enter a valid 6-digit pincode."
-        this.output.append(error)
+        this.output.append(this.line(this.dataset.error || "Enter a valid 6-digit pincode.", "text-wine"))
         return
       }
-      const result = estimate(pincode)
-      const line = document.createElement("p")
-      const strong = document.createElement("strong")
-      strong.className = "font-semibold"
-      strong.textContent = `${result.from} – ${result.to}`
-      const note = document.createElement("span")
-      note.className = "block text-mist"
-      note.textContent = `${result.metro ? this.dataset.metroNote || "" : ""}${this.dataset.note || ""}`
-      line.append("Estimated delivery ", strong, note)
-      this.output.append(line)
+      const policy = (window.Zuve && window.Zuve.policy) || {}
+      const lookup = window.Zuve && window.Zuve.deliveryLookup
+      if (typeof lookup === "function") {
+        try {
+          const result = await lookup(pincode)
+          if (result && result.serviceable === false) {
+            this.output.append(this.line(`Sorry, we can't deliver to ${pincode} yet.`, "text-wine"))
+            return
+          }
+          if (result && result.date) {
+            this.output.append(this.line(`Arrives by ${result.date} at ${pincode}.`, "font-semibold"))
+            return
+          }
+        } catch {
+          // Fall through to the policy line below.
+        }
+      }
+      const processing = policy.processingText || "1 to 2 business days"
+      const delivery = policy.deliveryText || "4 to 7 business days"
+      this.output.append(
+        this.line(`Ships in ${processing}, then ${delivery} to ${pincode}.`, "font-semibold"),
+        this.line(this.dataset.note || "Your exact delivery date is confirmed when your order ships.", "text-mist"),
+      )
     }
   }
 

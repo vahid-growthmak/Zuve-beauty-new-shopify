@@ -4,6 +4,10 @@
     "title": "Main menu",
     "items": [
       {
+        "title": "Home",
+        "url": "/"
+      },
+      {
         "title": "Shop",
         "url": "/collections/all",
         "items": [
@@ -12,7 +16,7 @@
             "url": "/collections/all",
             "items": [
               {
-                "title": "Shop All",
+                "title": "All Products",
                 "url": "/collections/all"
               },
               {
@@ -24,12 +28,30 @@
                 "url": "/collections/new-in"
               },
               {
-                "title": "Accessories",
-                "url": "/collections/accessories"
+                "title": "Soft Gel",
+                "url": "/collections/soft-gel-nails"
+              }
+            ]
+          },
+          {
+            "title": "Category",
+            "url": "/collections/all",
+            "items": [
+              {
+                "title": "Dark Feminine",
+                "url": "/collections/dark-feminine"
               },
               {
-                "title": "Build a Bundle",
-                "url": "/pages/build-your-bundle"
+                "title": "Soft Feminine",
+                "url": "/collections/soft-feminine"
+              },
+              {
+                "title": "Bare Necessities",
+                "url": "/collections/bare-necessities"
+              },
+              {
+                "title": "Everyday Essentials",
+                "url": "/collections/everyday-essentials"
               }
             ]
           },
@@ -39,23 +61,19 @@
             "items": [
               {
                 "title": "Almond",
-                "url": "/collections/shape-almond"
-              },
-              {
-                "title": "Square",
-                "url": "/collections/shape-square"
-              },
-              {
-                "title": "Coffin",
-                "url": "/collections/shape-coffin"
+                "url": "/collections/almond-nails"
               },
               {
                 "title": "Oval",
-                "url": "/collections/shape-oval"
+                "url": "/collections/oval-nails"
               },
               {
-                "title": "Squoval",
-                "url": "/collections/shape-squoval"
+                "title": "Square",
+                "url": "/collections/square-nails"
+              },
+              {
+                "title": "Coffin",
+                "url": "/collections/coffin-nails"
               }
             ]
           },
@@ -65,107 +83,129 @@
             "items": [
               {
                 "title": "Short",
-                "url": "/collections/length-short"
+                "url": "/collections/short-nails"
               },
               {
                 "title": "Medium",
-                "url": "/collections/length-medium"
+                "url": "/collections/medium-nails"
               },
               {
                 "title": "Long",
-                "url": "/collections/length-long"
+                "url": "/collections/long-nails"
               }
             ]
           },
           {
-            "title": "Finish",
+            "title": "Finish and Style",
             "url": "/collections/all",
             "items": [
               {
-                "title": "French",
-                "url": "/collections/finish-french"
+                "title": "French Tips",
+                "url": "/collections/french-tip-nails"
               },
               {
-                "title": "Cat-eye",
-                "url": "/collections/finish-cat-eye"
+                "title": "Cat Eye",
+                "url": "/collections/cat-eye-nails"
               },
               {
-                "title": "Chrome",
-                "url": "/collections/finish-chrome"
-              },
-              {
-                "title": "Floral",
-                "url": "/collections/finish-floral"
-              },
-              {
-                "title": "Solid",
-                "url": "/collections/finish-solid"
+                "title": "Glossy",
+                "url": "/collections/glossy-nails"
               },
               {
                 "title": "Shimmer",
-                "url": "/collections/finish-shimmer"
+                "url": "/collections/shimmer-nails"
               },
               {
-                "title": "Animal print",
-                "url": "/collections/finish-animal-print"
+                "title": "Matte",
+                "url": "/collections/matte-nails"
+              },
+              {
+                "title": "Floral",
+                "url": "/collections/floral-nails"
               }
             ]
           },
           {
-            "title": "Mood",
+            "title": "Colour",
             "url": "/collections/all",
             "items": [
               {
-                "title": "Soft Muse",
-                "url": "/collections/soft-muse"
+                "title": "Red",
+                "url": "/collections/red-nails"
               },
               {
-                "title": "Dark Siren",
-                "url": "/collections/dark-siren"
+                "title": "Burgundy and Wine",
+                "url": "/collections/burgundy-nails"
+              },
+              {
+                "title": "Pink and Mauve",
+                "url": "/collections/pink-nails"
+              },
+              {
+                "title": "Nude",
+                "url": "/collections/nude-nails"
+              },
+              {
+                "title": "Brown and Mocha",
+                "url": "/collections/brown-nails"
+              },
+              {
+                "title": "White and Pearl",
+                "url": "/collections/white-nails"
+              },
+              {
+                "title": "Blue",
+                "url": "/collections/blue-nails"
+              },
+              {
+                "title": "Purple and Lilac",
+                "url": "/collections/purple-nails"
+              },
+              {
+                "title": "Green",
+                "url": "/collections/green-nails"
+              },
+              {
+                "title": "Pastels",
+                "url": "/collections/pastel-nails"
               }
             ]
-          }
-        ]
-      },
-      {
-        "title": "Bestsellers",
-        "url": "/collections/bestsellers"
-      },
-      {
-        "title": "New In",
-        "url": "/collections/new-in"
-      },
-      {
-        "title": "Occasions",
-        "url": "/pages/occasions",
-        "items": [
+          },
           {
-            "title": "Occasions",
-            "url": "/pages/occasions",
+            "title": "Occasion",
+            "url": "/collections/all",
             "items": [
               {
-                "title": "Festive Edit",
-                "url": "/collections/festive-edit"
+                "title": "Festive Wear",
+                "url": "/collections/festive-nails"
               },
               {
-                "title": "Bridal",
-                "url": "/collections/occasion-bridal"
+                "title": "Brides and Bridesmaids",
+                "url": "/collections/bridal-nails"
               },
               {
-                "title": "Party",
-                "url": "/collections/occasion-party"
+                "title": "Wedding Guest Wear",
+                "url": "/collections/wedding-guest-nails"
               },
               {
-                "title": "Everyday",
-                "url": "/collections/occasion-everyday"
+                "title": "Party Wear",
+                "url": "/collections/party-nails"
               },
               {
-                "title": "Work",
-                "url": "/collections/occasion-work"
+                "title": "Office Wear",
+                "url": "/collections/office-nails"
               },
               {
-                "title": "Gifting",
-                "url": "/pages/gifting"
+                "title": "Everyday Wear",
+                "url": "/collections/everyday-nails"
+              },
+              {
+                "title": "Date Night Wear",
+                "url": "/collections/date-night-nails"
+              },
+              {
+                "title": "Valentine Wear",
+                "url": "/collections/valentines-nails"
               }
             ]
           }
@@ -176,40 +216,34 @@
         "url": "/pages/nail-school",
         "items": [
           {
-            "title": "Nail School",
-            "url": "/pages/nail-school",
-            "items": [
-              {
-                "title": "How to Apply",
-                "url": "/pages/how-to-apply-press-on-nails"
-              },
-              {
-                "title": "Remove & Reuse",
-                "url": "/pages/how-to-reuse-press-on-nails"
-              },
-              {
-                "title": "Size & Fit",
-                "url": "/pages/nail-size-guide"
-              },
-              {
-                "title": "Press-On vs Extensions",
-                "url": "/pages/press-on-nails-vs-nail-extensions"
-              },
-              {
-                "title": "Journal",
-                "url": "/blogs/news"
-              },
-              {
-                "title": "FAQ",
-                "url": "/pages/faq"
-              }
-            ]
+            "title": "How to Apply",
+            "url": "/pages/how-to-apply-press-on-nails"
+          },
+          {
+            "title": "How to Remove and Reuse",
+            "url": "/pages/how-to-reuse-press-on-nails"
+          },
+          {
+            "title": "Nail Size Guide",
+            "url": "/pages/nail-size-guide"
+          },
+          {
+            "title": "Nail Shape Guide",
+            "url": "/blogs/news/nail-shape-guide-almond-coffin-square"
+          },
+          {
+            "title": "Safety and Materials",
+            "url": "/pages/safety-and-materials"
           }
         ]
       },
       {
-        "title": "Reviews",
-        "url": "/pages/reviews"
+        "title": "Blog",
+        "url": "/blogs/news"
+      },
+      {
+        "title": "About Us",
+        "url": "/pages/about-us"
       }
     ]
   },
@@ -218,7 +252,7 @@
     "title": "Shop",
     "items": [
       {
-        "title": "Shop All",
+        "title": "All Products",
         "url": "/collections/all"
       },
       {
@@ -230,12 +264,28 @@
         "url": "/collections/new-in"
       },
       {
-        "title": "Occasions",
-        "url": "/pages/occasions"
+        "title": "Soft Feminine",
+        "url": "/collections/soft-feminine"
       },
       {
-        "title": "Build a Bundle",
-        "url": "/pages/build-your-bundle"
+        "title": "Dark Feminine",
+        "url": "/collections/dark-feminine"
+      },
+      {
+        "title": "Bare Necessities",
+        "url": "/collections/bare-necessities"
+      },
+      {
+        "title": "Everyday Essentials",
+        "url": "/collections/everyday-essentials"
+      },
+      {
+        "title": "Shop by Colour",
+        "url": "/collections/red-nails"
+      },
+      {
+        "title": "Shop by Occasion",
+        "url": "/collections/festive-nails"
       }
     ]
   },
@@ -248,15 +298,31 @@
         "url": "/pages/nail-school"
       },
       {
-        "title": "How to Apply",
+        "title": "How to Apply Press On Nails",
         "url": "/pages/how-to-apply-press-on-nails"
       },
       {
-        "title": "Size & Fit Guide",
+        "title": "How to Remove and Reuse",
+        "url": "/pages/how-to-reuse-press-on-nails"
+      },
+      {
+        "title": "Nail Size and Fit Guide",
         "url": "/pages/nail-size-guide"
       },
       {
-        "title": "Journal",
+        "title": "Nail Shape Guide",
+        "url": "/blogs/news/nail-shape-guide-almond-coffin-square"
+      },
+      {
+        "title": "Safety and Materials",
+        "url": "/pages/safety-and-materials"
+      },
+      {
+        "title": "Press On Nails vs Nail Extensions",
+        "url": "/pages/press-on-nails-vs-nail-extensions"
+      },
+      {
+        "title": "Blog",
         "url": "/blogs/news"
       }
     ]
@@ -274,16 +340,30 @@
         "url": "/pages/track-order"
       },
       {
-        "title": "Shipping & Delivery",
+        "title": "Shipping Policy",
         "url": "/policies/shipping-policy"
       },
       {
-        "title": "Replacement & Refunds",
+        "title": "Refund and Replacement Policy",
         "url": "/policies/refund-policy"
       },
       {
-        "title": "Contact",
+        "title": "Contact Us",
         "url": "/pages/contact"
+      }
+    ]
+  },
+  {
+    "handle": "footer-company",
+    "title": "Company",
+    "items": [
+      {
+        "title": "About Us",
+        "url": "/pages/about-us"
+      },
+      {
+        "title": "Reviews",
+        "url": "/pages/reviews"
       }
     ]
   },
@@ -298,6 +378,20 @@
       {
         "title": "Terms of Service",
         "url": "/policies/terms-of-service"
+      }
+    ]
+  },
+  {
+    "handle": "mobile-help",
+    "title": "Mobile menu help links",
+    "items": [
+      {
+        "title": "Track Order",
+        "url": "/pages/track-order"
+      },
+      {
+        "title": "Contact Us",
+        "url": "/pages/contact"
       }
     ]
   }

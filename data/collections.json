@@ -1,28 +1,34 @@
 [
   {
     "handle": "all",
-    "title": "Shop All Press-On Nails",
-    "descriptionHtml": "<p>Every set we have in stock, from barely-there nudes to full-drama reds. Filter by shape, length and finish to find yours, then press on in [apply_time].</p>",
+    "title": "All press on nails",
+    "descriptionHtml": "<p>Every set we make, from barely there nudes to full drama reds. Filter by shape, length and finish to find yours.</p>",
     "seo": {
-      "title": "Shop All Press-On Nails",
-      "description": "Every in-stock Zuve set: reusable soft-gel press-on nails in almond, square, coffin, oval and squoval shapes, from ₹599."
+      "title": "All Press On Nails | Zuve Beauty",
+      "description": "Shop all Zuve Beauty press on nails. Reusable sets you put on at home in about 10 minutes. Cash on delivery across India."
     },
     "image": {
       "file": "box-set-red-tips.jpg",
-      "alt": "Shop All Press-On Nails"
+      "alt": "All press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Shop all"
+        "value": "shop"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "every set, every mood"
+        "value": "All Products"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop"
       },
       {
         "namespace": "custom",
@@ -32,105 +38,90 @@
       }
     ],
     "hidden": false,
-    "templateSuffix": "all",
-    "expectedCount": 22,
-    "members": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "leopard-chic",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "ethereal-bloom",
-      "eyes-that-lie",
-      "prey-for-me",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom",
-      "royal-obsession",
-      "unapologetic-red",
-      "midnight-moo",
-      "espresso-yourself",
-      "wine-me-up"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TYPE",
           "relation": "EQUALS",
-          "condition": "Press-On Nails"
+          "condition": "Press On Nails"
         }
       ]
     },
-    "fallbackProducts": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
+    "expectedCount": 18,
+    "members": [
+      "espresso-yourself",
+      "midnight-moo",
+      "unapologetic-red",
+      "royal-obsession",
+      "tiny-blossom",
+      "peach-french",
+      "french-kissed",
       "red-flag-energy",
+      "eyes-that-lie",
       "kiss-me-red",
       "leopard-chic",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
+      "burgundy-with-benefits",
+      "crimson-french",
       "glazed-blush",
-      "ethereal-bloom",
-      "eyes-that-lie",
-      "prey-for-me",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom",
-      "royal-obsession",
-      "unapologetic-red",
-      "midnight-moo",
+      "soft-girl-pearl",
+      "toffee-french",
+      "nude-chrome",
+      "cloud-french"
+    ],
+    "fallbackProducts": [
       "espresso-yourself",
-      "wine-me-up"
+      "midnight-moo",
+      "unapologetic-red",
+      "royal-obsession",
+      "tiny-blossom",
+      "peach-french",
+      "french-kissed",
+      "red-flag-energy",
+      "eyes-that-lie",
+      "kiss-me-red",
+      "leopard-chic",
+      "burgundy-with-benefits",
+      "crimson-french",
+      "glazed-blush",
+      "soft-girl-pearl",
+      "toffee-french",
+      "nude-chrome",
+      "cloud-french"
     ]
   },
   {
     "handle": "bestsellers",
-    "title": "Bestselling Press-On Nails",
+    "title": "Bestselling press on nails",
     "descriptionHtml": "<p>The sets most shoppers start with. French tips for every day, rich reds for evenings out, and a few nudes that go with everything.</p>",
     "seo": {
-      "title": "Bestselling Press-On Nails",
-      "description": "The Zuve sets shoppers start with: salon-finish soft-gel press-ons in French tips, nudes and reds."
+      "title": "Bestselling Press On Nails | Zuve Beauty",
+      "description": "Shop Bestselling press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "white-french-gold-rings.jpg",
-      "alt": "Bestselling Press-On Nails"
+      "alt": "Bestselling press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "shop"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
         "type": "single_line_text_field",
         "value": "Bestsellers"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "start here"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop"
       },
       {
         "namespace": "custom",
@@ -140,85 +131,71 @@
       }
     ],
     "hidden": false,
-    "templateSuffix": "bestsellers",
+    "sortOrder": "MANUAL",
+    "kind": "manual",
+    "products": [
+      "toffee-french",
+      "cloud-french",
+      "crimson-french",
+      "kiss-me-red",
+      "red-flag-energy",
+      "burgundy-with-benefits",
+      "nude-chrome",
+      "royal-obsession"
+    ],
     "expectedCount": 8,
     "members": [
       "toffee-french",
       "cloud-french",
       "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
       "kiss-me-red",
-      "leopard-chic",
-      "nude-chrome"
-    ],
-    "kind": "manual",
-    "sortOrder": "MANUAL",
-    "products": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
       "red-flag-energy",
-      "kiss-me-red",
-      "leopard-chic",
-      "nude-chrome"
+      "burgundy-with-benefits",
+      "nude-chrome",
+      "royal-obsession"
     ]
   },
   {
     "handle": "new-in",
-    "title": "New In: Latest Press-On Nail Drops",
-    "descriptionHtml": "<p>The latest drop, straight from the studio. New shades and shapes land here first, so check back after every Instagram announcement.</p>",
+    "title": "New press on nails",
+    "descriptionHtml": "<p>The latest designs, straight from the studio. New shades and shapes land here first.</p>",
     "seo": {
-      "title": "New In: Latest Press-On Nail Drops",
-      "description": "The latest Zuve drop: new soft-gel press-on nail sets, fresh from the studio."
+      "title": "New Press On Nails | Zuve Beauty",
+      "description": "Shop New press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "lover-girl-edit.jpg",
-      "alt": "New In: Latest Press-On Nail Drops"
+      "file": "floating-nails-logo.jpg",
+      "alt": "New press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "New"
+        "value": "shop"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "in"
+        "value": "New In"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop"
       },
       {
         "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "lover-girl-edit.jpg"
+        "value": "floating-nails-logo.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "new-in",
-    "expectedCount": 3,
-    "members": [
-      "mauve-me",
-      "ethereal-bloom",
-      "prey-for-me"
-    ],
-    "kind": "smart",
     "sortOrder": "CREATED_DESC",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
@@ -229,48 +206,387 @@
         }
       ]
     },
-    "fallbackProducts": [
-      "mauve-me",
-      "ethereal-bloom",
-      "prey-for-me"
-    ]
+    "expectedCount": 0,
+    "members": [],
+    "fallbackProducts": []
   },
   {
-    "handle": "shape-almond",
-    "title": "Almond Press-On Nails",
-    "descriptionHtml": "<p>Our most-loved shape. A slim, rounded point that makes fingers look longer, from French tips to deep reds.</p>",
+    "handle": "soft-gel-nails",
+    "title": "Soft gel press on nails",
+    "descriptionHtml": "<p>Soft gel sets bend with your natural nail and feel light, so they look natural, not plastic.</p>",
     "seo": {
-      "title": "Almond Press-On Nails",
-      "description": "Almond press-on nails in India: soft-gel sets with a tapered, rounded tip that lengthens the fingers."
+      "title": "Soft gel Press On Nails | Zuve Beauty",
+      "description": "Shop Soft gel press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "mauve-gold-rings.jpg",
-      "alt": "Almond Press-On Nails"
+      "file": "white-silk.jpg",
+      "alt": "Soft gel press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "shop"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "Soft Gel"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop"
+      },
+      {
+        "namespace": "custom",
+        "key": "image_asset",
+        "type": "single_line_text_field",
+        "value": "white-silk.jpg"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "soft-gel"
+        }
+      ]
+    },
+    "expectedCount": 3,
+    "members": [
+      "peach-french",
+      "toffee-french",
+      "cloud-french"
+    ],
+    "fallbackProducts": [
+      "peach-french",
+      "toffee-french",
+      "cloud-french"
+    ]
+  },
+  {
+    "handle": "dark-feminine",
+    "title": "Dark Feminine press on nails",
+    "descriptionHtml": "<p>Deep reds, burgundy, cat eye shine and animal print. Dark Feminine is our edit for evenings out, date nights and anything after dark.</p>",
+    "seo": {
+      "title": "Dark Feminine Press On Nails | Reds and Cat Eye | Zuve Beauty",
+      "description": "Shop Dark Feminine press on nails in deep red, burgundy, cat eye and animal print. 12 to 24 nails in every box. Cash on delivery across India."
+    },
+    "image": {
+      "file": "lace-glove.jpg",
+      "alt": "Dark Feminine press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "category"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "Dark Feminine"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by category"
+      },
+      {
+        "namespace": "custom",
+        "key": "image_asset",
+        "type": "single_line_text_field",
+        "value": "lace-glove.jpg"
+      },
+      {
+        "namespace": "custom",
+        "key": "pairs",
+        "type": "json",
+        "value": "[{\"label\":\"Date night pair\",\"a\":\"crimson-french\",\"b\":\"burgundy-with-benefits\"},{\"label\":\"Glow pair\",\"a\":\"nude-chrome\",\"b\":\"scarlet-glow\"},{\"label\":\"Soft and dark pair\",\"a\":\"ocean-luxe\",\"b\":\"kiss-me-red\",\"a_label\":\"Soft Feminine\"}]"
+      },
+      {
+        "namespace": "custom",
+        "key": "how_to_wear",
+        "type": "json",
+        "value": "{\"text\":\"Three easy ways to wear it, from a dinner date to a late night party.\",\"cards\":[{\"title\":\"Date nights and dinners\",\"text\":\"Glossy reds and burgundy look rich in soft evening light. Start with Kiss Me Red, Unapologetic Red or Burgundy With Benefits.\",\"tags\":[\"Date night\",\"Dinner\"],\"product\":\"kiss-me-red\",\"button_label\":\"Shop Date Night Wear\",\"collection\":\"date-night-nails\"},{\"title\":\"Parties and receptions\",\"text\":\"Pick sets with detail that shines next to your jewellery. Try Royal Obsession with gold and stones, Roses, No Rules with ombre florals or Crimson French with cat eye tips.\",\"tags\":[\"Reception\",\"New Year\"],\"product\":\"royal-obsession\",\"button_label\":\"Shop Party Wear\",\"collection\":\"party-nails\"},{\"title\":\"Everyday with an edge\",\"text\":\"For work and weekends, go dark but quiet. Espresso Yourself has a bronze shimmer and Nude Chrome has a mocha shine. Midnight Moo adds a fun animal print.\",\"tags\":[\"Office\",\"Weekend\"],\"product\":\"espresso-yourself\",\"button_label\":\"Shop Office Wear\",\"collection\":\"office-nails\"}]}"
+      },
+      {
+        "namespace": "custom",
+        "key": "explore",
+        "type": "json",
+        "value": "[{\"collection\":\"almond-nails\",\"title\":\"Almond press on nails\",\"text\":\"The shape of most Dark Feminine sets\"},{\"collection\":\"red-nails\",\"title\":\"Red press on nails\",\"text\":\"Scarlet, cherry and oxblood\"},{\"collection\":\"cat-eye-nails\",\"title\":\"Cat eye press on nails\",\"text\":\"A shine that moves with the light\"},{\"collection\":\"soft-feminine\",\"title\":\"Soft Feminine\",\"text\":\"Nudes, pearls, pastels and florals\"}]"
+      },
+      {
+        "namespace": "custom",
+        "key": "faqs",
+        "type": "json",
+        "value": "[{\"q\":\"How is Dark Feminine different from Soft Feminine?\",\"a\":\"Dark Feminine is for evenings and bold looks. Think deep reds, burgundy, cat eye and animal print. Soft Feminine is the lighter side with nudes, pearls, pastels and florals for everyday wear.\"},{\"q\":\"Which shapes and lengths are there?\",\"a\":\"Most Dark Feminine sets are medium length. Siren Wine and Wine Me Up are short. Midnight Moo and Leopard Chic are long. Shapes include almond, square, oval, coffin and squoval.\"},{\"q\":\"How many nails are in a set, and what is in the box?\",\"a\":\"Most sets have 15 nails. Midnight Moo has 12 and Scarlet Glow has 24. Every box also has 24 adhesive tabs, a nail file, a cuticle stick and an alcohol wipe. Nail glue is not included.\"},{\"q\":\"How do I make a set last through a wedding or a long party?\",\"a\":\"Start with clean, dry nails. Wipe each one with the alcohol wipe so there is no oil. Then press each nail on from the cuticle to the tip and hold it for a few seconds. Good prep is the biggest reason a set stays on longer.\"}]"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "category:dark-feminine"
+        }
+      ]
+    },
+    "expectedCount": 10,
+    "members": [
+      "espresso-yourself",
+      "midnight-moo",
+      "unapologetic-red",
+      "royal-obsession",
+      "red-flag-energy",
+      "kiss-me-red",
+      "leopard-chic",
+      "burgundy-with-benefits",
+      "crimson-french",
+      "nude-chrome"
+    ],
+    "fallbackProducts": [
+      "espresso-yourself",
+      "midnight-moo",
+      "unapologetic-red",
+      "royal-obsession",
+      "red-flag-energy",
+      "kiss-me-red",
+      "leopard-chic",
+      "burgundy-with-benefits",
+      "crimson-french",
+      "nude-chrome"
+    ]
+  },
+  {
+    "handle": "soft-feminine",
+    "title": "Soft Feminine press on nails",
+    "descriptionHtml": "<p>Nudes, pearls, pastels and florals. Made for everyday wear, brunches, mehndi and bridal mornings.</p>",
+    "seo": {
+      "title": "Soft Feminine Press On Nails | Zuve Beauty",
+      "description": "Shop Soft Feminine press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "pink-french-sweater.jpg",
+      "alt": "Soft Feminine press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "category"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "Soft Feminine"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by category"
+      },
+      {
+        "namespace": "custom",
+        "key": "image_asset",
+        "type": "single_line_text_field",
+        "value": "pink-french-sweater.jpg"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "category:soft-feminine"
+        }
+      ]
+    },
+    "expectedCount": 3,
+    "members": [
+      "tiny-blossom",
+      "glazed-blush",
+      "soft-girl-pearl"
+    ],
+    "fallbackProducts": [
+      "tiny-blossom",
+      "glazed-blush",
+      "soft-girl-pearl"
+    ]
+  },
+  {
+    "handle": "bare-necessities",
+    "title": "Bare Necessities press on nails",
+    "descriptionHtml": "<p>Simple, clean sets for every day. French tips and easy shades that go with everything.</p>",
+    "seo": {
+      "title": "Bare Necessities Press On Nails | Zuve Beauty",
+      "description": "Shop Bare Necessities press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "nude-glass.jpg",
+      "alt": "Bare Necessities press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "category"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by category"
+      },
+      {
+        "namespace": "custom",
+        "key": "image_asset",
+        "type": "single_line_text_field",
+        "value": "nude-glass.jpg"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "category:bare-necessities"
+        }
+      ]
+    },
+    "expectedCount": 4,
+    "members": [
+      "peach-french",
+      "french-kissed",
+      "toffee-french",
+      "cloud-french"
+    ],
+    "fallbackProducts": [
+      "peach-french",
+      "french-kissed",
+      "toffee-french",
+      "cloud-french"
+    ]
+  },
+  {
+    "handle": "everyday-essentials",
+    "title": "Everyday Essentials press on nails",
+    "descriptionHtml": "",
+    "seo": {
+      "title": "Everyday Essentials Press On Nails | Zuve Beauty",
+      "description": "Shop Everyday Essentials press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "ceramic-cup.jpg",
+      "alt": "Everyday Essentials press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "category"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "Everyday Essentials"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by category"
+      },
+      {
+        "namespace": "custom",
+        "key": "image_asset",
+        "type": "single_line_text_field",
+        "value": "ceramic-cup.jpg"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "category:everyday-essentials"
+        }
+      ]
+    },
+    "expectedCount": 0,
+    "members": [],
+    "fallbackProducts": []
+  },
+  {
+    "handle": "almond-nails",
+    "title": "Almond press on nails",
+    "descriptionHtml": "<p>Slim and tapered, our most worn shape. Almond makes fingers look longer, from French tips to deep reds.</p>",
+    "seo": {
+      "title": "Almond Press On Nails | Zuve Beauty",
+      "description": "Shop Almond press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "mauve-gold-rings.jpg",
+      "alt": "Almond press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "shape"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
         "type": "single_line_text_field",
         "value": "Almond"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "press-on nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by shape"
       },
       {
         "namespace": "custom",
@@ -280,27 +596,8 @@
       }
     ],
     "hidden": false,
-    "templateSuffix": "shape-almond",
-    "expectedCount": 15,
-    "members": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
-      "kiss-me-red",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "eyes-that-lie",
-      "prey-for-me",
-      "french-kissed",
-      "peach-french",
-      "unapologetic-red",
-      "midnight-moo"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
@@ -311,132 +608,66 @@
         }
       ]
     },
-    "fallbackProducts": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
-      "kiss-me-red",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "eyes-that-lie",
-      "prey-for-me",
-      "french-kissed",
-      "peach-french",
-      "unapologetic-red",
-      "midnight-moo"
-    ]
-  },
-  {
-    "handle": "shape-square",
-    "title": "Square Press-On Nails",
-    "descriptionHtml": "<p>A straight tip and crisp corners. Square gives prints and bold shades a wide canvas, and reads modern at any length.</p>",
-    "seo": {
-      "title": "Square Press-On Nails",
-      "description": "Square press-on nails: soft-gel sets with a straight tip and crisp corners, for a clean, bold look."
-    },
-    "image": {
-      "file": "leopard-print.jpg",
-      "alt": "Square Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Square"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "press-on nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "leopard-print.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "shape-square",
-    "expectedCount": 4,
+    "expectedCount": 12,
     "members": [
-      "red-flag-energy",
-      "leopard-chic",
-      "ethereal-bloom",
-      "espresso-yourself"
+      "midnight-moo",
+      "unapologetic-red",
+      "peach-french",
+      "french-kissed",
+      "kiss-me-red",
+      "burgundy-with-benefits",
+      "crimson-french",
+      "glazed-blush",
+      "soft-girl-pearl",
+      "toffee-french",
+      "nude-chrome",
+      "cloud-french"
     ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "shape:square"
-        }
-      ]
-    },
     "fallbackProducts": [
-      "red-flag-energy",
-      "leopard-chic",
-      "ethereal-bloom",
-      "espresso-yourself"
+      "midnight-moo",
+      "unapologetic-red",
+      "peach-french",
+      "french-kissed",
+      "kiss-me-red",
+      "burgundy-with-benefits",
+      "crimson-french",
+      "glazed-blush",
+      "soft-girl-pearl",
+      "toffee-french",
+      "nude-chrome",
+      "cloud-french"
     ]
   },
   {
-    "handle": "shape-coffin",
-    "title": "Coffin Press-On Nails",
-    "descriptionHtml": "<p>Tapered sides and a flat tip, also called ballerina. A playful, fashion-forward shape that still works kept short.</p>",
+    "handle": "oval-nails",
+    "title": "Oval press on nails",
+    "descriptionHtml": "<p>Soft and rounded, following the natural curve of the nail. Classic, feminine and easy every day.</p>",
     "seo": {
-      "title": "Coffin Press-On Nails",
-      "description": "Coffin (ballerina) press-on nails: tapered sides with a flat tip, in reusable soft gel."
+      "title": "Oval Press On Nails | Zuve Beauty",
+      "description": "Shop Oval press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "nude-satin.jpg",
-      "alt": "Coffin Press-On Nails"
+      "alt": "Oval press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Coffin"
+        "value": "shape"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "press-on nails"
+        "value": "Oval"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by shape"
       },
       {
         "namespace": "custom",
@@ -446,79 +677,8 @@
       }
     ],
     "hidden": false,
-    "templateSuffix": "shape-coffin",
-    "expectedCount": 1,
-    "members": [
-      "tiny-blossom"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "shape:coffin"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "tiny-blossom"
-    ]
-  },
-  {
-    "handle": "shape-oval",
-    "title": "Oval Press-On Nails",
-    "descriptionHtml": "<p>A softly rounded tip that follows the natural curve of the nail. Classic, feminine and easy to wear.</p>",
-    "seo": {
-      "title": "Oval Press-On Nails",
-      "description": "Oval press-on nails: a soft, rounded shape in reusable soft gel. Classic and easy to wear."
-    },
-    "image": {
-      "file": "flatlay.jpg",
-      "alt": "Oval Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Oval"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "press-on nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "flatlay.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "shape-oval",
-    "expectedCount": 1,
-    "members": [
-      "royal-obsession"
-    ],
     "kind": "smart",
-    "sortOrder": "BEST_SELLING",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
@@ -529,131 +689,177 @@
         }
       ]
     },
+    "expectedCount": 1,
+    "members": [
+      "royal-obsession"
+    ],
     "fallbackProducts": [
       "royal-obsession"
     ]
   },
   {
-    "handle": "shape-squoval",
-    "title": "Squoval Press-On Nails",
-    "descriptionHtml": "<p>Square with softened corners. The most practical shape we make: neat, sturdy and easy to live with.</p>",
+    "handle": "square-nails",
+    "title": "Square press on nails",
+    "descriptionHtml": "<p>A clean straight edge for a bold look. Square gives prints and bold shades a wide canvas.</p>",
     "seo": {
-      "title": "Squoval Press-On Nails",
-      "description": "Squoval press-on nails: a square shape with softened corners, in reusable soft gel."
+      "title": "Square Press On Nails | Zuve Beauty",
+      "description": "Shop Square press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "burgundy-car.jpg",
-      "alt": "Squoval Press-On Nails"
+      "file": "red-clutch.jpg",
+      "alt": "Square press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Squoval"
+        "value": "shape"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "press-on nails"
+        "value": "Square"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by shape"
       },
       {
         "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "burgundy-car.jpg"
+        "value": "red-clutch.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "shape-squoval",
-    "expectedCount": 1,
-    "members": [
-      "wine-me-up"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TAG",
           "relation": "EQUALS",
-          "condition": "shape:squoval"
+          "condition": "shape:square"
         }
       ]
     },
+    "expectedCount": 2,
+    "members": [
+      "espresso-yourself",
+      "red-flag-energy"
+    ],
     "fallbackProducts": [
-      "wine-me-up"
+      "espresso-yourself",
+      "red-flag-energy"
     ]
   },
   {
-    "handle": "length-short",
-    "title": "Short Press-On Nails",
-    "descriptionHtml": "<p>Polished without the length. Short sets are the easiest to type, cook and work in, and a good first set if you're new to press-ons.</p>",
+    "handle": "coffin-nails",
+    "title": "Coffin press on nails",
+    "descriptionHtml": "<p>Tapered sides with a flat tip, also called ballerina. A playful, fashion forward shape.</p>",
     "seo": {
-      "title": "Short Press-On Nails",
-      "description": "Short press-on nails: easy-to-wear soft-gel sets for work, everyday and first-time wearers."
+      "title": "Coffin Press On Nails | Zuve Beauty",
+      "description": "Shop Coffin press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "nude-satin.jpg",
-      "alt": "Short Press-On Nails"
+      "file": "leopard-print.jpg",
+      "alt": "Coffin press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Short"
+        "value": "shape"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "press-on nails"
+        "value": "Coffin"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by shape"
       },
       {
         "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "nude-satin.jpg"
+        "value": "leopard-print.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "length-short",
-    "expectedCount": 4,
-    "members": [
-      "leopard-chic",
-      "ethereal-bloom",
-      "tiny-blossom",
-      "wine-me-up"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "shape:coffin"
+        }
+      ]
+    },
+    "expectedCount": 2,
+    "members": [
+      "tiny-blossom",
+      "leopard-chic"
+    ],
+    "fallbackProducts": [
+      "tiny-blossom",
+      "leopard-chic"
+    ]
+  },
+  {
+    "handle": "short-nails",
+    "title": "Short press on nails",
+    "descriptionHtml": "<p>Polished without the length. Short sets are the easiest to type, cook and work in, and a good first set if you are new to press on nails.</p>",
+    "seo": {
+      "title": "Short Press On Nails | Zuve Beauty",
+      "description": "Shop Short press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "blue-white-bag.jpg",
+      "alt": "Short press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "length"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "Short"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by length"
+      },
+      {
+        "namespace": "custom",
+        "key": "image_asset",
+        "type": "single_line_text_field",
+        "value": "blue-white-bag.jpg"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
@@ -664,80 +870,55 @@
         }
       ]
     },
+    "expectedCount": 1,
+    "members": [
+      "tiny-blossom"
+    ],
     "fallbackProducts": [
-      "leopard-chic",
-      "ethereal-bloom",
-      "tiny-blossom",
-      "wine-me-up"
+      "tiny-blossom"
     ]
   },
   {
-    "handle": "length-medium",
-    "title": "Medium Press-On Nails",
-    "descriptionHtml": "<p>The sweet spot. Enough length to look done, short enough to forget you're wearing them. Most of our sets come in medium.</p>",
+    "handle": "medium-nails",
+    "title": "Medium press on nails",
+    "descriptionHtml": "<p>The sweet spot. Enough length to look done, short enough to forget you are wearing them.</p>",
     "seo": {
-      "title": "Medium Press-On Nails",
-      "description": "Medium-length press-on nails: the everyday sweet spot, in reusable soft gel."
+      "title": "Medium Press On Nails | Zuve Beauty",
+      "description": "Shop Medium press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "white-french-gold-rings.jpg",
-      "alt": "Medium Press-On Nails"
+      "file": "almond-french-drive.jpg",
+      "alt": "Medium press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "length"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
         "type": "single_line_text_field",
         "value": "Medium"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "press-on nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by length"
       },
       {
         "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "white-french-gold-rings.jpg"
+        "value": "almond-french-drive.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "length-medium",
-    "expectedCount": 16,
-    "members": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "eyes-that-lie",
-      "prey-for-me",
-      "french-kissed",
-      "peach-french",
-      "royal-obsession",
-      "unapologetic-red",
-      "espresso-yourself"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
@@ -748,78 +929,79 @@
         }
       ]
     },
-    "fallbackProducts": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
+    "expectedCount": 13,
+    "members": [
+      "espresso-yourself",
+      "unapologetic-red",
+      "royal-obsession",
+      "peach-french",
+      "french-kissed",
       "red-flag-energy",
       "kiss-me-red",
-      "nude-chrome",
-      "mauve-me",
+      "burgundy-with-benefits",
+      "crimson-french",
       "soft-girl-pearl",
-      "eyes-that-lie",
-      "prey-for-me",
-      "french-kissed",
-      "peach-french",
-      "royal-obsession",
+      "toffee-french",
+      "nude-chrome",
+      "cloud-french"
+    ],
+    "fallbackProducts": [
+      "espresso-yourself",
       "unapologetic-red",
-      "espresso-yourself"
+      "royal-obsession",
+      "peach-french",
+      "french-kissed",
+      "red-flag-energy",
+      "kiss-me-red",
+      "burgundy-with-benefits",
+      "crimson-french",
+      "soft-girl-pearl",
+      "toffee-french",
+      "nude-chrome",
+      "cloud-french"
     ]
   },
   {
-    "handle": "length-long",
-    "title": "Long Press-On Nails",
+    "handle": "long-nails",
+    "title": "Long press on nails",
     "descriptionHtml": "<p>Full drama for events, nights out and anything with a camera. Long sets make the boldest statement.</p>",
     "seo": {
-      "title": "Long Press-On Nails",
-      "description": "Long press-on nails: statement soft-gel sets for events, nights out and photos."
+      "title": "Long Press On Nails | Zuve Beauty",
+      "description": "Shop Long press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "pink-french-sweater.jpg",
-      "alt": "Long Press-On Nails"
+      "file": "leopard-tips-black-jacket.jpg",
+      "alt": "Long press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "length"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
         "type": "single_line_text_field",
         "value": "Long"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "press-on nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by length"
       },
       {
         "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "pink-french-sweater.jpg"
+        "value": "leopard-tips-black-jacket.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "length-long",
-    "expectedCount": 2,
-    "members": [
-      "glazed-blush",
-      "midnight-moo"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
@@ -830,191 +1012,115 @@
         }
       ]
     },
-    "fallbackProducts": [
-      "glazed-blush",
-      "midnight-moo"
-    ]
-  },
-  {
-    "handle": "finish-french",
-    "title": "French Tip Press-On Nails",
-    "descriptionHtml": "<p>The French tip, done every way we like it: milky white, toffee, peach and a deep crimson cat-eye. Clean enough for work, special enough for weddings.</p>",
-    "seo": {
-      "title": "French Tip Press-On Nails",
-      "description": "French Tip press-on nails from Zuve: reusable soft-gel sets in a french tip finish."
-    },
-    "image": {
-      "file": "white-french-gold-rings.jpg",
-      "alt": "French Tip Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "French Tip"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "finish"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "white-french-gold-rings.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "finish-french",
-    "expectedCount": 5,
-    "members": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "french-kissed",
-      "peach-french"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "finish:french"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "french-kissed",
-      "peach-french"
-    ]
-  },
-  {
-    "handle": "finish-cat-eye",
-    "title": "Cat-Eye Press-On Nails",
-    "descriptionHtml": "<p>A shifting, magnetic shimmer that moves as your hands do. Our most elevated finish, made for evenings and photos.</p>",
-    "seo": {
-      "title": "Cat-Eye Press-On Nails",
-      "description": "Cat-Eye press-on nails from Zuve: reusable soft-gel sets in a cat-eye finish."
-    },
-    "image": {
-      "file": "lace-glove-portrait.jpg",
-      "alt": "Cat-Eye Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Cat-Eye"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "finish"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "lace-glove-portrait.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "finish-cat-eye",
     "expectedCount": 3,
     "members": [
-      "crimson-french",
-      "eyes-that-lie",
-      "prey-for-me"
+      "midnight-moo",
+      "leopard-chic",
+      "glazed-blush"
     ],
-    "kind": "smart",
+    "fallbackProducts": [
+      "midnight-moo",
+      "leopard-chic",
+      "glazed-blush"
+    ]
+  },
+  {
+    "handle": "french-tip-nails",
+    "title": "French tip press on nails",
+    "descriptionHtml": "<p>The French tip, done every way we like it: milky white, toffee, peach and a deep red cat eye. Clean enough for work, special enough for weddings.</p>",
+    "seo": {
+      "title": "French tip Press On Nails | Zuve Beauty",
+      "description": "Shop French tip press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "white-french-black-bag.jpg",
+      "alt": "French tip press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "finish"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "French Tips"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by finish and style"
+      },
+      {
+        "namespace": "custom",
+        "key": "image_asset",
+        "type": "single_line_text_field",
+        "value": "white-french-black-bag.jpg"
+      }
+    ],
+    "hidden": false,
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TAG",
           "relation": "EQUALS",
-          "condition": "finish:cat-eye"
+          "condition": "style:french-tip"
         }
       ]
     },
-    "fallbackProducts": [
+    "expectedCount": 5,
+    "members": [
+      "peach-french",
+      "french-kissed",
       "crimson-french",
-      "eyes-that-lie",
-      "prey-for-me"
+      "toffee-french",
+      "cloud-french"
+    ],
+    "fallbackProducts": [
+      "peach-french",
+      "french-kissed",
+      "crimson-french",
+      "toffee-french",
+      "cloud-french"
     ]
   },
   {
-    "handle": "finish-chrome",
-    "title": "Chrome Press-On Nails",
-    "descriptionHtml": "<p>A mirror-like glow over a warm base. Chrome catches the light at every angle without shouting.</p>",
+    "handle": "cat-eye-nails",
+    "title": "Cat eye press on nails",
+    "descriptionHtml": "<p>A shine that moves with the light. Cat eye is our most elevated finish, made for evenings and photos.</p>",
     "seo": {
-      "title": "Chrome Press-On Nails",
-      "description": "Chrome press-on nails from Zuve: reusable soft-gel sets in a chrome finish."
+      "title": "Cat eye Press On Nails | Zuve Beauty",
+      "description": "Shop Cat eye press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "gold-chrome-satin.jpg",
-      "alt": "Chrome Press-On Nails"
+      "alt": "Cat eye press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Chrome"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "group",
         "type": "single_line_text_field",
         "value": "finish"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "Shop All"
+        "value": "Cat Eye"
       },
       {
         "namespace": "custom",
-        "key": "parent_url",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by finish and style"
       },
       {
         "namespace": "custom",
@@ -1024,209 +1130,127 @@
       }
     ],
     "hidden": false,
-    "templateSuffix": "finish-chrome",
-    "expectedCount": 1,
-    "members": [
-      "nude-chrome"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TAG",
           "relation": "EQUALS",
-          "condition": "finish:chrome"
+          "condition": "style:cat-eye"
         }
       ]
     },
+    "expectedCount": 4,
+    "members": [
+      "eyes-that-lie",
+      "leopard-chic",
+      "burgundy-with-benefits",
+      "crimson-french"
+    ],
     "fallbackProducts": [
-      "nude-chrome"
+      "eyes-that-lie",
+      "leopard-chic",
+      "burgundy-with-benefits",
+      "crimson-french"
     ]
   },
   {
-    "handle": "finish-floral",
-    "title": "Floral Press-On Nails",
-    "descriptionHtml": "<p>Hand-painted-look florals on soft bases. Pretty for mehndi, brunches and every spring-to-summer moment.</p>",
+    "handle": "glossy-nails",
+    "title": "Glossy press on nails",
+    "descriptionHtml": "<p>High shine with a salon finish. Glossy sets look freshly painted from every angle.</p>",
     "seo": {
-      "title": "Floral Press-On Nails",
-      "description": "Floral press-on nails from Zuve: reusable soft-gel sets in a floral finish."
+      "title": "Glossy Press On Nails | Zuve Beauty",
+      "description": "Shop Glossy press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "nude-satin.jpg",
-      "alt": "Floral Press-On Nails"
+      "file": "red-satin.jpg",
+      "alt": "Glossy press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Floral"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "group",
         "type": "single_line_text_field",
         "value": "finish"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "Shop All"
+        "value": "Glossy"
       },
       {
         "namespace": "custom",
-        "key": "parent_url",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by finish and style"
       },
       {
         "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "nude-satin.jpg"
+        "value": "red-satin.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "finish-floral",
-    "expectedCount": 2,
-    "members": [
-      "ethereal-bloom",
-      "tiny-blossom"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TAG",
           "relation": "EQUALS",
-          "condition": "finish:floral"
+          "condition": "style:glossy"
         }
       ]
     },
-    "fallbackProducts": [
-      "ethereal-bloom",
-      "tiny-blossom"
-    ]
-  },
-  {
-    "handle": "finish-solid",
-    "title": "Solid Colour Press-On Nails",
-    "descriptionHtml": "<p>One shade, done perfectly. From mauve and espresso to wine and statement red, solids are the easiest sets to style.</p>",
-    "seo": {
-      "title": "Solid Colour Press-On Nails",
-      "description": "Solid Colour press-on nails from Zuve: reusable soft-gel sets in a solid colour finish."
-    },
-    "image": {
-      "file": "champagne-wine.jpg",
-      "alt": "Solid Colour Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Solid Colour"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "finish"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "champagne-wine.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "finish-solid",
-    "expectedCount": 7,
+    "expectedCount": 4,
     "members": [
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "mauve-me",
       "unapologetic-red",
-      "espresso-yourself",
-      "wine-me-up"
+      "kiss-me-red",
+      "burgundy-with-benefits",
+      "glazed-blush"
     ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "finish:solid"
-        }
-      ]
-    },
     "fallbackProducts": [
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "mauve-me",
       "unapologetic-red",
-      "espresso-yourself",
-      "wine-me-up"
+      "kiss-me-red",
+      "burgundy-with-benefits",
+      "glazed-blush"
     ]
   },
   {
-    "handle": "finish-shimmer",
-    "title": "Shimmer Press-On Nails",
-    "descriptionHtml": "<p>A soft, pearly sheen that looks lit from within. Subtle enough for every day, special enough for a bride.</p>",
+    "handle": "shimmer-nails",
+    "title": "Shimmer press on nails",
+    "descriptionHtml": "<p>A soft sheen that looks lit from within. Subtle enough for every day, special enough for a bride.</p>",
     "seo": {
-      "title": "Shimmer Press-On Nails",
-      "description": "Shimmer press-on nails from Zuve: reusable soft-gel sets in a shimmer finish."
+      "title": "Shimmer Press On Nails | Zuve Beauty",
+      "description": "Shop Shimmer press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "white-silk.jpg",
-      "alt": "Shimmer Press-On Nails"
+      "alt": "Shimmer press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "finish"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
         "type": "single_line_text_field",
         "value": "Shimmer"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "finish"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by finish and style"
       },
       {
         "namespace": "custom",
@@ -1236,131 +1260,113 @@
       }
     ],
     "hidden": false,
-    "templateSuffix": "finish-shimmer",
-    "expectedCount": 1,
-    "members": [
-      "soft-girl-pearl"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TAG",
           "relation": "EQUALS",
-          "condition": "finish:shimmer"
+          "condition": "style:shimmer"
         }
       ]
     },
+    "expectedCount": 2,
+    "members": [
+      "espresso-yourself",
+      "soft-girl-pearl"
+    ],
     "fallbackProducts": [
+      "espresso-yourself",
       "soft-girl-pearl"
     ]
   },
   {
-    "handle": "finish-animal-print",
-    "title": "Animal Print Press-On Nails",
-    "descriptionHtml": "<p>Leopard and bold monochrome prints for the days you want your nails to start the conversation.</p>",
+    "handle": "matte-nails",
+    "title": "Matte press on nails",
+    "descriptionHtml": "<p>A soft, velvet finish with no shine. Matte makes deep shades look rich and modern.</p>",
     "seo": {
-      "title": "Animal Print Press-On Nails",
-      "description": "Animal Print press-on nails from Zuve: reusable soft-gel sets in a animal print finish."
+      "title": "Matte Press On Nails | Zuve Beauty",
+      "description": "Shop Matte press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "leopard-print.jpg",
-      "alt": "Animal Print Press-On Nails"
+      "file": "branded-set-velvet.jpg",
+      "alt": "Matte press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Animal Print"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "group",
         "type": "single_line_text_field",
         "value": "finish"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "Shop All"
+        "value": "Matte"
       },
       {
         "namespace": "custom",
-        "key": "parent_url",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by finish and style"
       },
       {
         "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "leopard-print.jpg"
+        "value": "branded-set-velvet.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "finish-animal-print",
-    "expectedCount": 2,
-    "members": [
-      "leopard-chic",
-      "midnight-moo"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TAG",
           "relation": "EQUALS",
-          "condition": "finish:animal-print"
+          "condition": "style:matte"
         }
       ]
     },
-    "fallbackProducts": [
-      "leopard-chic",
-      "midnight-moo"
-    ]
+    "expectedCount": 0,
+    "members": [],
+    "fallbackProducts": []
   },
   {
-    "handle": "soft-muse",
-    "title": "Soft Muse: Nude, Pastel & Floral Press-On Nails",
-    "descriptionHtml": "<p>Soft today. Nudes, pastels, pearls and florals for workdays, bridal mornings, mehndi and the days you want your hands to whisper.</p>",
+    "handle": "floral-nails",
+    "title": "Floral press on nails",
+    "descriptionHtml": "<p>Florals on soft bases. Pretty for mehndi, brunches and every spring to summer moment.</p>",
     "seo": {
-      "title": "Soft Muse: Nude, Pastel & Floral Press-On Nails",
-      "description": "Soft Muse by Zuve: nudes, pastels and florals in reusable soft-gel press-on nails, for everyday, bridal and gifting."
+      "title": "Floral Press On Nails | Zuve Beauty",
+      "description": "Shop Floral press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "pink-french-sweater.jpg",
-      "alt": "Soft Muse: Nude, Pastel & Floral Press-On Nails"
+      "alt": "Floral press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Soft"
+        "value": "finish"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "Muse"
+        "value": "Floral"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by finish and style"
       },
       {
         "namespace": "custom",
@@ -1370,844 +1376,67 @@
       }
     ],
     "hidden": false,
-    "templateSuffix": "soft-muse",
-    "expectedCount": 10,
-    "members": [
-      "toffee-french",
-      "cloud-french",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "ethereal-bloom",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TAG",
           "relation": "EQUALS",
-          "condition": "mood:soft-muse"
+          "condition": "style:floral"
         }
       ]
     },
+    "expectedCount": 1,
+    "members": [
+      "tiny-blossom"
+    ],
     "fallbackProducts": [
-      "toffee-french",
-      "cloud-french",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "ethereal-bloom",
-      "french-kissed",
-      "peach-french",
       "tiny-blossom"
     ]
   },
   {
-    "handle": "dark-siren",
-    "title": "Dark Siren: Red, Burgundy & Black Press-On Nails",
-    "descriptionHtml": "<p>Bold tomorrow. Deep crimsons, burgundies, blacks and bold prints for date nights, parties and the days you want to be noticed.</p>",
+    "handle": "red-nails",
+    "title": "Red press on nails",
+    "descriptionHtml": "<p>Scarlet, cherry and oxblood. Red for every kind of red moment, from a classic glossy to a deep red cat eye French.</p>",
     "seo": {
-      "title": "Dark Siren: Red, Burgundy & Black Press-On Nails",
-      "description": "Dark Siren by Zuve: deep crimsons, burgundies, blacks and bold prints in reusable soft-gel press-on nails."
+      "title": "Red Press On Nails | Zuve Beauty",
+      "description": "Shop Red press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "lace-glove.jpg",
-      "alt": "Dark Siren: Red, Burgundy & Black Press-On Nails"
+      "file": "red-satin.jpg",
+      "alt": "Red press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Dark"
+        "value": "colour"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "Siren"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "lace-glove.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "dark-siren",
-    "expectedCount": 12,
-    "members": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "leopard-chic",
-      "eyes-that-lie",
-      "prey-for-me",
-      "royal-obsession",
-      "unapologetic-red",
-      "midnight-moo",
-      "espresso-yourself",
-      "wine-me-up"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "mood:dark-siren"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "leopard-chic",
-      "eyes-that-lie",
-      "prey-for-me",
-      "royal-obsession",
-      "unapologetic-red",
-      "midnight-moo",
-      "espresso-yourself",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "occasion-festive",
-    "title": "Festive Press-On Nails",
-    "descriptionHtml": "<p>Reds, chrome and a little shine for Diwali, Eid and every celebration in between. Done at home in ten minutes, ready before the guests arrive.</p>",
-    "seo": {
-      "title": "Festive Press-On Nails",
-      "description": "Festive press-on nails for Diwali, Eid and every celebration: reds, chrome and cat-eye soft-gel sets."
-    },
-    "image": {
-      "file": "flatlay.jpg",
-      "alt": "Festive Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Festive"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "flatlay.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "occasion-festive",
-    "expectedCount": 9,
-    "members": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "nude-chrome",
-      "eyes-that-lie",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "occasion:festive"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "nude-chrome",
-      "eyes-that-lie",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "occasion-bridal",
-    "title": "Bridal Press-On Nails",
-    "descriptionHtml": "<p>Soft nudes, pearls and French tips for the bride, the mehndi and the whole bridal party, with rich reds for the wedding day itself.</p>",
-    "seo": {
-      "title": "Bridal Press-On Nails",
-      "description": "Bridal press-on nails: soft nudes, pearls, French tips and reds for the bride, mehndi and bridal party."
-    },
-    "image": {
-      "file": "white-silk.jpg",
-      "alt": "Bridal Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Bridal"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "white-silk.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "occasion-bridal",
-    "expectedCount": 9,
-    "members": [
-      "cloud-french",
-      "crimson-french",
-      "kiss-me-red",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "ethereal-bloom",
-      "french-kissed",
-      "peach-french",
-      "royal-obsession"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "occasion:bridal"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "cloud-french",
-      "crimson-french",
-      "kiss-me-red",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "ethereal-bloom",
-      "french-kissed",
-      "peach-french",
-      "royal-obsession"
-    ]
-  },
-  {
-    "handle": "occasion-party",
-    "title": "Party Press-On Nails",
-    "descriptionHtml": "<p>Deep reds, glossy burgundies and cat-eye shimmer that hold their own under the lights. Press on before you head out.</p>",
-    "seo": {
-      "title": "Party Press-On Nails",
-      "description": "Party press-on nails: deep reds, glossy burgundies, cat-eye and prints in reusable soft gel."
-    },
-    "image": {
-      "file": "red-clutch.jpg",
-      "alt": "Party Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Party"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "red-clutch.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "occasion-party",
-    "expectedCount": 13,
-    "members": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "leopard-chic",
-      "nude-chrome",
-      "glazed-blush",
-      "eyes-that-lie",
-      "prey-for-me",
-      "royal-obsession",
-      "unapologetic-red",
-      "midnight-moo",
-      "wine-me-up"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "occasion:party"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "leopard-chic",
-      "nude-chrome",
-      "glazed-blush",
-      "eyes-that-lie",
-      "prey-for-me",
-      "royal-obsession",
-      "unapologetic-red",
-      "midnight-moo",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "occasion-everyday",
-    "title": "Everyday Press-On Nails",
-    "descriptionHtml": "<p>Easy shades and comfortable lengths that keep up with errands, coffee runs and everything after.</p>",
-    "seo": {
-      "title": "Everyday Press-On Nails",
-      "description": "Everyday press-on nails: easy nudes, French tips and soft shades in comfortable lengths."
-    },
-    "image": {
-      "file": "blue-white-bag.jpg",
-      "alt": "Everyday Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Everyday"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "blue-white-bag.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "occasion-everyday",
-    "expectedCount": 12,
-    "members": [
-      "toffee-french",
-      "cloud-french",
-      "leopard-chic",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "ethereal-bloom",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom",
-      "espresso-yourself"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "occasion:everyday"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "toffee-french",
-      "cloud-french",
-      "leopard-chic",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "ethereal-bloom",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom",
-      "espresso-yourself"
-    ]
-  },
-  {
-    "handle": "occasion-work",
-    "title": "Work Press-On Nails",
-    "descriptionHtml": "<p>Polished, practical lengths for presentations, meetings and the long drive home.</p>",
-    "seo": {
-      "title": "Work Press-On Nails",
-      "description": "Press-on nails for work: polished, practical nudes, French tips and deep shades for the office."
-    },
-    "image": {
-      "file": "burgundy-car.jpg",
-      "alt": "Work Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Work"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "burgundy-car.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "occasion-work",
-    "expectedCount": 9,
-    "members": [
-      "toffee-french",
-      "cloud-french",
-      "burgundy-with-benefits",
-      "mauve-me",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom",
-      "espresso-yourself",
-      "wine-me-up"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "occasion:work"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "toffee-french",
-      "cloud-french",
-      "burgundy-with-benefits",
-      "mauve-me",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom",
-      "espresso-yourself",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "festive-edit",
-    "title": "The Festive Edit",
-    "descriptionHtml": "<p>Our pick for the festival and wedding season: reds, chrome and cat-eye shimmer that photograph beautifully and go on in ten minutes.</p>",
-    "seo": {
-      "title": "The Festive Edit",
-      "description": "The Zuve Festive Edit: reds, chrome and cat-eye press-on nails for the festival and wedding season."
-    },
-    "image": {
-      "file": "box-set-red-tips.jpg",
-      "alt": "The Festive Edit"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "The Festive"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "Edit"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "box-set-red-tips.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "festive-edit",
-    "expectedCount": 9,
-    "members": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "nude-chrome",
-      "eyes-that-lie",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "occasion:festive"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "nude-chrome",
-      "eyes-that-lie",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "accessories",
-    "title": "Press-On Nail Accessories",
-    "descriptionHtml": "<p>Glue, remover and cuticle oil to help your sets wear longer and come off cleanly for the next time.</p>",
-    "seo": {
-      "title": "Press-On Nail Accessories",
-      "description": "Nail glue, glue remover and cuticle oil to help your Zuve press-ons wear longer and reuse well."
-    },
-    "image": {
-      "file": "branded-set-velvet.jpg",
-      "alt": "Press-On Nail Accessories"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Accessories"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "for longer wear"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_title",
-        "type": "single_line_text_field",
-        "value": "Accessories are coming soon"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_text",
-        "type": "multi_line_text_field",
-        "value": "We don't sell accessories yet. Every set already comes with [in_the_box]; nail glue isn't included."
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "branded-set-velvet.jpg"
-      },
-      {
-        "namespace": "seo",
-        "key": "hidden",
-        "type": "number_integer",
-        "value": "1"
-      }
-    ],
-    "hidden": true,
-    "templateSuffix": "accessories",
-    "expectedCount": 0,
-    "members": [],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "collection:accessories"
-        }
-      ]
-    }
-  },
-  {
-    "handle": "drop-june-2026",
-    "title": "The June 2026 Drop",
-    "descriptionHtml": "<p>Three new sets for the season: a dusky mauve, soft florals on a short square, and a dark, glossy almond for the nights.</p>",
-    "seo": {
-      "title": "The June 2026 Drop",
-      "description": "The June 2026 Zuve drop: new soft-gel press-on nail sets, from soft florals to dark cat-eye."
-    },
-    "image": {
-      "file": "lover-girl-edit.jpg",
-      "alt": "The June 2026 Drop"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "The June"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "drop"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "New In"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/new-in"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "lover-girl-edit.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "drop-june-2026",
-    "expectedCount": 3,
-    "members": [
-      "mauve-me",
-      "ethereal-bloom",
-      "prey-for-me"
-    ],
-    "kind": "smart",
-    "sortOrder": "CREATED_DESC",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "drop:2026-06"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "mauve-me",
-      "ethereal-bloom",
-      "prey-for-me"
-    ]
-  },
-  {
-    "handle": "colour-red",
-    "title": "Red Press-On Nails",
-    "descriptionHtml": "<p>Red press-on nails for every kind of red moment: a crimson cat-eye French, a classic lipstick red and a festive red with embellished detail.</p>",
-    "seo": {
-      "title": "Red Press-On Nails",
-      "description": "Red press-on nails in India: reusable soft-gel sets from Zuve, from ₹599."
-    },
-    "image": {
-      "file": "red-clutch.jpg",
-      "alt": "Red Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
+        "key": "menu_name",
         "type": "single_line_text_field",
         "value": "Red"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "press-on nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
         "value": "Shop by colour"
       },
       {
         "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/shop-by-colour"
-      },
-      {
-        "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "red-clutch.jpg"
+        "value": "red-satin.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "colour-red",
-    "expectedCount": 5,
-    "members": [
-      "crimson-french",
-      "red-flag-energy",
-      "kiss-me-red",
-      "royal-obsession",
-      "unapologetic-red"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
@@ -2218,50 +1447,174 @@
         }
       ]
     },
-    "fallbackProducts": [
-      "crimson-french",
+    "expectedCount": 4,
+    "members": [
+      "royal-obsession",
       "red-flag-energy",
       "kiss-me-red",
+      "crimson-french"
+    ],
+    "fallbackProducts": [
       "royal-obsession",
-      "unapologetic-red"
+      "red-flag-energy",
+      "kiss-me-red",
+      "crimson-french"
     ]
   },
   {
-    "handle": "colour-nude",
-    "title": "Nude Press-On Nails",
-    "descriptionHtml": "<p>Nude press-on nails that look like your own nails, only better. Toffee, peach and chrome-glazed nudes in French tips and solids.</p>",
+    "handle": "burgundy-nails",
+    "title": "Burgundy and wine press on nails",
+    "descriptionHtml": "<p>Wine, plum and oxblood. The deep red that works from the office to the after party.</p>",
     "seo": {
-      "title": "Nude Press-On Nails",
-      "description": "Nude press-on nails in India: reusable soft-gel sets from Zuve, from ₹599."
+      "title": "Burgundy and wine Press On Nails | Zuve Beauty",
+      "description": "Shop Burgundy and wine press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "nude-glass.jpg",
-      "alt": "Nude Press-On Nails"
+      "file": "burgundy-car.jpg",
+      "alt": "Burgundy and wine press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Nude"
+        "value": "colour"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "press-on nails"
+        "value": "Burgundy and Wine"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
         "value": "Shop by colour"
       },
       {
         "namespace": "custom",
-        "key": "parent_url",
+        "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "/collections/shop-by-colour"
+        "value": "burgundy-car.jpg"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "colour:burgundy"
+        }
+      ]
+    },
+    "expectedCount": 2,
+    "members": [
+      "unapologetic-red",
+      "burgundy-with-benefits"
+    ],
+    "fallbackProducts": [
+      "unapologetic-red",
+      "burgundy-with-benefits"
+    ]
+  },
+  {
+    "handle": "pink-nails",
+    "title": "Pink and mauve press on nails",
+    "descriptionHtml": "<p>Blush to mauve, with florals, glossy finishes and soft French tips.</p>",
+    "seo": {
+      "title": "Pink and mauve Press On Nails | Zuve Beauty",
+      "description": "Shop Pink and mauve press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "mauve-gold-rings.jpg",
+      "alt": "Pink and mauve press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "colour"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "Pink and Mauve"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by colour"
+      },
+      {
+        "namespace": "custom",
+        "key": "image_asset",
+        "type": "single_line_text_field",
+        "value": "mauve-gold-rings.jpg"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "colour:pink"
+        }
+      ]
+    },
+    "expectedCount": 3,
+    "members": [
+      "tiny-blossom",
+      "peach-french",
+      "glazed-blush"
+    ],
+    "fallbackProducts": [
+      "tiny-blossom",
+      "peach-french",
+      "glazed-blush"
+    ]
+  },
+  {
+    "handle": "nude-nails",
+    "title": "Nude press on nails",
+    "descriptionHtml": "<p>Nudes that look like your own nails, only better. Soft neutrals in French tips and solids.</p>",
+    "seo": {
+      "title": "Nude Press On Nails | Zuve Beauty",
+      "description": "Shop Nude press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "nude-glass.jpg",
+      "alt": "Nude press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "colour"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "Nude"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by colour"
       },
       {
         "namespace": "custom",
@@ -2271,16 +1624,8 @@
       }
     ],
     "hidden": false,
-    "templateSuffix": "colour-nude",
-    "expectedCount": 4,
-    "members": [
-      "toffee-french",
-      "nude-chrome",
-      "french-kissed",
-      "peach-french"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
@@ -2291,66 +1636,59 @@
         }
       ]
     },
-    "fallbackProducts": [
-      "toffee-french",
-      "nude-chrome",
+    "expectedCount": 3,
+    "members": [
+      "midnight-moo",
       "french-kissed",
-      "peach-french"
+      "leopard-chic"
+    ],
+    "fallbackProducts": [
+      "midnight-moo",
+      "french-kissed",
+      "leopard-chic"
     ]
   },
   {
-    "handle": "colour-brown",
-    "title": "Brown & Mocha Press-On Nails",
-    "descriptionHtml": "<p>Brown press-on nails in espresso solids and leopard print. Warm, rich and quietly bold.</p>",
+    "handle": "brown-nails",
+    "title": "Brown and mocha press on nails",
+    "descriptionHtml": "<p>Toffee, mocha and bronze. Warm, rich and quietly bold.</p>",
     "seo": {
-      "title": "Brown & Mocha Press-On Nails",
-      "description": "Brown & Mocha press-on nails in India: reusable soft-gel sets from Zuve, from ₹599."
+      "title": "Brown and mocha Press On Nails | Zuve Beauty",
+      "description": "Shop Brown and mocha press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "leopard-print.jpg",
-      "alt": "Brown & Mocha Press-On Nails"
+      "file": "ceramic-cup.jpg",
+      "alt": "Brown and mocha press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Brown & Mocha"
+        "value": "colour"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "press-on nails"
+        "value": "Brown and Mocha"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
         "value": "Shop by colour"
       },
       {
         "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/shop-by-colour"
-      },
-      {
-        "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "leopard-print.jpg"
+        "value": "ceramic-cup.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "colour-brown",
-    "expectedCount": 2,
-    "members": [
-      "leopard-chic",
-      "espresso-yourself"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
@@ -2361,132 +1699,59 @@
         }
       ]
     },
+    "expectedCount": 3,
+    "members": [
+      "espresso-yourself",
+      "toffee-french",
+      "nude-chrome"
+    ],
     "fallbackProducts": [
-      "leopard-chic",
-      "espresso-yourself"
+      "espresso-yourself",
+      "toffee-french",
+      "nude-chrome"
     ]
   },
   {
-    "handle": "colour-burgundy",
-    "title": "Burgundy & Wine Press-On Nails",
-    "descriptionHtml": "<p>Burgundy press-on nails in glossy wine and oxblood shades. The deep red that works from the office to the after-party.</p>",
+    "handle": "white-nails",
+    "title": "White and pearl press on nails",
+    "descriptionHtml": "<p>Milky whites and pearls, made for brides and clean everyday looks.</p>",
     "seo": {
-      "title": "Burgundy & Wine Press-On Nails",
-      "description": "Burgundy & Wine press-on nails in India: reusable soft-gel sets from Zuve, from ₹599."
+      "title": "White and pearl Press On Nails | Zuve Beauty",
+      "description": "Shop White and pearl press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "burgundy-car.jpg",
-      "alt": "Burgundy & Wine Press-On Nails"
+      "file": "white-french-gold-rings.jpg",
+      "alt": "White and pearl press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Burgundy & Wine"
+        "value": "colour"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "press-on nails"
+        "value": "White and Pearl"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
         "value": "Shop by colour"
       },
       {
         "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/shop-by-colour"
-      },
-      {
-        "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "burgundy-car.jpg"
+        "value": "white-french-gold-rings.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "colour-burgundy",
-    "expectedCount": 2,
-    "members": [
-      "burgundy-with-benefits",
-      "wine-me-up"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "colour:burgundy"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "burgundy-with-benefits",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "colour-white",
-    "title": "White & Pearl Press-On Nails",
-    "descriptionHtml": "<p>White and pearl press-on nails: a milky French tip and a pearly sheen, made for brides and clean everyday looks.</p>",
-    "seo": {
-      "title": "White & Pearl Press-On Nails",
-      "description": "White & Pearl press-on nails in India: reusable soft-gel sets from Zuve, from ₹599."
-    },
-    "image": {
-      "file": "white-silk.jpg",
-      "alt": "White & Pearl Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "White & Pearl"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "press-on nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop by colour"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/shop-by-colour"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "white-silk.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "colour-white",
-    "expectedCount": 2,
-    "members": [
-      "cloud-french",
-      "soft-girl-pearl"
-    ],
     "kind": "smart",
-    "sortOrder": "BEST_SELLING",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
@@ -2497,115 +1762,101 @@
         }
       ]
     },
+    "expectedCount": 2,
+    "members": [
+      "soft-girl-pearl",
+      "cloud-french"
+    ],
     "fallbackProducts": [
-      "cloud-french",
-      "soft-girl-pearl"
+      "soft-girl-pearl",
+      "cloud-french"
     ]
   },
   {
-    "handle": "colour-black",
-    "title": "Black Press-On Nails",
-    "descriptionHtml": "<p>Black press-on nails, glossy and print, for the nights you want your nails to do the talking.</p>",
+    "handle": "blue-nails",
+    "title": "Blue press on nails",
+    "descriptionHtml": "<p>Icy and soft blues for when you want something different.</p>",
     "seo": {
-      "title": "Black Press-On Nails",
-      "description": "Black press-on nails in India: reusable soft-gel sets from Zuve, from ₹599."
+      "title": "Blue Press On Nails | Zuve Beauty",
+      "description": "Shop Blue press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "black-gold-rings.jpg",
-      "alt": "Black Press-On Nails"
+      "file": "blue-white-bag.jpg",
+      "alt": "Blue press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Black"
+        "value": "colour"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "press-on nails"
+        "value": "Blue"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
         "value": "Shop by colour"
       },
       {
         "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/shop-by-colour"
-      },
-      {
-        "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "black-gold-rings.jpg"
+        "value": "blue-white-bag.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "colour-black",
-    "expectedCount": 2,
-    "members": [
-      "prey-for-me",
-      "midnight-moo"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TAG",
           "relation": "EQUALS",
-          "condition": "colour:black"
+          "condition": "colour:blue"
         }
       ]
     },
-    "fallbackProducts": [
-      "prey-for-me",
-      "midnight-moo"
-    ]
+    "expectedCount": 0,
+    "members": [],
+    "fallbackProducts": []
   },
   {
-    "handle": "colour-pink",
-    "title": "Pink & Mauve Press-On Nails",
-    "descriptionHtml": "<p>Pink press-on nails from blush to mauve, with florals, glazed finishes and a cat-eye shimmer.</p>",
+    "handle": "purple-nails",
+    "title": "Purple and lilac press on nails",
+    "descriptionHtml": "<p>Lilac to deep purple, soft or bold.</p>",
     "seo": {
-      "title": "Pink & Mauve Press-On Nails",
-      "description": "Pink & Mauve press-on nails in India: reusable soft-gel sets from Zuve, from ₹599."
+      "title": "Purple and lilac Press On Nails | Zuve Beauty",
+      "description": "Shop Purple and lilac press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "mauve-gold-rings.jpg",
-      "alt": "Pink & Mauve Press-On Nails"
+      "alt": "Purple and lilac press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Pink & Mauve"
+        "value": "colour"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "press-on nails"
+        "value": "Purple and Lilac"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
         "value": "Shop by colour"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/shop-by-colour"
       },
       {
         "namespace": "custom",
@@ -2615,471 +1866,107 @@
       }
     ],
     "hidden": false,
-    "templateSuffix": "colour-pink",
-    "expectedCount": 5,
-    "members": [
-      "mauve-me",
-      "glazed-blush",
-      "ethereal-bloom",
-      "eyes-that-lie",
-      "tiny-blossom"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TAG",
           "relation": "EQUALS",
-          "condition": "colour:pink"
+          "condition": "colour:purple"
         }
       ]
     },
-    "fallbackProducts": [
-      "mauve-me",
-      "glazed-blush",
-      "ethereal-bloom",
-      "eyes-that-lie",
-      "tiny-blossom"
-    ]
+    "expectedCount": 0,
+    "members": [],
+    "fallbackProducts": []
   },
   {
-    "handle": "colour-blue",
-    "title": "Blue & Lilac Press-On Nails",
-    "descriptionHtml": "<p>Icy blues and soft lilacs for when you want something different. Our blue and lilac sets are sold out right now.</p>",
+    "handle": "green-nails",
+    "title": "Green press on nails",
+    "descriptionHtml": "<p>Emerald and soft greens for a look that stands out.</p>",
     "seo": {
-      "title": "Blue & Lilac Press-On Nails",
-      "description": "Blue and lilac press-on nails from Zuve. Our blue and lilac sets are currently sold out."
+      "title": "Green Press On Nails | Zuve Beauty",
+      "description": "Shop Green press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "blue-white-bag.jpg",
-      "alt": "Blue & Lilac Press-On Nails"
+      "file": "floating-nail.jpg",
+      "alt": "Green press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Blue & Lilac"
+        "value": "colour"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "press-on nails"
+        "value": "Green"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
         "value": "Shop by colour"
       },
       {
         "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/shop-by-colour"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_title",
-        "type": "single_line_text_field",
-        "value": "Blue and lilac are sold out"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_text",
-        "type": "multi_line_text_field",
-        "value": "Our blue and lilac sets have sold out. Join the restock list and we'll let you know when they're back."
-      },
-      {
-        "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "blue-white-bag.jpg"
-      },
-      {
-        "namespace": "seo",
-        "key": "hidden",
-        "type": "number_integer",
-        "value": "1"
+        "value": "floating-nail.jpg"
       }
     ],
-    "hidden": true,
-    "templateSuffix": "colour-blue",
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "colour:green"
+        }
+      ]
+    },
     "expectedCount": 0,
     "members": [],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "collection:colour-blue"
-        }
-      ]
-    }
+    "fallbackProducts": []
   },
   {
-    "handle": "karwa-chauth-nails",
-    "title": "Karwa Chauth Press-On Nails",
-    "descriptionHtml": "<p>Karwa Chauth press-on nails in the reds and maroons the day calls for. Press on in ten minutes on the morning of the fast and keep your hands mehndi-ready all day.</p>",
+    "handle": "pastel-nails",
+    "title": "Pastel press on nails",
+    "descriptionHtml": "<p>Soft pastel shades for brunches, summer days and every light look.</p>",
     "seo": {
-      "title": "Karwa Chauth Press-On Nails",
-      "description": "Karwa Chauth press-on nails: reds, maroons and festive sets in reusable soft gel, done at home in ten minutes."
-    },
-    "image": {
-      "file": "red-satin.jpg",
-      "alt": "Karwa Chauth Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Karwa Chauth"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "red-satin.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "karwa-chauth-nails",
-    "expectedCount": 7,
-    "members": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": true,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "colour:burgundy"
-        },
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "colour:red"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "diwali-nails",
-    "title": "Diwali Press-On Nails India",
-    "descriptionHtml": "<p>Diwali press-on nails for every puja, card party and family dinner of the festival week. Reds, chrome and cat-eye shimmer that catch the diya light.</p>",
-    "seo": {
-      "title": "Diwali Press-On Nails India",
-      "description": "Diwali press-on nails in India: festive reds, chrome and cat-eye soft-gel sets for every puja and party."
-    },
-    "image": {
-      "file": "flatlay.jpg",
-      "alt": "Diwali Press-On Nails India"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Diwali"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "flatlay.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "diwali-nails",
-    "expectedCount": 9,
-    "members": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "nude-chrome",
-      "eyes-that-lie",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "occasion:festive"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "nude-chrome",
-      "eyes-that-lie",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "navratri-nails",
-    "title": "Navratri Press-On Nails",
-    "descriptionHtml": "<p>Navratri press-on nails for nine nights of garba and dandiya. Bright, festive sets that keep up with the dancing.</p>",
-    "seo": {
-      "title": "Navratri Press-On Nails",
-      "description": "Navratri press-on nails: festive soft-gel sets for nine nights of garba and dandiya."
-    },
-    "image": {
-      "file": "red-clutch.jpg",
-      "alt": "Navratri Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Navratri"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "red-clutch.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "navratri-nails",
-    "expectedCount": 9,
-    "members": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "nude-chrome",
-      "eyes-that-lie",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "occasion:festive"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "nude-chrome",
-      "eyes-that-lie",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "christmas-nails",
-    "title": "Christmas & Secret Santa Nail Sets",
-    "descriptionHtml": "<p>Christmas press-on nails for parties and an easy Secret Santa gift. Reds, burgundy, pearl and chrome, each set boxed and ready to give.</p>",
-    "seo": {
-      "title": "Christmas & Secret Santa Nail Sets",
-      "description": "Christmas press-on nails and Secret Santa nail sets: reds, burgundy, pearl and chrome soft-gel sets."
-    },
-    "image": {
-      "file": "box-set-red-tips.jpg",
-      "alt": "Christmas & Secret Santa Nail Sets"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Christmas"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "& Secret Santa"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "box-set-red-tips.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "christmas-nails",
-    "expectedCount": 10,
-    "members": [
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "nude-chrome",
-      "soft-girl-pearl",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ],
-    "kind": "manual",
-    "sortOrder": "MANUAL",
-    "products": [
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "nude-chrome",
-      "soft-girl-pearl",
-      "royal-obsession",
-      "unapologetic-red",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "valentines-nails",
-    "title": "Valentine's Press-On Nails India",
-    "descriptionHtml": "<p>Valentine's press-on nails in reds and pinks, for date night or a night in. Press on in ten minutes, no booking needed.</p>",
-    "seo": {
-      "title": "Valentine's Press-On Nails India",
-      "description": "Valentine's Day press-on nails in India: reds and pinks in reusable soft gel for date night."
+      "title": "Pastel Press On Nails | Zuve Beauty",
+      "description": "Shop Pastel press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "pink-french-sweater.jpg",
-      "alt": "Valentine's Press-On Nails India"
+      "alt": "Pastel press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Valentine's"
+        "value": "colour"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "nails"
+        "value": "Pastels"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
+        "value": "Shop by colour"
       },
       {
         "namespace": "custom",
@@ -3089,988 +1976,136 @@
       }
     ],
     "hidden": false,
-    "templateSuffix": "valentines-nails",
-    "expectedCount": 10,
-    "members": [
-      "crimson-french",
-      "red-flag-energy",
-      "kiss-me-red",
-      "mauve-me",
-      "glazed-blush",
-      "ethereal-bloom",
-      "eyes-that-lie",
-      "tiny-blossom",
-      "royal-obsession",
-      "unapologetic-red"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": true,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "colour:pink"
-        },
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "colour:red"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "crimson-french",
-      "red-flag-energy",
-      "kiss-me-red",
-      "mauve-me",
-      "glazed-blush",
-      "ethereal-bloom",
-      "eyes-that-lie",
-      "tiny-blossom",
-      "royal-obsession",
-      "unapologetic-red"
-    ]
-  },
-  {
-    "handle": "summer-nails",
-    "title": "Summer & Vacation Press-On Nails",
-    "descriptionHtml": "<p>Summer press-on nails in nudes, pinks and pearl, in lengths that keep up with beach days and airport queues. The box packs flat in a carry-on.</p>",
-    "seo": {
-      "title": "Summer & Vacation Press-On Nails",
-      "description": "Summer and vacation press-on nails: nudes, pinks and pearl in easy lengths, packed in a box that travels."
-    },
-    "image": {
-      "file": "ceramic-cup.jpg",
-      "alt": "Summer & Vacation Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Summer"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "& vacation"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "ceramic-cup.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "summer-nails",
-    "expectedCount": 10,
-    "members": [
-      "toffee-french",
-      "cloud-french",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "ethereal-bloom",
-      "eyes-that-lie",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom"
-    ],
-    "kind": "manual",
-    "sortOrder": "MANUAL",
-    "products": [
-      "toffee-french",
-      "cloud-french",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "ethereal-bloom",
-      "eyes-that-lie",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom"
-    ]
-  },
-  {
-    "handle": "monsoon-nails",
-    "title": "Monsoon Press-On Nails",
-    "descriptionHtml": "<p>Short, practical sets for the rainy season, plus how to wear press-ons when everything is damp.</p>",
-    "seo": {
-      "title": "Monsoon Press-On Nails",
-      "description": "Monsoon press-on nails: short, practical soft-gel sets and tips for wearing press-ons through the rainy season."
-    },
-    "image": {
-      "file": "nude-satin.jpg",
-      "alt": "Monsoon Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Monsoon"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "nude-satin.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "monsoon-nails",
-    "expectedCount": 4,
-    "members": [
-      "leopard-chic",
-      "ethereal-bloom",
-      "tiny-blossom",
-      "wine-me-up"
-    ],
     "kind": "smart",
-    "sortOrder": "BEST_SELLING",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TAG",
           "relation": "EQUALS",
-          "condition": "length:short"
+          "condition": "colour:pastel"
         }
       ]
     },
-    "fallbackProducts": [
-      "leopard-chic",
-      "ethereal-bloom",
-      "tiny-blossom",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "winter-nails",
-    "title": "Winter Press-On Nails India",
-    "descriptionHtml": "<p>Winter press-on nails in burgundy, espresso, black and leopard. Deep, glossy shades for wedding season and long nights.</p>",
-    "seo": {
-      "title": "Winter Press-On Nails India",
-      "description": "Winter press-on nails in India: burgundy, espresso, black and leopard soft-gel sets for the cold months."
-    },
-    "image": {
-      "file": "lace-glove.jpg",
-      "alt": "Winter Press-On Nails India"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Winter"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "lace-glove.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "winter-nails",
-    "expectedCount": 6,
-    "members": [
-      "burgundy-with-benefits",
-      "leopard-chic",
-      "prey-for-me",
-      "midnight-moo",
-      "espresso-yourself",
-      "wine-me-up"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": true,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "colour:black"
-        },
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "colour:brown"
-        },
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "colour:burgundy"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "burgundy-with-benefits",
-      "leopard-chic",
-      "prey-for-me",
-      "midnight-moo",
-      "espresso-yourself",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "sale",
-    "title": "Press-On Nails Sale",
-    "descriptionHtml": "<p>We don't inflate prices to fake a discount. There's no sale running right now; when there's a genuine offer, it will be here.</p>",
-    "seo": {
-      "title": "Press-On Nails Sale",
-      "description": "Zuve doesn't run inflated discounts. Our prices stay honest; check back here for genuine offers."
-    },
-    "image": {
-      "file": "branded-set-velvet.jpg",
-      "alt": "Press-On Nails Sale"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Sale"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "honest prices only"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_title",
-        "type": "single_line_text_field",
-        "value": "No sale right now"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_text",
-        "type": "multi_line_text_field",
-        "value": "Our prices start at ₹599 and stay honest year-round. For the best value, build a bundle: orders from [free_shipping_from] ship free."
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "branded-set-velvet.jpg"
-      },
-      {
-        "namespace": "seo",
-        "key": "hidden",
-        "type": "number_integer",
-        "value": "1"
-      }
-    ],
-    "hidden": true,
-    "templateSuffix": "sale",
     "expectedCount": 0,
     "members": [],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "collection:sale"
-        }
-      ]
-    }
+    "fallbackProducts": []
   },
   {
-    "handle": "last-chance",
-    "title": "Last Chance Press-On Nails",
-    "descriptionHtml": "<p>Sets we're retiring, so you can grab them one last time. Nothing is being discontinued right now.</p>",
+    "handle": "festive-nails",
+    "title": "Festive press on nails",
+    "descriptionHtml": "<p>Reds, gold and a little shine for Diwali, Eid and every celebration in between.</p>",
     "seo": {
-      "title": "Last Chance Press-On Nails",
-      "description": "Last-chance press-on nail sets from Zuve. Nothing is being discontinued right now."
+      "title": "Festive Press On Nails | Zuve Beauty",
+      "description": "Shop Festive press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "mirror-standards.jpg",
-      "alt": "Last Chance Press-On Nails"
+      "file": "gold-chrome-satin.jpg",
+      "alt": "Festive press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Last"
+        "value": "occasion"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "chance"
+        "value": "Festive Wear"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_title",
-        "type": "single_line_text_field",
-        "value": "Nothing is leaving yet"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_text",
-        "type": "multi_line_text_field",
-        "value": "There are no last-chance sets right now. When we retire a design, it'll appear here with an honest note on stock."
+        "value": "Shop by occasion"
       },
       {
         "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "mirror-standards.jpg"
-      },
-      {
-        "namespace": "seo",
-        "key": "hidden",
-        "type": "number_integer",
-        "value": "1"
-      }
-    ],
-    "hidden": true,
-    "templateSuffix": "last-chance",
-    "expectedCount": 0,
-    "members": [],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "collection:last-chance"
-        }
-      ]
-    }
-  },
-  {
-    "handle": "under-699",
-    "title": "Press-On Nails Under ₹699",
-    "descriptionHtml": "<p>Soft-gel press-on nails from [price_from]. Every set here costs less than a single salon extension visit, and you can wear it again.</p>",
-    "seo": {
-      "title": "Press-On Nails Under ₹699",
-      "description": "Press-on nails under ₹699: reusable soft-gel sets from ₹599, salon-finish for less than one salon visit."
-    },
-    "image": {
-      "file": "champagne-wine.jpg",
-      "alt": "Press-On Nails Under ₹699"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Under ₹699"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "salon nails, less"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "champagne-wine.jpg"
+        "value": "gold-chrome-satin.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "under-699",
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "occasion:festive"
+        }
+      ]
+    },
     "expectedCount": 8,
     "members": [
-      "tiny-blossom",
-      "midnight-moo",
-      "kiss-me-red",
-      "royal-obsession",
       "unapologetic-red",
-      "espresso-yourself",
-      "wine-me-up",
-      "french-kissed"
-    ],
-    "kind": "smart",
-    "sortOrder": "PRICE_ASC",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "VARIANT_PRICE",
-          "relation": "LESS_THAN",
-          "condition": "700"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "tiny-blossom",
-      "midnight-moo",
-      "kiss-me-red",
       "royal-obsession",
-      "unapologetic-red",
-      "espresso-yourself",
-      "wine-me-up",
-      "french-kissed"
-    ]
-  },
-  {
-    "handle": "bundle-deals",
-    "title": "Press-On Nail Bundle Deals",
-    "descriptionHtml": "<p>Pick [bundle_offer] and mix moods: one for the week, one for the weekend. Bundle pricing is on its way.</p>",
-    "seo": {
-      "title": "Press-On Nail Bundle Deals",
-      "description": "Press-on nail bundles from Zuve: pick any 2 sets and reach free shipping from ₹1,500."
-    },
-    "image": {
-      "file": "branded-set-velvet.jpg",
-      "alt": "Press-On Nail Bundle Deals"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Bundle"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "deals"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_title",
-        "type": "single_line_text_field",
-        "value": "Bundle pricing is coming"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_text",
-        "type": "multi_line_text_field",
-        "value": "There's no bundle discount yet, but two sets are the easiest way to free shipping from [free_shipping_from]. Build your own in the bundle builder."
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "branded-set-velvet.jpg"
-      },
-      {
-        "namespace": "seo",
-        "key": "hidden",
-        "type": "number_integer",
-        "value": "1"
-      }
-    ],
-    "hidden": true,
-    "templateSuffix": "bundle-deals",
-    "expectedCount": 0,
-    "members": [],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "collection:bundle-deals"
-        }
-      ]
-    }
-  },
-  {
-    "handle": "restocked",
-    "title": "Back in Stock Press-On Nails",
-    "descriptionHtml": "<p>Sold-out favourites, back on the shelf. Join the list to hear when the ones you missed return.</p>",
-    "seo": {
-      "title": "Back in Stock Press-On Nails",
-      "description": "Restocked Zuve press-on nail sets, and restock alerts for sold-out favourites."
-    },
-    "image": {
-      "file": "box-set-red-tips.jpg",
-      "alt": "Back in Stock Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Back in"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "stock"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_title",
-        "type": "single_line_text_field",
-        "value": "No restocks this week"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_text",
-        "type": "multi_line_text_field",
-        "value": "Nothing has come back in yet. Join the restock list and we'll tell you the moment a sold-out set returns."
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "box-set-red-tips.jpg"
-      },
-      {
-        "namespace": "seo",
-        "key": "hidden",
-        "type": "number_integer",
-        "value": "1"
-      }
-    ],
-    "hidden": true,
-    "templateSuffix": "restocked",
-    "expectedCount": 0,
-    "members": [],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "collection:restocked"
-        }
-      ]
-    }
-  },
-  {
-    "handle": "30-piece-sets",
-    "title": "30-Nail Press-On Sets",
-    "descriptionHtml": "<p>Our fullest boxes: 30 soft-gel nails per set, for a closer size match on every finger and spares for later.</p>",
-    "seo": {
-      "title": "30-Nail Press-On Sets",
-      "description": "30-nail press-on sets from Zuve: more nails and more sizes per box, in reusable soft gel."
-    },
-    "image": {
-      "file": "mauve-gold-rings.jpg",
-      "alt": "30-Nail Press-On Sets"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "30-nail"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "sets"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "mauve-gold-rings.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "30-piece-sets",
-    "expectedCount": 7,
-    "members": [
       "red-flag-energy",
-      "leopard-chic",
-      "mauve-me",
-      "glazed-blush",
-      "ethereal-bloom",
       "eyes-that-lie",
-      "prey-for-me"
+      "kiss-me-red",
+      "burgundy-with-benefits",
+      "crimson-french",
+      "nude-chrome"
     ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "nails:30"
-        }
-      ]
-    },
     "fallbackProducts": [
+      "unapologetic-red",
+      "royal-obsession",
       "red-flag-energy",
-      "leopard-chic",
-      "mauve-me",
-      "glazed-blush",
-      "ethereal-bloom",
       "eyes-that-lie",
-      "prey-for-me"
+      "kiss-me-red",
+      "burgundy-with-benefits",
+      "crimson-french",
+      "nude-chrome"
     ]
   },
   {
-    "handle": "15-piece-sets",
-    "title": "15-Nail Press-On Sets",
-    "descriptionHtml": "<p>One full set plus spares. Our 15-nail boxes cover most of the range, from French tips to deep reds.</p>",
+    "handle": "bridal-nails",
+    "title": "Bridal press on nails",
+    "descriptionHtml": "<p>Sets for the mehndi, the sangeet and the big day. Reds, golds and soft florals that sit well with your jewellery.</p>",
     "seo": {
-      "title": "15-Nail Press-On Sets",
-      "description": "15-nail press-on sets from Zuve: one full set plus spares, in reusable soft gel."
+      "title": "Bridal Press On Nails | Zuve Beauty",
+      "description": "Shop Bridal press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "white-french-gold-rings.jpg",
-      "alt": "15-Nail Press-On Sets"
+      "file": "lace-glove-portrait.jpg",
+      "alt": "Bridal press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "15-nail"
+        "value": "occasion"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "sets"
+        "value": "Brides and Bridesmaids"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "Shop by occasion"
       },
       {
         "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "white-french-gold-rings.jpg"
+        "value": "lace-glove-portrait.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "15-piece-sets",
-    "expectedCount": 13,
-    "members": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
-      "kiss-me-red",
-      "nude-chrome",
-      "soft-girl-pearl",
-      "french-kissed",
-      "peach-french",
-      "royal-obsession",
-      "unapologetic-red",
-      "espresso-yourself",
-      "wine-me-up"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "nails:15"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
-      "kiss-me-red",
-      "nude-chrome",
-      "soft-girl-pearl",
-      "french-kissed",
-      "peach-french",
-      "royal-obsession",
-      "unapologetic-red",
-      "espresso-yourself",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "office-nails",
-    "title": "Office & Workwear Press-On Nails",
-    "descriptionHtml": "<p>Short nude nails for office days, plus French tips and deep, glossy shades for client meetings and Friday drinks.</p>",
-    "seo": {
-      "title": "Office & Workwear Press-On Nails",
-      "description": "Short nude nails for office and work: polished, practical press-on nails in nudes, French tips and deep shades."
-    },
-    "image": {
-      "file": "white-french-black-bag.jpg",
-      "alt": "Office & Workwear Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Office"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "& workwear"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "white-french-black-bag.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "office-nails",
-    "expectedCount": 9,
-    "members": [
-      "toffee-french",
-      "cloud-french",
-      "burgundy-with-benefits",
-      "mauve-me",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom",
-      "espresso-yourself",
-      "wine-me-up"
-    ],
     "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "occasion:work"
-        }
-      ]
-    },
-    "fallbackProducts": [
-      "toffee-french",
-      "cloud-french",
-      "burgundy-with-benefits",
-      "mauve-me",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom",
-      "espresso-yourself",
-      "wine-me-up"
-    ]
-  },
-  {
-    "handle": "brides-and-bridesmaids",
-    "title": "Brides & Bridesmaids Press-On Nails",
-    "descriptionHtml": "<p>Bridal press-on nails for the bride and her whole party: French tips, pearls and reds that match from the haldi to the reception.</p>",
-    "seo": {
-      "title": "Brides & Bridesmaids Press-On Nails",
-      "description": "Bridal press-on nails for brides and bridesmaids: French tips, pearls and reds, with group orders for the bridal party."
-    },
-    "image": {
-      "file": "white-silk.jpg",
-      "alt": "Brides & Bridesmaids Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Brides"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "& bridesmaids"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/occasions"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "white-silk.jpg"
-      }
-    ],
-    "hidden": false,
-    "templateSuffix": "brides-and-bridesmaids",
-    "expectedCount": 9,
-    "members": [
-      "cloud-french",
-      "crimson-french",
-      "kiss-me-red",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "ethereal-bloom",
-      "french-kissed",
-      "peach-french",
-      "royal-obsession"
-    ],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
@@ -4081,410 +2116,426 @@
         }
       ]
     },
-    "fallbackProducts": [
-      "cloud-french",
-      "crimson-french",
-      "kiss-me-red",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "ethereal-bloom",
-      "french-kissed",
+    "expectedCount": 8,
+    "members": [
+      "royal-obsession",
       "peach-french",
-      "royal-obsession"
+      "french-kissed",
+      "kiss-me-red",
+      "crimson-french",
+      "glazed-blush",
+      "soft-girl-pearl",
+      "cloud-french"
+    ],
+    "fallbackProducts": [
+      "royal-obsession",
+      "peach-french",
+      "french-kissed",
+      "kiss-me-red",
+      "crimson-french",
+      "glazed-blush",
+      "soft-girl-pearl",
+      "cloud-french"
     ]
   },
   {
-    "handle": "kids-nails",
-    "title": "Press-On Nails for Kids & Girls",
-    "descriptionHtml": "<p>We don't make a kids range yet. Our sets are sized and designed for adult nails.</p>",
+    "handle": "wedding-guest-nails",
+    "title": "Wedding guest press on nails",
+    "descriptionHtml": "<p>Pretty sets that go with a lehenga or a saree. Soft pinks, pearls and florals.</p>",
     "seo": {
-      "title": "Press-On Nails for Kids & Girls",
-      "description": "Zuve doesn't make press-on nails for children yet. Our sets are designed for adults."
+      "title": "Wedding guest Press On Nails | Zuve Beauty",
+      "description": "Shop Wedding guest press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "ceramic-cup.jpg",
-      "alt": "Press-On Nails for Kids & Girls"
+      "file": "lace-glove.jpg",
+      "alt": "Wedding guest press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Kids"
+        "value": "occasion"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "& girls"
+        "value": "Wedding Guest Wear"
       },
       {
         "namespace": "custom",
-        "key": "parent_label",
+        "key": "label",
         "type": "single_line_text_field",
-        "value": "Shop All"
+        "value": "Shop by occasion"
       },
       {
         "namespace": "custom",
-        "key": "parent_url",
+        "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "/collections/all"
+        "value": "lace-glove.jpg"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "occasion:wedding-guest"
+        }
+      ]
+    },
+    "expectedCount": 0,
+    "members": [],
+    "fallbackProducts": []
+  },
+  {
+    "handle": "party-nails",
+    "title": "Party press on nails",
+    "descriptionHtml": "<p>Deep reds and burgundy for late nights, Christmas dinners and the New Year countdown.</p>",
+    "seo": {
+      "title": "Party Press On Nails | Zuve Beauty",
+      "description": "Shop Party press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "champagne-wine.jpg",
+      "alt": "Party press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "occasion"
       },
       {
         "namespace": "custom",
-        "key": "empty_title",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "No kids range yet"
+        "value": "Party Wear"
       },
       {
         "namespace": "custom",
-        "key": "empty_text",
-        "type": "multi_line_text_field",
-        "value": "Our press-on nails are made for adults. Our Terms require shoppers to be 18 or older, or supervised by a parent or guardian."
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by occasion"
+      },
+      {
+        "namespace": "custom",
+        "key": "image_asset",
+        "type": "single_line_text_field",
+        "value": "champagne-wine.jpg"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "occasion:party"
+        }
+      ]
+    },
+    "expectedCount": 11,
+    "members": [
+      "midnight-moo",
+      "unapologetic-red",
+      "royal-obsession",
+      "red-flag-energy",
+      "eyes-that-lie",
+      "kiss-me-red",
+      "leopard-chic",
+      "burgundy-with-benefits",
+      "crimson-french",
+      "glazed-blush",
+      "nude-chrome"
+    ],
+    "fallbackProducts": [
+      "midnight-moo",
+      "unapologetic-red",
+      "royal-obsession",
+      "red-flag-energy",
+      "eyes-that-lie",
+      "kiss-me-red",
+      "leopard-chic",
+      "burgundy-with-benefits",
+      "crimson-french",
+      "glazed-blush",
+      "nude-chrome"
+    ]
+  },
+  {
+    "handle": "office-nails",
+    "title": "Office press on nails",
+    "descriptionHtml": "<p>Clean French tips and soft neutrals that look neat in a meeting and still feel like you on the weekend.</p>",
+    "seo": {
+      "title": "Office Press On Nails | Zuve Beauty",
+      "description": "Shop Office press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "white-french-black-bag.jpg",
+      "alt": "Office press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "occasion"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "Office Wear"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by occasion"
+      },
+      {
+        "namespace": "custom",
+        "key": "image_asset",
+        "type": "single_line_text_field",
+        "value": "white-french-black-bag.jpg"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "occasion:office"
+        }
+      ]
+    },
+    "expectedCount": 7,
+    "members": [
+      "espresso-yourself",
+      "tiny-blossom",
+      "peach-french",
+      "french-kissed",
+      "burgundy-with-benefits",
+      "toffee-french",
+      "cloud-french"
+    ],
+    "fallbackProducts": [
+      "espresso-yourself",
+      "tiny-blossom",
+      "peach-french",
+      "french-kissed",
+      "burgundy-with-benefits",
+      "toffee-french",
+      "cloud-french"
+    ]
+  },
+  {
+    "handle": "everyday-nails",
+    "title": "Everyday press on nails",
+    "descriptionHtml": "<p>Easy shades and comfortable lengths that keep up with errands, coffee runs and everything after.</p>",
+    "seo": {
+      "title": "Everyday Press On Nails | Zuve Beauty",
+      "description": "Shop Everyday press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "ceramic-cup.jpg",
+      "alt": "Everyday press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "occasion"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "Everyday Wear"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by occasion"
       },
       {
         "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
         "value": "ceramic-cup.jpg"
-      },
-      {
-        "namespace": "seo",
-        "key": "hidden",
-        "type": "number_integer",
-        "value": "1"
-      }
-    ],
-    "hidden": true,
-    "templateSuffix": "kids-nails",
-    "expectedCount": 0,
-    "members": [],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "collection:kids-nails"
-        }
-      ]
-    }
-  },
-  {
-    "handle": "toe-nails",
-    "title": "Press-On Toe Nails",
-    "descriptionHtml": "<p>Matching press-on toe nails are on our list. For now, pair a hand set with your pedicure.</p>",
-    "seo": {
-      "title": "Press-On Toe Nails",
-      "description": "Press-on toe nails from Zuve are coming soon. Shop matching hand sets in the meantime."
-    },
-    "image": {
-      "file": "nude-satin.jpg",
-      "alt": "Press-On Toe Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Toe"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_title",
-        "type": "single_line_text_field",
-        "value": "Toe nails are coming soon"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_text",
-        "type": "multi_line_text_field",
-        "value": "We don't make press-on toe nails yet. Join the list to hear when they arrive."
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "nude-satin.jpg"
-      },
-      {
-        "namespace": "seo",
-        "key": "hidden",
-        "type": "number_integer",
-        "value": "1"
-      }
-    ],
-    "hidden": true,
-    "templateSuffix": "toe-nails",
-    "expectedCount": 0,
-    "members": [],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "collection:toe-nails"
-        }
-      ]
-    }
-  },
-  {
-    "handle": "replacement-nails",
-    "title": "Replacement & Single Press-On Nails",
-    "descriptionHtml": "<p>Lost one nail? Single replacements are on our list. Every set already includes spare sizes.</p>",
-    "seo": {
-      "title": "Replacement & Single Press-On Nails",
-      "description": "Single replacement press-on nails from Zuve are coming soon."
-    },
-    "image": {
-      "file": "branded-set-velvet.jpg",
-      "alt": "Replacement & Single Press-On Nails"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Replacement"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "nails"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Shop All"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/collections/all"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_title",
-        "type": "single_line_text_field",
-        "value": "Single nails aren't available yet"
-      },
-      {
-        "namespace": "custom",
-        "key": "empty_text",
-        "type": "multi_line_text_field",
-        "value": "We can't sell single replacement nails yet. Most sets include more nails than fingers, so check your box for a spare in the right size."
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "branded-set-velvet.jpg"
-      },
-      {
-        "namespace": "seo",
-        "key": "hidden",
-        "type": "number_integer",
-        "value": "1"
-      }
-    ],
-    "hidden": true,
-    "templateSuffix": "replacement-nails",
-    "expectedCount": 0,
-    "members": [],
-    "kind": "smart",
-    "sortOrder": "BEST_SELLING",
-    "ruleSet": {
-      "appliedDisjunctively": false,
-      "rules": [
-        {
-          "column": "TAG",
-          "relation": "EQUALS",
-          "condition": "collection:replacement-nails"
-        }
-      ]
-    }
-  },
-  {
-    "handle": "gift-sets",
-    "title": "Nail Gift Sets",
-    "descriptionHtml": "<p>Every Zuve set arrives boxed with everything needed to apply it, so any set makes a gift. Start with our bestsellers.</p>",
-    "seo": {
-      "title": "Nail Gift Sets",
-      "description": "Nail gift sets from Zuve: boxed soft-gel press-on nails with everything needed to apply them."
-    },
-    "image": {
-      "file": "branded-set-velvet.jpg",
-      "alt": "Nail Gift Sets"
-    },
-    "metafields": [
-      {
-        "namespace": "custom",
-        "key": "heading_top",
-        "type": "single_line_text_field",
-        "value": "Nail"
-      },
-      {
-        "namespace": "custom",
-        "key": "heading_bottom",
-        "type": "single_line_text_field",
-        "value": "gift sets"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_label",
-        "type": "single_line_text_field",
-        "value": "Gifting"
-      },
-      {
-        "namespace": "custom",
-        "key": "parent_url",
-        "type": "single_line_text_field",
-        "value": "/pages/gifting"
-      },
-      {
-        "namespace": "custom",
-        "key": "image_asset",
-        "type": "single_line_text_field",
-        "value": "branded-set-velvet.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "gift-sets",
-    "expectedCount": 22,
-    "members": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "leopard-chic",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "ethereal-bloom",
-      "eyes-that-lie",
-      "prey-for-me",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom",
-      "royal-obsession",
-      "unapologetic-red",
-      "midnight-moo",
-      "espresso-yourself",
-      "wine-me-up"
-    ],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
-          "column": "TYPE",
+          "column": "TAG",
           "relation": "EQUALS",
-          "condition": "Press-On Nails"
+          "condition": "occasion:everyday"
         }
       ]
     },
-    "fallbackProducts": [
-      "toffee-french",
-      "cloud-french",
-      "crimson-french",
-      "burgundy-with-benefits",
-      "red-flag-energy",
-      "kiss-me-red",
-      "leopard-chic",
-      "nude-chrome",
-      "mauve-me",
-      "soft-girl-pearl",
-      "glazed-blush",
-      "ethereal-bloom",
-      "eyes-that-lie",
-      "prey-for-me",
-      "french-kissed",
-      "peach-french",
-      "tiny-blossom",
-      "royal-obsession",
-      "unapologetic-red",
-      "midnight-moo",
+    "expectedCount": 10,
+    "members": [
       "espresso-yourself",
-      "wine-me-up"
+      "tiny-blossom",
+      "peach-french",
+      "french-kissed",
+      "leopard-chic",
+      "glazed-blush",
+      "soft-girl-pearl",
+      "toffee-french",
+      "nude-chrome",
+      "cloud-french"
+    ],
+    "fallbackProducts": [
+      "espresso-yourself",
+      "tiny-blossom",
+      "peach-french",
+      "french-kissed",
+      "leopard-chic",
+      "glazed-blush",
+      "soft-girl-pearl",
+      "toffee-french",
+      "nude-chrome",
+      "cloud-french"
     ]
   },
   {
-    "handle": "shop-by-colour",
-    "title": "Shop Press-On Nails by Colour",
-    "descriptionHtml": "<p>Press-on nails by colour: from everyday nudes and pearly whites to crimson reds and wine-dark burgundies. Pick a shade family to see every set in it.</p>",
+    "handle": "date-night-nails",
+    "title": "Date night press on nails",
+    "descriptionHtml": "<p>Glossy reds and burgundy that look rich in soft evening light.</p>",
     "seo": {
-      "title": "Shop Press-On Nails by Colour",
-      "description": "Press-on nails by colour: nudes, whites, reds, burgundies, browns, blacks and pinks. Reusable soft-gel sets from Zuve Beauty."
+      "title": "Date night Press On Nails | Zuve Beauty",
+      "description": "Shop Date night press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
-      "file": "flatlay.jpg",
-      "alt": "Shop by colour"
+      "file": "champagne-wine.jpg",
+      "alt": "Date night press on nails"
     },
     "metafields": [
       {
         "namespace": "custom",
-        "key": "heading_top",
+        "key": "group",
         "type": "single_line_text_field",
-        "value": "Shop by"
+        "value": "occasion"
       },
       {
         "namespace": "custom",
-        "key": "heading_bottom",
+        "key": "menu_name",
         "type": "single_line_text_field",
-        "value": "colour"
+        "value": "Date Night Wear"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by occasion"
       },
       {
         "namespace": "custom",
         "key": "image_asset",
         "type": "single_line_text_field",
-        "value": "flatlay.jpg"
+        "value": "champagne-wine.jpg"
       }
     ],
     "hidden": false,
-    "templateSuffix": "colour-hub",
-    "expectedCount": 0,
-    "members": [],
-    "kind": "smart",
     "sortOrder": "BEST_SELLING",
+    "kind": "smart",
     "ruleSet": {
       "appliedDisjunctively": false,
       "rules": [
         {
           "column": "TAG",
           "relation": "EQUALS",
-          "condition": "collection:shop-by-colour"
+          "condition": "occasion:date-night"
         }
       ]
-    }
+    },
+    "expectedCount": 3,
+    "members": [
+      "unapologetic-red",
+      "kiss-me-red",
+      "burgundy-with-benefits"
+    ],
+    "fallbackProducts": [
+      "unapologetic-red",
+      "kiss-me-red",
+      "burgundy-with-benefits"
+    ]
+  },
+  {
+    "handle": "valentines-nails",
+    "title": "Valentine's press on nails",
+    "descriptionHtml": "<p>Reds and pinks for date night or a night in.</p>",
+    "seo": {
+      "title": "Valentine's Press On Nails | Zuve Beauty",
+      "description": "Shop Valentine's press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+    },
+    "image": {
+      "file": "red-clutch.jpg",
+      "alt": "Valentine's press on nails"
+    },
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "group",
+        "type": "single_line_text_field",
+        "value": "occasion"
+      },
+      {
+        "namespace": "custom",
+        "key": "menu_name",
+        "type": "single_line_text_field",
+        "value": "Valentine Wear"
+      },
+      {
+        "namespace": "custom",
+        "key": "label",
+        "type": "single_line_text_field",
+        "value": "Shop by occasion"
+      },
+      {
+        "namespace": "custom",
+        "key": "image_asset",
+        "type": "single_line_text_field",
+        "value": "red-clutch.jpg"
+      }
+    ],
+    "hidden": false,
+    "sortOrder": "BEST_SELLING",
+    "kind": "smart",
+    "ruleSet": {
+      "appliedDisjunctively": false,
+      "rules": [
+        {
+          "column": "TAG",
+          "relation": "EQUALS",
+          "condition": "occasion:valentines"
+        }
+      ]
+    },
+    "expectedCount": 0,
+    "members": [],
+    "fallbackProducts": []
   }
 ]

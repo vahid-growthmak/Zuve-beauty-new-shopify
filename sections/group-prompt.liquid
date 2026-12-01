@@ -4,7 +4,7 @@
 {%- endcomment -%}
 {%- liquid
   assign subject = 'Group order: ' | append: section.settings.title | url_encode | replace: '+', '%20'
-  assign button = 'inline-flex h-[52px] items-center justify-center gap-2 rounded-xl px-6 font-medium transition-opacity hover:opacity-85 max-[479px]:w-full'
+  assign button = 'inline-flex h-[52px] items-center justify-center gap-2 rounded-full px-6 font-medium transition-opacity hover:opacity-85 max-[479px]:w-full'
 -%}
 <section class="px-gutter py-10 md:py-14">
   <div data-reveal class="grid gap-6 rounded-lg border border-cloud p-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:p-10">

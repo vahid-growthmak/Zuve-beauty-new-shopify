@@ -57,14 +57,28 @@
   --radius-3xl: calc(var(--radius) * 2.2);
 }
 
-/* Zuve Beauty palette: minimal monochrome. */
+/*
+ * Zuve Beauty palette (Global Layout §2). Tailwind's black and white are
+ * remapped to Ink and Cream, so every bg-black / text-white follows the brand.
+ * Older names map onto the new palette: paper = cream, cloud = line,
+ * cloud-soft = blush, slate = deep wine. Use the brand names in new code.
+ */
 @theme {
-  --color-ink: #000000;
-  --color-paper: #ffffff;
-  --color-slate: #31373d;
-  --color-mist: #7e7e84;
-  --color-cloud: #ededed;
-  --color-cloud-soft: #f5f5f5;
+  --color-black: #141012;
+  --color-white: #fbf8f4;
+  --color-ink: #141012;
+  --color-cream: #fbf8f4;
+  --color-wine: #7b1e2e;
+  --color-blush: #f4e9e4;
+  --color-deep-wine: #2b1519;
+  --color-mist: #5f5753;
+  --color-line: #e6ddd7;
+  --color-line-strong: #d9cdc8;
+  --color-success: #1d6a3a;
+  --color-paper: #fbf8f4;
+  --color-slate: #2b1519;
+  --color-cloud: #e6ddd7;
+  --color-cloud-soft: #f4e9e4;
 }
 
 /*
@@ -86,46 +100,66 @@
   letter-spacing: -0.02em;
 }
 
-@utility text-h1 {
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 1.75rem;
-  line-height: 1.05;
-  letter-spacing: -0.01em;
+/* Hero H1 (Homepage §3): Instrument Serif, 76–88px on desktop. */
+@utility text-hero {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 2.75rem;
+  line-height: 1;
+  letter-spacing: -0.015em;
   @media (width >= 430px) {
-    font-size: 2rem;
+    font-size: 3.125rem;
   }
   @media (width >= 768px) {
-    font-size: 2.375rem;
+    font-size: 3.75rem;
   }
   @media (width >= 1024px) {
-    font-size: clamp(2rem, 3.75vw, 3.375rem);
-    line-height: 1;
+    font-size: clamp(4.75rem, 6.1vw, 5.5rem);
+    line-height: 0.98;
   }
 }
 
-@utility text-h2 {
+/* Page H1 (collection, product and content pages): Instrument Serif. */
+@utility text-h1 {
+  font-family: var(--font-serif);
   font-weight: 400;
-  text-transform: uppercase;
-  font-size: 1.5rem;
-  line-height: 1.1;
+  font-size: 2.25rem;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  @media (width >= 430px) {
+    font-size: 2.5rem;
+  }
   @media (width >= 768px) {
-    font-size: 1.875rem;
+    font-size: 3rem;
   }
   @media (width >= 1024px) {
-    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+    font-size: clamp(2.75rem, 3.75vw, 3.5rem);
+    line-height: 1.02;
+  }
+}
+
+/* Section H2: Instrument Serif, about 36px on desktop. */
+@utility text-h2 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.875rem;
+  line-height: 1.08;
+  letter-spacing: -0.005em;
+  @media (width >= 768px) {
+    font-size: 2.125rem;
+  }
+  @media (width >= 1024px) {
+    font-size: clamp(2rem, 2.5vw, 2.375rem);
   }
 }
 
 @utility text-h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
   font-size: 1.5rem;
-  line-height: 1.25;
-  @media (width >= 768px) {
-    font-size: 1.875rem;
-  }
+  line-height: 1.15;
   @media (width >= 1024px) {
-    font-size: clamp(1.75rem, 3.35vw, 3rem);
-    line-height: 1.2;
+    font-size: clamp(1.5rem, 2vw, 1.875rem);
   }
 }
 
@@ -212,6 +246,128 @@
   line-height: 1.4;
 }
 
+/* Small label above a heading (Global Layout §2: "eyebrows" in Wine). */
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-wine);
+  @media (width >= 1024px) {
+    font-size: 0.8125rem;
+  }
+}
+
+/*
+ * Buttons (Global Layout §2): pill shape, at least 44px tall (48px on touch).
+ * btn-primary = Ink with Cream text, btn-secondary = Ink outline.
+ * btn-light / btn-outline-light are the same pair for dark backgrounds.
+ */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.625rem 1.5rem;
+  border-radius: 9999px;
+  border: 1px solid transparent;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+  &:disabled,
+  &[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  @media (width < 1024px), (pointer: coarse) {
+    min-height: 3rem;
+  }
+}
+@utility btn-primary {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-cream);
+  &:hover:not(:disabled) {
+    background-color: var(--color-wine);
+    border-color: var(--color-wine);
+  }
+}
+@utility btn-secondary {
+  background-color: transparent;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  &:hover:not(:disabled) {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+  }
+}
+@utility btn-light {
+  background-color: var(--color-cream);
+  border-color: var(--color-cream);
+  color: var(--color-ink);
+  &:hover:not(:disabled) {
+    background-color: transparent;
+    color: var(--color-cream);
+  }
+}
+@utility btn-outline-light {
+  background-color: transparent;
+  border-color: var(--color-cream);
+  color: var(--color-cream);
+  &:hover:not(:disabled) {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
+}
+@utility btn-sm {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  font-size: 0.8125rem;
+}
+
+/* Tabs and chips (Global Layout §2): pill, selected = filled Ink, others outlined. */
+@utility chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+  &:hover,
+  &[aria-selected="true"],
+  &[aria-pressed="true"],
+  &[aria-current] {
+    background-color: var(--color-ink);
+    color: var(--color-cream);
+  }
+  @media (width < 1024px), (pointer: coarse) {
+    min-height: 3rem;
+  }
+}
+@utility chip-active {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {
@@ -230,14 +386,14 @@
   @media (width >= 1024px) {
     --gutter: clamp(1rem, 4vw, 3.5rem);
   }
-  --background: #ffffff;
-  --foreground: #000000;
-  --border: #ededed;
-  --ring: #31373d;
+  --background: #fbf8f4;
+  --foreground: #141012;
+  --border: #e6ddd7;
+  --ring: #7b1e2e;
   --destructive: oklch(0.577 0.245 27.325);
   --radius: 0.625rem;
   /* Overridden from theme settings in layout/theme.liquid. */
-  --font-sans-stack: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans-stack: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
   --font-serif-stack: "Instrument Serif", ui-serif, Georgia, serif;
   --ease-out-soft: cubic-bezier(0.12, 0.23, 0.5, 1);
 }
@@ -248,6 +404,11 @@
   ::before {
     border-color: var(--color-border);
     outline-color: color-mix(in oklab, var(--color-ring) 50%, transparent);
+  }
+  /* Visible keyboard focus everywhere (Global Layout §2: accessibility). */
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 2px;
   }
   /*
    * No horizontal scroll anywhere. `clip` (unlike `hidden`) doesn't create a
@@ -293,26 +454,6 @@
   [hidden] {
     display: none !important;
   }
-}
-
-/*
- * Shopify wraps every section in a div. The home hero is sticky and the rest of
- * the page slides up over it like a curtain (the template's hero behaviour), so
- * its wrapper steps out of the layout and every later wrapper stacks above it.
- * Only the hero's wrapper uses `display: contents`; the others stay real boxes
- * so the Theme Editor can still outline them.
- */
-.shopify-section:has(> [data-curtain-hero]) {
-  display: contents;
-}
-.shopify-section:has(> [data-curtain-hero]) ~ .shopify-section {
-  position: relative;
-  z-index: 10;
-  background-color: var(--color-paper);
-}
-.shopify-section-group-header-group {
-  position: relative;
-  z-index: 50;
 }
 
 /* ---------------------------------------------------------------------------
@@ -413,9 +554,9 @@ giant-word .giant-letter {
   margin-top: 1rem;
 }
 .rte h2 {
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 1.5rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.875rem;
   line-height: 1.1;
   margin-top: 2.5rem;
 }
@@ -460,9 +601,9 @@ giant-word .giant-letter {
   padding: 3rem var(--gutter) 5rem !important;
 }
 .shopify-policy__title h1 {
-  font-weight: 600;
-  text-transform: uppercase;
-  font-size: 2.125rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 2.5rem;
   line-height: 1.05;
   margin-bottom: 2rem;
 }

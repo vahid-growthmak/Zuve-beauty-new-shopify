@@ -17,9 +17,9 @@
         "rail_link_label": "Shop all bestsellers",
         "rail_link": "shopify://collections/bestsellers",
         "show_addons": true,
-        "addons_heading_single": "Make it a bundle: [bundle_offer]",
+        "addons_heading_single": "Add a second set and your order ships free",
         "addons_heading": "Add another mood",
-        "summary_note": "Offers and cash on delivery ([cod_fee] fee) are applied at checkout.",
+        "summary_note": "Offers and any cash on delivery fee are applied at checkout.",
         "checkout_label": "Checkout"
       }
     }

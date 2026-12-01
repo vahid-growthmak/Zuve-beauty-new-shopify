@@ -6,7 +6,7 @@
         "crumb_label": "Nail School",
         "top": "Nail School",
         "bottom": "learn the ritual",
-        "intro": "Everything you need to wear press-ons well: how to size, apply, remove and reuse a set, and how they compare with salon extensions.",
+        "intro": "Everything you need to wear press ons well: how to size, apply, remove and reuse a set, and how they compare with salon extensions.",
         "image_asset": "white-french-black-bag.jpg"
       }
     },
@@ -22,8 +22,8 @@
         "guide-1": {
           "type": "tile",
           "settings": {
-            "title": "How to Apply Press-On Nails",
-            "text": "How to apply soft-gel press-on nails at home in [apply_time]: prep, sizing, adhesive tabs or glue, and how to make your set last.",
+            "title": "How to Apply Press On Nails",
+            "text": "How to apply press on nails at home in [apply_time]: prep, sizing, adhesive tabs or glue, and how to make your set last.",
             "link": "/pages/how-to-apply-press-on-nails",
             "image_asset": "leopard-tips-black-jacket.jpg"
           }
@@ -31,8 +31,8 @@
         "guide-2": {
           "type": "tile",
           "settings": {
-            "title": "How to Remove and Reuse Press-On Nails",
-            "text": "How to take soft-gel press-on nails off without damage, clean them up and store them to wear again, [reuse].",
+            "title": "How to Remove and Reuse Press On Nails",
+            "text": "How to take press on nails off without damage, clean them up and store them to wear again, [reuse].",
             "link": "/pages/how-to-reuse-press-on-nails",
             "image_asset": "branded-set-velvet.jpg"
           }
@@ -41,7 +41,7 @@
           "type": "tile",
           "settings": {
             "title": "Nail Size & Fit Guide",
-            "text": "How to find your press-on nail size: the hold-and-check method, what to do between sizes, and how to get photo help from Zuve.",
+            "text": "How to find your press on nail size: the hold-and-check method, what to do between sizes, and how to get photo help from Zuve.",
             "link": "/pages/nail-size-guide",
             "image_asset": "white-french-gold-rings.jpg"
           }
@@ -49,8 +49,8 @@
         "guide-4": {
           "type": "tile",
           "settings": {
-            "title": "Press-On Nails vs Nail Extensions",
-            "text": "Press-on nails vs salon nail extensions: cost ([salon_price] per salon visit vs from [price_from]), time, nail health and reuse compared.",
+            "title": "Press On Nails vs Nail Extensions",
+            "text": "Press on nails vs salon nail extensions: cost ([salon_price] per salon visit vs from [price_from]), time, nail health and reuse compared.",
             "link": "/pages/press-on-nails-vs-nail-extensions",
             "image_asset": "red-clutch.jpg"
           }

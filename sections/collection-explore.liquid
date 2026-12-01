@@ -1,0 +1,100 @@
+{%- comment -%}
+  Collection §12: Explore more. H2 with a "See all products" link on the right,
+  then up to 4 image tiles (title and a short line). Phones: 2 by 2.
+  A tile's image is the target collection's image, else its custom.image_asset
+  theme asset. Tiles whose collection doesn't exist, is this page, is already
+  linked from How to wear, or has fewer than Theme settings → Navigation
+  minimum products are left out; the section hides when none is left.
+
+  Data: collection.metafields.custom.explore (json):
+    [{ "collection": "almond-nails", "title": "Almond press on nails", "text": "The shape of most Dark Feminine sets" }, …]
+{%- endcomment -%}
+{%- liquid
+  assign tiles = collection.metafields.custom.explore.value
+  assign min_products = settings.menu_min_products | default: 4
+  assign wear_cards = collection.metafields.custom.how_to_wear.value.cards
+  assign skip = '|' | append: collection.handle | append: '|'
+  for card in wear_cards
+    if card.collection != blank
+      assign skip = skip | append: card.collection | append: '|'
+    endif
+  endfor
+  assign tile_count = 0
+-%}
+{%- capture tiles_html -%}
+  {%- for tile in tiles -%}
+    {%- liquid
+      if tile_count >= 4
+        break
+      endif
+      assign target = collections[tile.collection]
+      if target.handle == blank
+        continue
+      endif
+      assign key = '|' | append: target.handle | append: '|'
+      if skip contains key
+        continue
+      endif
+      if target.all_products_count < min_products
+        continue
+      endif
+      assign skip = skip | append: target.handle | append: '|'
+      assign tile_count = tile_count | plus: 1
+      assign tile_title = tile.title | default: target.title
+    -%}
+    <li class="min-w-0">
+      <a href="{{ target.url }}" class="group block">
+        <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-blush">
+          {%- render 'media-image',
+            image: target.image,
+            asset: target.metafields.custom.image_asset.value,
+            alt: '',
+            sizes: '(min-width: 1024px) 25vw, 50vw',
+            class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+          -%}
+        </div>
+        <h3 class="mt-3 text-[16px] leading-snug font-semibold transition-colors group-hover:text-wine sm:text-lg">{{ tile_title }}</h3>
+        {%- if tile.text != blank -%}
+          <p class="mt-1 text-[13px] leading-snug text-mist sm:text-sm">{{ tile.text }}</p>
+        {%- endif -%}
+      </a>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if tile_count > 0 -%}
+  {%- assign link_url = section.settings.link_url | default: routes.all_products_collection_url -%}
+  <section class="py-16 md:py-20 lg:py-24">
+    <div class="px-gutter">
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        {%- render 'section-title', top: section.settings.heading, class: 'min-w-0' -%}
+        {%- if section.settings.link_label != blank -%}
+          <a href="{{ link_url }}" class="text-link shrink-0 gap-2 text-sm font-semibold hover:text-wine">
+            {{- section.settings.link_label -}}
+            {%- render 'icon', name: 'arrow-right', class: 'size-4', stroke: 1.75 -%}
+          </a>
+        {%- endif -%}
+      </div>
+      <ul class="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-4 lg:mt-10 lg:gap-x-5 {% if tile_count == 3 %}lg:grid-cols-3{% else %}lg:grid-cols-4{% endif %}">
+        {{- tiles_html -}}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection explore more",
+  "class": "section-collection-explore",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Tiles come from the collection metafield custom.explore. Tiles for pages under Theme settings → Navigation minimum are hidden, and so is the section when no tile is left."
+    },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Explore more press on nails" },
+    { "type": "text", "id": "link_label", "label": "Link", "default": "See all products" },
+    { "type": "url", "id": "link_url", "label": "Link URL", "info": "Defaults to /collections/all." }
+  ],
+  "presets": [{ "name": "Collection explore more" }],
+  "enabled_on": { "templates": ["collection"] }
+}
+{% endschema %}

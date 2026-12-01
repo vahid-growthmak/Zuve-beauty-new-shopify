@@ -3,7 +3,7 @@
     "hero": {
       "type": "content-hero",
       "settings": {
-        "crumb_label": "Press-on nails India",
+        "crumb_label": "Press on nails India",
         "compact_on_mobile": false,
         "cta_label": "Shop Bestsellers",
         "cta_link": "shopify://collections/bestsellers"

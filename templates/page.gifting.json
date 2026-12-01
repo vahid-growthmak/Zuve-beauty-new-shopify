@@ -72,7 +72,7 @@
         ],
         "limit": 16,
         "link_label": "Shop all gift sets",
-        "link_url": "/collections/gift-sets",
+        "link_url": "/collections/bestsellers",
         "padding": "default",
         "background": "white",
         "show_when": "always"

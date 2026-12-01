@@ -51,7 +51,7 @@
             <textarea name="contact[body]" required rows="5" class="{{ field }} py-3">{{ form.body }}</textarea>
           </label>
           <p class="text-sm text-mist">{% render 'policy-text', text: section.settings.note %}</p>
-          <button type="submit" class="inline-flex h-[52px] w-fit cursor-pointer items-center justify-center gap-2 rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
+          <button type="submit" class="inline-flex h-[52px] w-fit cursor-pointer items-center justify-center gap-2 rounded-full bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
             {%- render 'icon', name: 'send', class: 'size-4' %} Send message
           </button>
         {%- endform -%}

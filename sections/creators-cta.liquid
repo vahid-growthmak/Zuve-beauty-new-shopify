@@ -8,11 +8,11 @@
     <div data-reveal style="--reveal-delay: 0.1s" class="lg:col-span-6 lg:col-start-7">
       <p class="text-lead">{{ section.settings.text }}</p>
       <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <a href="{{ primary_url }}" target="_blank" rel="noreferrer" class="inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-black px-6 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
+        <a href="{{ primary_url }}" target="_blank" rel="noreferrer" class="inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-black px-6 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">
           {%- render 'icon', name: 'camera', class: 'size-4' %} {{ section.settings.primary_label }} {{ settings.instagram_handle }}
         </a>
         {%- if section.settings.secondary_label != blank -%}
-          <a href="{{ section.settings.secondary_url }}" class="inline-flex h-[52px] items-center justify-center gap-2 rounded-xl border border-black px-6 font-medium max-[479px]:w-full">
+          <a href="{{ section.settings.secondary_url }}" class="inline-flex h-[52px] items-center justify-center gap-2 rounded-full border border-black px-6 font-medium max-[479px]:w-full">
             {%- render 'icon', name: 'handshake', class: 'size-4' %} {{ section.settings.secondary_label }}
           </a>
         {%- endif -%}

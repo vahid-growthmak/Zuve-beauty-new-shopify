@@ -1,5 +1,5 @@
 {%- comment -%}
-  City landing delivery block (port of page/city-page.tsx, sitemap 78–82):
+  City landing delivery block (port of page/city-page.tsx, sitemap 78 to 82):
   delivery, COD and payment facts, payment marks and the pincode estimate.
   Reads page.metafields.custom.city and custom.metro (boolean). In block text,
   [city] is the city and [city_days] the metro or other delivery range from
@@ -10,9 +10,9 @@
   assign city = page.metafields.custom.city.value | default: page.title
   assign metro = page.metafields.custom.metro.value
   if metro
-    assign city_days = settings.delivery_metro_min | append: '–' | append: settings.delivery_metro_max
+    assign city_days = settings.delivery_metro_min | append: ' to ' | append: settings.delivery_metro_max
   else
-    assign city_days = settings.delivery_other_min | append: '–' | append: settings.delivery_other_max
+    assign city_days = settings.delivery_other_min | append: ' to ' | append: settings.delivery_other_max
   endif
   assign heading = section.settings.heading | replace: '[city]', city
 -%}
@@ -76,7 +76,7 @@
       "name": "City delivery",
       "blocks": [
         { "type": "fact", "settings": { "icon": "truck" } },
-        { "type": "fact", "settings": { "icon": "banknote", "title": "Cash on delivery", "text": "Available in [city] for a [cod_fee] handling fee." } },
+        { "type": "fact", "settings": { "icon": "banknote", "title": "Cash on delivery", "text": "Available in [city]. Pay when your order arrives." } },
         { "type": "fact", "settings": { "icon": "shield-check", "title": "Secure payments", "text": "UPI, cards, net banking and wallets via [payment_gateway]." } }
       ]
     }

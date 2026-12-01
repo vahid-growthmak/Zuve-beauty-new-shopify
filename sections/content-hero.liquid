@@ -3,7 +3,7 @@
   page-hero snippet fed from page.metafields.custom.*:
     heading_top, heading_bottom, intro, image_asset (or image, a file reference),
     parent_label, parent_url, city.
-  The section's own heading settings win when set (city pages: "Press-on nails /
+  The section's own heading settings win when set (city pages: "Press on nails /
   in [city]"); [city] is replaced with custom.city.
 {%- endcomment -%}
 {%- liquid
@@ -37,7 +37,7 @@
   {%- if section.settings.cta_label != blank -%}
     <a
       href="{{ section.settings.cta_link }}"
-      class="mt-6 inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-black px-6 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full"
+      class="mt-6 inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-black px-6 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full"
     >
       {{ section.settings.cta_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}
     </a>

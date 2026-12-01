@@ -1,173 +1,215 @@
 {%- comment -%}
-  Product page top (sitemap 14.2–14.8 and 14.16): breadcrumb, media gallery,
-  buy box (name, rating, price, chips, Add to bag), trust strip, delivery
-  estimate, bundle upsell, size & fit, the sticky Add to bag bar, and Product +
-  BreadcrumbList structured data. Ported from src/app/products/[slug]/page.tsx
-  and src/components/product/*.
+  Product §2 Breadcrumb, §3 Buy box, §4 Make it two and §10 the phone sticky
+  bar, plus the Product structured data (Document 4, one template for every set).
 
-  Z-09: name, price, chips and Add to bag stay inside the first 375 × 812 mobile
-  screen; the short: / shorter: classes keep it there on iPhone SE heights.
-  No T&C checkbox, no fake scarcity, selling price only.
+  Desktop: gallery on the left (7 of 12 columns, about 58%), sticky and sized
+  to fit the screen, so it stays in view while the details on the right scroll.
+  Phones: gallery first (swipe, dots and a "1 / 7" counter), then the details.
+
+  Z-09 (CLAUDE.md): on a 375 × 812 phone the name, price and Add to bag sit in
+  the first screen, above the bottom quick bar. The phone gallery is sized from
+  the screen height (4:5 photos with the next one peeking in), and the short: /
+  shorter: classes trim the breadcrumb, label and type on iPhone SE heights.
+  The §10 sticky bar is the safety net: it shows whenever the main Add to bag
+  is out of view, so Add to bag is always one tap away.
+
+  Data: product.metafields.custom.category / shape / length / style / colour /
+  colour_name / look / material / nails. No wishlist, no wear time or reuse
+  count, no rating here (Product §9 owns reviews).
 {%- endcomment -%}
 <script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
 
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
-  assign price = current_variant.price | money_without_trailing_zeros
-  assign free_from_cents = settings.free_shipping_from | times: 100
-
-  assign mood_name = product.metafields.custom.mood.value
-  assign mood_handle = mood_name | handleize
-  assign mood_collection = collections[mood_handle]
-  assign mood_url = routes.collections_url | append: '/' | append: mood_handle
-  if mood_collection.url != blank
-    assign mood_url = mood_collection.url
+  assign available = current_variant.available
+  assign unit_price = current_variant.price
+  assign price_money = unit_price | money_without_trailing_zeros
+  assign compare_at = current_variant.compare_at_price | default: 0
+  assign on_sale = false
+  if compare_at > unit_price
+    assign on_sale = true
+    assign saving = compare_at | minus: unit_price | times: 100 | divided_by: compare_at
+    assign compare_money = compare_at | money_without_trailing_zeros
   endif
 
+  assign name = product.title | remove: ' Press On Nails' | remove: ' press on nails' | strip
+  assign category = product.metafields.custom.category.value
   assign shape = product.metafields.custom.shape.value
   assign length = product.metafields.custom.length.value
-  assign finish = product.metafields.custom.finish.value
+  assign styles = product.metafields.custom.style.value
+  assign colour = product.metafields.custom.colour.value
+  assign colour_name = product.metafields.custom.colour_name.value | default: colour
+  assign look = product.metafields.custom.look.value
+  assign material = product.metafields.custom.material.value
   assign nails = product.metafields.custom.nails.value
-  assign sizes = product.metafields.custom.sizes.value
-  assign blurb = product.metafields.custom.blurb.value | default: product.description | strip_html
+  assign min_products = settings.menu_min_products | default: 4
 
-  assign rating = product.metafields.reviews.rating.value.rating
-  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
-  assign show_rating = false
-  if rating and rating_count >= settings.rating_min_reviews
-    assign show_rating = true
+  assign category_handle = category | handleize
+  assign category_collection = collections[category_handle]
+  assign category_visible = false
+  if category != blank and category_collection and category_collection.all_products_count >= min_products
+    assign category_visible = true
   endif
 
-  assign images = product.media | where: 'media_type', 'image'
-  assign image_count = images.size
-  assign size_guide_url = section.settings.size_guide_url | default: '/pages/nail-size-guide'
-  assign bundle_url = section.settings.bundle_url | default: '/pages/build-your-bundle'
   assign form_id = 'ProductForm-' | append: section.id
-  assign sticky_form_id = 'ProductFormSticky-' | append: section.id
+  assign cta_id = 'ProductCta-' | append: section.id
+  assign size_guide_url = section.settings.size_guide_url | default: '/pages/nail-size-guide'
+
+  assign media_count = product.media.size
 -%}
 
-<section class="px-gutter pb-16 md:pt-4 md:pb-20 lg:pt-8 lg:pb-[100px]">
-  {%- comment -%} 14.2 Breadcrumb. Hidden on short phones (iPhone SE) so Add to bag stays in the first screen; the bottom bar covers the way back. {%- endcomment -%}
+<section class="px-gutter pb-10 short:pt-3 md:pb-14 lg:pt-6 lg:pb-16">
+  {%- comment -%} Product §2 Breadcrumb: Home › category › name (BreadcrumbList data comes from the snippet). Hidden on short phones to keep Add to bag in the first screen. {%- endcomment -%}
   {%- if section.settings.show_breadcrumb -%}
-    <nav aria-label="Breadcrumb" class="short:hidden">
-      <ol class="flex flex-wrap items-center gap-2 text-sm text-mist">
-        <li>
-          <a href="{{ routes.root_url }}" class="hover:text-black touch:inline-flex touch:min-h-12 touch:min-w-12 touch:items-center">Home</a>
-        </li>
-        <li aria-hidden="true">/</li>
-        {%- if mood_name != blank -%}
-          <li>
-            <a href="{{ mood_url }}" class="hover:text-black touch:inline-flex touch:min-h-12 touch:min-w-12 touch:items-center">{{ mood_name }}</a>
-          </li>
-          <li aria-hidden="true">/</li>
-        {%- endif -%}
-        <li aria-current="page" class="text-black">{{ product.title }}</li>
-      </ol>
-    </nav>
+    {%- liquid
+      if category_visible
+        assign category_label = category_collection.metafields.custom.menu_name.value | default: category
+        assign crumbs = category_label | append: '::' | append: category_collection.url
+      else
+        assign crumbs = section.settings.shop_label | default: 'Shop' | append: '::' | append: routes.all_products_collection_url
+      endif
+      assign crumbs = crumbs | append: '||' | append: name | append: '::' | append: product.url
+    -%}
+    {%- render 'breadcrumbs', crumbs: crumbs, class: 'short:hidden lg:mb-5' -%}
   {%- endif -%}
 
-  <div class="mt-3 grid gap-4 shorter:mt-2 shorter:gap-3 md:mt-6 md:gap-6 lg:grid-cols-12 lg:gap-14">
-    {%- comment -%} 14.3 Media gallery {%- endcomment -%}
-    <div class="lg:sticky lg:top-6 lg:col-span-7 lg:self-start">
-      <product-gallery class="block">
-        {%- comment -%} Phones: swipe through every photo. {%- endcomment -%}
-        <div class="relative lg:hidden">
-          <ul data-gallery-track aria-label="{{ product.title | escape }} photos" class="flex snap-x snap-mandatory overflow-x-auto rounded-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {%- for media in images -%}
-              {%- capture alt -%}{{ product.title }} press-on nails, photo {{ forloop.index }} of {{ image_count }}{%- endcapture -%}
-              <li class="relative aspect-[5/4] w-full shrink-0 snap-center bg-cloud short:aspect-[16/10] shorter:aspect-[2/1]">
-                {%- render 'media-image', image: media.preview_image, alt: alt, sizes: '100vw', priority: forloop.first, class: 'absolute inset-0 size-full object-cover' -%}
+  <div class="grid grid-cols-1 lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
+    {%- comment -%} Product §3 Gallery: photos and video, 4:5. Thumbnails on desktop; dots, counter and swipe on phones. {%- endcomment -%}
+    <div class="min-w-0 lg:sticky lg:top-[calc(76px+1.5rem)] lg:col-span-7">
+      <product-gallery class="block lg:mx-auto lg:max-w-[calc((100vh-15rem)*0.8)]">
+        <div class="relative">
+          <ul
+            data-gallery-track
+            tabindex="0"
+            aria-label="{{ product.title | escape }} photos"
+            class="no-scrollbar bleed-right relative flex snap-x snap-mandatory gap-2 overflow-x-auto overscroll-x-contain outline-none lg:mr-0 lg:gap-0 lg:rounded-2xl lg:pr-0"
+          >
+            {%- for media in product.media -%}
+              {%- liquid
+                capture fallback_alt
+                  echo product.title | append: ', photo ' | append: forloop.index | append: ' of ' | append: media_count
+                endcapture
+                assign media_alt = media.alt | default: fallback_alt
+              -%}
+              <li
+                data-gallery-slide
+                class="relative aspect-[4/5] h-[min(max(13rem,calc(100svh-30.5rem)),calc((100vw-2*var(--gutter))*1.25))] md:h-[min(max(13rem,calc(100svh-31.5rem)),calc((100vw-2*var(--gutter))*1.25))] shrink-0 snap-start overflow-hidden rounded-2xl bg-blush short:h-[min(max(12rem,calc(100svh-28.25rem)),calc((100vw-2*var(--gutter))*1.25))] shorter:h-[min(max(10rem,calc(100svh-25.5rem)),calc((100vw-2*var(--gutter))*1.25))] lg:h-auto lg:w-full lg:rounded-none"
+              >
+                {%- case media.media_type -%}
+                  {%- when 'video' -%}
+                    {{- media | video_tag: image_size: '1200x', controls: true, muted: true, playsinline: true, preload: 'none', class: 'absolute inset-0 size-full object-cover' -}}
+                    <p class="sr-only">{{ media_alt }}</p>
+                  {%- when 'external_video' -%}
+                    {{- media | external_video_url: rel: 0 | external_video_tag: class: 'absolute inset-0 size-full', loading: 'lazy' -}}
+                    <p class="sr-only">{{ media_alt }}</p>
+                  {%- else -%}
+                    {%- render 'media-image',
+                      image: media.preview_image,
+                      alt: media_alt,
+                      sizes: '(min-width: 1024px) 45vw, 80vw',
+                      priority: forloop.first,
+                      class: 'absolute inset-0 size-full object-cover'
+                    -%}
+                {%- endcase -%}
               </li>
             {%- else -%}
-              <li class="relative aspect-[5/4] w-full shrink-0 snap-center bg-cloud short:aspect-[16/10] shorter:aspect-[2/1]"></li>
+              <li class="relative grid aspect-[4/5] h-[min(max(13rem,calc(100svh-30.5rem)),calc((100vw-2*var(--gutter))*1.25))] md:h-[min(max(13rem,calc(100svh-31.5rem)),calc((100vw-2*var(--gutter))*1.25))] shrink-0 place-items-center rounded-2xl border border-dashed border-line-strong bg-cream text-xs font-semibold tracking-widest text-mist uppercase short:h-[min(max(12rem,calc(100svh-28.25rem)),calc((100vw-2*var(--gutter))*1.25))] shorter:h-[min(max(10rem,calc(100svh-25.5rem)),calc((100vw-2*var(--gutter))*1.25))] lg:h-auto lg:w-full">
+                [To shoot] {{ product.title }} photo
+              </li>
             {%- endfor -%}
           </ul>
-          {%- if image_count > 0 -%}
-            <span aria-hidden="true" class="absolute right-3 bottom-3 rounded-full bg-white/90 px-3 py-1 text-sm tabular-nums">
-              <span data-gallery-counter>1</span> / {{ image_count }}
-            </span>
+
+          {%- if media_count > 1 -%}
+            <div aria-hidden="true" class="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2.5 rounded-full bg-cream/90 px-3 py-1.5 text-xs font-semibold tabular-nums">
+              <span class="flex items-center gap-1.5 lg:hidden">
+                {%- for media in product.media -%}
+                  <span data-gallery-dot class="gallery-dot{% if forloop.first %} is-active{% endif %}"></span>
+                {%- endfor -%}
+              </span>
+              <span><span data-gallery-counter>1</span> / {{ media_count }}</span>
+            </div>
           {%- endif -%}
         </div>
 
-        {%- comment -%} Larger screens: main photo plus thumbnails. {%- endcomment -%}
-        <div class="max-lg:hidden">
-          <div class="relative aspect-[4/5] overflow-hidden rounded-lg bg-cloud">
-            {%- for media in images -%}
-              {%- capture alt -%}{{ product.title }} press-on nails, photo {{ forloop.index }} of {{ image_count }}{%- endcapture -%}
-              <div data-gallery-slide="{{ forloop.index0 }}" class="absolute inset-0" {% unless forloop.first %}hidden{% endunless %}>
-                {%- render 'media-image', image: media.preview_image, alt: alt, sizes: '55vw', priority: forloop.first, class: 'absolute inset-0 size-full object-cover' -%}
-              </div>
+        {%- if media_count > 1 -%}
+          <ul class="no-scrollbar mt-3 flex gap-2 overflow-x-auto max-lg:hidden" aria-label="Choose a photo">
+            {%- for media in product.media -%}
+              <li class="w-[calc((100%-3rem)/7)] shrink-0">
+                <button
+                  type="button"
+                  data-gallery-thumb
+                  aria-label="Show photo {{ forloop.index }} of {{ media_count }}"
+                  aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                  class="gallery-thumb relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-lg bg-blush"
+                >
+                  {%- render 'media-image', image: media.preview_image, alt: '', sizes: '80px', class: 'absolute inset-0 size-full object-cover' -%}
+                  {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
+                    <span class="absolute inset-0 grid place-items-center bg-ink/25 text-cream">
+                      {%- render 'icon', name: 'play', class: 'size-5' -%}
+                    </span>
+                  {%- endif -%}
+                </button>
+              </li>
             {%- endfor -%}
-          </div>
-          {%- if image_count > 1 -%}
-            <ul class="mt-3 grid grid-cols-5 gap-3">
-              {%- for media in images -%}
-                <li>
-                  <button
-                    type="button"
-                    data-gallery-thumb="{{ forloop.index0 }}"
-                    aria-label="Show photo {{ forloop.index }}"
-                    aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
-                    class="relative block aspect-square w-full cursor-pointer overflow-hidden rounded-md bg-cloud transition-opacity {% if forloop.first %}ring-1 ring-black ring-offset-2{% else %}opacity-70 hover:opacity-100{% endif %}"
-                  >
-                    {%- render 'media-image', image: media.preview_image, sizes: '11vw', class: 'absolute inset-0 size-full object-cover' -%}
-                  </button>
-                </li>
-              {%- endfor -%}
-            </ul>
-          {%- endif -%}
-        </div>
+          </ul>
+        {%- endif -%}
       </product-gallery>
     </div>
 
-    {%- comment -%} 14.4–14.8 Buy box, trust strip, delivery date, bundle, size & fit {%- endcomment -%}
-    <div class="lg:col-span-5">
-      {%- comment -%} Phones already show the collection in the breadcrumb, so the pill is hidden to keep Add to bag above the fold. {%- endcomment -%}
-      {%- if mood_name != blank -%}
-        <a href="{{ mood_url }}" class="mb-4 inline-flex items-center rounded-full bg-cloud px-4 py-1.5 text-sm transition-colors hover:bg-black hover:text-white max-md:hidden touch:min-h-12">
-          {{- mood_name -}}
-        </a>
+    {%- comment -%} Product §3 Details, top to bottom as in the doc. {%- endcomment -%}
+    <div class="mt-4 min-w-0 shorter:mt-3 lg:col-span-5 lg:mt-0">
+      {%- if category != blank -%}
+        <p class="eyebrow shorter:hidden">{{ category }}</p>
       {%- endif -%}
-      {%- render 'product-name', name: product.title, tag: 'h1' -%}
+      {%- render 'product-name', name: product.title, tag: 'h1', class: 'mt-1.5 lg:mt-3' -%}
 
-      {%- if show_rating -%}
-        <a href="#reviews" class="mt-3 inline-flex items-center gap-1.5 text-sm">
-          {%- render 'icon', name: 'star', class: 'size-4 fill-current' -%}
-          {{ rating | times: 1.0 | round: 1 }} · {{ rating_count }} reviews
-        </a>
+      {%- liquid
+        assign line_parts = ''
+        if look != blank
+          assign line_parts = look
+        endif
+        assign size_text = length | append: ' ' | append: shape | strip | downcase | capitalize
+        if size_text != blank
+          if line_parts != blank
+            assign line_parts = line_parts | append: '||'
+          endif
+          assign line_parts = line_parts | append: size_text
+        endif
+        if nails != blank
+          if line_parts != blank
+            assign line_parts = line_parts | append: '||'
+          endif
+          assign line_parts = line_parts | append: nails | append: ' nails'
+        endif
+        assign line_parts = line_parts | split: '||'
+      -%}
+      {%- if line_parts.size > 0 -%}
+        <p class="mt-2 text-sm text-mist sm:text-[15px]">{{ line_parts | join: ' · ' }}</p>
       {%- endif -%}
 
-      <div class="mt-3 flex items-baseline gap-3 shorter:mt-2 md:mt-4">
-        <p class="text-[2rem] leading-none tabular-nums md:text-[2.5rem]">{{ price }}</p>
-        <p class="text-sm text-mist">{% render 'policy-text', text: section.settings.free_shipping_note %}</p>
+      <div class="mt-3 shorter:mt-2 lg:mt-5">
+        <p class="flex flex-wrap items-baseline gap-x-2.5 tabular-nums">
+          <span class="text-2xl leading-none font-semibold whitespace-nowrap lg:text-[1.75rem]">
+            {%- if on_sale -%}<span class="sr-only">Sale price </span>{%- endif -%}
+            {{- price_money -}}
+          </span>
+          {%- if on_sale -%}
+            <s class="text-base whitespace-nowrap text-mist"><span class="sr-only">Original price </span>{{ compare_money }}</s>
+            <span class="text-sm font-semibold whitespace-nowrap text-wine">Save {{ saving }}%</span>
+          {%- endif -%}
+        </p>
+        {%- if section.settings.mrp_note != blank -%}
+          <p class="mt-1 text-xs text-mist">{{ section.settings.mrp_note }}</p>
+        {%- endif -%}
       </div>
 
-      {%- comment -%} Short phones: one swipeable row of chips instead of two wrapped rows. {%- endcomment -%}
-      <ul aria-label="Set details" class="mt-3 flex flex-wrap gap-1.5 shorter:mt-2 short:-mr-[var(--gutter)] short:flex-nowrap short:overflow-x-auto short:pr-[var(--gutter)] short:[scrollbar-width:none] md:mt-4 md:gap-2">
-        {%- for chip in (1..3) -%}
-          {%- case chip -%}
-            {%- when 1 -%}{%- assign chip_text = shape -%}
-            {%- when 2 -%}{%- assign chip_text = length -%}
-            {%- when 3 -%}{%- assign chip_text = finish -%}
-          {%- endcase -%}
-          {%- if chip_text != blank -%}
-            <li class="shrink-0 rounded-full bg-cloud px-3.5 py-1.5 text-sm whitespace-nowrap">{{ chip_text }}</li>
-          {%- endif -%}
-        {%- endfor -%}
-        {%- if nails != blank -%}
-          <li class="shrink-0 rounded-full bg-cloud px-3.5 py-1.5 text-sm whitespace-nowrap">
-            {{- nails }} nails{% if sizes != blank %}, {{ sizes }} sizes{% endif -%}
-          </li>
-        {%- endif -%}
-      </ul>
-
-      <div class="mt-4 shorter:mt-3 md:mt-5">
-        <product-form class="block" data-max-quantity="10">
+      {%- if available -%}
+        <product-form class="mt-4 block shorter:mt-3 lg:mt-6" data-max-quantity="10" data-unit-price="{{ unit_price }}">
           {%- form 'product', product, id: form_id, novalidate: 'novalidate' -%}
             <input type="hidden" name="id" value="{{ current_variant.id }}">
-            <div id="buy-box-cta" class="flex gap-3">
-              <div class="flex h-14 shrink-0 items-center rounded-xl border border-black">
-                <button type="button" data-quantity-step="-1" aria-label="Decrease quantity" disabled class="grid size-12 cursor-pointer place-items-center disabled:cursor-default disabled:opacity-30">
+            <div id="{{ cta_id }}" class="flex gap-3">
+              <div class="flex h-12 shrink-0 items-center rounded-full border border-ink/30 lg:h-14">
+                <button type="button" data-quantity-step="-1" aria-label="Decrease quantity" disabled class="grid size-12 cursor-pointer place-items-center rounded-full disabled:cursor-default disabled:opacity-30 lg:size-14">
                   {%- render 'icon', name: 'minus', class: 'size-4' -%}
                 </button>
                 <input
@@ -179,328 +221,254 @@
                   inputmode="numeric"
                   aria-label="Quantity"
                   data-quantity-input
-                  class="quantity-input w-6 bg-transparent text-center text-lg tabular-nums outline-none"
+                  class="quantity-input w-7 bg-transparent text-center font-semibold tabular-nums outline-none"
                 >
-                <button type="button" data-quantity-step="1" aria-label="Increase quantity" class="grid size-12 cursor-pointer place-items-center disabled:cursor-default disabled:opacity-30">
+                <button type="button" data-quantity-step="1" aria-label="Increase quantity" class="grid size-12 cursor-pointer place-items-center rounded-full disabled:cursor-default disabled:opacity-30 lg:size-14">
                   {%- render 'icon', name: 'plus', class: 'size-4' -%}
                 </button>
               </div>
-              <button
-                type="submit"
-                name="add"
-                class="inline-flex h-14 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-black px-4 text-base font-medium whitespace-nowrap text-white transition-opacity hover:opacity-85 disabled:cursor-default disabled:opacity-50 sm:px-6 sm:text-lg"
-                {% unless current_variant.available %}disabled{% endunless %}
-              >
-                <span aria-live="polite" class="inline-flex items-center gap-2">
-                  {%- if current_variant.available -%}
-                    <span data-label-default class="inline-flex items-center gap-2">
-                      {{ section.settings.add_label }}
-                      <span class="inline-flex gap-2 max-[389px]:hidden">
-                        <span class="opacity-60">·</span> <span class="tabular-nums">{{ price }}</span>
-                      </span>
-                    </span>
-                    <span data-label-added hidden class="inline-flex items-center gap-2">
-                      {%- render 'icon', name: 'check', class: 'size-5' -%}
-                      {{ section.settings.added_label }}
-                    </span>
-                  {%- else -%}
-                    {{ section.settings.sold_out_label }}
-                  {%- endif -%}
+              <button type="submit" name="add" class="btn btn-primary h-12 min-w-0 flex-1 px-4 text-[15px] lg:h-14 lg:text-base">
+                <span data-label-default class="inline-flex items-center gap-2 whitespace-nowrap">
+                  {{- section.settings.add_label -}}
+                  <span class="inline-flex gap-2 max-[359px]:hidden"><span aria-hidden="true">·</span><span data-add-price class="tabular-nums">{{ price_money }}</span></span>
                 </span>
-                <span class="sr-only">{{ product.title }}</span>
+                <span data-label-added hidden class="inline-flex items-center gap-2 whitespace-nowrap">
+                  {%- render 'icon', name: 'check', class: 'size-5' -%}
+                  {{- section.settings.added_label -}}
+                </span>
               </button>
             </div>
-            <p data-form-error role="alert" class="mt-2 text-sm text-destructive" hidden></p>
+            <p data-form-error role="alert" class="mt-2 text-sm text-wine" hidden></p>
+            <p data-form-status aria-live="polite" class="sr-only"></p>
           {%- endform -%}
         </product-form>
-      </div>
-
-      <div class="mt-1 flex items-center justify-between gap-3 lg:mt-3">
-        <a href="{{ size_guide_url }}" class="group inline-flex min-w-0 items-center gap-2 text-sm touch:min-h-12">
-          {{ section.settings.size_guide_prompt }} <span class="border-b border-black">{{ section.settings.size_guide_label }}</span>
-          {%- render 'icon', name: 'arrow-right', class: 'size-3.5 shrink-0 transition-transform group-hover:translate-x-0.5' -%}
-        </a>
-        <wishlist-button data-handle="{{ product.handle }}" data-name="{{ product.title | escape }}">
-          <button type="button" aria-pressed="false" aria-label="Save {{ product.title | escape }} to wishlist" class="-mr-3 grid size-12 shrink-0 cursor-pointer place-items-center rounded-full transition-colors hover:bg-cloud">
-            {%- render 'icon', name: 'heart', class: 'size-[22px]', stroke: 1.5 -%}
-          </button>
-        </wishlist-button>
-      </div>
-
-      {%- if blurb != blank -%}
-        <p class="text-lead mt-8 max-w-[30rem]">{{ blurb }}</p>
+      {%- else -%}
+        {%- comment -%} Sold out: the button becomes "Notify me" (product cards link to #notify). {%- endcomment -%}
+        <div id="{{ cta_id }}" class="mt-4 lg:mt-6">
+          {%- form 'contact', id: 'notify', class: 'scroll-mt-28' -%}
+            <input type="hidden" name="contact[subject]" value="Back in stock: {{ product.title | escape }}">
+            <input type="hidden" name="contact[body]" value="Please tell me when {{ product.title | escape }} is back in stock. {{ request.origin }}{{ product.url }}">
+            {%- if form.posted_successfully? -%}
+              {%- assign notify_success = section.settings.notify_success | replace: '[product]', name -%}
+              <p role="status" class="rounded-2xl bg-blush px-5 py-4 text-sm font-semibold">{{ notify_success }}</p>
+            {%- else -%}
+              <p class="text-sm">{{ section.settings.notify_text }}</p>
+              <div class="mt-3 flex gap-2">
+                <label class="min-w-0 flex-1">
+                  <span class="sr-only">Email</span>
+                  <input
+                    type="email"
+                    name="contact[email]"
+                    required
+                    autocomplete="email"
+                    placeholder="{{ section.settings.notify_placeholder | escape }}"
+                    class="h-12 w-full rounded-full border border-ink/30 bg-cream px-5 outline-none focus:border-ink lg:h-14"
+                  >
+                </label>
+                <button type="submit" class="btn btn-primary h-12 shrink-0 px-6 lg:h-14">{{ section.settings.notify_label }}</button>
+              </div>
+              {%- if form.errors -%}
+                <p role="alert" class="mt-2 text-sm text-wine">{{ form.errors | default_errors }}</p>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endform -%}
+        </div>
       {%- endif -%}
 
-      {%- comment -%} 14.5 Trust strip: the same facts as the home trust bar, from Theme settings. {%- endcomment -%}
-      {%- render 'trust-items', variant: 'strip', class: 'mt-8' -%}
+      {%- liquid
+        assign whatsapp_message = section.settings.whatsapp_message | replace: '[product]', product.title
+        capture whatsapp_link
+          render 'whatsapp-url', text: whatsapp_message
+        endcapture
+        assign whatsapp_link = whatsapp_link | strip
+      -%}
+      <div class="mt-2 flex flex-wrap items-center gap-x-5 text-sm lg:mt-4">
+        <a href="{{ size_guide_url }}" class="inline-flex items-center gap-1 touch:min-h-12">
+          {{- section.settings.size_guide_prompt }} <span class="font-semibold underline underline-offset-4 hover:text-wine">{{ section.settings.size_guide_label }}</span>
+        </a>
+        {%- if whatsapp_link != blank and section.settings.whatsapp_label != blank -%}
+          <a href="{{ whatsapp_link }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-semibold underline underline-offset-4 hover:text-wine touch:min-h-12">
+            {%- render 'icon', name: 'message-circle', class: 'size-4 shrink-0', stroke: 1.75 -%}
+            {{- section.settings.whatsapp_label -}}
+          </a>
+        {%- endif -%}
+      </div>
 
-      {%- comment -%}
-        14.6 Delivery estimate. Until the Shiprocket serviceability API is connected,
-        dates are worked out from the stated shipping times (Theme settings → Policies & claims).
-      {%- endcomment -%}
+      {%- comment -%} Delivery checker: never a guessed date (assets/delivery-estimate.js). {%- endcomment -%}
       {%- render 'delivery-estimate',
-        class: 'mt-8',
+        class: 'mt-6 lg:mt-8',
         heading: section.settings.pincode_heading,
         note: section.settings.pincode_note,
-        metro_note: section.settings.pincode_metro_note,
         error: section.settings.pincode_error
       -%}
 
+      {%- render 'trust-items', variant: 'list', class: 'mt-6 border-t border-line pt-6' -%}
+
       {%- comment -%}
-        14.7 Bundle upsell: a second in-stock set (same mood first) and whether the
-        pair clears free shipping. [CONFIRM] bundle pricing; no discount is shown yet.
+        Product §4 Make it two: one pair that reaches free shipping, no bundle link or discount.
+        Best pair: 1) a sister set (same shape and length, different colour; same category first),
+        2) else a set from the sister category in the same shape. Both in stock and the live total
+        at least Theme settings → Free shipping from; otherwise the card is hidden.
       {%- endcomment -%}
       {%- liquid
-        assign bundle_max = section.settings.bundle_count
-        assign bundle_seen = ',' | append: product.handle | append: ','
-        assign bundle_count = 0
-        assign first_price = 0
-        assign first_name = ''
+        assign partner = nil
+        if section.settings.show_pair and available and shape != blank
+          assign threshold = settings.free_shipping_from | default: 0 | times: 100
+          assign shape_handle = shape | handleize | append: '-nails'
+          assign pair_pool = collections[shape_handle].products
+          if collections[shape_handle] == blank
+            assign pair_pool = collections.all.products
+          endif
+          case category_handle
+            when 'dark-feminine'
+              assign sister_category = 'Soft Feminine'
+            when 'soft-feminine'
+              assign sister_category = 'Dark Feminine'
+            when 'bare-necessities'
+              assign sister_category = 'Everyday Essentials'
+            when 'everyday-essentials'
+              assign sister_category = 'Bare Necessities'
+            else
+              assign sister_category = ''
+          endcase
+          assign pick_same_category = nil
+          assign pick_sister_set = nil
+          assign pick_sister_category = nil
+          for candidate in pair_pool
+            if candidate.id == product.id or candidate.available == false
+              continue
+            endif
+            assign candidate_variant = candidate.selected_or_first_available_variant
+            assign pair_total = unit_price | plus: candidate_variant.price
+            if pair_total < threshold
+              continue
+            endif
+            if candidate.metafields.custom.shape.value != shape
+              continue
+            endif
+            assign candidate_category = candidate.metafields.custom.category.value
+            if candidate.metafields.custom.length.value == length and candidate.metafields.custom.colour.value != colour
+              if candidate_category == category and pick_same_category == nil
+                assign pick_same_category = candidate
+              elsif pick_sister_set == nil
+                assign pick_sister_set = candidate
+              endif
+            elsif sister_category != blank and candidate_category == sister_category and pick_sister_category == nil
+              assign pick_sister_category = candidate
+            endif
+          endfor
+          if pick_same_category
+            assign partner = pick_same_category
+          elsif pick_sister_set
+            assign partner = pick_sister_set
+          elsif pick_sister_category
+            assign partner = pick_sister_category
+          endif
+        endif
       -%}
-      {%- capture bundle_options -%}
-        {%- for pass in (1..2) -%}
-          {%- if pass == 1 -%}
-            {%- assign pool = mood_collection.products -%}
-          {%- else -%}
-            {%- assign pool = collections.all.products -%}
+      {%- if partner -%}
+        <div class="mt-8">
+          <h2 class="text-base font-semibold">{{ section.settings.pair_heading }}</h2>
+          {%- if section.settings.pair_text != blank -%}
+            <p class="mt-0.5 text-sm text-mist">{% render 'policy-text', text: section.settings.pair_text %}</p>
           {%- endif -%}
-          {%- for candidate in pool -%}
-            {%- liquid
-              assign key = ',' | append: candidate.handle | append: ','
-              assign include = true
-              if candidate.available == false or bundle_seen contains key or bundle_count >= bundle_max
-                assign include = false
-              endif
-              if pass == 2 and mood_name != blank and candidate.metafields.custom.mood.value == mood_name
-                assign include = false
-              endif
-            -%}
-            {%- if include -%}
-              {%- liquid
-                assign bundle_seen = bundle_seen | append: candidate.handle | append: ','
-                assign bundle_count = bundle_count | plus: 1
-                assign candidate_variant = candidate.selected_or_first_available_variant
-                if bundle_count == 1
-                  assign first_price = candidate_variant.price
-                  assign first_name = candidate.title
-                endif
-              -%}
-              <label data-bundle-option class="flex cursor-pointer items-center gap-3 rounded-md border p-2 pr-3 transition-colors {% if bundle_count == 1 %}border-black{% else %}border-cloud hover:border-black/40{% endif %}">
-                <input
-                  type="radio"
-                  name="bundle-second-{{ section.id }}"
-                  value="{{ candidate_variant.id }}"
-                  data-price="{{ candidate_variant.price }}"
-                  data-name="{{ candidate.title | escape }}"
-                  class="sr-only"
-                  {% if bundle_count == 1 %}checked{% endif %}
-                >
-                {%- if candidate.featured_image -%}
-                  <span class="relative size-12 shrink-0 overflow-hidden rounded">
-                    {{ candidate.featured_image | image_url: width: 96 | image_tag: alt: '', class: 'absolute inset-0 size-full object-cover', loading: 'lazy', sizes: '48px', widths: '48, 96' }}
-                  </span>
-                {%- endif -%}
-                <span class="flex-1">{{ candidate.title }}</span>
-                <span class="shrink-0 whitespace-nowrap tabular-nums">{{ candidate_variant.price | money_without_trailing_zeros }}</span>
-              </label>
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endfor -%}
-      {%- endcapture -%}
-
-      {%- if bundle_count > 0 and current_variant.available -%}
-        {%- liquid
-          assign bundle_total = current_variant.price | plus: first_price
-          assign short_by = free_from_cents | minus: bundle_total
-        -%}
-        <bundle-upsell
-          class="mt-8 block rounded-lg border border-cloud p-5"
-          data-current-variant="{{ current_variant.id }}"
-          data-current-price="{{ current_variant.price }}"
-          data-free-from="{{ free_from_cents }}"
-          data-ships-free="{{ section.settings.bundle_ships_free | escape }}"
-          data-short-by="{{ section.settings.bundle_short_by | escape }}"
-        >
-          <p class="font-semibold">{{ section.settings.bundle_heading }}</p>
-          <p class="mt-1 text-sm text-mist">{% render 'policy-text', text: section.settings.bundle_text %}</p>
-
-          <fieldset class="mt-4 space-y-2">
-            <legend class="sr-only">Choose a second set</legend>
-            {{ bundle_options }}
-          </fieldset>
-
-          <p class="mt-4 text-sm">
-            {{ product.title }} + <span data-bundle-name>{{ first_name }}</span>:
-            <strong class="font-semibold whitespace-nowrap tabular-nums" data-bundle-total>{{ bundle_total | money_without_trailing_zeros }}</strong>
-            <span class="block text-mist" data-bundle-gap>
-              {%- if short_by <= 0 -%}
-                {{ section.settings.bundle_ships_free }}
-              {%- else -%}
-                {%- assign short_by_money = short_by | money_without_trailing_zeros -%}
-                {{ section.settings.bundle_short_by | replace: '[amount]', short_by_money }}
-              {%- endif -%}
-            </span>
-          </p>
-
-          <button
-            type="button"
-            data-bundle-add
-            class="mt-4 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-black font-medium transition-colors hover:bg-black hover:text-white"
-          >
-            <span aria-live="polite" class="inline-flex items-center gap-2">
-              <span data-label-default>{{ section.settings.bundle_add_label }}</span>
-              <span data-label-added hidden class="inline-flex items-center gap-2">
-                {%- render 'icon', name: 'check', class: 'size-4' -%}
-                {{ section.settings.bundle_added_label }}
-              </span>
-            </span>
-          </button>
-          <p data-form-error role="alert" class="mt-2 text-sm text-destructive" hidden></p>
-          {%- if section.settings.bundle_link_label != blank -%}
-            <a href="{{ bundle_url }}" class="group mt-1 inline-flex items-center gap-2 text-sm touch:min-h-12 lg:mt-3">
-              <span class="border-b border-black">{{ section.settings.bundle_link_label }}</span>
-              {%- render 'icon', name: 'arrow-right', class: 'size-3.5 transition-transform group-hover:translate-x-0.5' -%}
-            </a>
-          {%- endif -%}
-        </bundle-upsell>
-      {%- endif -%}
-
-      {%- comment -%}
-        14.8 Size & fit confidence: what's in the set, how to check a size, and photo
-        help on WhatsApp (or email until WhatsApp is set up). [CONFIRM] exact sizes
-        per set from the custom.sizes metafield.
-      {%- endcomment -%}
-      {%- capture size_message -%}{% render 'product-text', text: section.settings.size_message, product: product %}{%- endcapture -%}
-      {%- capture whatsapp_help -%}{% render 'whatsapp-url', text: size_message %}{%- endcapture -%}
-      {%- assign whatsapp_help = whatsapp_help | strip -%}
-      {%- assign email_subject = 'Sizing help: ' | append: product.title | url_escape -%}
-      <div class="mt-8 rounded-lg bg-cloud p-5">
-        <p class="flex items-center gap-2 font-semibold">
-          {%- render 'icon', name: 'ruler-solid', class: 'size-5' -%}
-          {{ section.settings.size_heading }}
-        </p>
-        <p class="mt-2">
-          {%- if nails != blank -%}{{ nails }} nails{%- else -%}Nails{%- endif -%}
-          {%- if sizes != blank %} in {{ sizes }} sizes{% else %} in a range of sizes{% endif -%}
-          , designed for Indian nail sizes.
-        </p>
-        {%- assign size_steps = section.settings.size_steps | newline_to_br | split: '<br />' -%}
-        <ol class="mt-3 list-inside list-decimal space-y-1 text-sm">
-          {%- for step in size_steps -%}
-            {%- assign step_text = step | strip -%}
-            {%- if step_text != blank -%}<li>{{ step_text }}</li>{%- endif -%}
-          {%- endfor -%}
-        </ol>
-        <div class="mt-2 flex flex-wrap items-center gap-x-6 lg:mt-3 lg:gap-y-1">
-          {%- if whatsapp_help != blank -%}
-            <a href="{{ whatsapp_help }}" target="_blank" rel="noopener" class="text-link text-sm font-semibold">WhatsApp us a photo</a>
-          {%- else -%}
-            <a href="mailto:{{ settings.support_email }}?subject={{ email_subject }}" class="text-link text-sm font-semibold">Email us a photo</a>
-          {%- endif -%}
-          <a href="{{ size_guide_url }}" class="group inline-flex items-center gap-2 text-sm touch:min-h-12">
-            <span class="border-b border-black">Full size &amp; fit guide</span>
-            {%- render 'icon', name: 'arrow-right', class: 'size-3.5 transition-transform group-hover:translate-x-0.5' -%}
-          </a>
+          {%- render 'pair-card', a: product, b: partner, layout: 'compact', class: 'mt-3' -%}
         </div>
-      </div>
+      {%- endif -%}
     </div>
   </div>
 </section>
 
-{%- comment -%} 14.16 Sticky Add to bag bar: appears once the main button scrolls out of view. {%- endcomment -%}
-{%- if section.settings.show_sticky_bar and current_variant.available -%}
-  {%- comment -%} Sits above the mobile quick-links bar (h-16) on small screens. {%- endcomment -%}
-  <sticky-buy-bar data-target="buy-box-cta" class="sticky-buy-bar fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-40 border-t border-cloud bg-white/95 backdrop-blur lg:bottom-0">
-    <div class="px-gutter flex items-center gap-4 py-3">
-      {%- if product.featured_image -%}
-        <div class="relative size-12 shrink-0 overflow-hidden rounded-md max-sm:hidden">
-          {{ product.featured_image | image_url: width: 96 | image_tag: alt: '', class: 'absolute inset-0 size-full object-cover', loading: 'lazy', sizes: '48px', widths: '48, 96' }}
-        </div>
-      {%- endif -%}
-      <p class="min-w-0 flex-1 max-sm:hidden">
-        <span class="block truncate">{{ product.title }}</span>
-        <span class="text-sm whitespace-nowrap text-mist tabular-nums">{{ price }}</span>
+{%- comment -%}
+  Product §10 Phone sticky bar: name · price · struck-through MRP · Add to bag, fixed above the
+  bottom quick bar (4rem + safe area) below 1024px. Shown whenever the main Add to bag is out of
+  view (assets/product.js); its button submits the main form, so the chosen quantity carries over.
+{%- endcomment -%}
+{%- if section.settings.show_sticky_bar -%}
+  <sticky-buy-bar data-target="{{ cta_id }}" aria-hidden="true" class="sticky-buy-bar fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-40 border-t border-line bg-cream/95 backdrop-blur lg:hidden">
+    <div class="px-gutter flex items-center gap-3 py-2">
+      <p class="flex min-w-0 flex-1 items-baseline gap-x-2 text-sm tabular-nums">
+        <span class="truncate font-semibold">{{ name }}</span>
+        <span aria-hidden="true" class="text-mist">·</span>
+        <span class="shrink-0 whitespace-nowrap">{{ price_money }}</span>
+        {%- if on_sale -%}
+          <s class="shrink-0 text-xs whitespace-nowrap text-mist"><span class="sr-only">Original price </span>{{ compare_money }}</s>
+        {%- endif -%}
       </p>
-      <div class="w-full sm:w-80">
-        <product-form class="block">
-          {%- form 'product', product, id: sticky_form_id, novalidate: 'novalidate' -%}
-            <input type="hidden" name="id" value="{{ current_variant.id }}">
-            <input type="hidden" name="quantity" value="1">
-            <div class="flex gap-3">
-              <button
-                type="submit"
-                name="add"
-                tabindex="-1"
-                data-sticky-button
-                class="inline-flex h-12 flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-black px-4 text-base font-medium whitespace-nowrap text-white transition-opacity hover:opacity-85 sm:px-6"
-              >
-                <span aria-live="polite" class="inline-flex items-center gap-2">
-                  <span data-label-default class="inline-flex items-center gap-2">
-                    {{ section.settings.add_label }}
-                    <span class="inline-flex gap-2 max-[389px]:hidden">
-                      <span class="opacity-60">·</span> <span class="tabular-nums">{{ price }}</span>
-                    </span>
-                  </span>
-                  <span data-label-added hidden class="inline-flex items-center gap-2">
-                    {%- render 'icon', name: 'check', class: 'size-5' -%}
-                    {{ section.settings.added_label }}
-                  </span>
-                </span>
-                <span class="sr-only">{{ product.title }}</span>
-              </button>
-            </div>
-          {%- endform -%}
-        </product-form>
-      </div>
+      {%- if available -%}
+        <button type="submit" form="{{ form_id }}" name="add" tabindex="-1" data-sticky-add class="btn btn-primary h-12 shrink-0 px-5">
+          <span data-label-default class="whitespace-nowrap">{{ section.settings.add_label }}</span>
+          <span data-label-added hidden class="inline-flex items-center gap-1.5 whitespace-nowrap">
+            {%- render 'icon', name: 'check', class: 'size-4' -%}
+            {{- section.settings.added_label -}}
+          </span>
+        </button>
+      {%- else -%}
+        <a href="#notify" tabindex="-1" class="btn btn-secondary h-12 shrink-0 px-5">{{ section.settings.notify_label }}</a>
+      {%- endif -%}
     </div>
   </sticky-buy-bar>
 {%- endif -%}
 
-{%- comment -%} Product and BreadcrumbList structured data (sitemap strategy, Decision 4). {%- endcomment -%}
+{%- comment -%}
+  Product structured data (Document 4, SEO set up): name, image, description, sku, brand, color,
+  material, pattern and the offer. No review or rating markup until 3 real reviews are shown
+  (Product §9 shows them from the same metafields). Shipping and returns markup lives once,
+  site-wide, not here. BreadcrumbList comes from the breadcrumbs snippet above.
+{%- endcomment -%}
+{%- liquid
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  assign rating_min = settings.rating_min_reviews | default: 3
+  assign rating = product.metafields.reviews.rating.value
+  assign description_text = product.description | replace: '<', ' <' | strip_html | strip_newlines | split: ' ' | join: ' '
+  assign images = product.media | where: 'media_type', 'image'
+-%}
 <script type="application/ld+json">
-  [
-    {
-      "@context": "https://schema.org",
-      "@type": "Product",
-      "name": {{ product.title | json }},
-      "description": {{ blurb | json }},
-      "url": {{ request.origin | append: product.url | json }},
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "url": {{ request.origin | append: product.url | json }},
+    {%- if images.size > 0 -%}
       "image": [
         {%- for media in images -%}
           {{ media.preview_image | image_url: width: 1600 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       ],
-      "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
-      {%- if current_variant.sku != blank -%}"sku": {{ current_variant.sku | json }},{%- endif -%}
-      {%- if show_rating -%}
-        "aggregateRating": {
-          "@type": "AggregateRating",
-          "ratingValue": {{ rating | json }},
-          "reviewCount": {{ rating_count | json }}
-        },
-      {%- endif -%}
-      "offers": {
-        "@type": "Offer",
-        "url": {{ request.origin | append: product.url | json }},
-        "priceCurrency": {{ cart.currency.iso_code | json }},
-        "price": {{ current_variant.price | divided_by: 100.0 | json }},
-        "availability": "https://schema.org/{% if current_variant.available %}InStock{% else %}OutOfStock{% endif %}"
-      }
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": {{ request.origin | append: routes.root_url | json }} },
-        {%- if mood_name != blank -%}
-          { "@type": "ListItem", "position": 2, "name": {{ mood_name | json }}, "item": {{ request.origin | append: mood_url | json }} },
-          { "@type": "ListItem", "position": 3, "name": {{ product.title | json }}, "item": {{ request.origin | append: product.url | json }} }
-        {%- else -%}
-          { "@type": "ListItem", "position": 2, "name": {{ product.title | json }}, "item": {{ request.origin | append: product.url | json }} }
-        {%- endif -%}
-      ]
+    {%- endif -%}
+    {%- if description_text != blank -%}
+      "description": {{ description_text | json }},
+    {%- endif -%}
+    {%- if current_variant.sku != blank -%}
+      "sku": {{ current_variant.sku | json }},
+    {%- endif -%}
+    "brand": { "@type": "Brand", "name": {{ shop.name | json }} },
+    {%- if colour_name != blank -%}
+      "color": {{ colour_name | json }},
+    {%- endif -%}
+    {%- if material != blank -%}
+      "material": {{ material | json }},
+    {%- endif -%}
+    {%- if styles != blank -%}
+      "pattern": {{ styles | join: ', ' | json }},
+    {%- endif -%}
+    {%- if rating and rating_count >= rating_min -%}
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": {{ rating.rating | json }},
+        "bestRating": {{ rating.scale_max | json }},
+        "reviewCount": {{ rating_count | json }}
+      },
+    {%- endif -%}
+    "offers": {
+      "@type": "Offer",
+      "url": {{ request.origin | append: product.url | json }},
+      "priceCurrency": {{ cart.currency.iso_code | json }},
+      "price": {{ unit_price | divided_by: 100.0 | json }},
+      "itemCondition": "https://schema.org/NewCondition",
+      "availability": "https://schema.org/{% if available %}InStock{% else %}OutOfStock{% endif %}"
     }
-  ]
+  }
 </script>
 
 {% schema %}
@@ -509,47 +477,33 @@
   "tag": "div",
   "class": "section-main-product",
   "settings": [
+    { "type": "header", "content": "Breadcrumb (Product §2)" },
     { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
-    { "type": "header", "content": "Buy box" },
-    { "type": "text", "id": "free_shipping_note", "label": "Note beside the price", "default": "Free shipping from [free_shipping_from]" },
-    { "type": "text", "id": "add_label", "label": "Add to bag label", "default": "Add to bag" },
+    { "type": "text", "id": "shop_label", "label": "Middle crumb when the set has no category", "default": "Shop", "info": "Links to /collections/all." },
+    { "type": "header", "content": "Buy box (Product §3)" },
+    { "type": "text", "id": "mrp_note", "label": "Line under the price", "default": "MRP inclusive of all taxes" },
+    { "type": "text", "id": "add_label", "label": "Add to bag label", "default": "Add to bag", "info": "The button also shows the price for the chosen quantity." },
     { "type": "text", "id": "added_label", "label": "Added label", "default": "Added to bag" },
-    { "type": "text", "id": "sold_out_label", "label": "Sold out label", "default": "Sold out" },
     { "type": "text", "id": "size_guide_prompt", "label": "Size guide prompt", "default": "Not sure of your size?" },
-    { "type": "text", "id": "size_guide_label", "label": "Size guide link label", "default": "Size & Fit Guide" },
+    { "type": "text", "id": "size_guide_label", "label": "Size guide link label", "default": "Size Guide" },
     { "type": "url", "id": "size_guide_url", "label": "Size guide page", "info": "Defaults to /pages/nail-size-guide." },
-    { "type": "checkbox", "id": "show_sticky_bar", "label": "Show the sticky Add to bag bar", "default": true },
-    { "type": "header", "content": "Delivery estimate" },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp link label", "default": "WhatsApp us a photo", "info": "Shows once a WhatsApp number is set in Theme settings → Contact & social." },
+    { "type": "text", "id": "whatsapp_message", "label": "WhatsApp message", "default": "Hi Zuve! Can you help me pick a size for [product]? I will attach a photo of my nails.", "info": "[product] is the product name." },
+    { "type": "header", "content": "Delivery checker" },
     { "type": "text", "id": "pincode_heading", "label": "Heading", "default": "When will it arrive?" },
-    { "type": "text", "id": "pincode_note", "label": "Note under the estimate", "default": "Estimated from our usual shipping times; your exact date is confirmed when your order ships." },
-    { "type": "text", "id": "pincode_metro_note", "label": "Metro prefix", "default": "Metro delivery. " },
+    { "type": "text", "id": "pincode_note", "label": "Note under the result", "default": "Your exact delivery date is confirmed when your order ships." },
     { "type": "text", "id": "pincode_error", "label": "Invalid pincode message", "default": "Enter a valid 6-digit pincode." },
-    { "type": "header", "content": "Bundle upsell" },
-    { "type": "text", "id": "bundle_heading", "label": "Heading", "default": "Make it two" },
-    { "type": "text", "id": "bundle_text", "label": "Text", "default": "Add a second set. Orders from [free_shipping_from] ship free." },
-    { "type": "range", "id": "bundle_count", "label": "Sets to offer", "min": 1, "max": 5, "step": 1, "default": 3 },
-    { "type": "text", "id": "bundle_ships_free", "label": "Pair ships free message", "default": "This pair ships free." },
-    { "type": "text", "id": "bundle_short_by", "label": "Short of free shipping message", "default": "[amount] away from free shipping.", "info": "[amount] is filled in with the difference." },
-    { "type": "text", "id": "bundle_add_label", "label": "Button label", "default": "Add both to bag" },
-    { "type": "text", "id": "bundle_added_label", "label": "Added label", "default": "Both added to bag" },
-    { "type": "text", "id": "bundle_link_label", "label": "Link label", "default": "Build your own bundle" },
-    { "type": "url", "id": "bundle_url", "label": "Link", "info": "Defaults to /pages/build-your-bundle." },
-    { "type": "header", "content": "Size & fit" },
-    { "type": "text", "id": "size_heading", "label": "Heading", "default": "Size & fit" },
-    {
-      "type": "textarea",
-      "id": "size_steps",
-      "label": "Steps",
-      "info": "One per line.",
-      "default": "Hold each nail against your natural nail before you apply it.\nChoose the one that covers your nail from side to side without touching the skin.\nNot sure? Send us a photo of your nails and we’ll help you choose."
-    },
-    {
-      "type": "text",
-      "id": "size_message",
-      "label": "WhatsApp message",
-      "default": "Hi Zuve! Can you help me pick a size for [product]? I've attached a photo of my nails.",
-      "info": "[product] is replaced with the product name. WhatsApp shows once a number is set in Theme settings → Contact & social; until then the link emails support."
-    }
+    { "type": "header", "content": "Sold out" },
+    { "type": "text", "id": "notify_label", "label": "Button label", "default": "Notify me" },
+    { "type": "text", "id": "notify_text", "label": "Text", "default": "This set is sold out. Leave your email and we will tell you when it is back." },
+    { "type": "text", "id": "notify_placeholder", "label": "Email placeholder", "default": "Your email" },
+    { "type": "text", "id": "notify_success", "label": "Thank you message", "default": "Thank you. We will email you when [product] is back.", "info": "[product] is the product name." },
+    { "type": "header", "content": "Make it two (Product §4)" },
+    { "type": "checkbox", "id": "show_pair", "label": "Show the pair card", "default": true, "info": "Hidden automatically when no in-stock pair reaches free shipping." },
+    { "type": "text", "id": "pair_heading", "label": "Heading", "default": "Make it two" },
+    { "type": "text", "id": "pair_text", "label": "Text", "default": "Add a second set and your order ships free." },
+    { "type": "header", "content": "Phone sticky bar (Product §10)" },
+    { "type": "checkbox", "id": "show_sticky_bar", "label": "Show the sticky Add to bag bar on phones", "default": true }
   ]
 }
 {% endschema %}

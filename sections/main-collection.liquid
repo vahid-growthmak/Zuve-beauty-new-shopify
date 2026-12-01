@@ -1,72 +1,163 @@
 {%- comment -%}
-  Collection template body (sitemap pages 2–8, 10, 11, 13, 17, 47–75): header,
-  filter & sort bar, product grid and pagination. Page-specific blocks follow as
-  their own sections in collection.<handle>.json.
+  Collection page body, shared by all 39 collections (Collection Page doc §3 to §9):
+    Collection §3  Breadcrumb: Home › Shop › [page name] (BreadcrumbList via snippets/breadcrumbs)
+    Collection §4  Header: "[label] · [COUNT] sets", H1 = collection title, intro = collection description
+    Collection §5  Related collections: chips of the sister pages in the same main-menu Shop group
+                   (current page filled; links under Theme settings → Navigation minimum hidden)
+                   Occasion pages only: delivery checker above the trust strip (never a guessed date)
+    Collection §6  Trust strip
+    Collection §7  Filter and sort: sticky bar under the sticky header; the filter panel is a
+                   <dialog> (side panel on desktop, bottom sheet on phones), Shopify storefront
+                   filters from Search & Discovery. The filter group that matches this page's
+                   group is hidden, and so are options with 0 products. Filtered and sorted URLs
+                   canonicalise to the collection URL (canonical_url in layout/theme.liquid).
+    Collection §8  Grid: 4 per row on desktop, 2 on phones, in-stock first and sold out last
+                   (within the page), 24 per page, "Load more" = a real ?page=2 link that
+                   assets/collection.js turns into an in-place append.
+    Collection §9  Size help card (block) after the 8th product on page 1.
+  Structured data: CollectionPage with an ItemList of the products shown. No review markup.
 
-  Filters are Shopify's native storefront filters (configure them in
-  Search & Discovery → Filters: shape, length, finish, colour, mood metafields,
-  plus price). Every pill is a plain link, so filtering works without JS; the
-  canonical URL stays the unfiltered collection.
-
-  Data: custom.heading_top / heading_bottom, custom.parent_label / parent_url,
-  custom.empty_title / empty_text, custom.image_asset (see CONTRACT.md).
+  Data: collection.title, collection.description, metafields custom.group
+  (shop|category|shape|length|finish|colour|occasion), custom.menu_name, custom.label.
 {%- endcomment -%}
 {%- liquid
   assign mf = collection.metafields.custom
-  assign top = mf.heading_top.value | default: collection.title
-  assign bottom = mf.heading_bottom.value
-  assign current_crumb = collection.title | append: '::' | append: collection.url
+  assign group = mf.group.value
+  assign page_name = mf.menu_name.value | default: collection.title
+  assign total = collection.all_products_count
+
+  comment
+    Collection §3: breadcrumb
+  endcomment
+  assign shop_label = section.settings.shop_label | default: 'Shop'
   if collection.handle == 'all'
-    assign crumbs = current_crumb
+    assign crumbs = page_name | append: '::' | append: collection.url
   else
-    assign parent_label = mf.parent_label.value | default: 'Shop All'
-    assign parent_url = mf.parent_url.value | default: '/collections/all'
-    assign crumbs = parent_label | append: '::' | append: parent_url | append: '||' | append: current_crumb
+    assign crumbs = shop_label | append: '::' | append: routes.all_products_collection_url | append: '||' | append: page_name | append: '::' | append: collection.url
   endif
 
-  assign per_page = section.settings.products_per_page | default: 24
-  assign current_sort = collection.sort_by | default: collection.default_sort_by
+  comment
+    Per page group: 'group:main-menu group title:filter param it hides:word in that filter's label'.
+  endcomment
+  assign group_title = ''
+  assign hide_param = ''
+  assign hide_word = ''
+  assign group_map = 'category:Category:filter.p.m.custom.category:category|shape:Shape:filter.p.m.custom.shape:shape|length:Length:filter.p.m.custom.length:length|finish:Finish and Style:filter.p.m.custom.style:finish|colour:Colour:filter.p.m.custom.colour:colo|occasion:Occasion:filter.p.m.custom.occasions:occasion|shop:Shop' | split: '|'
+  for row in group_map
+    assign cells = row | split: ':'
+    if cells[0] == group
+      assign group_title = cells[1]
+      assign hide_param = cells[2] | default: ''
+      assign hide_word = cells[3] | default: ''
+      break
+    endif
+  endfor
 
+  comment
+    Collection §5: the main-menu Shop group that lists this collection, else the group named after custom.group.
+  endcomment
+  assign group_link = nil
+  for top_link in linklists['main-menu'].links
+    for group_item in top_link.links
+      for item in group_item.links
+        if item.url == collection.url
+          assign group_link = group_item
+          break
+        endif
+      endfor
+      if group_link
+        break
+      endif
+    endfor
+    if group_link
+      break
+    endif
+  endfor
+  if group_link == nil and group_title != blank
+    for top_link in linklists['main-menu'].links
+      for group_item in top_link.links
+        if group_item.title == group_title and group_item.links.size > 0
+          assign group_link = group_item
+          break
+        endif
+      endfor
+      if group_link
+        break
+      endif
+    endfor
+  endif
+
+  comment
+    Collection §7: the filter group that matches this page's group stays hidden.
+    Its param names are collected in hidden_params ('|param|param|').
+  endcomment
   assign active_count = 0
-  assign available_filters = 0
+  assign shown_filters = 0
+  assign hidden_params = '|'
   for filter in collection.filters
+    assign filter_label = filter.label | downcase
+    assign hidden_group = false
+    if filter.param_name == hide_param
+      assign hidden_group = true
+    elsif hide_word != blank and filter_label contains hide_word
+      assign hidden_group = true
+    endif
+    if hidden_group
+      assign hidden_params = hidden_params | append: filter.param_name | append: '|'
+    endif
     if filter.type == 'price_range'
       if filter.min_value.value != nil or filter.max_value.value != nil
         assign active_count = active_count | plus: 1
       endif
-      assign available_filters = available_filters | plus: 1
+      if filter.range_max > 0
+        assign shown_filters = shown_filters | plus: 1
+      endif
     else
       assign active_count = active_count | plus: filter.active_values.size
-      if filter.values.size > 1 or filter.active_values.size > 0
-        assign available_filters = available_filters | plus: 1
-      endif
+      unless hidden_group
+        for value in filter.values
+          if value.count > 0 or value.active
+            assign shown_filters = shown_filters | plus: 1
+            break
+          endif
+        endfor
+      endunless
     endif
   endfor
   assign show_filters = false
-  if section.settings.show_filters and available_filters > 0
+  if section.settings.show_filters and shown_filters > 0
     assign show_filters = true
   endif
 
   assign clear_url = collection.url
   if collection.sort_by != blank
-    assign clear_url = collection.url | append: '?sort_by=' | append: collection.sort_by
+    assign clear_url = collection.url | sort_by: collection.sort_by
   endif
 
-  assign featured_value = collection.default_sort_by
-  if featured_value == 'created-descending' or featured_value == 'price-ascending' or featured_value == 'price-descending'
-    assign featured_value = 'best-selling'
+  comment
+    Sort: "Best selling" uses the collection's own order when that is manual (Bestsellers) or best selling.
+  endcomment
+  assign best_value = 'best-selling'
+  if collection.default_sort_by == 'manual'
+    assign best_value = 'manual'
   endif
--%}
+  assign current_sort = collection.sort_by | default: collection.default_sort_by
+  case current_sort
+    when 'created-descending'
+      assign sort_name = section.settings.sort_newest
+    when 'price-ascending'
+      assign sort_name = section.settings.sort_price_asc
+    when 'price-descending'
+      assign sort_name = section.settings.sort_price_desc
+    else
+      assign sort_name = section.settings.sort_best
+  endcase
 
-{%- capture hero_intro -%}{{ collection.description }}{%- endcapture -%}
-{%- render 'page-hero',
-  crumbs: crumbs,
-  top: top,
-  bottom: bottom,
-  intro: hero_intro,
-  image: collection.image,
-  image_asset: mf.image_asset.value,
-  compact_on_mobile: true
+  assign per_page = section.settings.products_per_page | default: 24
+  assign help_block = section.blocks | where: 'type', 'size_help' | first
+  assign help_after = help_block.settings.position | default: 8
+  assign grid_heading = collection.title | remove: ' press on nails' | remove: ' Press On Nails' | append: ' press on nail sets'
+  assign filters_id = 'CollectionFilters-' | append: section.id
 -%}
 
 {%- capture hidden_filter_inputs -%}
@@ -80,195 +171,346 @@
   {%- endfor -%}
 {%- endcapture -%}
 
-<section class="px-gutter py-8 md:py-10">
-  {%- if collection.all_products_count == 0 -%}
-    {%- assign empty_text = mf.empty_text.value | default: 'New sets land here soon.' -%}
-    <div class="rounded-lg bg-cloud-soft p-6 md:p-10">
-      <h2 class="text-h2 font-semibold">{{ mf.empty_title.value | default: 'Nothing here yet' }}</h2>
-      <div class="mt-3 max-w-[40rem]">{% render 'policy-text', text: empty_text %}</div>
+<div class="px-gutter pt-4 md:pt-6">
+  {%- render 'breadcrumbs', crumbs: crumbs -%}
+
+  {%- comment -%} Collection §4: header {%- endcomment -%}
+  <header class="mt-6 max-w-[40rem] md:mt-8">
+    <p class="eyebrow">
+      {%- if mf.label.value != blank -%}{{ mf.label.value }} · {% endif -%}
+      {{ total }} {% if total == 1 %}{{ section.settings.count_one }}{% else %}{{ section.settings.count_other }}{% endif -%}
+    </p>
+    <h1 class="mt-3 text-h1 text-balance">{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="rte mt-4 text-lead text-mist">{% render 'policy-text', text: collection.description %}</div>
+    {%- endif -%}
+  </header>
+
+  {%- comment -%} Collection §5: related collections {%- endcomment -%}
+  {%- if section.settings.show_related and group_link -%}
+    {%- assign chip_count = 0 -%}
+    {%- capture chips -%}
+      {%- for item in group_link.links -%}
+        {%- liquid
+          assign is_current = false
+          if item.url == collection.url
+            assign is_current = true
+          endif
+          unless is_current
+            capture visible
+              render 'menu-link-visible', link: item
+            endcapture
+            if visible contains 'false'
+              continue
+            endif
+          endunless
+          assign chip_count = chip_count | plus: 1
+        -%}
+        <li class="shrink-0">
+          <a href="{{ item.url }}" class="chip"{% if is_current %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+        </li>
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if chip_count > 1 -%}
+      <nav aria-label="{{ group_link.title | escape }} pages" class="mt-6 md:mt-8">
+        <ul class="no-scrollbar bleed-left bleed-right flex gap-2 overflow-x-auto overscroll-x-contain lg:flex-wrap lg:overflow-visible">
+          {{- chips -}}
+        </ul>
+      </nav>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- comment -%} Occasion pages only: delivery checker between the header and the trust strip. {%- endcomment -%}
+  {%- if group == 'occasion' and section.settings.show_delivery -%}
+    <div class="mt-6 rounded-2xl bg-blush p-4 sm:p-5 md:max-w-xl">
+      {%- render 'delivery-estimate', heading: section.settings.delivery_heading -%}
+    </div>
+  {%- endif -%}
+
+  {%- comment -%} Collection §6: trust strip {%- endcomment -%}
+  {%- if section.settings.show_trust -%}
+    <div class="mt-6 border-y border-line py-4 md:mt-8">
+      {%- render 'trust-items', variant: 'strip' -%}
+    </div>
+  {%- endif -%}
+</div>
+
+<collection-grid class="mt-6 block md:mt-8" data-section-id="{{ section.id }}">
+  {%- if total == 0 -%}
+    {%- comment -%} A page with no live sets yet (kept out of menus until it has enough). {%- endcomment -%}
+    <div class="px-gutter pb-16 md:pb-20 lg:pb-24">
+      <div class="rounded-2xl bg-blush p-6 md:p-10">
+        <h2 class="text-h2">{{ section.settings.empty_heading }}</h2>
+        {%- if section.settings.empty_link_label != blank -%}
+          <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary mt-6 max-[479px]:w-full">{{ section.settings.empty_link_label }}</a>
+        {%- endif -%}
+      </div>
     </div>
   {%- else -%}
     {%- paginate collection.products by per_page -%}
-      {%- if collection.products.size > 0 -%}
-        <script type="application/ld+json">
-          {
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "name": {{ collection.title | json }},
-            "itemListElement": [
-              {%- for product in collection.products -%}
-                {
-                  "@type": "ListItem",
-                  "position": {{ paginate.current_offset | plus: forloop.index }},
-                  "url": {{ request.origin | append: product.url | json }},
-                  "name": {{ product.title | json }}
-                }{% unless forloop.last %},{% endunless %}
-              {%- endfor -%}
-            ]
-          }
-        </script>
-      {%- endif -%}
-
-      <div class="flex flex-wrap items-center justify-between gap-3 border-y border-cloud py-3">
-        <div class="flex items-center gap-3">
-          {%- if show_filters -%}
-            <filter-toggle>
-              <button
-                type="button"
-                aria-expanded="{% if active_count > 0 %}true{% else %}false{% endif %}"
-                aria-controls="collection-filters"
-                class="inline-flex h-12 cursor-pointer items-center gap-2 rounded-xl border border-black px-4 font-medium transition-colors hover:bg-black hover:text-white"
-              >
-                {%- render 'icon', name: 'sliders-horizontal', class: 'size-4' -%}
-                Filter{% if active_count > 0 %} ({{ active_count }}){% endif %}
+      {%- comment -%} Collection §7: filter and sort bar. It sticks under the sticky header (h-16 / lg:h-[76px]) while the grid scrolls. {%- endcomment -%}
+      <div class="sticky top-16 z-30 border-y border-line bg-cream lg:top-[76px]">
+        <div class="px-gutter flex min-h-16 items-center justify-between gap-3">
+          <div class="flex min-w-0 items-center gap-3">
+            {%- if show_filters -%}
+              <button type="button" data-filter-open aria-haspopup="dialog" aria-controls="{{ filters_id }}" class="btn btn-secondary btn-sm shrink-0 px-4">
+                {%- render 'icon', name: 'sliders-horizontal', class: 'size-4', stroke: 1.75 -%}
+                {{ section.settings.filter_label }}
+                {%- if active_count > 0 %} ({{ active_count }}){% endif -%}
               </button>
-            </filter-toggle>
-          {%- endif -%}
-          <p aria-live="polite" class="text-mist">
-            {{ collection.products_count }} {% if collection.products_count == 1 %}set{% else %}sets{% endif %}
-          </p>
-        </div>
-        <form action="{{ collection.url }}" method="get" class="flex items-center gap-2">
-          {{ hidden_filter_inputs }}
-          <label class="flex items-center gap-2">
-            <span class="text-mist max-[379px]:sr-only">Sort</span>
-            <sort-select class="contents">
-              <select name="sort_by" class="h-12 rounded-xl border border-black/30 bg-white px-3 outline-none focus:border-black">
-                <option value="{{ featured_value }}"{% if current_sort == featured_value %} selected{% endif %}>Featured</option>
-                <option value="created-descending"{% if current_sort == 'created-descending' %} selected{% endif %}>Newest</option>
-                <option value="price-ascending"{% if current_sort == 'price-ascending' %} selected{% endif %}>Price: low to high</option>
-                <option value="price-descending"{% if current_sort == 'price-descending' %} selected{% endif %}>Price: high to low</option>
+            {%- endif -%}
+            <p class="truncate text-sm text-mist">
+              {{ collection.products_count }} {% if collection.products_count == 1 %}{{ section.settings.count_one }}{% else %}{{ section.settings.count_other }}{% endif %}
+            </p>
+          </div>
+          <form action="{{ collection.url }}" method="get" data-sort-form class="shrink-0">
+            {{ hidden_filter_inputs }}
+            <label class="relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-ink px-4 text-sm font-semibold has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-2 has-[select:focus-visible]:outline-wine touch:min-h-12">
+              <span aria-hidden="true">{{ section.settings.sort_label }}<span class="max-sm:hidden">: {{ sort_name }}</span></span>
+              {%- render 'icon', name: 'chevron-down', class: 'size-4 shrink-0', stroke: 1.75 -%}
+              <select name="sort_by" data-sort-select aria-label="{{ section.settings.sort_label | escape }}" class="absolute inset-0 size-full cursor-pointer appearance-none opacity-0">
+                <option value="{{ best_value }}"{% if current_sort == best_value %} selected{% endif %}>{{ section.settings.sort_best }}</option>
+                <option value="created-descending"{% if current_sort == 'created-descending' %} selected{% endif %}>{{ section.settings.sort_newest }}</option>
+                <option value="price-ascending"{% if current_sort == 'price-ascending' %} selected{% endif %}>{{ section.settings.sort_price_asc }}</option>
+                <option value="price-descending"{% if current_sort == 'price-descending' %} selected{% endif %}>{{ section.settings.sort_price_desc }}</option>
               </select>
-            </sort-select>
-          </label>
-          <noscript>
-            <button type="submit" class="h-12 rounded-xl border border-black px-4 font-medium">Sort</button>
-          </noscript>
-        </form>
+            </label>
+            <noscript>
+              <button type="submit" class="btn btn-secondary btn-sm ml-2">{{ section.settings.sort_label }}</button>
+            </noscript>
+          </form>
+        </div>
       </div>
 
       {%- if show_filters -%}
-        <div id="collection-filters" class="space-y-5 border-b border-cloud py-5" {% if active_count == 0 %}hidden{% endif %}>
-          {%- for filter in collection.filters -%}
-            {%- if filter.type == 'price_range' -%}
-              <form action="{{ collection.url }}" method="get" class="block">
-                <fieldset>
-                  <legend class="text-sm font-semibold uppercase">{{ filter.label }}</legend>
-                  {%- for other in collection.filters -%}
-                    {%- unless other.type == 'price_range' -%}
-                      {%- for value in other.active_values -%}<input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">{%- endfor -%}
-                    {%- endunless -%}
-                  {%- endfor -%}
-                  {%- if collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
-                  <div class="mt-2 flex flex-wrap items-end gap-2">
-                    <label class="flex flex-col gap-1 text-sm text-mist">
-                      From
-                      <input
-                        type="number"
-                        inputmode="numeric"
-                        min="0"
-                        name="{{ filter.min_value.param_name }}"
-                        value="{% if filter.min_value.value != nil %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}"
-                        placeholder="0"
-                        class="h-12 w-28 rounded-xl border border-black/30 bg-white px-3 text-black outline-none focus:border-black"
-                      >
-                    </label>
-                    <label class="flex flex-col gap-1 text-sm text-mist">
-                      To
-                      <input
-                        type="number"
-                        inputmode="numeric"
-                        min="0"
-                        name="{{ filter.max_value.param_name }}"
-                        value="{% if filter.max_value.value != nil %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}"
-                        placeholder="{{ filter.range_max | divided_by: 100 }}"
-                        class="h-12 w-28 rounded-xl border border-black/30 bg-white px-3 text-black outline-none focus:border-black"
-                      >
-                    </label>
-                    <button type="submit" class="h-12 cursor-pointer rounded-xl border border-black px-5 font-medium transition-colors hover:bg-black hover:text-white">
-                      Apply
-                    </button>
-                    {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
-                      <a href="{{ filter.url_to_remove }}" class="inline-flex min-h-12 items-center underline underline-offset-4">Reset price</a>
-                    {%- endif -%}
-                  </div>
-                </fieldset>
-              </form>
-            {%- elsif filter.values.size > 1 or filter.active_values.size > 0 -%}
-              <fieldset>
-                <legend class="text-sm font-semibold uppercase">{{ filter.label }}</legend>
-                <div class="mt-2 flex flex-wrap gap-2">
-                  {%- for value in filter.values -%}
-                    {%- if value.count > 0 or value.active -%}
-                      {%- if value.active -%}
-                        <a
-                          href="{{ value.url_to_remove }}"
-                          aria-current="true"
-                          class="inline-flex min-h-11 items-center rounded-full border border-black bg-black px-4 text-white transition-colors touch:min-h-12"
-                        >
-                          {{ value.label }}<span class="sr-only"> (selected, tap to remove)</span>
-                        </a>
-                      {%- else -%}
-                        <a
-                          href="{{ value.url_to_add }}"
-                          class="inline-flex min-h-11 items-center rounded-full border border-black/30 px-4 transition-colors hover:border-black touch:min-h-12"
-                        >
-                          {{ value.label }}
-                        </a>
+        <dialog id="{{ filters_id }}" aria-labelledby="{{ filters_id }}-title" class="filter-panel">
+          <form action="{{ collection.url }}" method="get" data-filter-form class="filter-panel-form flex flex-col">
+            {%- if collection.sort_by != blank -%}<input type="hidden" name="sort_by" value="{{ collection.sort_by }}">{%- endif -%}
+            <div class="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line pr-2 pl-5">
+              <h2 id="{{ filters_id }}-title" class="text-h3">{{ section.settings.filter_label }}</h2>
+              <button type="button" data-filter-close aria-label="{{ section.settings.close_label | escape }}" class="grid size-12 cursor-pointer place-items-center rounded-full transition-colors hover:bg-blush">
+                {%- render 'icon', name: 'x', class: 'size-5', stroke: 1.75 -%}
+              </button>
+            </div>
+            <div class="min-h-0 flex-1 space-y-7 overflow-y-auto overscroll-contain px-5 py-6">
+              {%- for filter in collection.filters -%}
+                {%- assign param_key = '|' | append: filter.param_name | append: '|' -%}
+                {%- if hidden_params contains param_key -%}
+                  {%- for value in filter.active_values -%}<input type="hidden" name="{{ value.param_name }}" value="{{ value.value | escape }}">{%- endfor -%}
+                  {%- continue -%}
+                {%- endif -%}
+                {%- if filter.type == 'price_range' -%}
+                  {%- if filter.range_max > 0 -%}
+                    <fieldset>
+                      <legend class="text-sm font-semibold">{{ filter.label }}</legend>
+                      <div class="mt-3 grid grid-cols-2 gap-3">
+                        <label class="flex flex-col gap-1 text-sm text-mist">
+                          {{ section.settings.price_from_label }}
+                          <input
+                            type="number"
+                            inputmode="numeric"
+                            min="0"
+                            name="{{ filter.min_value.param_name }}"
+                            value="{% if filter.min_value.value != nil %}{{ filter.min_value.value | divided_by: 100 }}{% endif %}"
+                            placeholder="0"
+                            class="h-12 w-full rounded-full border border-ink/30 bg-cream px-4 text-ink outline-none focus:border-ink"
+                          >
+                        </label>
+                        <label class="flex flex-col gap-1 text-sm text-mist">
+                          {{ section.settings.price_to_label }}
+                          <input
+                            type="number"
+                            inputmode="numeric"
+                            min="0"
+                            name="{{ filter.max_value.param_name }}"
+                            value="{% if filter.max_value.value != nil %}{{ filter.max_value.value | divided_by: 100 }}{% endif %}"
+                            placeholder="{{ filter.range_max | divided_by: 100 }}"
+                            class="h-12 w-full rounded-full border border-ink/30 bg-cream px-4 text-ink outline-none focus:border-ink"
+                          >
+                        </label>
+                      </div>
+                    </fieldset>
+                  {%- endif -%}
+                {%- else -%}
+                  {%- capture options -%}
+                    {%- for value in filter.values -%}
+                      {%- comment -%} Availability shows "In stock" only (the doc's filter list). {%- endcomment -%}
+                      {%- if filter.param_name == 'filter.v.availability' and value.value == '0' -%}
+                        {%- unless value.active -%}{%- continue -%}{%- endunless -%}
                       {%- endif -%}
-                    {%- endif -%}
-                  {%- endfor -%}
-                </div>
-              </fieldset>
-            {%- endif -%}
-          {%- endfor -%}
-          {%- if active_count > 0 -%}
-            <a href="{{ clear_url }}" class="inline-flex min-h-12 items-center gap-2 underline underline-offset-4">
-              {%- render 'icon', name: 'x', class: 'size-4' -%}
-              Clear all filters
-            </a>
-          {%- endif -%}
-        </div>
-        <noscript><style>#collection-filters { display: block !important; }</style></noscript>
+                      {%- if value.count > 0 or value.active -%}
+                        <label class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-ink px-4 text-sm transition-colors hover:border-wine has-checked:border-ink has-checked:bg-ink has-checked:text-cream has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-wine touch:min-h-12">
+                          <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" class="sr-only"{% if value.active %} checked{% endif %}>
+                          <span>{{ value.label }}</span>
+                          <span class="text-xs tabular-nums opacity-70">({{ value.count }})</span>
+                        </label>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- endcapture -%}
+                  {%- if options != blank -%}
+                    <fieldset>
+                      <legend class="text-sm font-semibold">{{ filter.label }}</legend>
+                      <div class="mt-3 flex flex-wrap gap-2">{{ options }}</div>
+                    </fieldset>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            <div class="grid shrink-0 grid-cols-2 gap-3 border-t border-line px-5 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+              <a href="{{ clear_url }}" class="btn btn-secondary">{{ section.settings.clear_label }}</a>
+              <button type="submit" class="btn btn-primary">{{ section.settings.apply_label }}</button>
+            </div>
+          </form>
+        </dialog>
+        <noscript><style>#{{ filters_id }} { display: block; position: static; transform: none; max-height: none; border-radius: 0; }</style></noscript>
       {%- endif -%}
 
-      <div class="mt-6 md:mt-8">
+      {%- if active_count > 0 -%}
+        <div class="px-gutter mt-4 flex flex-wrap items-center gap-2">
+          {%- for filter in collection.filters -%}
+            {%- if filter.type == 'price_range' -%}
+              {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+                <a href="{{ filter.url_to_remove }}" class="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-blush px-3.5 text-sm transition-colors hover:text-wine touch:min-h-12">
+                  {{ filter.min_value.value | default: 0 | money_without_trailing_zeros }} to {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros }}
+                  {%- render 'icon', name: 'x', class: 'size-3.5', stroke: 2 -%}
+                  <span class="sr-only">{{ section.settings.remove_label }}</span>
+                </a>
+              {%- endif -%}
+            {%- else -%}
+              {%- for value in filter.active_values -%}
+                <a href="{{ value.url_to_remove }}" class="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-blush px-3.5 text-sm transition-colors hover:text-wine touch:min-h-12">
+                  {{ value.label }}
+                  {%- render 'icon', name: 'x', class: 'size-3.5', stroke: 2 -%}
+                  <span class="sr-only">{{ section.settings.remove_label }}</span>
+                </a>
+              {%- endfor -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <a href="{{ clear_url }}" class="text-link px-1 text-sm">{{ section.settings.clear_label }}</a>
+        </div>
+      {%- endif -%}
+
+      {%- comment -%} Collection §8: product grid {%- endcomment -%}
+      <div class="px-gutter pt-6 pb-16 md:pt-8 md:pb-20 lg:pb-24">
+        <h2 class="sr-only">{{ grid_heading }}</h2>
+
+        {%- if paginate.previous -%}
+          <p class="mb-6">
+            <a href="{{ paginate.previous.url }}" class="text-link text-sm">{{ section.settings.previous_label }}</a>
+          </p>
+        {%- endif -%}
+
         {%- if collection.products.size > 0 -%}
-          <ul class="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-4 lg:gap-4">
-            {%- for product in collection.products -%}
-              <li class="min-w-0">
-                {%- if forloop.index <= 4 and paginate.current_page == 1 -%}
-                  {%- render 'product-card', product: product, layout: 'grid', priority: true -%}
-                {%- else -%}
-                  {%- render 'product-card', product: product, layout: 'grid' -%}
-                {%- endif -%}
+          {%- liquid
+            assign shown = 0
+            assign help_done = false
+            assign show_help = false
+            if help_block and paginate.current_page == 1
+              assign show_help = true
+            endif
+            assign ld_items = ''
+          -%}
+          {%- if show_help -%}
+            {%- comment -%} Collection §9: size help card, the size of one product card, on a blush background. {%- endcomment -%}
+            {%- capture help_card -%}
+              {%- liquid
+                assign guide_url = help_block.settings.guide_link | default: '/pages/nail-size-guide'
+                capture whatsapp_link
+                  render 'whatsapp-url', text: help_block.settings.whatsapp_message
+                endcapture
+                assign whatsapp_link = whatsapp_link | strip
+              -%}
+              <li class="min-w-0" {{ help_block.shopify_attributes }}>
+                <div class="flex h-full flex-col rounded-2xl bg-blush p-3 min-[390px]:p-4 sm:p-6">
+                  {%- render 'icon', name: 'ruler', class: 'size-6 text-wine max-sm:hidden', stroke: 1.5 -%}
+                  <h3 class="font-serif text-[1.375rem] leading-tight sm:mt-4 lg:text-[1.75rem]">{{ help_block.settings.heading }}</h3>
+                  <p class="mt-2 text-[13px] leading-snug text-mist sm:mt-3 sm:text-[15px]">{{ help_block.settings.text }}</p>
+                  <div class="mt-auto flex flex-col gap-2 pt-5">
+                    <a href="{{ guide_url }}" class="btn btn-primary btn-sm w-full px-2 sm:px-4">{{ help_block.settings.guide_label }}</a>
+                    {%- if whatsapp_link != blank and help_block.settings.whatsapp_label != blank -%}
+                      <a href="{{ whatsapp_link }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm w-full px-2 whitespace-nowrap sm:px-4">
+                        {{- help_block.settings.whatsapp_label -}}
+                        <span class="sr-only"> (opens WhatsApp)</span>
+                      </a>
+                    {%- endif -%}
+                  </div>
+                </div>
               </li>
+            {%- endcapture -%}
+          {%- endif -%}
+          <ul data-product-grid class="grid grid-cols-2 gap-x-3 gap-y-8 md:grid-cols-3 md:gap-x-4 lg:grid-cols-4 lg:gap-x-5 lg:gap-y-12">
+            {%- for pass in (1..2) -%}
+              {%- for product in collection.products -%}
+                {%- if pass == 1 -%}
+                  {%- unless product.available -%}{%- continue -%}{%- endunless -%}
+                {%- elsif product.available -%}
+                  {%- continue -%}
+                {%- endif -%}
+                {%- liquid
+                  assign shown = shown | plus: 1
+                  assign is_priority = false
+                  if shown <= 4 and paginate.current_page == 1
+                    assign is_priority = true
+                  endif
+                  assign position = paginate.current_offset | plus: shown
+                -%}
+                <li class="min-w-0">
+                  {%- render 'product-card', product: product, layout: 'grid', show_blurb: true, priority: is_priority -%}
+                </li>
+                {%- capture ld_entry -%}
+                  {"@type":"ListItem","position":{{ position }},"url":{{ request.origin | append: product.url | json }},"name":{{ product.title | json }}}
+                {%- endcapture -%}
+                {%- if ld_items != blank -%}{%- assign ld_items = ld_items | append: ',' -%}{%- endif -%}
+                {%- assign ld_items = ld_items | append: ld_entry -%}
+                {%- if show_help and help_done == false and shown == help_after -%}
+                  {%- assign help_done = true -%}
+                  {{- help_card -}}
+                {%- endif -%}
+              {%- endfor -%}
             {%- endfor -%}
+            {%- comment -%} Fewer products than the card's position: it closes the grid instead. {%- endcomment -%}
+            {%- if show_help and help_done == false -%}
+              {{- help_card -}}
+            {%- endif -%}
           </ul>
         {%- else -%}
-          <div class="rounded-lg bg-cloud-soft p-8 text-center">
-            <p class="text-lg">No sets match these filters.</p>
-            <a href="{{ clear_url }}" class="mt-3 inline-flex min-h-12 items-center underline underline-offset-4">Clear filters</a>
+          <div class="rounded-2xl bg-blush p-8 text-center">
+            <p class="text-lg">{{ section.settings.no_results_text }}</p>
+            <a href="{{ clear_url }}" class="btn btn-secondary mt-4">{{ section.settings.clear_label }}</a>
+          </div>
+        {%- endif -%}
+
+        <p data-grid-status aria-live="polite" class="sr-only"></p>
+
+        {%- if paginate.next -%}
+          <div data-pager class="mt-10 flex justify-center md:mt-12">
+            <a href="{{ paginate.next.url }}" data-load-more class="btn btn-secondary w-full min-[480px]:w-auto min-[480px]:min-w-60">{{ section.settings.load_more_label }}</a>
           </div>
         {%- endif -%}
       </div>
 
-      {%- if paginate.pages > 1 -%}
-        <nav aria-label="Pagination" class="mt-10 flex flex-wrap items-center justify-center gap-2">
-          {%- for part in paginate.parts -%}
-            {%- if part.is_link -%}
-              <a href="{{ part.url }}" class="grid size-12 place-items-center rounded-full border border-black/30 hover:border-black">{{ part.title }}</a>
-            {%- elsif part.title == paginate.current_page -%}
-              <span aria-current="page" class="grid size-12 place-items-center rounded-full border border-black bg-black text-white">{{ part.title }}</span>
-            {%- else -%}
-              <span aria-hidden="true" class="grid size-12 place-items-center text-mist">{{ part.title }}</span>
+      {%- if collection.products.size > 0 -%}
+        <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": {{ collection.title | json }},
+            "url": {{ request.origin | append: collection.url | json }},
+            {%- if collection.description != blank -%}
+              {%- capture description_text -%}{% render 'policy-text', text: collection.description %}{%- endcapture -%}
+              "description": {{ description_text | strip_html | strip | json }},
             {%- endif -%}
-          {%- endfor -%}
-        </nav>
+            "mainEntity": {
+              "@type": "ItemList",
+              "numberOfItems": {{ collection.products.size }},
+              "itemListElement": [{{ ld_items }}]
+            }
+          }
+        </script>
       {%- endif -%}
     {%- endpaginate -%}
   {%- endif -%}
-</section>
+</collection-grid>
 
 <script src="{{ 'collection.js' | asset_url }}" defer="defer"></script>
 
@@ -277,13 +519,39 @@
   "name": "Collection",
   "class": "section-main-collection",
   "settings": [
+    { "type": "header", "content": "Breadcrumb and header" },
+    { "type": "text", "id": "shop_label", "label": "Breadcrumb: Shop link", "default": "Shop" },
+    { "type": "text", "id": "count_one", "label": "Count word (one)", "default": "set" },
+    { "type": "text", "id": "count_other", "label": "Count word (many)", "default": "sets" },
+    {
+      "type": "paragraph",
+      "content": "The label, H1 and intro come from the collection: custom.label, its title and its description."
+    },
+    { "type": "checkbox", "id": "show_related", "label": "Show related collections", "default": true, "info": "Sister pages from the same Shop menu group. Pages under Theme settings → Navigation minimum stay hidden." },
+    { "type": "checkbox", "id": "show_delivery", "label": "Show the delivery checker on occasion pages", "default": true },
+    { "type": "text", "id": "delivery_heading", "label": "Delivery checker heading", "default": "Need it by a date? Enter your pincode." },
+    { "type": "checkbox", "id": "show_trust", "label": "Show the trust strip", "default": true },
+    { "type": "header", "content": "Filter and sort" },
     {
       "type": "checkbox",
       "id": "show_filters",
       "label": "Show filters",
       "default": true,
-      "info": "Filters come from Search & Discovery → Filters (shape, length, finish, colour, mood, price)."
+      "info": "Filters come from Search & Discovery → Filters: Shape, Length, Finish, Colour, Nails in a set, Availability. The group that matches the page (no Shape filter on a shape page) and options with 0 sets are hidden."
     },
+    { "type": "text", "id": "filter_label", "label": "Filter button", "default": "Filter" },
+    { "type": "text", "id": "close_label", "label": "Close button (screen readers)", "default": "Close filters" },
+    { "type": "text", "id": "clear_label", "label": "Clear all", "default": "Clear all" },
+    { "type": "text", "id": "apply_label", "label": "Show results", "default": "Show results" },
+    { "type": "text", "id": "remove_label", "label": "Remove filter (screen readers)", "default": "Remove filter" },
+    { "type": "text", "id": "price_from_label", "label": "Price from", "default": "From" },
+    { "type": "text", "id": "price_to_label", "label": "Price to", "default": "To" },
+    { "type": "text", "id": "sort_label", "label": "Sort", "default": "Sort" },
+    { "type": "text", "id": "sort_best", "label": "Sort: best selling", "default": "Best selling" },
+    { "type": "text", "id": "sort_newest", "label": "Sort: newest", "default": "Newest" },
+    { "type": "text", "id": "sort_price_asc", "label": "Sort: price low to high", "default": "Price: low to high" },
+    { "type": "text", "id": "sort_price_desc", "label": "Sort: price high to low", "default": "Price: high to low" },
+    { "type": "header", "content": "Product grid" },
     {
       "type": "range",
       "id": "products_per_page",
@@ -292,6 +560,28 @@
       "max": 48,
       "step": 4,
       "default": 24
+    },
+    { "type": "text", "id": "load_more_label", "label": "Load more", "default": "Load more" },
+    { "type": "text", "id": "previous_label", "label": "Link to the previous page", "default": "Show previous sets" },
+    { "type": "text", "id": "no_results_text", "label": "No results", "default": "No sets match these filters." },
+    { "type": "text", "id": "empty_heading", "label": "Empty collection heading", "default": "New sets land here soon" },
+    { "type": "text", "id": "empty_link_label", "label": "Empty collection link", "default": "Shop all press on nails" }
+  ],
+  "blocks": [
+    {
+      "type": "size_help",
+      "name": "Size help card",
+      "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "A card the size of one product card, inside the grid on the first page." },
+        { "type": "range", "id": "position", "label": "Show after product", "min": 4, "max": 24, "step": 1, "default": 8 },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Not sure of your size?" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Every box has nails in many sizes. Not sure which will fit? Send us a photo and we will help." },
+        { "type": "text", "id": "guide_label", "label": "Size guide button", "default": "Size Guide" },
+        { "type": "url", "id": "guide_link", "label": "Size guide link", "info": "Defaults to /pages/nail-size-guide." },
+        { "type": "text", "id": "whatsapp_label", "label": "WhatsApp button", "default": "WhatsApp a photo", "info": "Shows once Theme settings → Contact & social has a WhatsApp number." },
+        { "type": "text", "id": "whatsapp_message", "label": "WhatsApp message", "default": "Hi Zuve, can you help me find my nail size? I will send a photo." }
+      ]
     }
   ]
 }

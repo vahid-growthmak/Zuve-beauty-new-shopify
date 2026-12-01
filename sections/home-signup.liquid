@@ -1,0 +1,51 @@
+{%- comment -%}
+  Homepage §17 Sign up for 10% off. A full-width band: heading on the left; the
+  WhatsApp · Email toggle, one field and the button on the right
+  (snippets/signup-form; the toggle appears once a WhatsApp number is set).
+  id="signup": the announcement bar's 10% message scrolls here, and the
+  footer hides its own sign-up row on the homepage.
+  [CONFIRM] WhatsApp, email or both.
+{%- endcomment -%}
+<section id="signup" aria-labelledby="{{ section.id }}-title" class="px-gutter scroll-mt-20 bg-blush py-16 md:py-20 lg:scroll-mt-24 lg:py-24">
+  <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-16">
+    <div data-reveal>
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 id="{{ section.id }}-title" class="text-h2 mt-3">{% render 'policy-text', text: section.settings.heading %}</h2>
+      {%- if section.settings.text != blank -%}
+        <p class="mt-4 max-w-[30rem] text-[15px] leading-relaxed text-mist sm:text-base">{{ section.settings.text }}</p>
+      {%- endif -%}
+    </div>
+    <div class="min-w-0 lg:max-w-[34rem] lg:justify-self-end lg:w-full">
+      {%- render 'signup-form',
+        form_id: 'HomeSignup',
+        tone: 'light',
+        button_label: section.settings.button_label,
+        small_print: section.settings.small_print,
+        whatsapp_message: section.settings.whatsapp_message
+      -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home: sign up",
+  "settings": [
+    { "type": "paragraph", "content": "Homepage §17. Email sign-ups land in Customers, tagged newsletter. The WhatsApp option appears once Theme settings → Contact & social has a number." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Join the list" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "[first_order_offer]", "info": "[first_order_offer] comes from Theme settings → Policies & claims." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Get early access to new designs, restocks and festive order dates." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Get my 10% code" },
+    {
+      "type": "textarea",
+      "id": "small_print",
+      "label": "Small print",
+      "default": "By signing up you agree to get messages from Zuve Beauty. You can unsubscribe at any time."
+    },
+    { "type": "text", "id": "whatsapp_message", "label": "WhatsApp message", "default": "Hi Zuve! Please send my 10% first order code." }
+  ],
+  "presets": [{ "name": "Home: sign up" }]
+}
+{% endschema %}

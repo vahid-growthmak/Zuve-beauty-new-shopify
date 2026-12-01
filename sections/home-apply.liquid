@@ -1,0 +1,134 @@
+{%- comment -%}
+  Homepage §12 How to apply and what is in the box. Left: a short looping video
+  (muted, loop, playsinline, with a pause / play button; it never starts by
+  itself with reduced motion: assets/home.js <loop-video>). Until a video is
+  picked, a labelled "[TO SHOOT]" box holds its place. Right: H2 and the steps
+  as a real numbered list, then what is in the box (Theme settings →
+  Policies & claims → In the box), the glue line and the two guide links.
+{%- endcomment -%}
+{%- liquid
+  assign steps = section.blocks | where: 'type', 'step'
+  assign box_items = settings.in_the_box | split: ','
+-%}
+{%- if section.settings.video != blank -%}
+  <script src="{{ 'home.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+<section aria-labelledby="{{ section.id }}-title" class="px-gutter bg-blush py-16 md:py-20 lg:py-24">
+  <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div class="min-w-0">
+      {%- if section.settings.video != blank -%}
+        <loop-video class="relative block aspect-square overflow-hidden rounded-2xl bg-line md:aspect-[16/10] lg:aspect-[4/5]">
+          {{- section.settings.video | video_tag: muted: true, loop: true, playsinline: true, preload: 'metadata', image_size: '1200x', class: 'absolute inset-0 size-full object-cover' -}}
+          <button
+            type="button"
+            data-video-toggle
+            data-pause-label="{{ section.settings.pause_label | escape }}"
+            data-play-label="{{ section.settings.play_label | escape }}"
+            aria-label="{{ section.settings.play_label | escape }}"
+            class="absolute right-3 bottom-3 grid size-12 cursor-pointer place-items-center rounded-full bg-ink/85 text-cream transition-colors hover:bg-wine"
+          >
+            <span data-icon-pause hidden>
+              {% render 'icon', name: 'pause', class: 'size-5' %}
+            </span>
+            <span data-icon-play>{% render 'icon', name: 'play', class: 'size-5' %}</span>
+          </button>
+        </loop-video>
+      {%- else -%}
+        <div class="grid aspect-square place-items-center rounded-2xl border border-dashed border-line-strong bg-cream p-6 text-center md:aspect-[16/10] lg:aspect-[4/5]">
+          <div>
+            {%- render 'icon', name: 'play', class: 'mx-auto size-10 text-wine', stroke: 1.5 -%}
+            <p class="mt-4 text-sm font-semibold tracking-wide text-mist uppercase">{{ section.settings.video_placeholder }}</p>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="min-w-0">
+      <h2 id="{{ section.id }}-title" class="text-h2" data-reveal>{% render 'policy-text', text: section.settings.heading %}</h2>
+      {%- if steps.size > 0 -%}
+        <ol role="list" class="mt-8 space-y-5 md:mt-10">
+          {%- for block in steps -%}
+            <li class="flex gap-4" {{ block.shopify_attributes }}>
+              <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-cream">{{ forloop.index }}</span>
+              <div class="pt-1.5">
+                <h3 class="text-base font-semibold"><span class="sr-only">Step {{ forloop.index }}: </span>{{ block.settings.title }}</h3>
+                <p class="mt-1 text-[15px] leading-relaxed text-mist">{% render 'policy-text', text: block.settings.text %}</p>
+              </div>
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+
+      <div class="mt-8 rounded-2xl bg-cream p-5 sm:p-6 md:mt-10">
+        <h3 class="text-base font-semibold">{{ section.settings.box_heading }}</h3>
+        <ul class="mt-3 flex flex-wrap gap-2">
+          {%- if section.settings.box_first != blank -%}
+            <li class="rounded-full border border-line-strong px-3 py-1.5 text-sm">{{ section.settings.box_first }}</li>
+          {%- endif -%}
+          {%- for item in box_items -%}
+            {%- assign item_text = item | strip -%}
+            {%- if item_text != blank -%}
+              <li class="rounded-full border border-line-strong px-3 py-1.5 text-sm">{{ item_text }}</li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {%- if section.settings.note != blank -%}
+          <p class="mt-3 text-sm font-medium text-wine">{{ section.settings.note }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="mt-6 flex flex-col gap-x-8 sm:flex-row sm:flex-wrap">
+        {%- if section.settings.guide_label != blank and section.settings.guide_url != blank -%}
+          <a href="{{ section.settings.guide_url }}" class="group text-link gap-2 font-semibold">
+            {{- section.settings.guide_label -}}
+            {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.size_label != blank and section.settings.size_url != blank -%}
+          <a href="{{ section.settings.size_url }}" class="group text-link gap-2 font-semibold">
+            {{- section.settings.size_label -}}
+            {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home: how to apply",
+  "settings": [
+    { "type": "paragraph", "content": "Homepage §12. The box list comes from Theme settings → Policies & claims → In the box." },
+    { "type": "video", "id": "video", "label": "Application video", "info": "About 15 seconds. Plays muted on a loop with a pause button; not by itself with reduced motion." },
+    { "type": "text", "id": "video_placeholder", "label": "Placeholder (no video yet)", "default": "[TO SHOOT: 15 second application video]" },
+    { "type": "text", "id": "pause_label", "label": "Pause button label", "default": "Pause the application video" },
+    { "type": "text", "id": "play_label", "label": "Play button label", "default": "Play the application video" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Put them on in [apply_time]" },
+    { "type": "text", "id": "box_heading", "label": "Box heading", "default": "What is in the box" },
+    { "type": "text", "id": "box_first", "label": "First box item", "default": "Press on nails" },
+    { "type": "text", "id": "note", "label": "Small line", "default": "Nail glue is not included." },
+    { "type": "text", "id": "guide_label", "label": "Guide link label", "default": "Full application guide" },
+    { "type": "url", "id": "guide_url", "label": "Guide link" },
+    { "type": "text", "id": "size_label", "label": "Size link label", "default": "Find your size" },
+    { "type": "url", "id": "size_url", "label": "Size link" }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Prep" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Push back your cuticles and wipe each nail with the alcohol wipe." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home: how to apply",
+      "blocks": [{ "type": "step" }]
+    }
+  ]
+}
+{% endschema %}

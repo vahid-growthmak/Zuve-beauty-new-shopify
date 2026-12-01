@@ -4,7 +4,7 @@
   Stores on Shopify's new customer accounts never render this template.
 {%- endcomment -%}
 {%- liquid
-  assign button = 'inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85'
+  assign button = 'inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full bg-black px-7 font-medium text-white transition-opacity hover:opacity-85'
   assign recover_success = false
   assign recover_open = false
 -%}
@@ -59,7 +59,7 @@
           <div class="mt-10 border-t border-cloud pt-8">
             <h2 class="text-lg font-semibold">Checking out?</h2>
             {%- form 'guest_login', class: 'mt-4' -%}
-              <button type="submit" class="inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-xl border border-black px-7 font-medium transition-colors hover:bg-black hover:text-white">
+              <button type="submit" class="inline-flex h-[52px] w-full cursor-pointer items-center justify-center rounded-full border border-black px-7 font-medium transition-colors hover:bg-black hover:text-white">
                 Continue as a guest
               </button>
             {%- endform -%}

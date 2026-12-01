@@ -1,41 +1,104 @@
 /*
- * Collection filter & sort bar (replaces the client-side CollectionGrid state).
- * Filtering itself is plain links to Shopify's filter URLs; this only toggles
- * the filter panel (remembered for the tab, so it stays open between filter
- * clicks) and submits the sort form when the select changes.
+ * Collection page (sections/main-collection.liquid, Collection §7 and §8).
+ * Filtering and sorting stay plain GET forms and links to Shopify's filter URLs,
+ * so they work without JS. This file only:
+ *   - opens and closes the filter panel (<dialog>: side panel on desktop, bottom sheet on phones),
+ *   - drops empty price fields before the filter form submits,
+ *   - submits the sort form when the select changes,
+ *   - turns "Load more" (a real ?page=2 link) into an in-place append through the
+ *     Section Rendering API, keeping the current sort and filters.
  */
 (() => {
-  const KEY = "zuve-filters-open"
+  if (customElements.get("collection-grid")) return
 
-  class FilterToggle extends HTMLElement {
+  class CollectionGrid extends HTMLElement {
     connectedCallback() {
-      this.button = this.querySelector("button")
-      this.panel = document.getElementById(this.button?.getAttribute("aria-controls") || "")
-      if (!this.button || !this.panel) return
-      let remembered = false
-      try {
-        remembered = sessionStorage.getItem(KEY) === "1"
-      } catch {}
-      if (remembered) this.set(true)
-      this.button.addEventListener("click", () => this.set(this.button.getAttribute("aria-expanded") !== "true"))
-    }
-    set(open) {
-      this.button.setAttribute("aria-expanded", String(open))
-      this.panel.hidden = !open
-      try {
-        sessionStorage.setItem(KEY, open ? "1" : "0")
-      } catch {}
-    }
-  }
-  if (!customElements.get("filter-toggle")) customElements.define("filter-toggle", FilterToggle)
+      this.dialog = this.querySelector("dialog.filter-panel")
+      this.addEventListener("click", (event) => this.onClick(event))
 
-  class SortSelect extends HTMLElement {
-    connectedCallback() {
-      this.querySelector("select")?.addEventListener("change", (event) => {
+      this.querySelector("[data-sort-select]")?.addEventListener("change", (event) => {
         const form = event.target.form
         if (form) form.requestSubmit ? form.requestSubmit() : form.submit()
       })
+
+      this.querySelector("[data-filter-form]")?.addEventListener("submit", (event) => {
+        event.currentTarget.querySelectorAll('input[type="number"]').forEach((input) => {
+          if (input.value.trim() === "") input.disabled = true
+        })
+      })
+
+      if (this.dialog) {
+        // A click on the dimmed backdrop lands on the <dialog> itself.
+        this.dialog.addEventListener("click", (event) => {
+          if (event.target === this.dialog) this.closeFilters()
+        })
+        this.dialog.addEventListener("close", () => {
+          document.documentElement.classList.remove("filter-panel-open")
+          this.opener?.focus()
+        })
+      }
+    }
+
+    onClick(event) {
+      const opener = event.target.closest("[data-filter-open]")
+      if (opener) return this.openFilters(opener)
+      if (event.target.closest("[data-filter-close]")) return this.closeFilters()
+      const more = event.target.closest("[data-load-more]")
+      if (more) {
+        event.preventDefault()
+        this.loadMore(more)
+      }
+    }
+
+    openFilters(opener) {
+      if (!this.dialog || this.dialog.open) return
+      this.opener = opener
+      if (typeof this.dialog.showModal === "function") {
+        this.dialog.showModal()
+        document.documentElement.classList.add("filter-panel-open")
+      } else {
+        this.dialog.setAttribute("open", "")
+      }
+    }
+
+    closeFilters() {
+      if (!this.dialog) return
+      if (typeof this.dialog.close === "function") this.dialog.close()
+      else this.dialog.removeAttribute("open")
+    }
+
+    async loadMore(link) {
+      if (this.busy) return
+      this.busy = true
+      link.setAttribute("aria-busy", "true")
+      link.classList.add("opacity-60")
+      try {
+        const url = new URL(link.href, window.location.href)
+        url.searchParams.set("section_id", this.dataset.sectionId)
+        const response = await fetch(url, { headers: { Accept: "text/html" } })
+        if (!response.ok) throw new Error(String(response.status))
+        const doc = new DOMParser().parseFromString(await response.text(), "text/html")
+        const items = [...doc.querySelectorAll("[data-product-grid] > li")]
+        const grid = this.querySelector("[data-product-grid]")
+        if (!grid || !items.length) throw new Error("No products")
+        grid.append(...items)
+        const pager = this.querySelector("[data-pager]")
+        const nextPager = doc.querySelector("[data-pager]")
+        if (pager) nextPager ? pager.replaceWith(nextPager) : pager.remove()
+        const status = this.querySelector("[data-grid-status]")
+        if (status) status.textContent = `${items.length} more ${items.length === 1 ? "set" : "sets"} loaded.`
+        items[0].querySelector("a[href]")?.focus({ preventScroll: true })
+        window.Zuve?.reveal?.(grid)
+      } catch {
+        // Fall back to the real page link.
+        window.location.href = link.href
+      } finally {
+        this.busy = false
+        link.removeAttribute("aria-busy")
+        link.classList.remove("opacity-60")
+      }
     }
   }
-  if (!customElements.get("sort-select")) customElements.define("sort-select", SortSelect)
+
+  customElements.define("collection-grid", CollectionGrid)
 })()

@@ -2,7 +2,7 @@
 (() => {
   const DAY = 86400000
 
-  // Steps back `days` business days (Mon–Sat; Sundays don't count) from a date.
+  // Steps back `days` business days (Monday to Saturday; Sundays don't count) from a date.
   const subtractBusinessDays = (date, days) => {
     const d = new Date(date)
     let left = days

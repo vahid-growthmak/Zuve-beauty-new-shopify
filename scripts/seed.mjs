@@ -8,6 +8,13 @@
  *   npm run seed                              first pass: every step except `templates`
  *   npm run seed -- --only=products,publish   just those steps
  *   npm run seed -- --only=templates          second pass, after the theme is pushed
+ *   npm run seed -- --overwrite-existing      also update products the seed didn't create
+ *
+ * Live stores: products are matched by handle. A product that already exists
+ * and doesn't carry the `seeded` tag (i.e. a real catalogue product) is left
+ * alone unless --overwrite-existing is passed, so a seed run can't replace a
+ * live store's titles, prices or photos. Legal policies that already have text
+ * are kept the same way.
  *
  * Env (process env, then .env in the repo root):
  *   SHOPIFY_STORE               xxx.myshopify.com
@@ -41,6 +48,7 @@ const REQUIRED_SCOPES = [
 
 const args = process.argv.slice(2)
 const DRY = args.includes("--dry-run")
+const OVERWRITE_EXISTING = args.includes("--overwrite-existing")
 const onlyArg = args.find((a) => a.startsWith("--only="))
 const steps = onlyArg ? onlyArg.slice("--only=".length).split(",").map((s) => s.trim()).filter(Boolean) : FIRST_PASS
 for (const step of steps) if (!ALL_STEPS.includes(step)) fail(`Unknown step "${step}". Steps: ${ALL_STEPS.join(", ")}`)
@@ -369,21 +377,37 @@ const STEP_IMPL = {
     // Product attributes: pinned in the admin, readable on the storefront, and
     // filterable once added in Search & Discovery → Filters (a manual step, see README).
     const defs = [
-      ["mood", "Mood", "single_line_text_field", "Soft Muse or Dark Siren."],
-      ["shape", "Shape", "single_line_text_field", "Almond, Square, Coffin, Oval or Squoval."],
+      ["category", "Category", "single_line_text_field", "Dark Feminine, Soft Feminine, Bare Necessities or Everyday Essentials."],
+      ["shape", "Shape", "single_line_text_field", "Almond, Oval, Square, Coffin or Squoval."],
       ["length", "Length", "single_line_text_field", "Short, Medium or Long."],
-      ["finish", "Finish", "single_line_text_field", "French, Cat-eye, Chrome, Floral, Solid, Shimmer…"],
-      ["colour", "Colour", "single_line_text_field", "Main colour family, for the colour collections."],
-      ["occasions", "Occasions", "list.single_line_text_field", "Occasions the set suits."],
+      ["style", "Finish and style", "list.single_line_text_field", "French tip, Cat eye, Glossy, Shimmer, Matte, Floral."],
+      ["colour", "Colour", "single_line_text_field", "Colour family, matching a colour collection (Red, Burgundy and Wine, …)."],
+      ["colour_name", "Colour (as described)", "single_line_text_field", "Specifications tab, e.g. Chocolate brown French tips."],
+      ["look", "Line under the name", "single_line_text_field", "Colour and style for the product page line, e.g. Brown French tip."],
+      ["material", "Material", "single_line_text_field", "Soft gel only for the sets the master sheet marks as soft gel."],
+      ["occasions", "Occasions", "list.single_line_text_field", "Festive, Bridal, Wedding guest, Party, Office, Everyday, Date night, Valentine."],
       ["nails", "Nails per set", "number_integer", "Number of nails in the set."],
-      ["sizes", "Sizes in set", "number_integer", "[CONFIRM] Distinct sizes in the set."],
-      ["blurb", "Card blurb", "single_line_text_field", "One line for cards and the product page intro."],
-      ["added", "Added (YYYY-MM)", "single_line_text_field", "Month the product went live, for New In."],
+      ["sizes", "Sizes in the set", "single_line_text_field", "[CONFIRM] Left blank until the client confirms; the row hides when blank."],
+      ["blurb", "Card line", "single_line_text_field", "One-line finish description on collection product cards."],
+      ["faqs", "Product FAQs", "json", "[{\"q\": \"…\", \"a\": \"…\"}], six questions about this product only."],
+      ["added", "Added (YYYY-MM)", "single_line_text_field", "Month the product went live."],
     ]
-    for (const [key, name, type, description] of defs) {
-      const definition = { name, namespace: "custom", key, type, description, ownerType: "PRODUCT", pin: true, access: { storefront: "PUBLIC_READ" } }
+    // Collection content (Collection Page doc): editable per collection in the admin.
+    const collectionDefs = [
+      ["group", "Group", "single_line_text_field", "shop, category, shape, length, finish, colour or occasion: picks the related-collection chips."],
+      ["menu_name", "Menu name", "single_line_text_field", "Short name used in the breadcrumb and headings, e.g. Dark Feminine."],
+      ["label", "Small label", "single_line_text_field", "Eyebrow above the H1, e.g. Shop by category."],
+      ["image_asset", "Fallback image (theme asset)", "single_line_text_field", "Theme asset file used when the collection has no image."],
+      ["pairs", "Pairs that ship free", "json", "[{\"label\", \"a\": handle, \"b\": handle}] (Collection §10)."],
+      ["how_to_wear", "How to wear", "json", "{\"text\", \"cards\": [{\"title\", \"text\", \"tags\", \"product\", \"button_label\", \"collection\"}]} (Collection §11)."],
+      ["explore", "Explore more", "json", "[{\"collection\": handle, \"title\", \"text\"}] (Collection §12)."],
+      ["faqs", "Collection FAQs", "json", "[{\"q\", \"a\"}], 4 questions about this collection only (Collection §13)."],
+    ]
+    const all = [...defs.map((d) => [...d, "PRODUCT"]), ...collectionDefs.map((d) => [...d, "COLLECTION"])]
+    for (const [key, name, type, description, ownerType] of all) {
+      const definition = { name, namespace: "custom", key, type, description, ownerType, pin: true, access: { storefront: "PUBLIC_READ" } }
       if (DRY) {
-        plan(`definitions: product custom.${key} (${type}, pinned, storefront PUBLIC_READ)`)
+        plan(`definitions: ${ownerType.toLowerCase()} custom.${key} (${type}, pinned, storefront PUBLIC_READ)`)
         continue
       }
       const result = await gql(
@@ -393,15 +417,20 @@ const STEP_IMPL = {
         { definition },
       )
       const taken = result.metafieldDefinitionCreate.userErrors.some((e) => e.code === "TAKEN")
-      check(result.metafieldDefinitionCreate, `definitions: custom.${key}`, ["TAKEN"])
-      log(`definitions: custom.${key} ${taken ? "exists" : "created"}`)
+      check(result.metafieldDefinitionCreate, `definitions: ${ownerType.toLowerCase()} custom.${key}`, ["TAKEN"])
+      log(`definitions: ${ownerType.toLowerCase()} custom.${key} ${taken ? "exists" : "created"}`)
     }
   },
 
   async products() {
     const ids = await idMap("products", "Product")
     for (const product of data.products) {
-      const existing = await findOne("products", product.handle, "id handle media(first: 50) { nodes { id } }")
+      const existing = await findOne("products", product.handle, "id handle tags media(first: 50) { nodes { id } }")
+      if (existing && !existing.tags?.includes("seeded") && !OVERWRITE_EXISTING) {
+        warn(`products: ${product.handle} already exists and wasn't created by the seed; left as it is (pass --overwrite-existing to update it)`)
+        ids.set(product.handle, existing.id)
+        continue
+      }
       const media = existing?.media?.nodes ?? []
       // productSet is declarative: the files list replaces the product's media.
       // Keep existing media by id when the product already has all its photos.
@@ -417,13 +446,14 @@ const STEP_IMPL = {
         vendor: product.vendor,
         productType: product.productType,
         status: product.status,
-        tags: product.tags,
+        tags: [...new Set([...product.tags, "seeded"])],
         seo: product.seo,
         productOptions: [{ name: "Title", values: [{ name: "Default Title" }] }],
         variants: [
           {
             optionValues: [{ optionName: "Title", name: "Default Title" }],
             price: product.price,
+            ...(product.compareAtPrice ? { compareAtPrice: product.compareAtPrice } : {}),
             // Untracked + CONTINUE keeps every set buyable until stock is wired up.
             inventoryPolicy: "CONTINUE",
             inventoryItem: { sku: product.sku, tracked: false },
@@ -603,22 +633,22 @@ const STEP_IMPL = {
     let blogId
     const blog = await findOne("blogs", "news", "id handle title")
     if (DRY) {
-      plan(`blog: find or create blog "news", titled Journal`)
+      plan(`blog: find or create blog "news", titled Blog`)
       blogId = fakeId("Blog", "news")
     } else if (blog) {
       blogId = blog.id
-      if (blog.title !== "Journal") {
+      if (blog.title !== "Blog") {
         const result = await gql(
           `mutation($id: ID!, $blog: BlogUpdateInput!) { blogUpdate(id: $id, blog: $blog) { blog { id } userErrors { field message code } } }`,
-          { id: blogId, blog: { title: "Journal" } },
+          { id: blogId, blog: { title: "Blog" } },
         )
-        check(result.blogUpdate, "blog: rename to Journal")
+        check(result.blogUpdate, "blog: rename to Blog")
       }
       log(`blog: using /blogs/news`)
     } else {
       const result = await gql(
         `mutation($blog: BlogCreateInput!) { blogCreate(blog: $blog) { blog { id } userErrors { field message code } } }`,
-        { blog: { title: "Journal", handle: "news" } },
+        { blog: { title: "Blog", handle: "news" } },
       )
       check(result.blogCreate, "blog: create news")
       blogId = result.blogCreate.blog.id
@@ -666,9 +696,16 @@ const STEP_IMPL = {
   },
 
   async policies() {
+    // A live store's legal policies are only replaced with --overwrite-existing.
+    const current = DRY ? [] : (await gql(`{ shop { shopPolicies { type body } } }`)).shop.shopPolicies
     for (const doc of data.policies) {
       if (DRY) {
-        plan(`policies: ${doc.type} → /policies/${doc.handle}${doc.pendingLegalText ? " ([CONFIRM] full legal text pending)" : ""}`)
+        plan(`policies: ${doc.type} → /policies/${doc.handle}${doc.pendingLegalText ? " ([CONFIRM] full legal text pending)" : ""} (skipped if the store already has text, unless --overwrite-existing)`)
+        continue
+      }
+      const existing = current.find((p) => p.type === doc.type)
+      if (existing?.body?.trim() && existing.body !== doc.bodyHtml && !OVERWRITE_EXISTING) {
+        warn(`policies: ${doc.handle} already has text in this store; left as it is (pass --overwrite-existing to replace it)`)
         continue
       }
       const result = await gql(

@@ -5,8 +5,22 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     {%- comment -%} viewport-fit=cover exposes the safe-area insets used for notch and gesture-bar padding. {%- endcomment -%}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#000000">
-    <link rel="canonical" href="{{ canonical_url }}">
+    <meta name="theme-color" content="#fbf8f4">
+    {%- comment -%}
+      Filtered or sorted collection URLs point their canonical at the collection
+      itself (Global Layout §12); only ?page=n is kept so later pages stay indexable.
+      Products reached through a collection already canonicalise to /products/<handle>.
+    {%- endcomment -%}
+    {%- liquid
+      assign page_canonical = canonical_url
+      if request.page_type == 'collection' and collection
+        assign page_canonical = request.origin | append: collection.url
+        if current_page > 1
+          assign page_canonical = page_canonical | append: '?page=' | append: current_page
+        endif
+      endif
+    -%}
+    <link rel="canonical" href="{{ page_canonical }}">
 
     {%- if settings.favicon != blank -%}
       <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
@@ -30,13 +44,9 @@
       <meta name="description" content="{{ page_description | escape }}">
     {%- endif -%}
 
-    {% render 'meta-tags' %}
+    {% render 'meta-tags', canonical: page_canonical %}
 
-    {%- comment -%}
-      Free stand-ins for the template's PP Mori (sans) and PP Editorial New Italic
-      (serif): Hanken Grotesk (variable, 400–700) and Instrument Serif italic,
-      self-hosted from theme assets like next/font did (latin + latin-ext, which carries ₹).
-    {%- endcomment -%}
+    {%- comment -%} Brand fonts: Inter Tight and Instrument Serif, self-hosted (Global Layout §2). {%- endcomment -%}
     {% render 'font-faces' %}
 
     {{ 'theme.css' | asset_url | stylesheet_tag: preload: true }}
@@ -51,10 +61,13 @@
           cartAdd: {{ routes.cart_add_url | json }},
           cartChange: {{ routes.cart_change_url | json }},
           cartUpdate: {{ routes.cart_update_url | json }},
-          search: {{ routes.search_url | json }}
+          search: {{ routes.search_url | json }},
+          predictiveSearch: {{ routes.predictive_search_url | json }}
         },
         policy: {
           freeShippingFrom: {{ settings.free_shipping_from | default: 0 | json }},
+          processingText: {{ settings.processing_time | json }},
+          deliveryText: {{ settings.delivery_time | json }},
           processingDays: [{{ settings.processing_days_min | default: 1 }}, {{ settings.processing_days_max | default: 2 }}],
           metroDays: [{{ settings.delivery_metro_min | default: 4 }}, {{ settings.delivery_metro_max | default: 5 }}],
           otherDays: [{{ settings.delivery_other_min | default: 4 }}, {{ settings.delivery_other_max | default: 7 }}],

@@ -1,16 +1,19 @@
 # Zuve Beauty: Shopify theme
 
-A native Shopify Online Store 2.0 theme for Zuve Beauty (press-on nails),
+A native Shopify Online Store 2.0 theme for Zuve Beauty (press on nails),
 plus the tooling that builds its CSS and seeds a store with its content.
 The theme folders sit at the repo root, so the repo can be connected
 directly with Shopify's GitHub integration.
+
+The spec is the four client documents in `Updation/` (final, November 2026):
+Global Layout, Homepage, Collection Page and Product Page.
 
 ```
 assets/  config/  layout/  locales/  sections/  snippets/  templates/
             The theme Shopify serves. Everything else is ignored by Shopify.
 src/        Tailwind input (theme.css + one stylesheet per area) → assets/theme.css
-data/       Store content: products, collections, pages, Journal, policies, menus (see data/README.md)
-media/      Files that go to Shopify Files rather than the theme (the hero film)
+data/       Demo store content: products, collections, pages, blog, policies, menus (see data/README.md)
+media/      Files that go to Shopify Files rather than the theme (the old intro film)
 scripts/    seed.mjs (Admin API), verify.mjs, build-icons.mjs, check.sh
 CONTRACT.md Section names, setting IDs and metafield keys shared by the theme and the data
 ```
@@ -19,21 +22,21 @@ CONTRACT.md Section names, setting IDs and metafield keys shared by the theme an
 
 | Area | Shopify |
 |---|---|
-| Home (sitemap sections 1.1–1.17) | `templates/index.json`, one section per sitemap row |
-| Product page (14.1–14.17) | `templates/product.json` + `main-product` and the product sections |
-| Collections | Smart collections (on tags) or manual ones + `main-collection`; collections with extra blocks use `collection.<handle>.json` |
-| Hand-built pages (about, hubs, Find My Set, Build a Bundle…) | Shopify pages with `page.<handle>.json` templates |
+| Homepage (Homepage doc, 18 sections) | `templates/index.json`, one section per doc section |
+| Product page (Product Page doc) | `templates/product.json` + `main-product` and the product sections |
+| Collections (Collection Page doc, 39 pages) | One template, `templates/collection.json`; smart collections on product tags (bestsellers is manual); per-collection content from collection metafields |
+| Hand-built pages (about, hubs, Find My Set…) | Shopify pages with `page.<handle>.json` templates |
 | Guides, cities, keyword landing, reserved pages | Shopify pages on shared templates (`page.guide`, `page.city`, `page.landing`, `page.reserved`) driven by page metafields |
-| Journal | Blog `news` + articles with metafields |
+| Blog | Blog `news` + articles with metafields |
 | Legal policies | Shopify's own policies (`/policies/*`) |
 | Figures, claims, contact details | Theme settings → Policies & claims, Contact & social |
-| Navigation | Menus: `main-menu` (3 levels), `footer-shop`, `footer-nail-school`, `footer-help`, `footer-legal` |
+| Navigation | Menus: `main-menu` (Home · Shop ▾ 7-column mega menu · Nail School ▾ · Blog · About Us), `footer-shop`, `footer-nail-school`, `footer-help`, `footer-company`, `footer-legal`, `mobile-help`. Collection links hide until the collection has 4 products (Theme settings → Navigation) |
 | Bag and checkout | Shopify's cart (AJAX Cart API) and checkout |
-| Wishlist, recently viewed | localStorage, in `assets/theme.js` |
-| Newsletter | Shopify customer form: sign-ups land in Customers, tagged `newsletter` |
+| 10% sign-up | Shopify customer form: sign-ups land in Customers, tagged `newsletter`. A WhatsApp option appears once a number is set |
 | Contact form | Shopify contact form: messages go to the store email |
-| Styling | Tailwind v4 compiled to one CSS file; motion is CSS + IntersectionObserver; icons are `snippets/icon.liquid` |
-| Fonts | Hanken Grotesk + Instrument Serif, self-hosted in `assets/` |
+| Styling | Brand tokens (Ink, Cream, Wine, Blush, Deep wine) and Tailwind v4 compiled to one CSS file; motion is CSS + IntersectionObserver; icons are `snippets/icon.liquid` |
+| Fonts | Inter Tight + Instrument Serif, self-hosted in `assets/` |
+| Delivery checker | States the policy times for a pincode, never a guessed date, until a Shiprocket lookup is wired in (`assets/delivery-estimate.js`) |
 | Images | `snippets/media-image.liquid` (Shopify CDN sizes for uploaded images, theme assets as fallback) |
 | SEO | Shopify's generated sitemap.xml and robots.txt; `seo.hidden` metafield for noindex |
 
@@ -76,23 +79,27 @@ points at a product, page or template that doesn't exist yet.
    SHOPIFY_ADMIN_ACCESS_TOKEN=shpat_…
    # optional: SHOPIFY_API_VERSION=2026-01
    ```
-2. **Seed** the store. Check the plan first; it needs no token:
+2. **Seed** the store. Check the plan first; it needs no token.
+   On a store that already has products (the live Zuve store does), the seed
+   leaves every existing product it didn't create untouched, and keeps legal
+   policies that already have text; `--overwrite-existing` lifts both guards.
+   `data/` holds demo content (22 products), not the client's 54-product
+   master sheet:
    ```bash
    npm run seed -- --dry-run
    npm run seed
    ```
-   This uploads the photos and the hero film to Files, creates the metafield
-   definitions, 22 products, 58 collections (smart where a tag rule selects
-   exactly the right sets, manual otherwise; see `data/README.md`), pages, the
-   Journal blog and its articles, the four legal policies, the five menus and
-   the gift-card redirect, and publishes products and collections to the
-   Online Store. It's idempotent by handle, so it's safe to re-run;
+   This uploads the photos (and the old intro film, which no page uses now)
+   to Files, creates the metafield definitions, the demo products, the 39
+   collections (smart on product tags; see `data/README.md`), pages, the blog
+   and its articles, the four legal policies, the menus and the redirects, and
+   publishes products and collections to the Online Store. It's idempotent by handle, so it's safe to re-run;
    `--only=products,collections` runs single steps.
 3. **Push the theme** as an unpublished theme (or connect GitHub, below):
    ```bash
    npm run build:css && npm run push -- --store your-store.myshopify.com
    ```
-4. **Assign templates** to the collections and pages that use their own:
+4. **Assign templates** to the pages that use their own:
    ```bash
    npm run seed -- --only=templates
    ```
@@ -107,17 +114,19 @@ These can't be done from the theme or the Admin API:
    Settings → General → Store currency → Change formatting: set
    "HTML with currency" and "HTML without currency" to `₹{{amount_no_decimals}}`
    so prices read `₹799`.
-2. **Filters.** Apps → Search & Discovery → Filters: add Shape, Length, Finish,
-   Colour, Mood and Occasions (product metafields `custom.*`, created by the
-   seed), plus Price and Availability. The collection page renders whatever is
-   configured there.
-3. **Reviews.** Install Judge.me. It writes `reviews.rating` and
+2. **Filters.** Apps → Search & Discovery → Filters: add Shape, Length,
+   Finish and style, Colour and Nails in a set (product metafields
+   `custom.shape`, `custom.length`, `custom.style`, `custom.colour`,
+   `custom.nails`, created by the seed), plus Availability. The collection page
+   renders whatever is configured there and hides the group that matches the
+   page (no Shape filter on a shape page).
+3. **Homepage SEO.** Online Store → Preferences: title "Reusable Press On Nails
+   in India | Zuve Beauty" and the meta description from the Homepage doc.
+4. **Reviews.** Install Judge.me. It writes `reviews.rating` and
    `reviews.rating_count`, which the cards and PDP read; ratings only show from
-   3 reviews (Theme settings → Reviews). Add Judge.me's app block to the product
-   reviews section in the theme editor.
-4. **Hero film.** The seed uploads `media/zuve-intro.mp4` to Content → Files;
-   pick it in the home hero's Video setting. It only plays on screens ≥768px
-   without reduced motion (Z-15).
+   3 reviews (Theme settings → Reviews). Add Judge.me's app block to the
+   reviews sections (product page, homepage, collection page) in the theme
+   editor.
 5. **WhatsApp.** Once there's a number, add it in Theme settings → Contact &
    social. Every WhatsApp button appears automatically (Z-25).
 6. **Customer accounts.** The `customers/*` templates support classic
@@ -126,18 +135,31 @@ These can't be done from the theme or the Admin API:
 7. **Payments, COD and shipping rates.** Razorpay, COD (and its fee), the ₹1,500
    free-shipping threshold and the ₹100 flat rate are store settings
    (Settings → Payments / Shipping and delivery). Keep them equal to the theme
-   settings, which only describe them.
-8. **Email marketing.** Newsletter sign-ups are real. Set up the welcome
-   email (and the first-order code, if the 10% offer is confirmed) in Shopify
-   Email or Klaviyo before promoting it.
+   settings, which only describe them. The COD fee is unconfirmed, so no copy
+   states one.
+8. **Email marketing.** Sign-ups are real. Set up the welcome email with the
+   10% first-order code in Shopify Email or Klaviyo before promoting it.
+9. **Products.** Shorten product titles to "[Name] Press On Nails", fill the
+   product metafields and tags listed in `CONTRACT.md` so the 39 collections
+   fill themselves, hide Ethereal Bloom, Mauve Me and Prey For Me, and publish
+   the 14 unpublished sets once confirmed.
+10. **Photos and videos.** Pick the real product photos, the application
+   video (Homepage §12), creator reels and the founder photo in the theme
+   editor; until then those spots show labelled placeholders.
 
 ## Things still waiting on the client
 
-COD fee vs "paid in full", wear time and reuse count, the 10% first-order and
-bundle offers, bestseller order (the `bestsellers` collection is manual),
-per-product photography, finishes and moods (product metafields), founder
-names and photos, the WhatsApp number, order-by dates, and the application
-video for How it works.
+From the four docs: the 10% offer channel (WhatsApp, email or both), the
+WhatsApp number, the COD fee, wear time, prices that differ between the master
+sheet and the live site, nail counts (Leopard Chic, Red Flag Energy, Glazed
+Blush, Eyes That Lie), which sets are soft gel, Eyes That Lie's shape, length
+and colour, publishing the 14 unpublished sets, Bare Basics vs Bare
+Necessities (where "Shop Bare Basics" links), occasion tags, at least 2 more
+Everyday Essentials sets, sizes in each set, the legal company name, grievance
+officer / manufacturer / country of origin (needed from 1 January 2027),
+founder names and photo, order-by dates, real product photos, and the
+application and creator videos. The Festive and Valentine homepage tabs have
+no doc copy yet; their text comes from the collection intros.
 
 ## Deploying and the GitHub sync
 

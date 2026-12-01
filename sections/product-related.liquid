@@ -1,0 +1,101 @@
+{%- comment -%}
+  Product §6 You may also like: an H2 and 4 product cards.
+  Which sets, in this order (never the current product, in stock only):
+    1. same category and a shared style   (category collection)
+    2. same shape and a shared style      (shape collection)
+    3. same shape                         (shape collection)
+    4. same category                      (category collection)
+    5. anything else in stock, to fill the row
+  Desktop: 4 in a row. Phones: a swipe row with 2 cards in view; tablets 3.
+{%- endcomment -%}
+{%- liquid
+  assign max = section.settings.limit
+  assign category = product.metafields.custom.category.value
+  assign shape = product.metafields.custom.shape.value
+  assign styles = product.metafields.custom.style.value
+  assign category_handle = category | handleize
+  assign shape_handle = shape | handleize | append: '-nails'
+  assign category_products = nil
+  assign shape_products = nil
+  if category != blank and collections[category_handle] != blank
+    assign category_products = collections[category_handle].products
+  endif
+  if shape != blank and collections[shape_handle] != blank
+    assign shape_products = collections[shape_handle].products
+  endif
+  assign seen = ',' | append: product.handle | append: ','
+  assign count = 0
+-%}
+{%- capture items -%}
+  {%- for tier in (1..5) -%}
+    {%- liquid
+      case tier
+        when 1
+          assign pool = category_products
+        when 2
+          assign pool = shape_products
+        when 3
+          assign pool = shape_products
+        when 4
+          assign pool = category_products
+        else
+          assign pool = collections.all.products
+      endcase
+    -%}
+    {%- for candidate in pool -%}
+      {%- if count >= max -%}{%- break -%}{%- endif -%}
+      {%- liquid
+        assign key = ',' | append: candidate.handle | append: ','
+        assign include = true
+        if candidate.available == false or seen contains key
+          assign include = false
+        endif
+        if include and tier <= 2
+          assign include = false
+          assign candidate_styles = candidate.metafields.custom.style.value
+          for candidate_style in candidate_styles
+            if styles contains candidate_style
+              assign include = true
+              break
+            endif
+          endfor
+        endif
+      -%}
+      {%- if include -%}
+        {%- liquid
+          assign seen = seen | append: candidate.handle | append: ','
+          assign count = count | plus: 1
+        -%}
+        <li class="w-[calc((100%-0.75rem)/2)] shrink-0 snap-start md:w-[calc((100%-2rem)/3)] lg:w-auto">
+          {%- render 'product-card', product: candidate, layout: 'grid' -%}
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if count > 0 -%}
+  <section class="px-gutter py-14 md:py-16 lg:py-24">
+    <div data-reveal>
+      {%- render 'section-title', top: section.settings.heading -%}
+      <ul
+        aria-label="{{ section.settings.heading | escape }}"
+        class="no-scrollbar bleed-right mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain md:mt-8 md:gap-4 lg:mt-10 lg:mr-0 lg:grid lg:grid-cols-4 lg:gap-5 lg:overflow-visible lg:pr-0"
+      >
+        {{- items -}}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "You may also like",
+  "class": "section-product-related",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "You may also like" },
+    { "type": "range", "id": "limit", "label": "Sets to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "You may also like" }]
+}
+{% endschema %}

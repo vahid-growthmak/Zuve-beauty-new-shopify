@@ -1,22 +1,37 @@
 {%- comment -%}
-  Sticky bottom bar on phones and tablets: Home, Shop, Find My Set, Cart
-  (sitemap 1.1). The layout pads <body> by 4rem below 1024px to keep it clear,
-  so other fixed bottom UI must sit above it (bottom: calc(4rem + safe area)).
+  Fixed bottom quick bar on phones and tablets (Global Layout §9): Home, Shop,
+  Shapes, Bag. "Shop" opens the menu drawer at the Shop accordion and "Shapes"
+  at the shape list; "Bag" goes to the cart and shows the item count.
+  The layout pads <body> by 4rem below 1024px to keep it clear, so other fixed
+  bottom UI must sit above it (bottom: calc(4rem + safe area)).
 {%- endcomment -%}
-<nav aria-label="Quick links" class="fixed inset-x-0 bottom-0 z-40 border-t border-cloud bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
+<nav aria-label="Quick links" class="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-cream/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden">
   <ul class="mx-auto grid h-16 max-w-xl grid-cols-4">
     {%- for block in section.blocks -%}
+      {%- liquid
+        assign item_class = 'relative flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1 text-xs leading-none font-medium whitespace-nowrap'
+        assign action = block.settings.action
+      -%}
       <li {{ block.shopify_attributes }}>
-        <a href="{{ block.settings.link }}" class="relative flex h-full flex-col items-center justify-center gap-1 text-sm leading-none tracking-tight whitespace-nowrap min-[360px]:px-1 min-[360px]:tracking-normal">
-          {%- render 'icon', name: block.settings.icon, class: 'size-[22px] shrink-0', stroke: 1.5 -%}
+        {%- capture item_inner -%}
+          {%- if block.settings.icon == 'shapes' -%}
+            {%- render 'nail-shape', shape: 'Almond', class: 'h-[22px] w-4 shrink-0' -%}
+          {%- else -%}
+            {%- render 'icon', name: block.settings.icon, class: 'size-[22px] shrink-0', stroke: 1.5 -%}
+          {%- endif -%}
           {{ block.settings.label }}
           {%- if block.settings.icon == 'shopping-bag' -%}
-            <span data-cart-count-wrap class="absolute top-1.5 left-1/2 ml-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-black px-1 text-sm leading-none font-semibold text-white tabular-nums" {% if cart.item_count == 0 %}hidden{% endif %}>
+            <span data-cart-count-wrap class="absolute top-1.5 left-1/2 ml-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-wine px-1 text-[11px] leading-none font-semibold text-cream tabular-nums" {% if cart.item_count == 0 %}hidden{% endif %}>
               <span data-cart-count>{{ cart.item_count }}</span>
               <span class="sr-only"> items</span>
             </span>
           {%- endif -%}
-        </a>
+        {%- endcapture -%}
+        {%- if action == 'menu-shop' or action == 'menu-shapes' -%}
+          <button type="button" data-menu-open="{{ action | remove: 'menu-' }}" aria-expanded="false" aria-controls="MobileMenu" class="{{ item_class }}">{{ item_inner }}</button>
+        {%- else -%}
+          <a href="{{ block.settings.link }}" class="{{ item_class }}"{% if block.settings.icon == 'shopping-bag' %} data-cart-link{% endif %}>{{ item_inner }}</a>
+        {%- endif -%}
       </li>
     {%- endfor -%}
   </ul>
@@ -30,9 +45,20 @@
   "blocks": [
     {
       "type": "link",
-      "name": "Link",
+      "name": "Item",
       "settings": [
         { "type": "text", "id": "label", "label": "Label", "default": "Shop" },
+        {
+          "type": "select",
+          "id": "action",
+          "label": "Tapping it",
+          "default": "link",
+          "options": [
+            { "value": "link", "label": "Opens the link" },
+            { "value": "menu-shop", "label": "Opens the menu at Shop" },
+            { "value": "menu-shapes", "label": "Opens the menu at the shape list" }
+          ]
+        },
         { "type": "url", "id": "link", "label": "Link" },
         {
           "type": "select",
@@ -42,9 +68,8 @@
           "options": [
             { "value": "house", "label": "Home" },
             { "value": "store", "label": "Shop" },
-            { "value": "sparkles", "label": "Sparkles" },
+            { "value": "shapes", "label": "Nail shape" },
             { "value": "shopping-bag", "label": "Bag (shows the item count)" },
-            { "value": "heart", "label": "Heart" },
             { "value": "search", "label": "Search" }
           ]
         }

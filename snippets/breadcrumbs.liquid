@@ -26,11 +26,11 @@
     {%- for crumb in trail -%}
       {%- assign parts = crumb | split: '::' -%}
       <li class="flex items-center gap-2">
-        {%- unless forloop.first %}<span aria-hidden="true">/</span>{% endunless -%}
+        {%- unless forloop.first %}<span aria-hidden="true">›</span>{% endunless -%}
         {%- if forloop.last -%}
-          <span aria-current="page" class="text-current">{{ parts[0] }}</span>
+          <span aria-current="page" class="text-ink">{{ parts[0] }}</span>
         {%- else -%}
-          <a href="{{ parts[1] }}" class="hover:text-black touch:inline-flex touch:min-h-12 touch:min-w-12 touch:items-center">{{ parts[0] }}</a>
+          <a href="{{ parts[1] }}" class="hover:text-wine touch:inline-flex touch:min-h-12 touch:min-w-12 touch:items-center">{{ parts[0] }}</a>
         {%- endif -%}
       </li>
     {%- endfor -%}

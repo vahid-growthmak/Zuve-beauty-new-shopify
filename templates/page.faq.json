@@ -17,7 +17,7 @@
         "faq-2": {
           "type": "faq",
           "settings": {
-            "question": "Will press-ons fit my nails?",
+            "question": "Will press ons fit my nails?",
             "answer": "Every set comes in a range of sizes designed for Indian nail sizes. Match one to each finger with our Size & Fit Guide before you apply."
           }
         },
@@ -38,8 +38,8 @@
         "faq-5": {
           "type": "faq",
           "settings": {
-            "question": "Do press-ons work on short nails?",
-            "answer": "Yes. Press-ons sit on top of your natural nail, so short or bitten nails are fine."
+            "question": "Do press ons work on short nails?",
+            "answer": "Yes. Press ons sit on top of your natural nail, so short or bitten nails are fine."
           }
         },
         "faq-6": {
@@ -51,7 +51,7 @@
         "faq-7": {
           "type": "faq",
           "settings": {
-            "question": "How long do press-ons last?",
+            "question": "How long do press ons last?",
             "answer": "With the adhesive tabs in the box, about [wear_time]. Nail glue holds longer, which suits weddings and long events."
           }
         },
@@ -73,7 +73,7 @@
           "type": "faq",
           "settings": {
             "question": "Will they look fake?",
-            "answer": "Soft gel gives the shine, shape and finish of a salon set, so it looks far more natural than plastic press-ons."
+            "answer": "Soft gel gives the shine, shape and finish of a salon set, so it looks far more natural than plastic press ons."
           }
         },
         "faq-11": {
@@ -134,7 +134,7 @@
           "type": "faq",
           "settings": {
             "question": "Is cash on delivery available?",
-            "answer": "Yes, cash on delivery is available for a [cod_fee] handling fee."
+            "answer": "Yes, cash on delivery is available. [CONFIRM: COD fee, if any]"
           }
         },
         "faq-20": {
@@ -161,7 +161,7 @@
           "type": "faq",
           "settings": {
             "question": "Can I return a set?",
-            "answer": "For hygiene reasons we can't accept returns on press-on nails."
+            "answer": "For hygiene reasons we can't accept returns on press on nails."
           }
         },
         "faq-24": {

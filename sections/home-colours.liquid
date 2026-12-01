@@ -1,0 +1,87 @@
+{%- comment -%}
+  Homepage §7 Shop by colour. H2, one line, 10 tiles: a photo of a set in that
+  colour with the colour name under it. Phones: one row that scrolls sideways;
+  tablets and up: 5 by 2.
+  Photo: the tile's image, else the picked product's photo, else the
+  collection's image, else a theme asset, else a "[PRODUCT PHOTO]" placeholder.
+  Tiles hide while their collection has fewer than menu_min_products (4)
+  products (Global Layout §1, e.g. Green today).
+{%- endcomment -%}
+{%- assign min_products = settings.menu_min_products | default: 4 -%}
+<section aria-labelledby="{{ section.id }}-title" class="px-gutter overflow-hidden py-16 md:py-20 lg:py-24">
+  <div data-reveal class="max-w-[40rem]">
+    <h2 id="{{ section.id }}-title" class="text-h2">{{ section.settings.heading }}</h2>
+    {%- if section.settings.text != blank -%}
+      <p class="mt-4 text-[15px] leading-relaxed text-mist sm:text-base">{{ section.settings.text }}</p>
+    {%- endif -%}
+  </div>
+
+  <ul class="no-scrollbar bleed-right mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain md:mt-10 md:mr-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:pr-0 lg:gap-5">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign c = block.settings.collection
+        if c == blank or c.all_products_count < min_products
+          continue
+        endif
+        assign p = block.settings.product
+        assign photo = block.settings.image
+        assign alt = ''
+        if photo == blank and p != blank and p.featured_image != blank
+          assign photo = p.featured_image
+          assign alt = p.title | remove: ' Press On Nails' | append: ' press on nails'
+        endif
+        if photo == blank and c.image != blank
+          assign photo = c.image
+        endif
+      -%}
+      <li class="w-[38%] shrink-0 snap-start sm:w-[27%] md:w-auto" {{ block.shopify_attributes }}>
+        <a href="{{ c.url }}" class="group block">
+          <span class="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-blush">
+            {%- if photo != blank or block.settings.image_asset != blank -%}
+              {%- render 'media-image',
+                image: photo,
+                asset: block.settings.image_asset,
+                alt: alt,
+                sizes: '(min-width: 768px) 18vw, 38vw',
+                width: 800,
+                height: 1000,
+                class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+              -%}
+            {%- else -%}
+              <span class="absolute inset-0 grid place-items-center text-[11px] font-semibold tracking-widest text-mist uppercase">[Product photo]</span>
+            {%- endif -%}
+          </span>
+          <span class="mt-2.5 flex items-start gap-2 text-[15px] leading-snug font-medium">
+            {%- render 'colour-swatch', handle: c.handle, class: 'mt-1' -%}
+            <span>{{ block.settings.label }}</span>
+          </span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "Home: colours",
+  "settings": [
+    { "type": "paragraph", "content": "Homepage §7. Tiles hide while their collection has fewer than Theme settings → Navigation → minimum products." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by colour" },
+    { "type": "text", "id": "text", "label": "Text", "default": "Find your shade in one tap." }
+  ],
+  "blocks": [
+    {
+      "type": "colour",
+      "name": "Colour tile",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Colour name", "default": "Red" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "product", "id": "product", "label": "Product for the photo", "info": "A set in this colour. Its first photo is used." },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Optional: replaces the product photo." },
+        { "type": "text", "id": "image_asset", "label": "Fallback image (theme asset)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Home: colours" }]
+}
+{% endschema %}

@@ -1,0 +1,102 @@
+{%- comment -%}
+  Product §7 Explore other collections: an H2 and 3 image tiles (title, one
+  short line, arrow). One block per category; the tile for this product's own
+  category is skipped, as is any collection under Theme settings →
+  menu_min_products sets (the same rule as the menus), so 3 of the 4 show.
+  Image: the collection image, else its custom.image_asset theme file.
+  Title: the collection's menu name (custom.menu_name), else its title.
+{%- endcomment -%}
+{%- liquid
+  assign category_handle = product.metafields.custom.category.value | handleize
+  assign min_products = settings.menu_min_products | default: 4
+  assign max = section.settings.limit
+  assign count = 0
+-%}
+{%- capture tiles -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign tile = block.settings.collection
+      assign show = true
+      if tile == blank or count >= max
+        assign show = false
+      elsif tile.handle == category_handle or tile.all_products_count < min_products
+        assign show = false
+      endif
+    -%}
+    {%- if show -%}
+      {%- liquid
+        assign count = count | plus: 1
+        assign tile_title = tile.metafields.custom.menu_name.value | default: tile.title
+        assign tile_asset = tile.metafields.custom.image_asset.value
+      -%}
+      <li {{ block.shopify_attributes }}>
+        <a href="{{ tile.url }}" class="group flex h-full flex-col">
+          <span class="relative block aspect-[3/2] overflow-hidden rounded-2xl bg-cream sm:aspect-[4/5] lg:aspect-[4/3]">
+            {%- render 'media-image',
+              image: tile.image,
+              asset: tile_asset,
+              alt: '',
+              sizes: '(min-width: 640px) 33vw, 100vw',
+              class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+            -%}
+          </span>
+          <span class="mt-4 flex items-start justify-between gap-4">
+            <span class="min-w-0">
+              <span class="text-h3 block">{{ tile_title }}</span>
+              {%- if block.settings.text != blank -%}
+                <span class="mt-1 block text-sm text-mist sm:text-[15px]">{{ block.settings.text }}</span>
+              {%- endif -%}
+            </span>
+            <span aria-hidden="true" class="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-cream transition-colors group-hover:bg-wine">
+              {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-0.5', stroke: 1.75 -%}
+            </span>
+          </span>
+        </a>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if count > 0 -%}
+  <section class="bg-blush px-gutter py-14 md:py-16 lg:py-24">
+    <div data-reveal>
+      {%- render 'section-title', top: section.settings.heading -%}
+      <ul class="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-4 md:mt-8 lg:mt-10 lg:gap-5">
+        {{- tiles -}}
+      </ul>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Explore collections",
+  "class": "section-product-collections",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Explore other collections" },
+    { "type": "range", "id": "limit", "label": "Tiles to show", "min": 1, "max": 4, "step": 1, "default": 3 }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Collection tile",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Skipped on products in this collection, and while it has fewer sets than the menu minimum." },
+        { "type": "text", "id": "text", "label": "Short line", "default": "[CONFIRM: one short line]" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Explore collections",
+      "blocks": [
+        { "type": "tile", "settings": { "text": "Deep reds, burgundy, cat eye and animal print" } },
+        { "type": "tile", "settings": { "text": "Nudes, pearls, pastels and florals" } },
+        { "type": "tile", "settings": { "text": "[CONFIRM: one short line]" } },
+        { "type": "tile", "settings": { "text": "[CONFIRM: one short line]" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

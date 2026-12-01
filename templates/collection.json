@@ -2,33 +2,100 @@
   "sections": {
     "main": {
       "type": "main-collection",
+      "blocks": {
+        "size-help": {
+          "type": "size_help",
+          "settings": {
+            "position": 8,
+            "heading": "Not sure of your size?",
+            "text": "Every box has nails in many sizes. Not sure which will fit? Send us a photo and we will help.",
+            "guide_label": "Size Guide",
+            "guide_link": "/pages/nail-size-guide",
+            "whatsapp_label": "WhatsApp a photo"
+          }
+        }
+      },
+      "block_order": ["size-help"],
       "settings": {
         "show_filters": true,
-        "products_per_page": 24
-      }
-    },
-    "signup-when-empty": {
-      "type": "signup-prompt",
-      "settings": {
-        "title": "Hear when it lands",
-        "text": "Join our list and we’ll tell you as soon as new sets arrive.",
-        "show_when": "collection_empty"
+        "products_per_page": 24,
+        "delivery_heading": "Need it by a date? Enter your pincode."
       }
     },
     "bestsellers-when-empty": {
       "type": "product-rail",
       "settings": {
         "top": "Bestsellers",
-        "bottom": "start here",
+        "bottom": "",
         "collection": "bestsellers",
         "limit": 8,
         "link_label": "Shop all bestsellers",
         "link_url": "shopify://collections/bestsellers",
-        "padding": "default",
+        "padding": "no-top",
         "background": "white",
         "show_when": "collection_empty"
       }
+    },
+    "pairs": {
+      "type": "collection-pairs",
+      "settings": {
+        "eyebrow": "Orders of [free_shipping_from] and above ship free",
+        "heading": "Pairs that ship free",
+        "text": "Two sets. One order. No shipping fee.",
+        "max_pairs": 3,
+        "button_label": "Add both to bag"
+      }
+    },
+    "how-to-wear": {
+      "type": "collection-how-to-wear",
+      "settings": {
+        "eyebrow": "Style guide",
+        "heading": "How to wear [name]",
+        "great_for_label": "Great for"
+      }
+    },
+    "explore": {
+      "type": "collection-explore",
+      "settings": {
+        "heading": "Explore more press on nails",
+        "link_label": "See all products",
+        "link_url": "/collections/all"
+      }
+    },
+    "reviews": {
+      "type": "collection-reviews",
+      "settings": {}
+    },
+    "faq": {
+      "type": "collection-faq",
+      "blocks": {
+        "guide-shape": {
+          "type": "guide",
+          "settings": { "label": "Nail shape guide", "link": "/blogs/news/nail-shape-guide-almond-coffin-square" }
+        },
+        "guide-size": {
+          "type": "guide",
+          "settings": { "label": "Nail size guide", "link": "/pages/nail-size-guide" }
+        },
+        "guide-apply": {
+          "type": "guide",
+          "settings": { "label": "How to apply press on nails", "link": "/pages/how-to-apply-press-on-nails" }
+        },
+        "guide-reuse": {
+          "type": "guide",
+          "settings": { "label": "How to remove and reuse", "link": "/pages/how-to-reuse-press-on-nails" }
+        }
+      },
+      "block_order": ["guide-shape", "guide-size", "guide-apply", "guide-reuse"],
+      "settings": {
+        "eyebrow": "Quick answers",
+        "heading": "[name] FAQs",
+        "link_intro": "More questions?",
+        "link_label": "See all FAQs",
+        "link_url": "/pages/faq",
+        "guides_heading": "Helpful guides"
+      }
     }
   },
-  "order": ["main", "signup-when-empty", "bestsellers-when-empty"]
+  "order": ["main", "bestsellers-when-empty", "pairs", "how-to-wear", "explore", "reviews", "faq"]
 }

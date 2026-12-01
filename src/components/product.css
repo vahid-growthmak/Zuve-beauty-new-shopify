@@ -1,6 +1,6 @@
-/* product area styles. Plain CSS or @apply; utilities live in the Liquid markup. */
+/* Product page styles (Document 4). Utilities live in the Liquid markup; this file holds states set by assets/product.js. */
 
-/* Quantity field in the Add to bag stepper: a plain number, no browser spinners. */
+/* §3 Quantity field in the Add to bag stepper: a plain number, no browser spinners. */
 .quantity-input {
   appearance: textfield;
   -moz-appearance: textfield;
@@ -11,42 +11,109 @@
   margin: 0;
 }
 
-/* Gallery: the new photo fades and settles in (Motion: opacity 0 → 1, scale 1.04 → 1, 0.6s). */
-.gallery-enter {
-  animation: gallery-enter 0.6s var(--ease-out-soft) both;
+/* §3 Gallery: phone dots and desktop thumbnails follow the photo in view. */
+.gallery-dot {
+  display: block;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background-color: color-mix(in oklab, var(--color-ink) 30%, transparent);
+  transition:
+    width 0.25s ease,
+    background-color 0.25s ease;
 }
-@keyframes gallery-enter {
-  from {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.gallery-dot.is-active {
+  width: 1rem;
+  background-color: var(--color-ink);
+}
+.gallery-thumb {
+  opacity: 0.6;
+  outline-offset: 2px;
+  transition: opacity 0.2s ease;
+}
+.gallery-thumb:hover {
+  opacity: 0.9;
+}
+.gallery-thumb[aria-current="true"] {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px var(--color-cream),
+    0 0 0 3px var(--color-ink);
 }
 
-/* Sticky Add to bag bar (14.16): slides up from below once the main button has scrolled away. */
+/* §5 Tabs: the active tab is bold and underlined. */
+.product-tab-button {
+  border-color: transparent;
+  color: var(--color-mist);
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+.product-tab-button:hover {
+  color: var(--color-ink);
+}
+.product-tab-button[aria-selected="true"] {
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/*
+ * §5 Panels are always in the HTML. With JavaScript: phones and tablets show the
+ * open accordions, desktop shows the active tab. Without it, everything shows.
+ */
+.js .product-tab .product-tab-body {
+  display: none;
+}
+.js .product-tab[data-open] .product-tab-body {
+  display: block;
+}
+.product-tab[data-open] .product-tab-chevron {
+  transform: rotate(180deg);
+}
+.product-tab-chevron {
+  transition: transform 0.2s ease;
+}
+@media (width >= 1024px) {
+  .js .product-tab {
+    display: none;
+  }
+  .js .product-tab[data-active] {
+    display: block;
+  }
+  .js .product-tab .product-tab-body {
+    display: block;
+  }
+}
+html:not(.js) [data-tablist] {
+  display: none;
+}
+
+/* §5 Shipping and Returns: tighter lines than long-form rich text. */
+.shipping-copy.rte > * + * {
+  margin-top: 0.375rem;
+}
+
+/* §10 Phone sticky bar: slides up once the main Add to bag is out of view. */
 .sticky-buy-bar {
   transform: translateY(100%);
   visibility: hidden;
   transition:
-    transform 0.4s var(--ease-out-soft),
-    visibility 0s linear 0.4s;
+    transform 0.35s var(--ease-out-soft),
+    visibility 0s linear 0.35s;
 }
 .sticky-buy-bar.is-visible {
   transform: none;
   visibility: visible;
   transition:
-    transform 0.4s var(--ease-out-soft),
+    transform 0.35s var(--ease-out-soft),
     visibility 0s;
 }
 @media (prefers-reduced-motion: reduce) {
-  .gallery-enter {
-    animation: none;
-  }
   .sticky-buy-bar,
-  .sticky-buy-bar.is-visible {
+  .sticky-buy-bar.is-visible,
+  .gallery-dot,
+  .gallery-thumb {
     transition: none;
   }
 }

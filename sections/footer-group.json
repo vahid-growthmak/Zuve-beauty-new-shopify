@@ -5,26 +5,31 @@
     "footer": {
       "type": "footer",
       "settings": {
-        "signup_heading": "Stay in the know",
-        "signup_text": "Join for [first_order_offer], plus new drops, restocks and festive order-by dates first.",
+        "signup_heading": "[first_order_offer]",
+        "signup_text": "Plus early access to new drops and restocks.",
+        "signup_button": "Get my 10% code",
+        "signup_small_print": "By signing up you agree to receive marketing messages from Zuve Beauty. Unsubscribe anytime.",
+        "signup_whatsapp_message": "Hi Zuve! Please send my 10% first-order code.",
+        "brand_line": "Reusable press on nails for every mood. Designed in India, delivered across India.",
+        "whatsapp_message": "Hi Zuve! I have a question.",
         "menu_1": "footer-shop",
         "menu_2": "footer-nail-school",
         "menu_3": "footer-help",
-        "contact_heading": "Contact, social & legal",
-        "legal_menu": "footer-legal",
-        "trust_line": "Ships in [processing] · Delivered across India in [delivery] · Damaged? Free replacement within [replacement_window]",
-        "giant_word": "ZUVE BEAUTY"
+        "menu_4": "footer-company",
+        "contact_heading": "Contact",
+        "trust_line": "Ships in [processing] · Delivered across India in [delivery] · Free replacement for damage reported within [replacement_window]",
+        "legal_menu": "footer-legal"
       }
     },
     "mobile-bottom-bar": {
       "type": "mobile-bottom-bar",
       "blocks": {
-        "home": { "type": "link", "settings": { "label": "Home", "link": "/", "icon": "house" } },
-        "shop": { "type": "link", "settings": { "label": "Shop", "link": "shopify://collections/all", "icon": "store" } },
-        "find-my-set": { "type": "link", "settings": { "label": "Find My Set", "link": "shopify://pages/find-my-set", "icon": "sparkles" } },
-        "cart": { "type": "link", "settings": { "label": "Cart", "link": "/cart", "icon": "shopping-bag" } }
+        "home": { "type": "link", "settings": { "label": "Home", "action": "link", "link": "/", "icon": "house" } },
+        "shop": { "type": "link", "settings": { "label": "Shop", "action": "menu-shop", "link": "shopify://collections/all", "icon": "store" } },
+        "shapes": { "type": "link", "settings": { "label": "Shapes", "action": "menu-shapes", "link": "shopify://collections/almond-nails", "icon": "shapes" } },
+        "bag": { "type": "link", "settings": { "label": "Bag", "action": "link", "link": "/cart", "icon": "shopping-bag" } }
       },
-      "block_order": ["home", "shop", "find-my-set", "cart"],
+      "block_order": ["home", "shop", "shapes", "bag"],
       "settings": {}
     }
   },

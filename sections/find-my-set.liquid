@@ -6,7 +6,8 @@
 
   Blocks run in order: a "Question" block, then its "Option" blocks. Option
   values must match product data: occasion → custom.occasions ("everyday",
-  "work", "party", "festive", "bridal"), mood → "soft-muse" | "dark-siren",
+  "office", "party", "festive", "bridal"), mood → the category handle
+  ("soft-feminine" | "dark-feminine"),
   length / shape → custom.length / custom.shape ("Short", "Almond"…), and
   "any" for no preference.
 {%- endcomment -%}
@@ -20,7 +21,7 @@
       {
         "handle": {{ product.handle | json }},
         "available": {{ product.available | json }},
-        "mood": {{ product.metafields.custom.mood.value | handleize | json }},
+        "mood": {{ product.metafields.custom.category.value | handleize | json }},
         "shape": {{ product.metafields.custom.shape.value | json }},
         "length": {{ product.metafields.custom.length.value | json }},
         "occasions": {{ product.metafields.custom.occasions.value | json }}

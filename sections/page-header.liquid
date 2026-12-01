@@ -27,7 +27,7 @@
     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
       {%- for block in buttons -%}
         {%- if forloop.first -%}
-          <a href="{{ block.settings.link }}" {{ block.shopify_attributes }} class="inline-flex h-[52px] items-center justify-center gap-2 rounded-xl bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">{{ block.settings.label }}</a>
+          <a href="{{ block.settings.link }}" {{ block.shopify_attributes }} class="inline-flex h-[52px] items-center justify-center gap-2 rounded-full bg-black px-7 font-medium text-white transition-opacity hover:opacity-85 max-[479px]:w-full">{{ block.settings.label }}</a>
         {%- else -%}
           <a href="{{ block.settings.link }}" {{ block.shopify_attributes }} class="text-link">{{ block.settings.label }}</a>
         {%- endif -%}

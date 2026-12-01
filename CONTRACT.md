@@ -8,60 +8,73 @@ changing every side.
 
 ## Conventions
 
+- **Spec**: the four documents in `Updation/` (Global Layout, Homepage,
+  Collection Page, Product Page). Section comments cite them ("Homepage §7").
 - **Markup**: Tailwind utility classes written directly in Liquid.
   `npm run build:css` compiles `src/theme.css` → `assets/theme.css`, scanning
   `layout/`, `sections/`, `snippets/`, `blocks/`, `templates/` and `assets/*.js`.
   Classes must appear literally in a file (no string-built class names).
-- **Area CSS** (non-utility CSS) goes only in your area's file under
+- **Brand utilities** (`src/theme.css`): colours `ink`, `cream`, `wine`, `blush`,
+  `deep-wine`, `mist`, `line`, `line-strong`, `success`; type `text-hero`,
+  `text-h1`, `text-h2`, `text-h3`, `text-lead`, `eyebrow`; buttons `btn` +
+  `btn-primary` | `btn-secondary` | `btn-light` | `btn-outline-light`, `btn-sm`;
+  chips/tabs `chip` (selected by aria-selected / aria-pressed / aria-current).
+- **Area CSS** (non-utility CSS) goes only in its area's file under
   `src/components/` (home, product, collection, pages, tools, cart, layout).
-- **next/image `fill`** → `{% render 'media-image', image: <img or blank>, asset: 'file.jpg', sizes: '…', class: 'absolute inset-0 size-full object-cover' %}`.
+- **Images** → `{% render 'media-image', image: <img or blank>, asset: 'file.jpg', sizes: '…', class: 'absolute inset-0 size-full object-cover' %}`.
   Every editable image is an `image_picker` setting **plus** an `image_asset`
   text setting (theme asset filename) used as the fallback, so the theme renders
-  before any files are uploaded. Photos in `assets/` keep their original names
-  (`red-satin.jpg`, `flatlay.jpg`, …).
+  before any files are uploaded. Product photos are 4:5.
 - **Motion** → `data-reveal` (+ `style="--reveal-y: 30px; --reveal-delay: .1s"`,
   `data-reveal="load"` for on-mount), `data-parallax="140"` (desktop only),
-  `data-drift` (sideways strip), `class="drawn-curve"` on the SVG,
-  `{% render 'giant-word', text:, trigger:, delay:, estimate: %}`. Defaults match
-  Motion's Reveal (y 60px, 0.9s, soft ease-out). Never animate in JS what CSS can do.
-- **lucide-react** → `{% render 'icon', name: 'arrow-right', class: 'size-4', stroke: 1.5 %}`
-  (names in `snippets/icon.liquid`; brand icons `hand-sparkles`, `hand-press`,
+  `data-drift`, `{% render 'giant-word', … %}`. Never animate in JS what CSS can do.
+- **Icons** → `{% render 'icon', name: 'arrow-right', class: 'size-4', stroke: 1.5 %}`
+  (names in `scripts/build-icons.mjs`; brand icons `hand-sparkles`, `hand-press`,
   `circle-check-solid`, `ruler-solid`). `render` parameters can't take filters:
   `assign` first.
 - **Figures** never hard-coded: write tokens and output through
   `{% render 'policy-text', text: … %}` (token list in that snippet; values in
   Theme settings → Policies & claims). Inside Liquid logic use `settings.*` directly.
-- **Every merchant-facing string is a setting or block setting** with the Next.js
-  copy as its default. Repeated items are **blocks** with `{{ block.shopify_attributes }}`.
+- **Copy**: the docs' text as written; "press on nails" without a hyphen, no
+  long dashes, ranges "1 to 2"; `[BRACKETS]` are visible client placeholders.
+- **Every merchant-facing string is a setting or block setting** with the doc
+  text as its default. Repeated items are **blocks** with `{{ block.shopify_attributes }}`.
   Every section gets a `presets` entry unless it's template-only (`main-*`).
 - **JS**: shared behaviour lives in `assets/theme.js` (read its header for the
-  `window.Zuve` API: cart, wishlist, recent, fetchCards, reveal, formatMoney).
-  Area JS goes in its own asset, loaded by the section that needs it with
-  `<script src="{{ 'x.js' | asset_url }}" defer="defer"></script>`, written as
-  custom elements. Call `Zuve.reveal(el)` after inserting HTML.
-- **Do not edit** shared files (`layout/`, `config/`, `assets/theme.js`,
-  `src/theme.css`, the snippets listed below, header/footer sections). If you
-  need a change there, put it in your final report.
-- Check with `sh scripts/check.sh <your-path-filter>` (Theme Check) and
-  `npm run build:css`. Zero errors before you finish.
-- Responsive and a11y rules from the repo's CLAUDE.md still apply (48px touch
-  targets, `touch:` variant, one H1 per page, desktop ≥1024px unchanged).
-- Never invent reviews, ratings, review counts, press, or scarcity. Ratings
-  render only from `reviews.rating` with `reviews.rating_count >= settings.rating_min_reviews`.
-  Selling prices only. Rails and cross-sells skip sold-out products.
+  `window.Zuve` API: cart, recent, fetchCards, reveal, formatMoney) plus the
+  custom elements `site-nav`, `predictive-search`, `mobile-menu`,
+  `announcement-rotator`, `quick-add`, `add-items`, `signup-form`,
+  `carousel-rail`. Area JS goes in its own asset, loaded by the section that
+  needs it with `<script src="{{ 'x.js' | asset_url }}" defer="defer"></script>`.
+- **Shared files** (`layout/`, `config/`, `assets/theme.js`, `src/theme.css`,
+  the snippets below, header/footer/bottom bar): change them only for every
+  page at once.
+- Check with `npm run build:css && npm run verify && sh scripts/check.sh`.
+- Responsive and a11y rules from CLAUDE.md apply (44px targets, 48px on
+  `touch:`, one H1 per page, mobile first with `lg:` for desktop).
+- Never invent reviews, ratings, review counts, press, scarcity or dates.
+  Ratings render only with `reviews.rating_count >= settings.rating_min_reviews`.
+  Compare-at prices show struck through with "Save X%" only when higher.
+  In-stock products first, sold-out last; pairs and cross-sells in stock only.
 
-## Shared snippets (foundation; use, don't edit)
+## Shared snippets (foundation)
 
-`icon`, `media-image`, `policy-text`, `section-title` (top, bottom, tag, size,
-align, class), `product-name`, `product-card` (product, layout 'rail'|'grid'),
-`product-rail` (top, bottom, products, limit, exclude, link_label, link_url, class),
-`carousel` (title, items, label, footer, class, track_class — captured HTML),
-`arrow-button` (direction, label, class, attr), `arrow-circle`, `faq-item`,
-`faq-list` (items | blocks, group, class), `trust-items` (variant 'bar'|'strip'),
-`payment-marks`, `newsletter-form` (tone, class, form_id), `logo`, `giant-word`,
+`icon`, `media-image`, `policy-text`, `section-title` (top, bottom, eyebrow,
+tag, size, align, class), `product-card` (product, layout 'rail'|'grid',
+show_blurb, heading_tag, priority, class), `pair-card` (a, b, label, a_label,
+b_label, layout 'card'|'compact', button_label, class; renders nothing unless
+both are in stock and reach free shipping), `product-rail` (top, bottom,
+products, limit, exclude, link_label, link_url, class), `carousel` (title,
+items, label, footer, class, track_class — captured HTML), `arrow-button`,
+`arrow-circle`, `faq-item` (question, answer, group, open), `faq-list` (items |
+blocks, group, first_open, class), `trust-items` (variant 'bar'|'strip'|'list'),
+`delivery-estimate` (heading, note, error, class), `signup-form` (form_id,
+tone, button_label, small_print, whatsapp_message, class), `newsletter-form`,
+`payment-marks`, `logo`, `giant-word`, `nail-shape` (shape), `colour-swatch`
+(handle), `menu-link-visible` (link; capture it, "true" when it should show),
 `breadcrumbs` (crumbs: `'Label::/url||Label 2::/url'`, Home is prepended),
-`page-hero` (crumbs, top, bottom, intro, image, image_asset, compact_on_mobile, extra),
-`whatsapp-url` (capture it; blank when no number is set), `meta-tags`.
+`page-hero`, `whatsapp-url` (capture it; blank when no number is set),
+`meta-tags` (canonical).
 
 Shared sections: `header`, `footer`, `mobile-bottom-bar`, `product-rail`
 (top, bottom, collection, products, limit, link_label, link_url,
@@ -71,58 +84,80 @@ show_when 'always'|'collection_empty'), `product-card-ajax` (Section Rendering o
 ## Data model (created by scripts/seed.mjs)
 
 ### Products (one per entry in `data/products.json`)
-- handle = slug, title = name, one variant priced in INR, inventory policy CONTINUE
-  until stock is wired, images = `gallery` in order (first = featured).
-- `descriptionHtml` = `<p>{blurb}</p>` (literal figures; feeds Google/Meta).
-- Metafields, namespace `custom`:
-  `mood` ("Soft Muse" | "Dark Siren"), `shape` ("Almond"…), `length`
-  ("Short" | "Medium" | "Long"), `finish` ("French", "Cat-eye French"…),
-  `colour` ("Red"…), `occasions` (list.single_line_text_field, "Everyday"…),
-  `nails` (number_integer), `sizes` (number_integer, optional),
-  `blurb` (single_line_text_field), `added` ("2026-02").
-- Mood collection handle = `product.metafields.custom.mood.value | handleize`.
+- handle = slug; title = the H1, "[Name] Press On Nails" (cards and pair cards
+  drop the suffix); one variant priced in INR, `compareAtPrice` optional (shown
+  struck through with "Save X%" only when higher); inventory policy CONTINUE
+  until stock is wired; images in order (first = featured); status ACTIVE or
+  DRAFT (not published yet / hidden). The seed adds the tag `seeded`.
+- `descriptionHtml` = the Description tab (100 to 150 words, own text per
+  product, "Best for" list with collection links; no wear time, reuse count,
+  prices or delivery).
+- Metafields, namespace `custom` (definitions in `scripts/seed.mjs`):
+  `category` ("Dark Feminine" | "Soft Feminine" | "Bare Necessities" |
+  "Everyday Essentials"), `shape` ("Almond" | "Oval" | "Square" | "Coffin" |
+  "Squoval"), `length` ("Short" | "Medium" | "Long"), `style`
+  (list: "French tip", "Cat eye", "Glossy", "Shimmer", "Matte", "Floral"),
+  `colour` (family: "Red", "Burgundy and Wine", "Pink and Mauve", "Nude",
+  "Brown and Mocha", "White and Pearl", "Blue", "Purple and Lilac", "Green",
+  "Pastels"), `colour_name` (Specifications row, e.g. "Chocolate brown French
+  tips"), `look` (line under the H1, e.g. "Brown French tip"), `material`
+  ("Soft gel" only for soft gel sets), `occasions` (list: "Festive", "Bridal",
+  "Wedding guest", "Party", "Office", "Everyday", "Date night", "Valentine"),
+  `nails` (number_integer), `sizes` (blank until confirmed; the row hides),
+  `blurb` (card line on collection pages), `faqs` (json `[{"q","a"}]`, six
+  product-only questions), `added` ("2026-02").
+- Collection handles from metafields: category → `handleize` (dark-feminine…);
+  shape / length → `<value>-nails`; style → french-tip-nails, cat-eye-nails,
+  glossy-nails, shimmer-nails, matte-nails, floral-nails; colour family →
+  red-nails, burgundy-nails, pink-nails, nude-nails, brown-nails, white-nails,
+  blue-nails, purple-nails, green-nails, pastel-nails.
+- Tags (the smart collections use these): `category:dark-feminine`,
+  `shape:almond`, `length:medium`, `style:french-tip` (one per style),
+  `colour:red` (family slug), `occasion:wedding-guest` (one per occasion),
+  `soft-gel`, `bestseller`, `new-in`, `nails:15`, `drop:2026-02`.
 - Created oldest drop first, reverse catalogue order within a drop, so
   CREATED_DESC ("Newest") lists the latest drop first.
-- Tags: `mood:soft-muse`, `shape:almond`, `length:medium`, `finish:french`
-  (plus finish-family tags: "Cat-eye French" → `finish:french` and `finish:cat-eye`),
-  `colour:red`, `occasion:everyday`, `nails:15`, `drop:2026-02`, `new-in` (latest
-  drop), `bestseller`. Smart collections are built on these.
 - Reviews (Judge.me writes them): `reviews.rating`, `reviews.rating_count`.
 
-### Collections (one per entry in `data/collections.json`, including `shop-by-colour`)
-- handle, title = def.title, `descriptionHtml` = `<p>{intro}</p>` with tokens,
-  SEO description literal, image uploaded from `def.image`.
-- Smart (tag/price rules) when the rule reproduces `def.match` exactly, else
-  manual. `bestsellers` is manual in curated order. Sort: featured → BEST_SELLING,
-  newest → CREATED_DESC, price-asc → PRICE_ASC.
-- Metafields `custom.*`: `heading_top`, `heading_bottom`, `parent_label`,
-  `parent_url` (breadcrumb parent; omitted for Shop All), `empty_title`,
-  `empty_text`, `image_asset` (theme asset fallback for the hero).
-- noindex → `seo.hidden = 1` (Shopify's native noindex + sitemap removal).
-- `templateSuffix` = handle when the def has blocks (template
-  `collection.<handle>.json`, generated), `colour-hub` for `shop-by-colour`.
+### Collections (one per entry in `data/collections.json`, 39)
+- handle (Collection Page doc list), title = the H1 ("Dark Feminine press on
+  nails"), `descriptionHtml` = the intro (mood and style only), SEO title and
+  description, image.
+- Smart on one product tag (`category:…`, `shape:…`, `length:…`, `style:…`,
+  `colour:…`, `occasion:…`, `soft-gel`, `new-in`); `all` matches product type
+  "Press On Nails"; `bestsellers` is manual in curated order. Sort
+  BEST_SELLING, except `new-in` (CREATED_DESC) and `bestsellers` (MANUAL).
+- Metafields `custom.*` (definitions in the seed):
+  `group` (shop | category | shape | length | finish | colour | occasion: picks
+  the related chips; occasion pages also get the delivery checker),
+  `menu_name` (breadcrumb and `[name]` in headings), `label` (eyebrow above
+  the H1), `image_asset` (fallback image), and the content keys, all json:
+  `pairs` `[{"label","a":handle,"b":handle,"a_label"?,"b_label"?}]`,
+  `how_to_wear` `{"text","eyebrow"?,"heading"?,"cards":[{"title","text","tags":[…],"product":handle,"button_label","collection":handle}]}`
+  (3 cards at most), `explore` `[{"collection":handle,"title","text"}]`
+  (4 tiles at most), `faqs` `[{"q","a"}]` (tokens allowed). A section whose
+  content key is empty doesn't render (pairs fall back to automatic pairs).
+- noindex → `seo.hidden = 1`.
 
-### Collection / page building-block sections (owner: collections worker)
-Any template may use these. Setting IDs are fixed:
+### Collection template sections (`templates/collection.json`)
 | type | settings | blocks |
 |---|---|---|
-| `main-collection` | `show_filters` (checkbox), `products_per_page` (range) | — |
-| `note-block` | `top`, `bottom`, `text` (textarea), `points` (textarea, one per line) | — |
-| `photo-band` | `line_1`, `line_2`, `text`, `image`, `image_asset`, `link_label`, `link_url` | — |
-| `tips-block` | `top`, `bottom` | `tip`: `title`, `text` |
-| `cutoff-banner` | `event`, `text` | — |
-| `group-prompt` | `title`, `text` | — |
-| `signup-prompt` | `title`, `text`, `show_when` ('always'|'collection_empty') | — |
-| `find-my-set-prompt` | (optional copy settings with defaults) | — |
-| `bundle-prompt` | (optional copy settings with defaults) | — |
-| `seo-copy` | `heading`, `text` (richtext) | — |
-| `colour-hub` | `top`, `bottom`, `intro`, `image_asset` | `colour`: `label`, `swatch` (color), `collection` |
+| `main-collection` (§3 to §9) | `show_filters`, `products_per_page`, `shop_label`, `count_one`, `count_other`, `show_related`, `show_delivery`, `delivery_heading`, `show_trust`, `filter_label`, `close_label`, `clear_label`, `apply_label`, `remove_label`, `price_from_label`, `price_to_label`, `sort_label`, `sort_best`, `sort_newest`, `sort_price_asc`, `sort_price_desc`, `load_more_label`, `previous_label`, `no_results_text`, `empty_heading`, `empty_link_label` | `size_help`: `position`, `heading`, `text`, `guide_label`, `guide_link`, `whatsapp_label`, `whatsapp_message` |
+| `collection-pairs` (§10) | `eyebrow`, `heading`, `text`, `max_pairs`, `auto_label`, `button_label` | — |
+| `collection-how-to-wear` (§11) | `eyebrow`, `heading`, `text`, `great_for_label` | — |
+| `collection-explore` (§12) | `heading`, `link_label`, `link_url` | — |
+| `collection-reviews` | — | `@app` (Judge.me) |
+| `collection-faq` (§13, §14) | `eyebrow`, `heading`, `link_intro`, `link_label`, `link_url`, `faq_schema`, `guides_heading` | `guide`: `label`, `link` |
+
+Other building-block sections any template may use: `note-block`,
+`photo-band`, `tips-block`, `cutoff-banner`, `group-prompt`,
+`find-my-set-prompt`, `seo-copy`.
 
 ### Pages
 | handles | templateSuffix | content |
 |---|---|---|
-| about-us, nail-school, occasions, gifting, reviews, shop-the-feed, find-my-set, build-your-bundle, faq, contact, track-order, wishlist | same as handle | sections in `page.<handle>.json` (static-pages worker) |
-| guides: how-to-apply-press-on-nails, how-to-reuse-press-on-nails, nail-size-guide, press-on-nails-vs-nail-extensions | `guide` | metafields + body |
+| about-us, nail-school, occasions, gifting, reviews, shop-the-feed, find-my-set, faq, contact, track-order | same as handle | sections in `page.<handle>.json` |
+| guides: how-to-apply-press-on-nails, how-to-reuse-press-on-nails, nail-size-guide, press-on-nails-vs-nail-extensions, safety-and-materials | `guide` | metafields + body |
 | cities: press-on-nails-{bangalore,mumbai,delhi,hyderabad,kochi} | `city` | metafields |
 | press-on-nails-india | `landing` | metafields |
 | custom-sets, wholesale, nail-club, stockists, collabs, gift-wrap, gift-card | `reserved` | metafields |
@@ -140,11 +175,11 @@ Page metafields, namespace `custom` (json values may contain policy tokens):
   `signup_title`, `signup_text`
 - noindex pages: `seo.hidden = 1`
 
-### Blog `news` ("Journal") and articles (`data/articles.json`)
+### Blog `news` ("Blog") and articles (`data/articles.json`)
 - article handle = slug, published_at = date, `summary_html` = description,
   image uploaded, tags = [category]. Body = `<p>{intro}</p>` **first** (the
-  theme lifts it under the H1), then the sections as HTML (tokens). Blog title
-  is exactly "Journal" (the breadcrumb shows it).
+  theme lifts it under the H1), then the sections as HTML (tokens). The seed
+  titles the blog "Blog" (the navbar item).
 - Metafields `custom.*`: `read_minutes` (number_integer), `category`,
   `product_handles` (json), `faqs` (json `[{q,a}]`), `related_handles` (json,
   article handles in the same blog), `table` (json `{caption,columns,rows,note}`;
@@ -154,24 +189,31 @@ Page metafields, namespace `custom` (json values may contain policy tokens):
 
 ### Legal policies
 Shipping, refund, privacy and terms are Shopify's own `/policies/*` pages,
-written by the seed (`shopPolicyUpdate`) with literal figures. Styled by
+written by the seed (`shopPolicyUpdate`) with literal figures, only where the
+store has no policy text yet (or with `--overwrite-existing`). Styled by
 `.shopify-policy__*` rules in `src/theme.css`.
 
 ### Menus
-`main-menu` (3 levels: item → column group → links, from `mainNav`),
-`footer-shop`, `footer-nail-school`, `footer-help`, `footer-legal`.
+`main-menu`: Home · Shop (7 groups: Shop, Category, Shape, Length, Finish and
+Style, Colour, Occasion) · Nail School (5 links) · Blog · About Us. Group
+titles containing "Shape" get nail-shape icons and "Colour" gets swatches.
+Footer: `footer-shop`, `footer-nail-school`, `footer-help`, `footer-company`,
+`footer-legal`; drawer: `mobile-help`. Collection links hide below
+`settings.menu_min_products`.
 
 ### Redirects
-`/products/gift-card` → `/pages/gift-card`.
+`data/redirects.json`: `/products/red-affair` → Red Flag Energy,
+`/products/burgundy-with-benefits-copy` → Dark Feminine, `/pages/size-guide`
+→ the size guide, the removed wishlist and bundle pages, and the gift card.
 
 ## File ownership
 | area | owns |
 |---|---|
 | foundation | layout, config, locales, theme.js, src/theme.css, shared snippets, header/footer/bottom bar, product-rail, product-card-ajax |
-| home | `templates/index.json`, home sections, `split-rail` snippet, `assets/home.js`, `src/components/home.css` |
-| product | `templates/product.json`, `main-product` + product sections, `assets/product.js`, `src/components/product.css` |
-| collections | `templates/collection.json`, `collection.colour-hub.json`, `list-collections.json`, `search.json`, `main-collection`, block sections above, `main-search`, `assets/collection.js`, `src/components/collection.css` |
+| home | `templates/index.json`, `home-*` sections, `assets/home.js`, `src/components/home.css` |
+| product | `templates/product.json`, `main-product` + `product-*` sections, `assets/product.js`, `src/components/product.css` |
+| collections | `templates/collection.json`, `list-collections.json`, `search.json`, `main-collection`, `collection-*` sections, `main-search`, `assets/collection.js`, `src/components/collection.css` |
 | content pages | `page.guide/city/landing.json`, `blog.json`, `article.json`, their sections, `article-card` snippet, `faq-section`, `steps`, `data-table` sections/snippets, `src/components/tools.css` |
-| static pages | `page.<handle>.json` for the 12 hand-built pages + `page.reserved.json` + `page.json`, their sections, `help-options` and `business-details` snippets, tool JS (`find-my-set.js`, `bundle-builder.js`, `track-order.js`, `wishlist.js`), `src/components/pages.css` |
+| static pages | `page.<handle>.json` for the hand-built pages + `page.reserved.json` + `page.json`, their sections, `help-options` and `business-details` snippets, tool JS (`find-my-set.js`, `track-order.js`), `src/components/pages.css` |
 | system | `cart.json`, `main-cart`, `404.json`, `password.json` + `layout/password.liquid`, `gift_card.liquid`, `customers/*`, `assets/cart.js`, `src/components/cart.css` |
-| data | `scripts/seed.mjs`, `data/`, `media/`, `templates/collection.<handle>.json` |
+| data | `scripts/seed.mjs`, `scripts/verify.mjs`, `data/`, `media/` |

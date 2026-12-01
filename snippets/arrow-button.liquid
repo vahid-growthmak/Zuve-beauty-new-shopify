@@ -1,8 +1,8 @@
 {%- comment -%}
-  Black circular arrow button used by the carousels and sliders (48px touch target on phones).
+  Ink circular arrow button used by the carousels and sliders (48px touch target on phones).
   Params: direction ('left'|'right'|'up-right'), label (aria-label), class, attr (extra attributes, e.g. 'data-carousel-next')
 {%- endcomment -%}
 {%- assign icon_name = 'arrow-' | append: direction -%}
-<button type="button" aria-label="{{ label | escape }}" {{ attr }} class="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-black text-white transition-transform hover:scale-105 active:scale-95 md:size-[50px] {{ class }}">
+<button type="button" aria-label="{{ label | escape }}" {{ attr }} class="grid size-12 shrink-0 cursor-pointer place-items-center rounded-full bg-ink text-cream transition-[transform,background-color] hover:scale-105 hover:bg-wine active:scale-95 md:size-[50px] {{ class }}">
   {%- render 'icon', name: icon_name, class: 'size-5', stroke: 1.75 -%}
 </button>

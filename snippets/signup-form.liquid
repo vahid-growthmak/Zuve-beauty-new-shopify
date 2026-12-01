@@ -1,0 +1,60 @@
+{%- comment -%}
+  "10% off your first order" sign-up (Global Layout §10.1, Homepage §17).
+  Email uses Shopify's customer form, so sign-ups land in Customers tagged
+  'newsletter' with email-marketing consent. Once Theme settings → Contact has
+  a WhatsApp number, a WhatsApp · Email toggle appears and WhatsApp opens a chat
+  with the request already typed. [CONFIRM: WhatsApp, email or both]
+  Params: form_id (unique per page), tone ('dark'|'light'), button_label,
+          small_print, whatsapp_message, class
+{%- endcomment -%}
+{%- liquid
+  assign dark = false
+  if tone == 'dark'
+    assign dark = true
+  endif
+  assign fid = form_id | default: 'SignupForm'
+  assign label = button_label | default: 'Get my 10% code'
+-%}
+{%- capture whatsapp_href -%}{% render 'whatsapp-url', text: whatsapp_message %}{%- endcapture -%}
+{%- assign whatsapp_href = whatsapp_href | strip -%}
+<signup-form class="block {{ class }}">
+  {%- if whatsapp_href != blank -%}
+    <div role="tablist" aria-label="Sign up with" class="mb-4 flex gap-2">
+      <button type="button" role="tab" id="{{ fid }}-tab-whatsapp" aria-selected="true" aria-controls="{{ fid }}-whatsapp" data-channel="whatsapp" class="chip {% if dark %}border-cream aria-selected:bg-cream aria-selected:text-ink{% endif %}">WhatsApp</button>
+      <button type="button" role="tab" id="{{ fid }}-tab-email" aria-selected="false" aria-controls="{{ fid }}-email" data-channel="email" class="chip {% if dark %}border-cream aria-selected:bg-cream aria-selected:text-ink{% endif %}">Email</button>
+    </div>
+    <div id="{{ fid }}-whatsapp" role="tabpanel" aria-labelledby="{{ fid }}-tab-whatsapp" data-channel-panel="whatsapp">
+      <a href="{{ whatsapp_href }}" target="_blank" rel="noopener" class="btn {% if dark %}btn-light{% else %}btn-primary{% endif %} w-full sm:w-auto">{{ label }}</a>
+      <p class="mt-2 text-sm {% if dark %}text-cream/70{% else %}text-mist{% endif %}">Opens WhatsApp with your request ready to send.</p>
+    </div>
+  {%- endif -%}
+  <div id="{{ fid }}-email"{% if whatsapp_href != blank %} role="tabpanel" aria-labelledby="{{ fid }}-tab-email" hidden{% endif %} data-channel-panel="email">
+    {%- form 'customer', id: fid -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <label class="flex-1">
+          <span class="sr-only">Your email address</span>
+          <input
+            type="email"
+            name="contact[email]"
+            required
+            autocomplete="email"
+            placeholder="Your email address"
+            class="h-12 w-full rounded-full border px-5 outline-none touch:h-12 {% if dark %}border-cream/50 bg-transparent text-cream placeholder:text-cream/70 focus:border-cream{% else %}border-ink/40 bg-cream text-ink placeholder:text-mist focus:border-ink{% endif %}"
+          >
+        </label>
+        <button type="submit" class="btn {% if dark %}btn-light{% else %}btn-primary{% endif %} h-12 shrink-0">{{ label }}</button>
+      </div>
+      <p aria-live="polite" class="mt-2 min-h-5 text-sm {% if dark %}text-cream/80{% else %}text-mist{% endif %}">
+        {%- if form.posted_successfully? -%}
+          You’re on the list. Check your inbox for your code.
+        {%- elsif form.errors -%}
+          {{ form.errors | default_errors }}
+        {%- endif -%}
+      </p>
+    {%- endform -%}
+  </div>
+  {%- if small_print != blank -%}
+    <p class="mt-2 text-xs leading-relaxed {% if dark %}text-cream/70{% else %}text-mist{% endif %}">{{ small_print }}</p>
+  {%- endif -%}
+</signup-form>
