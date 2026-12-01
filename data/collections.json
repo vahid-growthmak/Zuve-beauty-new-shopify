@@ -50,7 +50,7 @@
         }
       ]
     },
-    "expectedCount": 18,
+    "expectedCount": 29,
     "members": [
       "espresso-yourself",
       "midnight-moo",
@@ -69,7 +69,18 @@
       "soft-girl-pearl",
       "toffee-french",
       "nude-chrome",
-      "cloud-french"
+      "cloud-french",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "mauve-velvet-matte",
+      "peachy-pink-glossy",
+      "mocha-glossy",
+      "blue-glossy",
+      "rose-gold-glossy",
+      "lilac-shimmer-cat-eye",
+      "burgundy-velvet-matte"
     ],
     "fallbackProducts": [
       "espresso-yourself",
@@ -89,7 +100,18 @@
       "soft-girl-pearl",
       "toffee-french",
       "nude-chrome",
-      "cloud-french"
+      "cloud-french",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "mauve-velvet-matte",
+      "peachy-pink-glossy",
+      "mocha-glossy",
+      "blue-glossy",
+      "rose-gold-glossy",
+      "lilac-shimmer-cat-eye",
+      "burgundy-velvet-matte"
     ]
   },
   {
@@ -206,9 +228,15 @@
         }
       ]
     },
-    "expectedCount": 0,
-    "members": [],
-    "fallbackProducts": []
+    "expectedCount": 2,
+    "members": [
+      "lilac-shimmer-cat-eye",
+      "burgundy-velvet-matte"
+    ],
+    "fallbackProducts": [
+      "lilac-shimmer-cat-eye",
+      "burgundy-velvet-matte"
+    ]
   },
   {
     "handle": "soft-gel-nails",
@@ -488,18 +516,40 @@
         }
       ]
     },
-    "expectedCount": 4,
+    "expectedCount": 15,
     "members": [
       "peach-french",
       "french-kissed",
       "toffee-french",
-      "cloud-french"
+      "cloud-french",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "mauve-velvet-matte",
+      "peachy-pink-glossy",
+      "mocha-glossy",
+      "blue-glossy",
+      "rose-gold-glossy",
+      "lilac-shimmer-cat-eye",
+      "burgundy-velvet-matte"
     ],
     "fallbackProducts": [
       "peach-french",
       "french-kissed",
       "toffee-french",
-      "cloud-french"
+      "cloud-french",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "mauve-velvet-matte",
+      "peachy-pink-glossy",
+      "mocha-glossy",
+      "blue-glossy",
+      "rose-gold-glossy",
+      "lilac-shimmer-cat-eye",
+      "burgundy-velvet-matte"
     ]
   },
   {
@@ -689,12 +739,34 @@
         }
       ]
     },
-    "expectedCount": 1,
+    "expectedCount": 12,
     "members": [
-      "royal-obsession"
+      "royal-obsession",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "mauve-velvet-matte",
+      "peachy-pink-glossy",
+      "mocha-glossy",
+      "blue-glossy",
+      "rose-gold-glossy",
+      "lilac-shimmer-cat-eye",
+      "burgundy-velvet-matte"
     ],
     "fallbackProducts": [
-      "royal-obsession"
+      "royal-obsession",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "mauve-velvet-matte",
+      "peachy-pink-glossy",
+      "mocha-glossy",
+      "blue-glossy",
+      "rose-gold-glossy",
+      "lilac-shimmer-cat-eye",
+      "burgundy-velvet-matte"
     ]
   },
   {
@@ -929,7 +1001,7 @@
         }
       ]
     },
-    "expectedCount": 13,
+    "expectedCount": 24,
     "members": [
       "espresso-yourself",
       "unapologetic-red",
@@ -943,7 +1015,18 @@
       "soft-girl-pearl",
       "toffee-french",
       "nude-chrome",
-      "cloud-french"
+      "cloud-french",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "mauve-velvet-matte",
+      "peachy-pink-glossy",
+      "mocha-glossy",
+      "blue-glossy",
+      "rose-gold-glossy",
+      "lilac-shimmer-cat-eye",
+      "burgundy-velvet-matte"
     ],
     "fallbackProducts": [
       "espresso-yourself",
@@ -958,7 +1041,18 @@
       "soft-girl-pearl",
       "toffee-french",
       "nude-chrome",
-      "cloud-french"
+      "cloud-french",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "mauve-velvet-matte",
+      "peachy-pink-glossy",
+      "mocha-glossy",
+      "blue-glossy",
+      "rose-gold-glossy",
+      "lilac-shimmer-cat-eye",
+      "burgundy-velvet-matte"
     ]
   },
   {
@@ -1142,18 +1236,28 @@
         }
       ]
     },
-    "expectedCount": 4,
+    "expectedCount": 9,
     "members": [
       "eyes-that-lie",
       "leopard-chic",
       "burgundy-with-benefits",
-      "crimson-french"
+      "crimson-french",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "lilac-shimmer-cat-eye"
     ],
     "fallbackProducts": [
       "eyes-that-lie",
       "leopard-chic",
       "burgundy-with-benefits",
-      "crimson-french"
+      "crimson-french",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "lilac-shimmer-cat-eye"
     ]
   },
   {
@@ -1207,18 +1311,26 @@
         }
       ]
     },
-    "expectedCount": 4,
+    "expectedCount": 8,
     "members": [
       "unapologetic-red",
       "kiss-me-red",
       "burgundy-with-benefits",
-      "glazed-blush"
+      "glazed-blush",
+      "peachy-pink-glossy",
+      "mocha-glossy",
+      "blue-glossy",
+      "rose-gold-glossy"
     ],
     "fallbackProducts": [
       "unapologetic-red",
       "kiss-me-red",
       "burgundy-with-benefits",
-      "glazed-blush"
+      "glazed-blush",
+      "peachy-pink-glossy",
+      "mocha-glossy",
+      "blue-glossy",
+      "rose-gold-glossy"
     ]
   },
   {
@@ -1272,14 +1384,24 @@
         }
       ]
     },
-    "expectedCount": 2,
+    "expectedCount": 7,
     "members": [
       "espresso-yourself",
-      "soft-girl-pearl"
+      "soft-girl-pearl",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "lilac-shimmer-cat-eye"
     ],
     "fallbackProducts": [
       "espresso-yourself",
-      "soft-girl-pearl"
+      "soft-girl-pearl",
+      "cherry-red-shimmer-cat-eye",
+      "emerald-green-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye",
+      "white-pearl-shimmer-cat-eye",
+      "lilac-shimmer-cat-eye"
     ]
   },
   {
@@ -1333,9 +1455,15 @@
         }
       ]
     },
-    "expectedCount": 0,
-    "members": [],
-    "fallbackProducts": []
+    "expectedCount": 2,
+    "members": [
+      "mauve-velvet-matte",
+      "burgundy-velvet-matte"
+    ],
+    "fallbackProducts": [
+      "mauve-velvet-matte",
+      "burgundy-velvet-matte"
+    ]
   },
   {
     "handle": "floral-nails",
@@ -1447,18 +1575,20 @@
         }
       ]
     },
-    "expectedCount": 4,
+    "expectedCount": 5,
     "members": [
       "royal-obsession",
       "red-flag-energy",
       "kiss-me-red",
-      "crimson-french"
+      "crimson-french",
+      "cherry-red-shimmer-cat-eye"
     ],
     "fallbackProducts": [
       "royal-obsession",
       "red-flag-energy",
       "kiss-me-red",
-      "crimson-french"
+      "crimson-french",
+      "cherry-red-shimmer-cat-eye"
     ]
   },
   {
@@ -1512,14 +1642,16 @@
         }
       ]
     },
-    "expectedCount": 2,
+    "expectedCount": 3,
     "members": [
       "unapologetic-red",
-      "burgundy-with-benefits"
+      "burgundy-with-benefits",
+      "burgundy-velvet-matte"
     ],
     "fallbackProducts": [
       "unapologetic-red",
-      "burgundy-with-benefits"
+      "burgundy-with-benefits",
+      "burgundy-velvet-matte"
     ]
   },
   {
@@ -1573,16 +1705,22 @@
         }
       ]
     },
-    "expectedCount": 3,
+    "expectedCount": 6,
     "members": [
       "tiny-blossom",
       "peach-french",
-      "glazed-blush"
+      "glazed-blush",
+      "mauve-velvet-matte",
+      "peachy-pink-glossy",
+      "rose-gold-glossy"
     ],
     "fallbackProducts": [
       "tiny-blossom",
       "peach-french",
-      "glazed-blush"
+      "glazed-blush",
+      "mauve-velvet-matte",
+      "peachy-pink-glossy",
+      "rose-gold-glossy"
     ]
   },
   {
@@ -1699,16 +1837,18 @@
         }
       ]
     },
-    "expectedCount": 3,
+    "expectedCount": 4,
     "members": [
       "espresso-yourself",
       "toffee-french",
-      "nude-chrome"
+      "nude-chrome",
+      "mocha-glossy"
     ],
     "fallbackProducts": [
       "espresso-yourself",
       "toffee-french",
-      "nude-chrome"
+      "nude-chrome",
+      "mocha-glossy"
     ]
   },
   {
@@ -1762,14 +1902,16 @@
         }
       ]
     },
-    "expectedCount": 2,
+    "expectedCount": 3,
     "members": [
       "soft-girl-pearl",
-      "cloud-french"
+      "cloud-french",
+      "white-pearl-shimmer-cat-eye"
     ],
     "fallbackProducts": [
       "soft-girl-pearl",
-      "cloud-french"
+      "cloud-french",
+      "white-pearl-shimmer-cat-eye"
     ]
   },
   {
@@ -1823,9 +1965,15 @@
         }
       ]
     },
-    "expectedCount": 0,
-    "members": [],
-    "fallbackProducts": []
+    "expectedCount": 2,
+    "members": [
+      "ice-blue-shimmer-cat-eye",
+      "blue-glossy"
+    ],
+    "fallbackProducts": [
+      "ice-blue-shimmer-cat-eye",
+      "blue-glossy"
+    ]
   },
   {
     "handle": "purple-nails",
@@ -1878,9 +2026,13 @@
         }
       ]
     },
-    "expectedCount": 0,
-    "members": [],
-    "fallbackProducts": []
+    "expectedCount": 1,
+    "members": [
+      "lilac-shimmer-cat-eye"
+    ],
+    "fallbackProducts": [
+      "lilac-shimmer-cat-eye"
+    ]
   },
   {
     "handle": "green-nails",
@@ -1933,9 +2085,13 @@
         }
       ]
     },
-    "expectedCount": 0,
-    "members": [],
-    "fallbackProducts": []
+    "expectedCount": 1,
+    "members": [
+      "emerald-green-shimmer-cat-eye"
+    ],
+    "fallbackProducts": [
+      "emerald-green-shimmer-cat-eye"
+    ]
   },
   {
     "handle": "pastel-nails",

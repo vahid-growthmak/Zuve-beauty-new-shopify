@@ -24,7 +24,8 @@
         "name_1": "Glossy Rose Gold",
         "image_2_asset": "champagne-wine.jpg",
         "label_2": "Bold",
-        "name_2": "Roses, No Rules"
+        "name_2": "Roses, No Rules",
+        "product_1": "rose-gold-glossy"
       }
     },
     "trust": {
@@ -206,7 +207,8 @@
           "settings": {
             "label": "Burgundy and Wine",
             "collection": "burgundy-nails",
-            "image_asset": "burgundy-car.jpg"
+            "image_asset": "burgundy-car.jpg",
+            "product": "burgundy-velvet-matte"
           }
         },
         "colour-pink": {
@@ -214,7 +216,8 @@
           "settings": {
             "label": "Pink and Mauve",
             "collection": "pink-nails",
-            "image_asset": "mauve-gold-rings.jpg"
+            "image_asset": "mauve-gold-rings.jpg",
+            "product": "peachy-pink-glossy"
           }
         },
         "colour-nude": {
@@ -231,7 +234,8 @@
           "settings": {
             "label": "Brown and Mocha",
             "collection": "brown-nails",
-            "image_asset": "leopard-print.jpg"
+            "image_asset": "leopard-print.jpg",
+            "product": "mocha-glossy"
           }
         },
         "colour-white": {
@@ -239,7 +243,8 @@
           "settings": {
             "label": "White and Pearl",
             "collection": "white-nails",
-            "image_asset": "white-french-gold-rings.jpg"
+            "image_asset": "white-french-gold-rings.jpg",
+            "product": "white-pearl-shimmer-cat-eye"
           }
         },
         "colour-blue": {
@@ -247,7 +252,8 @@
           "settings": {
             "label": "Blue",
             "collection": "blue-nails",
-            "image_asset": "blue-white-bag.jpg"
+            "image_asset": "blue-white-bag.jpg",
+            "product": "blue-glossy"
           }
         },
         "colour-purple": {
@@ -255,14 +261,16 @@
           "settings": {
             "label": "Purple and Lilac",
             "collection": "purple-nails",
-            "image_asset": "lace-glove-portrait.jpg"
+            "image_asset": "lace-glove-portrait.jpg",
+            "product": "lilac-shimmer-cat-eye"
           }
         },
         "colour-green": {
           "type": "colour",
           "settings": {
             "label": "Green",
-            "collection": "green-nails"
+            "collection": "green-nails",
+            "product": "emerald-green-shimmer-cat-eye"
           }
         },
         "colour-pastel": {
@@ -515,23 +523,28 @@
         "photo-cherry-red": {
           "type": "photo",
           "settings": {
-            "image_asset": "red-satin.jpg"
+            "image_asset": "red-satin.jpg",
+            "product": "cherry-red-shimmer-cat-eye"
           }
         },
         "photo-emerald-green": {
           "type": "photo",
-          "settings": {}
+          "settings": {
+            "product": "emerald-green-shimmer-cat-eye"
+          }
         },
         "photo-ice-blue": {
           "type": "photo",
           "settings": {
-            "image_asset": "blue-white-bag.jpg"
+            "image_asset": "blue-white-bag.jpg",
+            "product": "ice-blue-shimmer-cat-eye"
           }
         },
         "photo-velvet-mauve": {
           "type": "photo",
           "settings": {
-            "image_asset": "mauve-gold-rings.jpg"
+            "image_asset": "mauve-gold-rings.jpg",
+            "product": "mauve-velvet-matte"
           }
         }
       },

@@ -160,5 +160,11 @@
     "path": "media/zuve-intro.mp4",
     "alt": "Zuve Beauty intro film",
     "contentType": "VIDEO"
+  },
+  {
+    "filename": "floating-nails-logo.jpg",
+    "path": "assets/floating-nails-logo.jpg",
+    "alt": "New press on nails",
+    "contentType": "IMAGE"
   }
 ]

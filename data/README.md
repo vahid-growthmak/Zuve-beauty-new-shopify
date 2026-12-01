@@ -7,8 +7,10 @@ Admin API. Edit these files directly, then run `npm run verify` and
 `npm run seed -- --dry-run`. `CONTRACT.md` describes every field the theme
 reads.
 
-The 22 products are demo data: the client's 54-product master sheet isn't in
-the repo. Where the November 2026 docs (`Updation/`) state a product's
+The 33 products are demo data: the client's 54-product master sheet isn't in
+the repo. Eleven of them are sample Bare Basics sets named in the docs (₹450,
+24 nails, medium oval, no photos yet), tagged `sample` so they're easy to find
+and delete once the real catalogue is in. Where the November 2026 docs (`Updation/`) state a product's
 category, shape, length, nail count or card line, the data uses it; the rest
 keeps earlier values. Bare Necessities membership of Cloud French, Peach
 French and French Kissed is inferred from the Product Page doc's "You may also

@@ -2150,5 +2150,815 @@
         "value": "2026-06"
       }
     ]
+  },
+  {
+    "handle": "cherry-red-shimmer-cat-eye",
+    "title": "Cherry Red Shimmer Cat Eye Press On Nails",
+    "descriptionHtml": "<p>Red shimmer cat eye on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "productType": "Press On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:shimmer",
+      "style:cat-eye",
+      "colour:red",
+      "nails:24",
+      "sample"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Cherry Red Shimmer Cat Eye Press On Nails | Zuve Beauty",
+      "description": "Red shimmer cat eye press on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Shimmer\", \"Cat eye\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Red"
+      },
+      {
+        "namespace": "custom",
+        "key": "look",
+        "type": "single_line_text_field",
+        "value": "Red shimmer cat eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Red shimmer cat eye"
+      }
+    ]
+  },
+  {
+    "handle": "emerald-green-shimmer-cat-eye",
+    "title": "Emerald Green Shimmer Cat Eye Press On Nails",
+    "descriptionHtml": "<p>Emerald green shimmer cat eye on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "productType": "Press On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:shimmer",
+      "style:cat-eye",
+      "colour:green",
+      "nails:24",
+      "sample"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Emerald Green Shimmer Cat Eye Press On Nails | Zuve Beauty",
+      "description": "Emerald green shimmer cat eye press on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Shimmer\", \"Cat eye\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Green"
+      },
+      {
+        "namespace": "custom",
+        "key": "look",
+        "type": "single_line_text_field",
+        "value": "Emerald green shimmer cat eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Emerald green shimmer cat eye"
+      }
+    ]
+  },
+  {
+    "handle": "ice-blue-shimmer-cat-eye",
+    "title": "Ice Blue Shimmer Cat Eye Press On Nails",
+    "descriptionHtml": "<p>Ice blue shimmer cat eye on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "productType": "Press On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:shimmer",
+      "style:cat-eye",
+      "colour:blue",
+      "nails:24",
+      "sample"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Ice Blue Shimmer Cat Eye Press On Nails | Zuve Beauty",
+      "description": "Ice blue shimmer cat eye press on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Shimmer\", \"Cat eye\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Blue"
+      },
+      {
+        "namespace": "custom",
+        "key": "look",
+        "type": "single_line_text_field",
+        "value": "Ice blue shimmer cat eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Ice blue shimmer cat eye"
+      }
+    ]
+  },
+  {
+    "handle": "white-pearl-shimmer-cat-eye",
+    "title": "White Pearl Shimmer Cat Eye Press On Nails",
+    "descriptionHtml": "<p>White pearl shimmer cat eye on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "productType": "Press On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:shimmer",
+      "style:cat-eye",
+      "colour:white",
+      "nails:24",
+      "sample"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "White Pearl Shimmer Cat Eye Press On Nails | Zuve Beauty",
+      "description": "White pearl shimmer cat eye press on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Shimmer\", \"Cat eye\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "White and Pearl"
+      },
+      {
+        "namespace": "custom",
+        "key": "look",
+        "type": "single_line_text_field",
+        "value": "White pearl shimmer cat eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "White pearl shimmer cat eye"
+      }
+    ]
+  },
+  {
+    "handle": "mauve-velvet-matte",
+    "title": "Mauve Velvet Matte Press On Nails",
+    "descriptionHtml": "<p>Mauve velvet matte on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "productType": "Press On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:matte",
+      "colour:pink",
+      "nails:24",
+      "sample"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Mauve Velvet Matte Press On Nails | Zuve Beauty",
+      "description": "Mauve velvet matte press on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Matte\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Pink and Mauve"
+      },
+      {
+        "namespace": "custom",
+        "key": "look",
+        "type": "single_line_text_field",
+        "value": "Mauve velvet matte"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Mauve velvet matte"
+      }
+    ]
+  },
+  {
+    "handle": "peachy-pink-glossy",
+    "title": "Peachy Pink Glossy Press On Nails",
+    "descriptionHtml": "<p>Glossy peachy pink on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "productType": "Press On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:glossy",
+      "colour:pink",
+      "nails:24",
+      "sample"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Peachy Pink Glossy Press On Nails | Zuve Beauty",
+      "description": "Glossy peachy pink press on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Glossy\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Pink and Mauve"
+      },
+      {
+        "namespace": "custom",
+        "key": "look",
+        "type": "single_line_text_field",
+        "value": "Glossy peachy pink"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Glossy peachy pink"
+      }
+    ]
+  },
+  {
+    "handle": "mocha-glossy",
+    "title": "Mocha Glossy Press On Nails",
+    "descriptionHtml": "<p>Glossy mocha on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "productType": "Press On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:glossy",
+      "colour:brown",
+      "nails:24",
+      "sample"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Mocha Glossy Press On Nails | Zuve Beauty",
+      "description": "Glossy mocha press on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Glossy\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Brown and Mocha"
+      },
+      {
+        "namespace": "custom",
+        "key": "look",
+        "type": "single_line_text_field",
+        "value": "Glossy mocha"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Glossy mocha"
+      }
+    ]
+  },
+  {
+    "handle": "blue-glossy",
+    "title": "Blue Glossy Press On Nails",
+    "descriptionHtml": "<p>Glossy blue on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "productType": "Press On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:glossy",
+      "colour:blue",
+      "nails:24",
+      "sample"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Blue Glossy Press On Nails | Zuve Beauty",
+      "description": "Glossy blue press on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Glossy\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Blue"
+      },
+      {
+        "namespace": "custom",
+        "key": "look",
+        "type": "single_line_text_field",
+        "value": "Glossy blue"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Glossy blue"
+      }
+    ]
+  },
+  {
+    "handle": "rose-gold-glossy",
+    "title": "Rose Gold Glossy Press On Nails",
+    "descriptionHtml": "<p>Glossy rose gold on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "productType": "Press On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:glossy",
+      "colour:pink",
+      "nails:24",
+      "sample"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Rose Gold Glossy Press On Nails | Zuve Beauty",
+      "description": "Glossy rose gold press on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Glossy\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Pink and Mauve"
+      },
+      {
+        "namespace": "custom",
+        "key": "look",
+        "type": "single_line_text_field",
+        "value": "Glossy rose gold"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Glossy rose gold"
+      }
+    ]
+  },
+  {
+    "handle": "lilac-shimmer-cat-eye",
+    "title": "Lilac Shimmer Cat Eye Press On Nails",
+    "descriptionHtml": "<p>Lilac shimmer cat eye on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "productType": "Press On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:shimmer",
+      "style:cat-eye",
+      "colour:purple",
+      "nails:24",
+      "sample",
+      "new-in"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Lilac Shimmer Cat Eye Press On Nails | Zuve Beauty",
+      "description": "Lilac shimmer cat eye press on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Shimmer\", \"Cat eye\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Purple and Lilac"
+      },
+      {
+        "namespace": "custom",
+        "key": "look",
+        "type": "single_line_text_field",
+        "value": "Lilac shimmer cat eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Lilac shimmer cat eye"
+      }
+    ]
+  },
+  {
+    "handle": "burgundy-velvet-matte",
+    "title": "Burgundy Velvet Matte Press On Nails",
+    "descriptionHtml": "<p>Burgundy velvet matte on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "productType": "Press On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:matte",
+      "colour:burgundy",
+      "nails:24",
+      "sample",
+      "new-in"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Burgundy Velvet Matte Press On Nails | Zuve Beauty",
+      "description": "Burgundy velvet matte press on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Matte\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Burgundy and Wine"
+      },
+      {
+        "namespace": "custom",
+        "key": "look",
+        "type": "single_line_text_field",
+        "value": "Burgundy velvet matte"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "blurb",
+        "type": "single_line_text_field",
+        "value": "Burgundy velvet matte"
+      }
+    ]
   }
 ]

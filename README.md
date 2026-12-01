@@ -68,22 +68,32 @@ npm run icons          # rebuild snippets/icon.liquid after adding a lucide icon
 Data first, then the theme, then the template assignments, so nothing ever
 points at a product, page or template that doesn't exist yet.
 
-1. **Admin API token**: in the store admin, Settings → Apps and sales
-   channels → Develop apps → Create an app. Give it the Admin API scopes
+1. **API access.** Either way, the app needs the Admin API scopes
    `write_products`, `write_files`, `write_publications`, `write_content`,
-   `write_online_store_navigation` and `write_legal_policies`, install it, and
-   copy the `shpat_…` token (only Admin API `shpat_` tokens can create
-   products) into `.env` at the repo root (git-ignored):
-   ```
-   SHOPIFY_STORE=your-store.myshopify.com
-   SHOPIFY_ADMIN_ACCESS_TOKEN=shpat_…
-   # optional: SHOPIFY_API_VERSION=2026-01
-   ```
+   `write_online_store_navigation` and `write_legal_policies`, and goes in
+   `.env` at the repo root (git-ignored):
+   - **Dev Dashboard app** (the current way): create the app in the Dev
+     Dashboard, select those scopes on its version, install it on the store,
+     and copy its client ID and secret. The seed exchanges them for a 24-hour
+     token on each run.
+     ```
+     SHOPIFY_STORE=your-store.myshopify.com
+     SHOPIFY_CLIENT_ID=…
+     SHOPIFY_CLIENT_SECRET=…
+     ```
+   - **Store-admin custom app**: Settings → Apps and sales channels → Develop
+     apps, install it and copy the `shpat_…` token (only Admin API tokens can
+     create products):
+     ```
+     SHOPIFY_STORE=your-store.myshopify.com
+     SHOPIFY_ADMIN_ACCESS_TOKEN=shpat_…
+     ```
+   Optional: `SHOPIFY_API_VERSION=2026-01`.
 2. **Seed** the store. Check the plan first; it needs no token.
    On a store that already has products (the live Zuve store does), the seed
    leaves every existing product it didn't create untouched, and keeps legal
    policies that already have text; `--overwrite-existing` lifts both guards.
-   `data/` holds demo content (22 products), not the client's 54-product
+   `data/` holds demo content (33 products, 11 of them tagged `sample`), not the client's 54-product
    master sheet:
    ```bash
    npm run seed -- --dry-run

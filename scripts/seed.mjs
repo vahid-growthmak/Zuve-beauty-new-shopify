@@ -18,7 +18,9 @@
  *
  * Env (process env, then .env in the repo root):
  *   SHOPIFY_STORE               xxx.myshopify.com
- *   SHOPIFY_ADMIN_ACCESS_TOKEN  shpat_… from a store-admin custom app (README → Going live)
+ *   SHOPIFY_ADMIN_ACCESS_TOKEN  shpat_… from a store-admin custom app, or instead:
+ *   SHOPIFY_CLIENT_ID + SHOPIFY_CLIENT_SECRET  a Dev Dashboard app installed on the store;
+ *                               exchanged for a 24-hour token (client credentials grant)
  *   SHOPIFY_API_VERSION         default below
  */
 import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs"
@@ -41,6 +43,21 @@ const REQUIRED_SCOPES = [
   "write_online_store_navigation",
   "write_legal_policies",
 ]
+// The scopes each step needs, so a run with --only asks only for those.
+const STEP_SCOPES = {
+  check: [],
+  files: ["write_files"],
+  definitions: ["write_products"],
+  products: ["write_products"],
+  collections: ["write_products"],
+  publish: ["write_publications"],
+  pages: ["write_content"],
+  blog: ["write_content"],
+  policies: ["write_legal_policies"],
+  menus: ["write_online_store_navigation"],
+  redirects: ["write_online_store_navigation"],
+  templates: ["write_products", "write_content"],
+}
 
 // ---------------------------------------------------------------------------
 // Arguments and environment
@@ -64,13 +81,27 @@ function loadEnv(file) {
 loadEnv(join(repoDir, ".env"))
 
 const STORE = (process.env.SHOPIFY_STORE || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "")
-const TOKEN = process.env.SHOPIFY_ADMIN_ACCESS_TOKEN || ""
+let TOKEN = process.env.SHOPIFY_ADMIN_ACCESS_TOKEN || ""
+const CLIENT_ID = process.env.SHOPIFY_CLIENT_ID || ""
+const CLIENT_SECRET = process.env.SHOPIFY_CLIENT_SECRET || ""
 const API_VERSION = process.env.SHOPIFY_API_VERSION || DEFAULT_API_VERSION
 
 if (!DRY) {
   if (!STORE || !STORE.endsWith(".myshopify.com")) fail("Set SHOPIFY_STORE to your xxx.myshopify.com domain (in .env).")
-  if (!TOKEN) fail("Set SHOPIFY_ADMIN_ACCESS_TOKEN (shpat_…) in .env. See README → Going live: store admin → Settings → Apps → Develop apps.")
-  if (!TOKEN.startsWith("shpat_")) warn(`Token starts with "${TOKEN.slice(0, 7)}", not "shpat_". Only Admin API tokens can create products (README → Going live).`)
+  if (!TOKEN && CLIENT_ID && CLIENT_SECRET) {
+    // Client credentials grant: a Dev Dashboard app installed on a store in your organization.
+    const response = await fetch(`https://${STORE}/admin/oauth/access_token`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({ client_id: CLIENT_ID, client_secret: CLIENT_SECRET, grant_type: "client_credentials" }),
+    })
+    const body = await response.json().catch(() => ({}))
+    if (!response.ok || !body.access_token)
+      fail(`Couldn't get a token for ${STORE} from SHOPIFY_CLIENT_ID / SHOPIFY_CLIENT_SECRET (HTTP ${response.status}${body.error ? `: ${body.error}` : ""}). Is the app installed on this store, with the scopes in README → Going live?`)
+    TOKEN = body.access_token
+    console.log(`  Got a 24-hour access token from the app's client credentials (scopes: ${body.scope || "see check step"}).`)
+  }
+  if (!TOKEN) fail("Set SHOPIFY_ADMIN_ACCESS_TOKEN (shpat_…), or SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET, in .env. See README → Going live.")
 }
 
 // ---------------------------------------------------------------------------
@@ -266,12 +297,15 @@ const STEP_IMPL = {
     log(`Store: ${shop.name} (${shop.myshopifyDomain}), primary domain ${shop.primaryDomain.host}, currency ${shop.currencyCode}`)
     if (shop.currencyCode !== "INR") warn(`Store currency is ${shop.currencyCode}; prices are in INR. Change it in Settings → Store details / Markets.`)
     const granted = new Set(result.currentAppInstallation.accessScopes.map((s) => s.handle))
-    const missing = REQUIRED_SCOPES.filter((scope) => !granted.has(scope))
+    const needed = steps.includes("check") && steps.length === 1 ? REQUIRED_SCOPES : [...new Set(steps.flatMap((step) => STEP_SCOPES[step] || []))]
+    const missing = needed.filter((scope) => !granted.has(scope))
+    const unused = REQUIRED_SCOPES.filter((scope) => !granted.has(scope) && !missing.includes(scope))
+    if (unused.length) warn(`The app doesn't have ${unused.join(", ")}; steps that need it can't run yet.`)
     if (missing.length) {
       fail(
         `The token is missing scopes: ${missing.join(", ")}.\n` +
-          `  Store admin → Settings → Apps and sales channels → Develop apps → your app → Configuration → Admin API scopes,\n` +
-          `  tick them, save, then reinstall the app and reveal the new token (README → Going live).`,
+          `  Add them to the app (Dev Dashboard → your app → version → Access scopes, or store admin → Develop apps → Admin API scopes),\n` +
+          `  release or save, reinstall the app on the store, then run the seed again (README → Going live).`,
       )
     }
     log(`Scopes OK (${REQUIRED_SCOPES.length} required).`)
@@ -570,12 +604,11 @@ const STEP_IMPL = {
     // Online Store publication. Pages and articles publish via isPublished.
     let publicationId = null
     if (!DRY) {
-      let publications
-      try {
-        publications = (await gql(`{ publications(first: 50) { nodes { id catalog { title } } } }`)).publications.nodes.map((p) => ({ id: p.id, name: p.catalog?.title }))
-      } catch {
-        publications = (await gql(`{ publications(first: 50) { nodes { id name } } }`)).publications.nodes
-      }
+      // Publication.name still carries "Online Store"; catalog is null for channel publications.
+      const publications = (await gql(`{ publications(first: 50) { nodes { id name catalog { title } } } }`)).publications.nodes.map((p) => ({
+        id: p.id,
+        name: p.name || p.catalog?.title || "",
+      }))
       publicationId = publications.find((p) => /online store/i.test(p.name ?? ""))?.id
       if (!publicationId) fail(`No "Online Store" publication found (have: ${publications.map((p) => p.name).join(", ")}). Is the Online Store channel installed?`)
     }
