@@ -1,7 +1,9 @@
 {%- comment -%}
   PDF page 14 "TOFFEE FRENCH specifications". Replaces the old Specifications
   tab: a full-width white band, the heading on the left with the red-text note,
-  the two-column table with hairlines on the right.
+  the table on the right, split across two tabs: the nail itself, then how it
+  wears. The tab buttons sit under the heading in the left column, and both
+  panels stay in the page code so search engines read every row.
 
   Values come from the product metafields (custom.shape, length, style,
   colour / colour_name, base_colour, finish, material, nails, sizes) and from
@@ -30,20 +32,12 @@
   assign min_products = settings.menu_min_products | default: 4
   assign link_class = 'underline underline-offset-4 hover:text-wine touch:-my-3 touch:inline-flex touch:min-h-12 touch:items-center'
   assign rows = 'shape,length,style,tip_colour,base_colour,finish,material,nails,sizes,sticks,apply,wear,reuse,box,sku' | split: ','
+  assign group_1 = section.settings.tab_1_rows | remove: ' ' | split: ','
+  assign rows_1 = ''
+  assign rows_2 = ''
 -%}
 
-<section id="specifications" class="bg-snow scroll-mt-24 px-gutter py-14 md:py-16 lg:py-24">
-  <div data-reveal class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
-    <div class="lg:col-span-4">
-      {%- render 'section-title', eyebrow: section.settings.eyebrow, top: name_upper, bottom: section.settings.heading -%}
-      {%- if section.settings.note != blank -%}
-        <p class="mt-3 max-w-[22rem] text-xs text-mist">{{ section.settings.note }}</p>
-      {%- endif -%}
-    </div>
-
-    <div class="lg:col-span-8">
-      <table class="w-full border-collapse border-t border-line text-left text-[15px]">
-        <tbody>
+{%- comment -%} Build each row once, then split them across the two tabs. {%- endcomment -%}
           {%- for row in rows -%}
             {%- assign label = '' -%}
             {%- capture value -%}
@@ -199,22 +193,92 @@
               endcase
             -%}
             {%- if label != blank -%}
-              <tr class="border-b border-line">
-                <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium">{{ label }}</th>
-                <td class="py-3 align-top">
-                  {%- if value != blank -%}
-                    {{- value -}}
-                  {%- else -%}
-                    <span class="font-semibold text-wine">{{ fallback }}</span>
-                  {%- endif -%}
-                </td>
-              </tr>
+              {%- capture row_html -%}
+                <tr class="border-b border-line">
+                  <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium">{{ label }}</th>
+                  <td class="py-3 align-top">
+                    {%- if value != blank -%}
+                      {{- value -}}
+                    {%- else -%}
+                      <span class="font-semibold text-wine">{{ fallback }}</span>
+                    {%- endif -%}
+                  </td>
+                </tr>
+              {%- endcapture -%}
+              {%- if group_1 contains row -%}
+                {%- capture rows_1 %}{{ rows_1 }}{{ row_html }}{% endcapture -%}
+              {%- else -%}
+                {%- capture rows_2 %}{{ rows_2 }}{{ row_html }}{% endcapture -%}
+              {%- endif -%}
             {%- endif -%}
           {%- endfor -%}
-        </tbody>
-      </table>
+
+<section id="specifications" class="bg-snow scroll-mt-24 px-gutter py-14 md:py-16 lg:py-24">
+  <product-tabs data-reveal class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+    <div class="lg:col-span-4">
+      {%- render 'section-title', eyebrow: section.settings.eyebrow, top: name_upper, bottom: section.settings.heading -%}
+      {%- if section.settings.note != blank -%}
+        <p class="mt-3 max-w-[22rem] text-xs text-mist">{{ section.settings.note }}</p>
+      {%- endif -%}
     </div>
-  </div>
+      {%- comment -%} Tabs: phones get one scrolling row, desktop stacks them under the heading. {%- endcomment -%}
+      <div
+        role="tablist"
+        aria-label="{{ section.settings.tablist_label | escape }}"
+        data-tablist
+        class="no-scrollbar bleed-right mt-6 flex gap-2 overflow-x-auto pb-1 lg:mt-8 lg:mr-0 lg:flex-col lg:items-start lg:gap-2.5 lg:overflow-visible lg:pr-0"
+      >
+        {%- for i in (1..2) -%}
+          {%- liquid
+            if i == 1
+              assign tab_label = section.settings.tab_1_label
+            else
+              assign tab_label = section.settings.tab_2_label
+            endif
+          -%}
+          <button
+            type="button"
+            role="tab"
+            id="{{ section.id }}-specs-tab-{{ i }}"
+            aria-controls="{{ section.id }}-specs-panel-{{ i }}"
+            aria-selected="{% if i == 1 %}true{% else %}false{% endif %}"
+            tabindex="{% if i == 1 %}0{% else %}-1{% endif %}"
+            data-tab
+            class="chip shrink-0 lg:w-auto"
+          >
+            {{- tab_label -}}
+          </button>
+        {%- endfor -%}
+      </div>
+
+    <div class="lg:col-span-8">
+      {%- for i in (1..2) -%}
+        {%- liquid
+          if i == 1
+            assign panel_rows = rows_1
+            assign panel_label = section.settings.tab_1_label
+          else
+            assign panel_rows = rows_2
+            assign panel_label = section.settings.tab_2_label
+          endif
+        -%}
+        <div
+          role="tabpanel"
+          id="{{ section.id }}-specs-panel-{{ i }}"
+          aria-labelledby="{{ section.id }}-specs-tab-{{ i }}"
+          tabindex="0"
+          data-tab-panel
+          class="outline-none"
+          {% unless i == 1 %}hidden{% endunless %}
+        >
+          <h3 class="text-h3 mb-4 lg:sr-only">{{ panel_label }}</h3>
+          <table class="w-full border-collapse border-t border-line text-left text-[15px]">
+            <tbody>{{ panel_rows }}</tbody>
+          </table>
+        </div>
+      {%- endfor -%}
+    </div>
+  </product-tabs>
 </section>
 
 {% schema %}
@@ -225,6 +289,11 @@
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Details" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "specifications", "info": "The product name comes first, in the bold uppercase; this word follows it in the serif italic." },
     { "type": "text", "id": "note", "label": "Note under the heading", "default": "Red text = waiting for client data. Do not publish until filled." },
+    { "type": "header", "content": "Tabs" },
+    { "type": "text", "id": "tablist_label", "label": "Tabs label for screen readers", "default": "Specifications" },
+    { "type": "text", "id": "tab_1_label", "label": "First tab", "default": "The nail" },
+    { "type": "text", "id": "tab_2_label", "label": "Second tab", "default": "Wear and care" },
+    { "type": "text", "id": "tab_1_rows", "label": "Rows on the first tab", "default": "shape,length,style,tip_colour,base_colour,finish,material,nails,sizes", "info": "Comma-separated row keys. Every other row goes on the second tab: sticks, apply, wear, reuse, box, sku." },
     { "type": "header", "content": "Row labels" },
     { "type": "text", "id": "label_shape", "label": "Shape", "default": "Shape" },
     { "type": "text", "id": "label_length", "label": "Length", "default": "Length" },

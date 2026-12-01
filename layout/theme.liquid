@@ -80,6 +80,19 @@
     </script>
     <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
 
+    {%- comment -%}
+      Tabbed sections (product About and Specifications) keep every panel in
+      the page code. Without JavaScript the tabs can't switch, so hide them
+      and stack the panels instead.
+    {%- endcomment -%}
+    <noscript>
+      <style>
+        [data-tablist] { display: none !important; }
+        [data-tab-panel][hidden] { display: block !important; }
+        [data-tab-panel] + [data-tab-panel] { margin-top: 2.5rem; }
+      </style>
+    </noscript>
+
     {{ content_for_header }}
   </head>
 

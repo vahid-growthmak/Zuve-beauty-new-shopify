@@ -229,4 +229,45 @@
     }
   }
   define("sticky-buy-bar", StickyBuyBar)
+
+  /*
+   * <product-tabs>: the Description / Review / Shipping / Return tabs in the
+   * About section. Every panel stays in the page code; only the selected one
+   * is shown. Arrow keys, Home and End move between tabs, as the WAI-ARIA
+   * tabs pattern expects. A ?tab= or #tab- link opens a named tab.
+   */
+  class ProductTabs extends HTMLElement {
+    connectedCallback() {
+      this.tabs = [...this.querySelectorAll("[data-tab]")]
+      this.panels = [...this.querySelectorAll("[data-tab-panel]")]
+      if (this.tabs.length < 2) return
+      this.tabs.forEach((tab, i) => {
+        tab.addEventListener("click", () => this.select(i))
+        tab.addEventListener("keydown", (event) => this.onKey(event, i))
+      })
+      const wanted = new URLSearchParams(location.search).get("tab") || (location.hash.startsWith("#tab-") ? location.hash.slice(5) : "")
+      if (wanted) {
+        const i = this.tabs.findIndex((t) => t.textContent.trim().toLowerCase() === wanted.toLowerCase())
+        if (i > -1) this.select(i, false)
+      }
+    }
+    onKey(event, i) {
+      const last = this.tabs.length - 1
+      const next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: last }[event.key]
+      if (next === undefined) return
+      event.preventDefault()
+      this.select(Math.max(0, Math.min(last, next)))
+    }
+    select(index, focus = true) {
+      this.tabs.forEach((tab, i) => {
+        const on = i === index
+        tab.setAttribute("aria-selected", String(on))
+        tab.tabIndex = on ? 0 : -1
+        if (on && focus) tab.focus()
+      })
+      this.panels.forEach((panel, i) => (panel.hidden = i !== index))
+    }
+  }
+  define("product-tabs", ProductTabs)
+
 })()

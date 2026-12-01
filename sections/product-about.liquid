@@ -1,10 +1,16 @@
 {%- comment -%}
-  PDF page 13 "ABOUT Toffee French". Replaces the old Description tab.
-  Heading on the left, the set's own copy on the right: the product
-  description from the admin (bold key phrases and the "Style tip:" paragraph
-  live in that description), then the occasions it suits as chips linking to
-  the occasion collections (custom.occasions), and the line that places it in
-  its category collection (custom.category).
+  PDF page 13 "ABOUT Toffee French", with the old site's Description / Review /
+  Shipping / Return rows as tabs instead of an accordion.
+
+  The heading and the tab buttons sit in the left column; the selected panel
+  fills the right one. Each tab is a block:
+    source 'description'  the product description from the admin, plus the
+                          occasion chips and the collection line
+    source 'text'         rich text with policy tokens (Shipping, Return)
+    source 'reviews'      the review summary, or the line saying there are
+                          none yet; any "@app" block (Judge.me) renders here
+  Every panel is in the page code whichever tab is open, so search engines read
+  all of it. Without JavaScript the tabs hide and the panels stack.
 {%- endcomment -%}
 {%- liquid
   assign name = product.title | remove: ' Press-On Nails' | remove: ' press-on nails' | strip
@@ -13,74 +19,210 @@
   assign category = product.metafields.custom.category.value
   assign category_handle = category | handleize
   assign category_collection = collections[category_handle]
+  assign tabs = section.blocks | where: 'type', 'tab'
+  assign app_blocks = section.blocks | where: 'type', '@app'
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+  assign rating_min = settings.rating_min_reviews | default: 3
+  assign has_reviews = false
+  if rating and rating_count >= rating_min
+    assign has_reviews = true
+  endif
 -%}
 <section class="px-gutter py-14 md:py-16 lg:py-24">
-  <div data-reveal class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+  <product-tabs data-reveal class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
     <div class="lg:col-span-4">
-      {%- render 'section-title', eyebrow: section.settings.eyebrow, top: section.settings.heading, bottom: name -%}
+      {%- render 'section-title', eyebrow: section.settings.eyebrow, top: section.settings.heading, bottom: name, eyebrow_class: 'text-mist' -%}
+
+      {%- if tabs.size > 1 -%}
+        {%- comment -%} Phones: one row that scrolls sideways. Desktop: stacked under the heading. {%- endcomment -%}
+        <div
+          role="tablist"
+          aria-label="{{ section.settings.tablist_label | escape }}"
+          data-tablist
+          class="no-scrollbar bleed-right mt-6 flex gap-2 overflow-x-auto pb-1 lg:mt-8 lg:mr-0 lg:flex-col lg:items-start lg:gap-2.5 lg:overflow-visible lg:pr-0"
+        >
+          {%- for block in tabs -%}
+            <button
+              type="button"
+              role="tab"
+              id="{{ section.id }}-tab-{{ forloop.index }}"
+              aria-controls="{{ section.id }}-panel-{{ forloop.index }}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              data-tab
+              class="chip shrink-0 lg:w-auto"
+              {{ block.shopify_attributes }}
+            >
+              {{- block.settings.label -}}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
     </div>
 
     <div class="lg:col-span-8">
-      <div class="rte max-w-[46rem] text-[15px] leading-relaxed md:text-[17px]">
-        {{- product.description -}}
-      </div>
-
-      {%- if occasions != blank and section.settings.occasions_label != blank -%}
-        {%- capture chips -%}
-          {%- for occasion in occasions -%}
-            {%- liquid
-              assign occasion_handle = occasion | handleize | append: '-nails'
-              assign occasion_collection = collections[occasion_handle]
-            -%}
-            {%- if occasion_collection and occasion_collection.all_products_count >= min_products -%}
-              {%- assign occasion_label = occasion_collection.metafields.custom.menu_name.value | default: occasion -%}
-              <li><a href="{{ occasion_collection.url }}" class="chip">{{ occasion_label }}</a></li>
-            {%- endif -%}
-          {%- endfor -%}
-        {%- endcapture -%}
-        {%- assign chips_text = chips | strip -%}
-        {%- if chips_text != blank -%}
-          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <p class="text-sm font-semibold">{{ section.settings.occasions_label }}</p>
-            <ul class="flex flex-wrap gap-2">{{ chips }}</ul>
-          </div>
-        {%- endif -%}
-      {%- endif -%}
-
-      {%- if category != blank and section.settings.collection_line contains '[collection]' -%}
-        {%- liquid
-          assign line_parts = section.settings.collection_line | split: '[collection]'
-          assign before = line_parts[0]
-          assign after = ''
-          if line_parts.size > 1
-            assign after = line_parts[1]
-          endif
-        -%}
-        <p class="mt-6 text-sm text-mist">
-          {{- before -}}
-          {%- if category_collection -%}
-            <a href="{{ category_collection.url }}" class="font-semibold text-ink underline underline-offset-4 hover:text-wine">{{ category }}</a>
-          {%- else -%}
-            <span class="font-semibold text-ink">{{ category }}</span>
+      {%- for block in tabs -%}
+        <div
+          role="tabpanel"
+          id="{{ section.id }}-panel-{{ forloop.index }}"
+          aria-labelledby="{{ section.id }}-tab-{{ forloop.index }}"
+          tabindex="0"
+          data-tab-panel
+          class="outline-none"
+          {% unless forloop.first %}hidden{% endunless %}
+        >
+          {%- if tabs.size > 1 -%}
+            {%- comment -%} The panel keeps a heading for screen readers and for pages read without JavaScript. {%- endcomment -%}
+            <h3 class="text-h3 mb-4 lg:sr-only">{{ block.settings.label }}</h3>
           {%- endif -%}
-          {{- after -}}
-        </p>
-      {%- endif -%}
+
+          {%- case block.settings.source -%}
+            {%- when 'description' -%}
+              <div class="rte max-w-[46rem] text-[15px] leading-relaxed md:text-[17px]">
+                {{- product.description -}}
+              </div>
+
+              {%- if occasions != blank and section.settings.occasions_label != blank -%}
+                {%- capture chips -%}
+                  {%- for occasion in occasions -%}
+                    {%- liquid
+                      assign occasion_handle = occasion | handleize | append: '-nails'
+                      assign occasion_collection = collections[occasion_handle]
+                    -%}
+                    {%- if occasion_collection and occasion_collection.all_products_count >= min_products -%}
+                      {%- assign occasion_label = occasion_collection.metafields.custom.menu_name.value | default: occasion -%}
+                      <li><a href="{{ occasion_collection.url }}" class="chip">{{ occasion_label }}</a></li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endcapture -%}
+                {%- assign chips_text = chips | strip -%}
+                {%- if chips_text != blank -%}
+                  <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+                    <p class="text-sm font-semibold">{{ section.settings.occasions_label }}</p>
+                    <ul class="flex flex-wrap gap-2">{{ chips }}</ul>
+                  </div>
+                {%- endif -%}
+              {%- endif -%}
+
+              {%- if category != blank and section.settings.collection_line contains '[collection]' -%}
+                {%- liquid
+                  assign line_parts = section.settings.collection_line | split: '[collection]'
+                  assign before = line_parts[0]
+                  assign after = ''
+                  if line_parts.size > 1
+                    assign after = line_parts[1]
+                  endif
+                -%}
+                <p class="mt-6 text-sm text-mist">
+                  {{- before -}}
+                  {%- if category_collection -%}
+                    <a href="{{ category_collection.url }}" class="font-semibold text-ink underline underline-offset-4 hover:text-wine">{{ category }}</a>
+                  {%- else -%}
+                    <span class="font-semibold text-ink">{{ category }}</span>
+                  {%- endif -%}
+                  {{- after -}}
+                </p>
+              {%- endif -%}
+
+            {%- when 'reviews' -%}
+              <div class="max-w-[46rem]">
+                {%- if has_reviews -%}
+                  {%- liquid
+                    assign rating_value = rating.rating | round: 1
+                    assign scale_max = rating.scale_max | default: 5
+                    assign filled = rating.rating | round
+                  -%}
+                  <p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span class="flex items-center gap-0.5 text-wine" aria-hidden="true">
+                      {%- for i in (1..scale_max) -%}
+                        {%- if i <= filled -%}
+                          {%- render 'icon', name: 'star', class: 'size-4 fill-current' -%}
+                        {%- else -%}
+                          {%- render 'icon', name: 'star', class: 'size-4 text-line-strong' -%}
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </span>
+                    <span class="font-semibold">{{ rating_value }} / {{ scale_max }}</span>
+                    <span class="text-sm text-mist">{{ rating_count }} {% if rating_count == 1 %}review{% else %}reviews{% endif %}</span>
+                  </p>
+                {%- else -%}
+                  <p class="text-[15px] leading-relaxed text-mist md:text-[17px]">{{ block.settings.empty_text }}</p>
+                {%- endif -%}
+
+                {%- for app in app_blocks -%}
+                  <div class="mt-6" {{ app.shopify_attributes }}>{% render app %}</div>
+                {%- endfor -%}
+
+                {%- if block.settings.link_label != blank and settings.instagram_url != blank -%}
+                  <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" class="text-link mt-5 gap-2 text-sm font-semibold">
+                    {{ block.settings.link_label }} {% render 'icon', name: 'arrow-right', class: 'size-4' %}
+                  </a>
+                {%- endif -%}
+              </div>
+
+            {%- else -%}
+              <div class="rte shipping-copy max-w-[46rem] text-[15px] leading-relaxed md:text-[17px]">
+                {%- render 'policy-text', text: block.settings.text -%}
+              </div>
+              {%- if block.settings.link_label != blank and block.settings.link_url != blank -%}
+                <a href="{{ block.settings.link_url }}" class="text-link mt-5 text-sm font-semibold">{{ block.settings.link_label }}</a>
+              {%- endif -%}
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
     </div>
-  </div>
+  </product-tabs>
 </section>
 
 {% schema %}
 {
   "name": "Product about",
   "class": "section-product-about",
+  "max_blocks": 12,
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The set" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "About", "info": "The product name follows it in the serif italic." },
-    { "type": "paragraph", "content": "The copy comes from the product description in the admin, so each set reads differently. Bold the key phrases there and start the last paragraph with \"Style tip:\"." },
-    { "type": "text", "id": "occasions_label", "label": "Occasions label", "default": "Wear it to:", "info": "The chips come from the product's Occasions field and link to the occasion collections." },
+    { "type": "text", "id": "tablist_label", "label": "Tabs label for screen readers", "default": "Product details" },
+    { "type": "paragraph", "content": "Each tab is a block. The Description tab takes its copy from the product description in the admin, so every set reads differently." },
+    { "type": "text", "id": "occasions_label", "label": "Occasions label", "default": "Wear it to:", "info": "Shown on the Description tab. The chips come from the product's Occasions field." },
     { "type": "text", "id": "collection_line", "label": "Collection line", "default": "Part of our [collection] collection.", "info": "[collection] is the product's category, linked to its collection page." }
   ],
-  "presets": [{ "name": "Product about" }]
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Tab label", "default": "Shipping" },
+        {
+          "type": "select",
+          "id": "source",
+          "label": "Shows",
+          "default": "text",
+          "options": [
+            { "value": "description", "label": "The product description, occasions and collection" },
+            { "value": "text", "label": "The text below" },
+            { "value": "reviews", "label": "Reviews" }
+          ]
+        },
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell shoppers what they need to know.</p>", "info": "Tokens such as [processing] or [free_shipping_from] come from Theme settings → Policies & claims." },
+        { "type": "text", "id": "empty_text", "label": "Text before the first reviews", "default": "No reviews yet. We will ask for yours once your order is delivered." },
+        { "type": "text", "id": "link_label", "label": "Link label" },
+        { "type": "url", "id": "link_url", "label": "Link" }
+      ]
+    },
+    { "type": "@app" }
+  ],
+  "presets": [
+    {
+      "name": "Product about",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "Description", "source": "description" } },
+        { "type": "tab", "settings": { "label": "Review", "source": "reviews" } },
+        { "type": "tab", "settings": { "label": "Shipping", "source": "text" } },
+        { "type": "tab", "settings": { "label": "Return", "source": "text" } }
+      ]
+    }
+  ]
 }
 {% endschema %}
