@@ -87,3 +87,61 @@
     transition: none;
   }
 }
+
+/*
+ * PDP tab bar: a horizontal row of uppercase labels with a hairline beneath
+ * the whole row and a wine underline under the open one. Phones scroll it
+ * sideways. Used by the About and Specifications sections.
+ */
+.tab-bar {
+  display: flex;
+  gap: 1.75rem;
+  border-bottom: 1px solid var(--color-line);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tab-bar::-webkit-scrollbar {
+  display: none;
+}
+@media (width >= 768px) {
+  .tab-bar {
+    gap: 2.75rem;
+  }
+}
+.tab-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.625rem 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-mist);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  transition: color 0.2s ease;
+}
+@media (width >= 768px) {
+  .tab-link {
+    font-size: 0.8125rem;
+  }
+}
+.tab-link:hover {
+  color: var(--color-ink);
+}
+.tab-link[aria-selected="true"] {
+  color: var(--color-wine);
+}
+.tab-link[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--color-wine);
+}

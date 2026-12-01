@@ -33,15 +33,11 @@
   <product-tabs data-reveal class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
     <div class="lg:col-span-4">
       {%- render 'section-title', eyebrow: section.settings.eyebrow, top: section.settings.heading, bottom: name, eyebrow_class: 'text-mist' -%}
+    </div>
 
+    <div class="lg:col-span-8">
       {%- if tabs.size > 1 -%}
-        {%- comment -%} Phones: one row that scrolls sideways. Desktop: stacked under the heading. {%- endcomment -%}
-        <div
-          role="tablist"
-          aria-label="{{ section.settings.tablist_label | escape }}"
-          data-tablist
-          class="no-scrollbar bleed-right mt-6 flex gap-2 overflow-x-auto pb-1 lg:mt-8 lg:mr-0 lg:flex-col lg:items-start lg:gap-2.5 lg:overflow-visible lg:pr-0"
-        >
+        <div role="tablist" aria-label="{{ section.settings.tablist_label | escape }}" data-tablist class="tab-bar bleed-right mb-8 lg:mr-0 lg:pr-0">
           {%- for block in tabs -%}
             <button
               type="button"
@@ -51,7 +47,7 @@
               aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
               tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
               data-tab
-              class="chip shrink-0 lg:w-auto"
+              class="tab-link"
               {{ block.shopify_attributes }}
             >
               {{- block.settings.label -}}
@@ -59,9 +55,7 @@
           {%- endfor -%}
         </div>
       {%- endif -%}
-    </div>
 
-    <div class="lg:col-span-8">
       {%- for block in tabs -%}
         <div
           role="tabpanel"
@@ -74,7 +68,7 @@
         >
           {%- if tabs.size > 1 -%}
             {%- comment -%} The panel keeps a heading for screen readers and for pages read without JavaScript. {%- endcomment -%}
-            <h3 class="text-h3 mb-4 lg:sr-only">{{ block.settings.label }}</h3>
+            <h3 class="sr-only">{{ block.settings.label }}</h3>
           {%- endif -%}
 
           {%- case block.settings.source -%}
