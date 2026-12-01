@@ -8,16 +8,16 @@
         "announcement-offer": {
           "type": "announcement",
           "settings": {
-            "text": "[first_order_offer]. Join the list",
-            "short_text": "[first_order_offer]. Join the list",
+            "text": "[first_order_offer] — join the list",
+            "short_text": "[first_order_offer] — join the list",
             "link": "#signup"
           }
         },
         "announcement-shipping": {
           "type": "announcement",
           "settings": {
-            "text": "Free shipping on orders of [free_shipping_from] and above",
-            "short_text": "Free shipping on orders of [free_shipping_from]+",
+            "text": "Free shipping on orders from [free_shipping_from]",
+            "short_text": "Free shipping from [free_shipping_from]",
             "link": "/policies/shipping-policy"
           }
         },
@@ -39,7 +39,12 @@
           }
         }
       },
-      "block_order": ["announcement-offer", "announcement-shipping", "announcement-cod", "promo-shop"],
+      "block_order": [
+        "announcement-offer",
+        "announcement-shipping",
+        "announcement-cod",
+        "promo-shop"
+      ],
       "settings": {
         "menu": "main-menu",
         "size_help_text": "Not sure of your size?",
@@ -51,5 +56,7 @@
       }
     }
   },
-  "order": ["header"]
+  "order": [
+    "header"
+  ]
 }

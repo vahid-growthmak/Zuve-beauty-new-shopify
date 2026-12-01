@@ -424,6 +424,11 @@ const STEP_IMPL = {
       ["sizes", "Sizes in the set", "single_line_text_field", "[CONFIRM] Left blank until the client confirms; the row hides when blank."],
       ["blurb", "Card line", "single_line_text_field", "One-line finish description on collection product cards."],
       ["faqs", "Product FAQs", "json", "[{\"q\": \"…\", \"a\": \"…\"}], six questions about this product only."],
+      ["base_colour", "Base colour", "single_line_text_field", "[CONFIRM] Specifications row; shows a placeholder until filled."],
+      ["finish", "Finish", "single_line_text_field", "[CONFIRM] Specifications row, e.g. glossy; shows a placeholder until filled."],
+      ["best_for", "Best for", "single_line_text_field", "One line for the comparison table; falls back to the card line."],
+      ["size_chart", "Size chart", "json", "[{\"size\", \"mm\", \"nails\"}] from the client's measurements; shows placeholder rows until filled."],
+      ["compare_handles", "Compare with", "json", "Handles of the sister sets in the comparison table, e.g. [\"cloud-french\", \"peach-french\"]."],
       ["added", "Added (YYYY-MM)", "single_line_text_field", "Month the product went live."],
     ]
     // Collection content (Collection Page doc): editable per collection in the admin.
@@ -432,6 +437,8 @@ const STEP_IMPL = {
       ["menu_name", "Menu name", "single_line_text_field", "Short name used in the breadcrumb and headings, e.g. Dark Feminine."],
       ["label", "Small label", "single_line_text_field", "Eyebrow above the H1, e.g. Shop by category."],
       ["image_asset", "Fallback image (theme asset)", "single_line_text_field", "Theme asset file used when the collection has no image."],
+      ["second_image", "Second header photo (theme asset)", "single_line_text_field", "Theme asset file for the second photo beside the collection header."],
+      ["intro", "Header intro", "multi_line_text_field", "Long intro under the H1. Supports [count], [price_range] and the policy tokens; falls back to the collection description."],
       ["pairs", "Pairs that ship free", "json", "[{\"label\", \"a\": handle, \"b\": handle}] (Collection §10)."],
       ["how_to_wear", "How to wear", "json", "{\"text\", \"cards\": [{\"title\", \"text\", \"tags\", \"product\", \"button_label\", \"collection\"}]} (Collection §11)."],
       ["explore", "Explore more", "json", "[{\"collection\": handle, \"title\", \"text\"}] (Collection §12)."],

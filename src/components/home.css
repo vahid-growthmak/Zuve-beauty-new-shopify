@@ -2,3 +2,17 @@
  * Homepage area styles (sections/home-*.liquid). The sections use utilities in
  * their markup; plain CSS goes here only when a utility can't express it.
  */
+
+/*
+ * FAQ accordion (PDF page 7): a + that becomes a − when the row opens. The
+ * mark is two 1px bars; the upright one collapses on open.
+ */
+.faq-row[open] .faq-plus {
+  transform: scaleY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-plus {
+    transition: none;
+  }
+}

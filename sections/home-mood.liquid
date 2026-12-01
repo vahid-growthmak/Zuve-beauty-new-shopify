@@ -1,31 +1,20 @@
 {%- comment -%}
-  Homepage §8 Soft Feminine or Dark Feminine. A full-width band with a
-  two-option toggle (aria-pressed buttons, assets/home.js <mood-toggle>): Blush
-  for Soft, Deep wine with cream text for Dark. Left: a big mood photo. Right:
-  the text, 4 small product cards and the button. Phones: heading and toggle,
-  then the photo, then the rest.
+  Homepage mood band (PDF page 3): "SOFT FEMININE or DARK FEMININE".
+  Full-bleed photo on the left, a blush panel on the right with the eyebrow,
+  the H2, a two-option pill toggle (aria-pressed buttons, assets/home.js
+  <mood-toggle>), the mood's line, 4 small cards (photo, name, price) and a
+  dark pill button. Phones: the photo, then the panel.
+  The PDF labels the two moods "Soft Muse" and "Dark Siren"; every other page
+  and the whole catalogue say Soft Feminine / Dark Feminine, so those are the
+  defaults here.
   Cards: the picked products that are in stock, topped up with the first
   in-stock sets of the mood's collection, 4 at most.
 {%- endcomment -%}
+{%- assign title_id = section.id | append: '-title' -%}
 <script src="{{ 'home.js' | asset_url }}" defer="defer"></script>
-<mood-toggle data-mood="soft" class="group block bg-blush text-ink transition-colors duration-500 data-[mood=dark]:bg-deep-wine data-[mood=dark]:text-cream">
-  <section aria-labelledby="{{ section.id }}-title" class="px-gutter grid grid-cols-1 gap-8 py-16 md:gap-10 md:py-20 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-8 lg:py-24">
-    <div class="lg:col-start-2 lg:row-start-1">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="eyebrow group-data-[mood=dark]:text-blush">{{ section.settings.eyebrow }}</p>
-      {%- endif -%}
-      <h2 id="{{ section.id }}-title" class="text-h2 mt-3">{{ section.settings.heading }}</h2>
-      <div role="group" aria-label="{{ section.settings.toggle_label | escape }}" class="mt-6 flex flex-wrap gap-2">
-        <button type="button" data-mood-button="soft" aria-pressed="true" class="chip group-data-[mood=dark]:border-cream group-data-[mood=dark]:aria-pressed:bg-cream group-data-[mood=dark]:aria-pressed:text-ink">
-          {{- section.settings.soft_label -}}
-        </button>
-        <button type="button" data-mood-button="dark" aria-pressed="false" class="chip group-data-[mood=dark]:border-cream group-data-[mood=dark]:aria-pressed:bg-cream group-data-[mood=dark]:aria-pressed:text-ink">
-          {{- section.settings.dark_label -}}
-        </button>
-      </div>
-    </div>
-
-    <div class="lg:col-start-1 lg:row-span-2 lg:row-start-1">
+<mood-toggle data-mood="soft" class="block">
+  <section aria-labelledby="{{ title_id }}" class="grid grid-cols-1 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+    <div class="relative aspect-square bg-line sm:aspect-[4/3] md:aspect-[16/10] lg:aspect-auto lg:min-h-[40rem]">
       {%- for mood in (1..2) -%}
         {%- liquid
           if mood == 1
@@ -40,13 +29,25 @@
             assign alt = section.settings.dark_image_alt
           endif
         -%}
-        <div data-mood-panel="{{ key }}" class="relative aspect-square overflow-hidden rounded-2xl bg-line sm:aspect-[4/3] md:aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[36rem]"{% if mood == 2 %} hidden{% endif %}>
-          {%- render 'media-image', image: photo, asset: asset, alt: alt, sizes: '(min-width: 1024px) 46vw, 100vw', width: 1200, height: 1500, class: 'absolute inset-0 size-full object-cover' -%}
+        <div data-mood-panel="{{ key }}" class="absolute inset-0 overflow-hidden"{% if mood == 2 %} hidden{% endif %}>
+          {%- render 'media-image', image: photo, asset: asset, alt: alt, sizes: '(min-width: 1024px) 42vw, 100vw', width: 1200, height: 1500, class: 'absolute inset-0 size-full object-cover' -%}
         </div>
       {%- endfor -%}
     </div>
 
-    <div class="lg:col-start-2 lg:row-start-2">
+    <div class="px-gutter bg-blush py-16 md:py-20 lg:py-24 lg:pl-12 xl:pl-16">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 id="{{ title_id }}" class="text-h2 mt-3 text-balance">
+        {{- section.settings.heading_soft }} <em class="heading-accent">{{ section.settings.heading_join }}</em> {{ section.settings.heading_dark -}}
+      </h2>
+
+      <div role="group" aria-label="{{ section.settings.toggle_label | escape }}" class="mt-6 inline-flex rounded-full bg-cream p-1">
+        <button type="button" data-mood-button="soft" aria-pressed="true" class="chip border-transparent">{{ section.settings.soft_label }}</button>
+        <button type="button" data-mood-button="dark" aria-pressed="false" class="chip border-transparent">{{ section.settings.dark_label }}</button>
+      </div>
+
       {%- for mood in (1..2) -%}
         {%- liquid
           if mood == 1
@@ -64,52 +65,51 @@
           endif
           assign picked = 0
           assign seen = '|'
-          capture cards
-            for p in picks
-              if picked >= 4
-                break
-              endif
-              assign handle_key = '|' | append: p.handle | append: '|'
-              if p.available
-                unless seen contains handle_key
-                  assign seen = seen | append: p.handle | append: '|'
-                  assign picked = picked | plus: 1
-                  echo '<li class="rounded-2xl bg-cream p-2 text-ink sm:p-2.5">'
-                  render 'product-card', product: p, layout: 'grid'
-                  echo '</li>'
-                endunless
-              endif
-            endfor
-            if c != blank
-              for p in c.products
-                if picked >= 4
-                  break
-                endif
-                assign handle_key = '|' | append: p.handle | append: '|'
-                if p.available
-                  unless seen contains handle_key
+        -%}
+        {%- comment -%} The picks that are in stock first, then the collection fills up to 4. {%- endcomment -%}
+        {%- capture cards -%}
+          {%- for source in (1..2) -%}
+            {%- if source == 1 -%}{%- assign pool = picks -%}{%- else -%}{%- assign pool = c.products -%}{%- endif -%}
+            {%- for p in pool -%}
+              {%- if picked >= 4 -%}{%- break -%}{%- endif -%}
+              {%- assign handle_key = '|' | append: p.handle | append: '|' -%}
+              {%- if p.available -%}
+                {%- unless seen contains handle_key -%}
+                  {%- liquid
                     assign seen = seen | append: p.handle | append: '|'
                     assign picked = picked | plus: 1
-                    echo '<li class="rounded-2xl bg-cream p-2 text-ink sm:p-2.5">'
-                    render 'product-card', product: p, layout: 'grid'
-                    echo '</li>'
-                  endunless
-                endif
-              endfor
-            endif
-          endcapture
-        -%}
+                    assign mini_name = p.title | remove: ' Press-On Nails'
+                    assign mini_alt = mini_name | append: ' press-on nails'
+                  -%}
+                  <li class="min-w-0">
+                    <a href="{{ p.url }}" class="group block">
+                      <span class="relative block aspect-[4/5] overflow-hidden rounded-xl bg-line">
+                        {%- if p.featured_image -%}
+                          {%- render 'media-image', image: p.featured_image, alt: mini_alt, sizes: '(min-width: 1024px) 13vw, 45vw', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105' -%}
+                        {%- else -%}
+                          <span class="absolute inset-0 grid place-items-center px-2 text-center text-[11px] leading-snug text-wine">[Product photo — not yet published]</span>
+                        {%- endif -%}
+                      </span>
+                      <span class="mt-2.5 block text-[13px] leading-snug font-semibold sm:text-sm">{{ mini_name }}</span>
+                      <span class="mt-0.5 block text-[13px] tabular-nums text-mist sm:text-sm">{{ p.selected_or_first_available_variant.price | money_without_trailing_zeros }}</span>
+                    </a>
+                  </li>
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- endcapture -%}
         <div data-mood-panel="{{ key }}"{% if mood == 2 %} hidden{% endif %}>
           {%- if text != blank -%}
-            <p class="max-w-[34rem] text-[15px] leading-relaxed sm:text-base {% if mood == 2 %}text-cream/85{% else %}text-mist{% endif %}">{{ text }}</p>
+            <p class="mt-6 max-w-[34rem] text-[15px] leading-relaxed text-mist sm:text-base">{{ text }}</p>
           {%- endif -%}
           {%- if picked > 0 -%}
-            <ul class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+            <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-4">
               {{- cards -}}
             </ul>
           {%- endif -%}
           {%- if button_label != blank and c != blank -%}
-            <a href="{{ c.url }}" class="btn {% if mood == 2 %}btn-light{% else %}btn-primary{% endif %} mt-7 w-full sm:w-auto">{{ button_label }}</a>
+            <a href="{{ c.url }}" class="btn btn-primary mt-7 w-full sm:w-auto">{{ button_label }}</a>
           {%- endif -%}
         </div>
       {%- endfor -%}
@@ -121,28 +121,40 @@
 {
   "name": "Home: mood toggle",
   "settings": [
-    { "type": "paragraph", "content": "Homepage §8. Cards: the picked products in stock, then the first in-stock sets of the collection, 4 at most." },
+    { "type": "paragraph", "content": "PDF page 3. Cards: the picked products in stock, then the first in-stock sets of the collection, 4 at most." },
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Pick your mood" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Soft Feminine or Dark Feminine" },
+    { "type": "text", "id": "heading_soft", "label": "Heading, first half", "default": "Soft Feminine" },
+    { "type": "text", "id": "heading_join", "label": "Heading, italic join word", "default": "or" },
+    { "type": "text", "id": "heading_dark", "label": "Heading, second half", "default": "Dark Feminine" },
     { "type": "text", "id": "toggle_label", "label": "Toggle accessible label", "default": "Pick your mood" },
     { "type": "header", "content": "Soft Feminine" },
     { "type": "text", "id": "soft_label", "label": "Toggle label", "default": "Soft Feminine" },
-    { "type": "textarea", "id": "soft_text", "label": "Text", "default": "Nudes, pearls, pastels and florals. Made for everyday wear, brunches, mehndi and bridal mornings." },
+    {
+      "type": "textarea",
+      "id": "soft_text",
+      "label": "Text",
+      "default": "Nudes, pearls, pastels and florals for everyday wear, bridal mornings, mehndi and gifting."
+    },
     { "type": "product_list", "id": "soft_products", "label": "Products", "limit": 4 },
     { "type": "collection", "id": "soft_collection", "label": "Collection", "info": "Fills the cards and is the button's link." },
     { "type": "text", "id": "soft_button", "label": "Button label", "default": "Shop Soft Feminine" },
     { "type": "image_picker", "id": "soft_image", "label": "Mood photo" },
     { "type": "text", "id": "soft_image_asset", "label": "Fallback photo (theme asset)", "default": "pink-french-sweater.jpg" },
-    { "type": "text", "id": "soft_image_alt", "label": "Photo alt text", "default": "Soft pink French tip press on nails with a cream sweater" },
+    { "type": "text", "id": "soft_image_alt", "label": "Photo alt text", "default": "Soft pink French tip press-on nails with a cream sweater" },
     { "type": "header", "content": "Dark Feminine" },
     { "type": "text", "id": "dark_label", "label": "Toggle label", "default": "Dark Feminine" },
-    { "type": "textarea", "id": "dark_text", "label": "Text", "default": "Deep reds, burgundy, cat eye and animal print. Made for evenings out, parties and date nights." },
+    {
+      "type": "textarea",
+      "id": "dark_text",
+      "label": "Text",
+      "default": "Deep reds, burgundy, cat-eye and animal print for evenings out, parties and date nights."
+    },
     { "type": "product_list", "id": "dark_products", "label": "Products", "limit": 4 },
     { "type": "collection", "id": "dark_collection", "label": "Collection" },
     { "type": "text", "id": "dark_button", "label": "Button label", "default": "Shop Dark Feminine" },
     { "type": "image_picker", "id": "dark_image", "label": "Mood photo" },
     { "type": "text", "id": "dark_image_asset", "label": "Fallback photo (theme asset)", "default": "lace-glove.jpg" },
-    { "type": "text", "id": "dark_image_alt", "label": "Photo alt text", "default": "Deep wine cat eye press on nails with a black lace glove" }
+    { "type": "text", "id": "dark_image_alt", "label": "Photo alt text", "default": "Deep wine cat-eye press-on nails with a black lace glove" }
   ],
   "presets": [{ "name": "Home: mood toggle" }]
 }

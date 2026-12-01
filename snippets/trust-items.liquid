@@ -7,6 +7,7 @@
   Params: variant ('bar'|'strip'|'list'), class
 {%- endcomment -%}
 {%- liquid
+  assign cod = settings.cod_fee | times: 100 | money_without_trailing_zeros
   assign shipping_url = '/policies/shipping-policy'
   assign refund_url = '/policies/refund-policy'
   case variant
@@ -14,18 +15,22 @@
       capture t1
         echo 'Ships in ' | append: settings.processing_time
       endcapture
-      assign t2 = 'Cash on delivery available'
+      capture t2
+        echo 'Cash on delivery (' | append: cod | append: ' fee)'
+      endcapture
       capture t3
         echo 'Damaged? Free replacement in ' | append: settings.replacement_window
       endcapture
       assign t4 = 'Secure UPI, card and net banking payments'
     when 'list'
       capture t1
-        echo 'Ships in ' | append: settings.processing_time
+        echo 'Ships in ' | append: settings.processing_time | append: ' · Delivered in ' | append: settings.delivery_time | append: ' (metros ' | append: settings.delivery_metro_min | append: ' to ' | append: settings.delivery_metro_max | append: ')'
       endcapture
-      assign t2 = 'Cash on delivery available'
+      capture t2
+        echo 'Cash on delivery · ' | append: cod | append: ' handling fee'
+      endcapture
       capture t3
-        echo 'Damaged or wrong item? Free replacement if you tell us within ' | append: settings.replacement_window
+        echo 'Damaged or wrong item? Free replacement if reported within ' | append: settings.replacement_window | append: ' with an unboxing video'
       endcapture
       assign t4 = 'Secure UPI, card and net banking payments'
     else
@@ -33,16 +38,20 @@
         echo 'Ships in ' | append: settings.processing_time
       endcapture
       capture d1
-        echo 'Delivered in ' | append: settings.delivery_time
+        echo 'Delivered in ' | append: settings.delivery_time | append: ', metros ' | append: settings.delivery_metro_min | append: ' to ' | append: settings.delivery_metro_max
       endcapture
       assign t2 = 'Cash on delivery'
-      assign d2 = 'Pay when your order arrives'
+      capture d2
+        echo 'Available for a ' | append: cod | append: ' handling fee'
+      endcapture
       assign t3 = 'Damaged? Free replacement'
       capture d3
         echo 'Tell us within ' | append: settings.replacement_window | append: ' with ' | append: settings.replacement_proof
       endcapture
       assign t4 = 'Secure payments'
-      assign d4 = 'UPI, cards and net banking'
+      capture d4
+        echo 'UPI, cards, net banking and wallets via ' | append: settings.payment_gateway
+      endcapture
   endcase
   assign titles = t1 | append: '||' | append: t2 | append: '||' | append: t3 | append: '||' | append: t4 | split: '||'
   assign details = d1 | append: '||' | append: d2 | append: '||' | append: d3 | append: '||' | append: d4 | split: '||'
@@ -50,12 +59,26 @@
   assign urls = shipping_url | append: ',' | append: shipping_url | append: ',' | append: refund_url | append: ',' | split: ','
 -%}
 {%- if variant == 'list' -%}
-  <ul class="space-y-2.5 text-sm {{ class }}">
+  {%- comment -%} Product §3: a bold lead and its detail, split on the first " · " or "? ". {%- endcomment -%}
+  <ul class="divide-y divide-line border-y border-line text-sm {{ class }}">
     {%- for title in titles -%}
-      {%- assign i = forloop.index0 -%}
-      <li class="flex items-start gap-3">
-        {%- render 'icon', name: icons[i], class: 'mt-px size-[18px] shrink-0 text-wine', stroke: 1.5 -%}
-        <span>{{ title }}</span>
+      {%- liquid
+        assign i = forloop.index0
+        assign lead = title
+        assign rest = ''
+        if title contains '? '
+          assign parts = title | split: '? '
+          assign lead = parts[0] | append: '?'
+          assign rest = parts[1]
+        elsif title contains ' · '
+          assign parts = title | split: ' · '
+          assign lead = parts[0]
+          assign rest = parts[1]
+        endif
+      -%}
+      <li class="flex items-start gap-3 py-3">
+        {%- render 'icon', name: icons[i], class: 'mt-0.5 size-[18px] shrink-0 text-wine', stroke: 1.5 -%}
+        <span><span class="font-semibold">{{ lead }}</span>{% if rest != blank %} {{ rest }}{% endif %}</span>
       </li>
     {%- endfor -%}
   </ul>

@@ -1,87 +1,108 @@
 {%- comment -%}
-  Homepage §14 Reviews and customer photos. Real people only: never a made-up
-  review, rating or count, and no review markup.
-  Left: H2, text, links and the "tag us" line. Right: a row of 4 tiles; each
-  shows its video or photo once one is picked, and its [placeholder] until then.
-  Creator videos only with written permission.
-  Reviews block: add the Judge.me app block once there are 3 or more real
-  reviews; until then nothing shows (the editor shows where it goes).
+  Homepage "REAL HANDS, real words" (PDF pages 5 and 6). Real people only:
+  never a made-up review, rating or count, and no review markup.
+  H2 and text on the left, the two links on the right, then a row of 4 dashed
+  blush tiles, each with an Instagram mark and its [placeholder] until a video
+  or photo is picked. Creator videos only with written permission.
+  Under them a white bar: the Judge.me app block once there are 3 or more real
+  reviews (its slot shows the placeholder line until then) and the
+  "Share your set" pill, which opens Instagram.
 {%- endcomment -%}
 {%- liquid
   assign tiles = section.blocks | where: 'type', 'tile'
   assign app_blocks = section.blocks | where: 'type', '@app'
+  assign title_id = section.id | append: '-title'
 -%}
-<section aria-labelledby="{{ section.id }}-title" class="px-gutter bg-blush py-16 md:py-20 lg:py-24">
-  <div class="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-center lg:gap-14">
-    <div data-reveal>
-      <h2 id="{{ section.id }}-title" class="text-h2">{{ section.settings.heading }}</h2>
+<section aria-labelledby="{{ title_id }}" class="px-gutter py-16 md:py-20 lg:py-24">
+  <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-10">
+    <div data-reveal class="max-w-[38rem]">
+      {%- render 'section-title',
+        top: section.settings.heading_top,
+        bottom: section.settings.heading_bottom,
+        id: title_id
+      -%}
       {%- if section.settings.text != blank -%}
-        <p class="mt-4 max-w-[30rem] text-[15px] leading-relaxed text-mist sm:text-base">{{ section.settings.text }}</p>
-      {%- endif -%}
-      <div class="mt-5 flex flex-col gap-x-8 sm:flex-row sm:flex-wrap">
-        {%- if section.settings.reviews_label != blank and section.settings.reviews_url != blank -%}
-          <a href="{{ section.settings.reviews_url }}" class="group text-link gap-2 font-semibold">
-            {{- section.settings.reviews_label -}}
-            {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
-          </a>
-        {%- endif -%}
-        {%- if section.settings.feed_label != blank and settings.instagram_url != blank -%}
-          <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" class="text-link gap-2 font-semibold">
-            {{- section.settings.feed_label -}}
-            {%- render 'icon', name: 'arrow-up-right', class: 'size-4' -%}
-            <span class="sr-only"> (opens Instagram)</span>
-          </a>
-        {%- endif -%}
-      </div>
-      {%- if section.settings.small_line != blank -%}
-        <p class="mt-4 text-sm text-mist">{% render 'policy-text', text: section.settings.small_line %}</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-mist sm:text-base">{{ section.settings.text }}</p>
       {%- endif -%}
     </div>
-
-    {%- if tiles.size > 0 -%}
-      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-4">
-        {%- for block in tiles limit: 4 -%}
-          <li class="relative aspect-[4/5] min-w-0 overflow-hidden rounded-2xl bg-cream" {{ block.shopify_attributes }}>
-            {%- if block.settings.video != blank -%}
-              {{- block.settings.video | video_tag: controls: true, muted: true, playsinline: true, preload: 'none', image_size: '720x', class: 'absolute inset-0 size-full object-cover' -}}
-            {%- elsif block.settings.image != blank -%}
-              {%- render 'media-image', image: block.settings.image, alt: block.settings.alt, sizes: '(min-width: 1024px) 15vw, (min-width: 640px) 24vw, 46vw', class: 'absolute inset-0 size-full object-cover' -%}
-            {%- else -%}
-              <span class="absolute inset-0 grid place-items-center border border-dashed border-line-strong p-3 text-center text-[11px] leading-snug font-semibold tracking-wider text-mist uppercase">{{ block.settings.label }}</span>
-            {%- endif -%}
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
+    <div class="flex shrink-0 flex-col gap-x-8 sm:flex-row sm:flex-wrap sm:items-center">
+      {%- if section.settings.reviews_label != blank and section.settings.reviews_url != blank -%}
+        <a href="{{ section.settings.reviews_url }}" class="text-link text-sm font-semibold">{{ section.settings.reviews_label }}</a>
+      {%- endif -%}
+      {%- if section.settings.feed_label != blank and settings.instagram_url != blank -%}
+        <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" class="text-link text-sm font-semibold">
+          {{- section.settings.feed_label -}}
+          <span class="sr-only"> (opens Instagram)</span>
+        </a>
+      {%- endif -%}
+    </div>
   </div>
 
-  {%- if app_blocks.size > 0 -%}
-    <div class="mt-12 md:mt-14">
-      {%- for block in app_blocks -%}
-        {% render block %}
+  {%- if tiles.size > 0 -%}
+    <ul class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 md:mt-10 md:gap-4">
+      {%- for block in tiles limit: 4 -%}
+        <li class="relative aspect-[4/5] min-w-0 overflow-hidden rounded-2xl" {{ block.shopify_attributes }}>
+          {%- if block.settings.video != blank -%}
+            {{- block.settings.video | video_tag: controls: true, muted: true, playsinline: true, preload: 'none', image_size: '720x', class: 'absolute inset-0 size-full bg-blush object-cover' -}}
+          {%- elsif block.settings.image != blank -%}
+            {%- render 'media-image', image: block.settings.image, alt: block.settings.alt, sizes: '(min-width: 640px) 24vw, 46vw', class: 'absolute inset-0 size-full bg-blush object-cover' -%}
+          {%- else -%}
+            <span class="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-wine/30 bg-blush p-3 text-center">
+              {%- render 'icon', name: 'instagram', class: 'size-6 text-wine', stroke: 1.5 -%}
+              <span class="block text-[11px] leading-snug font-semibold tracking-wider text-ink uppercase">{{ block.settings.label }}</span>
+              {%- if block.settings.note != blank -%}
+                <span class="block text-[11px] leading-snug text-mist">{{ block.settings.note }}</span>
+              {%- endif -%}
+            </span>
+          {%- endif -%}
+        </li>
       {%- endfor -%}
-    </div>
-  {%- elsif request.design_mode -%}
-    <p class="mt-12 rounded-2xl border border-dashed border-line-strong p-5 text-center text-sm text-mist">[JUDGE.ME star summary and 3 photo reviews] Add the Judge.me app block here once there are 3 or more real reviews.</p>
+    </ul>
   {%- endif -%}
+
+  <div class="mt-4 flex flex-col gap-4 rounded-2xl border border-line bg-cream p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6">
+    <div class="min-w-0 flex-1">
+      {%- if app_blocks.size > 0 -%}
+        {%- for block in app_blocks -%}
+          {% render block %}
+        {%- endfor -%}
+      {%- else -%}
+        <p class="text-[13px] leading-relaxed text-mist sm:text-sm">{{ section.settings.reviews_placeholder }}</p>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.share_label != blank and settings.instagram_url != blank -%}
+      <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" class="btn btn-primary w-full shrink-0 sm:w-auto">
+        {%- render 'policy-text', text: section.settings.share_label -%}
+        <span class="sr-only"> (opens Instagram)</span>
+      </a>
+    {%- endif -%}
+  </div>
 </section>
 
 {% schema %}
 {
   "name": "Home: reviews",
   "settings": [
-    { "type": "paragraph", "content": "Homepage §14. Never add made-up reviews, ratings or counts. Creator videos only with written permission." },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Real hands. Real words." },
+    { "type": "paragraph", "content": "PDF pages 5–6. Never add made-up reviews, ratings or counts. Creator videos only with written permission." },
+    { "type": "text", "id": "heading_top", "label": "Heading", "default": "Real hands," },
+    { "type": "text", "id": "heading_bottom", "label": "Heading, italic half", "default": "real words" },
     {
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Zuve launched in February 2026, so our reviews are just starting. Every review here comes from a real order. We will never make one up."
+      "default": "Zuve launched in February 2026, so our reviews are just getting started. Every review you see here comes from a real order. We'll never invent one."
     },
     { "type": "text", "id": "reviews_label", "label": "Reviews link label", "default": "Read reviews" },
     { "type": "url", "id": "reviews_url", "label": "Reviews link" },
     { "type": "text", "id": "feed_label", "label": "Instagram link label", "default": "Shop the feed", "info": "Links to Theme settings → Contact & social → Instagram URL." },
-    { "type": "text", "id": "small_line", "label": "Small line", "default": "Share your set. Tag [instagram]" }
+    {
+      "type": "textarea",
+      "id": "reviews_placeholder",
+      "label": "Reviews bar placeholder",
+      "default": "[JUDGE.ME REVIEWS — star summary + 3 photo reviews appear here once there are 3 or more verified reviews]",
+      "info": "Replaced by the Judge.me app block once it's added here."
+    },
+    { "type": "text", "id": "share_label", "label": "Share button label", "default": "Share your set · tag [instagram]" }
   ],
   "blocks": [
     {
@@ -89,7 +110,8 @@
       "name": "Photo or video tile",
       "limit": 4,
       "settings": [
-        { "type": "text", "id": "label", "label": "Placeholder", "default": "[CUSTOMER PHOTO from a real order]", "info": "Shown until a video or photo is picked." },
+        { "type": "text", "id": "label", "label": "Placeholder", "default": "[CUSTOMER PHOTO]", "info": "Shown until a video or photo is picked." },
+        { "type": "text", "id": "note", "label": "Placeholder line", "default": "From a real order" },
         { "type": "video", "id": "video", "label": "Video", "info": "Creator videos only with written permission." },
         { "type": "image_picker", "id": "image", "label": "Photo" },
         { "type": "text", "id": "alt", "label": "Photo alt text" }

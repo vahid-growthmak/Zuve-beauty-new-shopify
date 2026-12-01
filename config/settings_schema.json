@@ -293,7 +293,7 @@
         "type": "text",
         "id": "hours",
         "label": "Support hours",
-        "default": "Monday to Saturday, 10 AM to 6 PM"
+        "default": "Mon–Sat, 10:00–18:00 IST"
       },
       {
         "type": "text",

@@ -1,29 +1,26 @@
 {%- comment -%}
-  Product page H1 (Product §3): one heading in two weights. The set's name is
-  large in Instrument Serif and "Press On Nails" sits under it, lighter
-  ("Toffee French" / "Press On Nails"). A title without that ending is shown
-  whole in the large style. The space between the two spans keeps the
-  heading's text "Toffee French Press On Nails" for search and screen readers.
-  Params: name (the product title), tag (default h1), class
+  Product name set the way the PDF does it (page 13): the first word in the
+  bold uppercase grotesque and the rest in Instrument Serif italic —
+  "TOFFEE French". " Press-On Nails" is dropped from the title; the line under
+  the H1 carries it. A one-word name is shown whole in the uppercase style.
+  Params: name (the product title), tag (default h1), size ('h1' default | 'h2'), class
 {%- endcomment -%}
 {%- liquid
   assign heading_tag = tag | default: 'h1'
-  assign suffix = 'Press On Nails'
-  assign ending = ' ' | append: suffix
-  assign base = name
-  assign has_suffix = false
-  assign lowered = name | downcase
-  assign lowered_ending = ending | downcase
-  assign tail_start = name.size | minus: ending.size
-  if tail_start > 0
-    assign tail = lowered | slice: tail_start, ending.size
-    if tail == lowered_ending
-      assign has_suffix = true
-      assign base = name | slice: 0, tail_start
-    endif
+  if size == 'h2'
+    assign size_class = 'text-h2'
+  else
+    assign size_class = 'text-h1 max-md:text-[2rem] shorter:text-[1.75rem]'
+  endif
+  assign base = name | remove: ' Press-On Nails' | remove: ' Press-on Nails' | remove: ' press-on nails' | strip
+  assign words = base | split: ' '
+  assign first_word = words | first
+  assign rest = ''
+  if words.size > 1
+    assign rest = base | remove_first: first_word | strip
   endif
 -%}
-<{{ heading_tag }} class="{{ class }}">
-  <span class="text-h1 block text-balance max-md:text-[2rem] shorter:text-[1.75rem]">{{ base }}</span>
-  {%- if has_suffix %} <span class="mt-1 block font-sans text-lg leading-snug font-normal text-mist md:text-xl lg:text-[1.375rem]">{{ suffix }}</span>{% endif -%}
+<{{ heading_tag }} class="{{ size_class }} text-balance {{ class }}">
+  {{- first_word -}}
+  {%- if rest != blank %} <em class="heading-accent">{{ rest }}</em>{% endif -%}
 </{{ heading_tag }}>

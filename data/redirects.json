@@ -16,10 +16,6 @@
     "target": "/pages/nail-size-guide"
   },
   {
-    "path": "/pages/wishlist",
-    "target": "/collections/all"
-  },
-  {
     "path": "/pages/build-your-bundle",
     "target": "/collections/all"
   }

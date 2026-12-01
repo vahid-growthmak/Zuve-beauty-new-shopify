@@ -1,8 +1,9 @@
 /*
- * Product page behaviour (Document 4): §3 gallery and Add to bag, §5 tabs,
- * §10 phone sticky bar. Relies on window.Zuve from theme.js. Every form here
- * is a real Shopify form, so Add to bag still works (by page submit) if this
- * file fails to load.
+ * Product page behaviour (PDF pages 13-15): the gallery, Add to bag and the
+ * phone sticky bar. Relies on window.Zuve from theme.js. Every form here is a
+ * real Shopify form, so Add to bag still works (by page submit) if this file
+ * fails to load. The "Product information" row at the foot of the page is a
+ * native <details>, so it needs nothing from here.
  */
 (() => {
   const Zuve = window.Zuve || {}
@@ -27,10 +28,11 @@
     }, ms)
   }
 
-  /* ---------------------------------------------------------- §3 gallery */
+  /* ------------------------------------------------------------- gallery */
   // One scroll-snap track for every screen size. Phones swipe it (4:5 photos,
-  // the next one peeking in) with dots and a "1 / 7" counter; desktop shows one
-  // photo at a time and the thumbnails scroll the track to theirs.
+  // the next one peeking in) with dots and a "1 / 6" counter; desktop shows one
+  // photo at a time and the thumbnails scroll the track to theirs. The dashed
+  // "shot still to come" panels are slides like any other.
   class ProductGallery extends HTMLElement {
     connectedCallback() {
       this.track = this.querySelector("[data-gallery-track]")
@@ -101,10 +103,10 @@
   }
   define("product-gallery", ProductGallery)
 
-  /* ------------------------------------------------------- §3 add to bag */
+  /* ---------------------------------------------------------- add to bag */
   // Quantity − 1 + (1 to 10); the button reads "Add to bag · ₹799" and its price
   // follows the quantity. Adds through the AJAX Cart API (Zuve.cart.add), which
-  // also updates the bag count in the header and the bottom bar. The §10 sticky
+  // also updates the bag count in the header and the bottom bar. The sticky
   // button submits this same form (form="…"), so it adds the chosen quantity too.
   class ProductForm extends HTMLElement {
     connectedCallback() {
@@ -171,7 +173,7 @@
   }
   define("product-form", ProductForm)
 
-  /* ------------------------------------------------------- §10 sticky bar */
+  /* --------------------------------------------------------- sticky bar */
   // Phones and tablets: shows whenever the main Add to bag row is out of view
   // (under the sticky header, above it, or still below the fold), and gets out
   // of the footer's way. The bar itself sits above the bottom quick bar (CSS).
@@ -227,67 +229,4 @@
     }
   }
   define("sticky-buy-bar", StickyBuyBar)
-
-  /* ------------------------------------------------------------- §5 tabs */
-  // Desktop: a tab bar (arrow keys move between tabs); phones and tablets:
-  // three accordions. Panels are always in the HTML; CSS shows the open ones.
-  class ProductTabs extends HTMLElement {
-    connectedCallback() {
-      this.tabs = [...this.querySelectorAll('[role="tab"]')]
-      this.panels = [...this.querySelectorAll("[data-panel]")]
-      this.tabs.forEach((tab, index) => {
-        tab.addEventListener("click", () => this.select(index))
-        tab.addEventListener("keydown", (event) => {
-          const last = this.tabs.length - 1
-          const keys = { ArrowRight: index === last ? 0 : index + 1, ArrowLeft: index === 0 ? last : index - 1, Home: 0, End: last }
-          if (!(event.key in keys)) return
-          event.preventDefault()
-          this.select(keys[event.key], true)
-        })
-      })
-      this.querySelectorAll("[data-accordion]").forEach((button) => button.addEventListener("click", () => this.toggle(button)))
-      this.onBreakpoint = () => this.applyRoles()
-      desktop.addEventListener("change", this.onBreakpoint)
-      this.applyRoles()
-    }
-
-    disconnectedCallback() {
-      desktop.removeEventListener("change", this.onBreakpoint)
-    }
-
-    select(index, focus = false) {
-      this.tabs.forEach((tab, i) => {
-        const on = i === index
-        tab.setAttribute("aria-selected", String(on))
-        tab.tabIndex = on ? 0 : -1
-      })
-      this.panels.forEach((panel, i) => panel.toggleAttribute("data-active", i === index))
-      if (focus) this.tabs[index]?.focus()
-    }
-
-    toggle(button) {
-      const panel = button.closest("[data-panel]")
-      if (!panel) return
-      const open = !panel.hasAttribute("data-open")
-      panel.toggleAttribute("data-open", open)
-      button.setAttribute("aria-expanded", String(open))
-    }
-
-    // Tab roles only while the tab bar is showing; below 1024px the panels are accordions.
-    applyRoles() {
-      this.panels.forEach((panel, i) => {
-        const tab = this.tabs[i]
-        if (desktop.matches && tab) {
-          panel.setAttribute("role", "tabpanel")
-          panel.setAttribute("aria-labelledby", tab.id)
-          panel.tabIndex = 0
-        } else {
-          panel.removeAttribute("role")
-          panel.removeAttribute("aria-labelledby")
-          panel.removeAttribute("tabindex")
-        }
-      })
-    }
-  }
-  define("product-tabs", ProductTabs)
 })()

@@ -1,0 +1,86 @@
+{%- comment -%}
+  PDF page 13 "ABOUT Toffee French". Replaces the old Description tab.
+  Heading on the left, the set's own copy on the right: the product
+  description from the admin (bold key phrases and the "Style tip:" paragraph
+  live in that description), then the occasions it suits as chips linking to
+  the occasion collections (custom.occasions), and the line that places it in
+  its category collection (custom.category).
+{%- endcomment -%}
+{%- liquid
+  assign name = product.title | remove: ' Press-On Nails' | remove: ' press-on nails' | strip
+  assign min_products = settings.menu_min_products | default: 4
+  assign occasions = product.metafields.custom.occasions.value
+  assign category = product.metafields.custom.category.value
+  assign category_handle = category | handleize
+  assign category_collection = collections[category_handle]
+-%}
+<section class="px-gutter py-14 md:py-16 lg:py-24">
+  <div data-reveal class="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+    <div class="lg:col-span-4">
+      {%- render 'section-title', eyebrow: section.settings.eyebrow, top: section.settings.heading, bottom: name -%}
+    </div>
+
+    <div class="lg:col-span-8">
+      <div class="rte max-w-[46rem] text-[15px] leading-relaxed md:text-[17px]">
+        {{- product.description -}}
+      </div>
+
+      {%- if occasions != blank and section.settings.occasions_label != blank -%}
+        {%- capture chips -%}
+          {%- for occasion in occasions -%}
+            {%- liquid
+              assign occasion_handle = occasion | handleize | append: '-nails'
+              assign occasion_collection = collections[occasion_handle]
+            -%}
+            {%- if occasion_collection and occasion_collection.all_products_count >= min_products -%}
+              {%- assign occasion_label = occasion_collection.metafields.custom.menu_name.value | default: occasion -%}
+              <li><a href="{{ occasion_collection.url }}" class="chip">{{ occasion_label }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- assign chips_text = chips | strip -%}
+        {%- if chips_text != blank -%}
+          <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <p class="text-sm font-semibold">{{ section.settings.occasions_label }}</p>
+            <ul class="flex flex-wrap gap-2">{{ chips }}</ul>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if category != blank and section.settings.collection_line contains '[collection]' -%}
+        {%- liquid
+          assign line_parts = section.settings.collection_line | split: '[collection]'
+          assign before = line_parts[0]
+          assign after = ''
+          if line_parts.size > 1
+            assign after = line_parts[1]
+          endif
+        -%}
+        <p class="mt-6 text-sm text-mist">
+          {{- before -}}
+          {%- if category_collection -%}
+            <a href="{{ category_collection.url }}" class="font-semibold text-ink underline underline-offset-4 hover:text-wine">{{ category }}</a>
+          {%- else -%}
+            <span class="font-semibold text-ink">{{ category }}</span>
+          {%- endif -%}
+          {{- after -}}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product about",
+  "class": "section-product-about",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The set" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "About", "info": "The product name follows it in the serif italic." },
+    { "type": "paragraph", "content": "The copy comes from the product description in the admin, so each set reads differently. Bold the key phrases there and start the last paragraph with \"Style tip:\"." },
+    { "type": "text", "id": "occasions_label", "label": "Occasions label", "default": "Wear it to:", "info": "The chips come from the product's Occasions field and link to the occasion collections." },
+    { "type": "text", "id": "collection_line", "label": "Collection line", "default": "Part of our [collection] collection.", "info": "[collection] is the product's category, linked to its collection page." }
+  ],
+  "presets": [{ "name": "Product about" }]
+}
+{% endschema %}

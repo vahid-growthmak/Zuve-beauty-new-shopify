@@ -1,21 +1,27 @@
 {%- comment -%}
-  Product §2 Breadcrumb, §3 Buy box, §4 Make it two and §10 the phone sticky
-  bar, plus the Product structured data (Document 4, one template for every set).
+  PDF page 13: breadcrumb, the two-column buy box and the phone sticky bar,
+  plus the Product structured data. One template for every set.
 
   Desktop: gallery on the left (7 of 12 columns, about 58%), sticky and sized
-  to fit the screen, so it stays in view while the details on the right scroll.
-  Phones: gallery first (swipe, dots and a "1 / 7" counter), then the details.
+  to fit the screen, so it stays in view while the buy box on the right scrolls.
+  Phones: gallery first (swipe, dots and a "1 / 6" counter), then the buy box.
+
+  Gallery: the product's real media first, then one dashed placeholder per
+  "Shot still to come" block (Close-up, 15 nails flat-lay, In the box, Video on
+  the PDF). The counter counts both, so "1 / 6" is the whole planned shot list.
+  Delete a block as its photo goes up.
 
   Z-09 (CLAUDE.md): on a 375 × 812 phone the name, price and Add to bag sit in
   the first screen, above the bottom quick bar. The phone gallery is sized from
   the screen height (4:5 photos with the next one peeking in), and the short: /
   shorter: classes trim the breadcrumb, label and type on iPhone SE heights.
-  The §10 sticky bar is the safety net: it shows whenever the main Add to bag
-  is out of view, so Add to bag is always one tap away.
+  The sticky bar is the safety net: it shows whenever the main Add to bag is
+  out of view, so Add to bag is always one tap away.
 
   Data: product.metafields.custom.category / shape / length / style / colour /
   colour_name / look / material / nails. No wishlist, no wear time or reuse
-  count, no rating here (Product §9 owns reviews).
+  count, no rating here (the reviews section owns reviews, the specifications
+  section owns wear time and reuse).
 {%- endcomment -%}
 <script src="{{ 'product.js' | asset_url }}" defer="defer"></script>
 
@@ -32,7 +38,7 @@
     assign compare_money = compare_at | money_without_trailing_zeros
   endif
 
-  assign name = product.title | remove: ' Press On Nails' | remove: ' press on nails' | strip
+  assign name = product.title | remove: ' Press-On Nails' | remove: ' press-on nails' | strip
   assign category = product.metafields.custom.category.value
   assign shape = product.metafields.custom.shape.value
   assign length = product.metafields.custom.length.value
@@ -53,13 +59,17 @@
 
   assign form_id = 'ProductForm-' | append: section.id
   assign cta_id = 'ProductCta-' | append: section.id
-  assign size_guide_url = section.settings.size_guide_url | default: '/pages/nail-size-guide'
+  assign size_anchor = section.settings.size_link_url | default: '#size-fit'
+  assign apply_url = section.settings.apply_link_url | default: '/pages/how-to-apply-press-on-nails'
+  assign policy_url = section.settings.returns_policy_url | default: '/policies/refund-policy'
 
   assign media_count = product.media.size
+  assign shots = section.blocks | where: 'type', 'shot'
+  assign slide_count = media_count | plus: shots.size
 -%}
 
 <section class="px-gutter pb-10 short:pt-3 md:pb-14 lg:pt-6 lg:pb-16">
-  {%- comment -%} Product §2 Breadcrumb: Home › category › name (BreadcrumbList data comes from the snippet). Hidden on short phones to keep Add to bag in the first screen. {%- endcomment -%}
+  {%- comment -%} Breadcrumb: Home › category › name (BreadcrumbList data comes from the snippet). Hidden on short phones to keep Add to bag in the first screen. {%- endcomment -%}
   {%- if section.settings.show_breadcrumb -%}
     {%- liquid
       if category_visible
@@ -74,7 +84,7 @@
   {%- endif -%}
 
   <div class="grid grid-cols-1 lg:grid-cols-12 lg:items-start lg:gap-12 xl:gap-16">
-    {%- comment -%} Product §3 Gallery: photos and video, 4:5. Thumbnails on desktop; dots, counter and swipe on phones. {%- endcomment -%}
+    {%- comment -%} Gallery: 4:5 photos and video, then the dashed placeholders. Thumbnails on desktop; dots, counter and swipe on phones. {%- endcomment -%}
     <div class="min-w-0 lg:sticky lg:top-[calc(76px+1.5rem)] lg:col-span-7">
       <product-gallery class="block lg:mx-auto lg:max-w-[calc((100vh-15rem)*0.8)]">
         <div class="relative">
@@ -112,37 +122,50 @@
                     -%}
                 {%- endcase -%}
               </li>
-            {%- else -%}
+            {%- endfor -%}
+
+            {%- comment -%} Shots the client still owes us: dashed, named, and counted in "1 / 6". {%- endcomment -%}
+            {%- for block in shots -%}
+              <li
+                data-gallery-slide
+                {{ block.shopify_attributes }}
+                class="relative grid aspect-[4/5] h-[min(max(13rem,calc(100svh-30.5rem)),calc((100vw-2*var(--gutter))*1.25))] md:h-[min(max(13rem,calc(100svh-31.5rem)),calc((100vw-2*var(--gutter))*1.25))] shrink-0 snap-start place-items-center rounded-2xl border border-dashed border-line-strong bg-cream px-4 text-center short:h-[min(max(12rem,calc(100svh-28.25rem)),calc((100vw-2*var(--gutter))*1.25))] shorter:h-[min(max(10rem,calc(100svh-25.5rem)),calc((100vw-2*var(--gutter))*1.25))] lg:h-auto lg:w-full"
+              >
+                <span class="text-sm font-semibold text-wine">{{ block.settings.label }}</span>
+              </li>
+            {%- endfor -%}
+
+            {%- if slide_count == 0 -%}
               <li class="relative grid aspect-[4/5] h-[min(max(13rem,calc(100svh-30.5rem)),calc((100vw-2*var(--gutter))*1.25))] md:h-[min(max(13rem,calc(100svh-31.5rem)),calc((100vw-2*var(--gutter))*1.25))] shrink-0 place-items-center rounded-2xl border border-dashed border-line-strong bg-cream text-xs font-semibold tracking-widest text-mist uppercase short:h-[min(max(12rem,calc(100svh-28.25rem)),calc((100vw-2*var(--gutter))*1.25))] shorter:h-[min(max(10rem,calc(100svh-25.5rem)),calc((100vw-2*var(--gutter))*1.25))] lg:h-auto lg:w-full">
                 [To shoot] {{ product.title }} photo
               </li>
-            {%- endfor -%}
+            {%- endif -%}
           </ul>
 
-          {%- if media_count > 1 -%}
+          {%- if slide_count > 1 -%}
             <div aria-hidden="true" class="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2.5 rounded-full bg-cream/90 px-3 py-1.5 text-xs font-semibold tabular-nums">
               <span class="flex items-center gap-1.5 lg:hidden">
-                {%- for media in product.media -%}
+                {%- for slide in (1..slide_count) -%}
                   <span data-gallery-dot class="gallery-dot{% if forloop.first %} is-active{% endif %}"></span>
                 {%- endfor -%}
               </span>
-              <span><span data-gallery-counter>1</span> / {{ media_count }}</span>
+              <span><span data-gallery-counter>1</span> / {{ slide_count }}</span>
             </div>
           {%- endif -%}
         </div>
 
-        {%- if media_count > 1 -%}
+        {%- if slide_count > 1 -%}
           <ul class="no-scrollbar mt-3 flex gap-2 overflow-x-auto max-lg:hidden" aria-label="Choose a photo">
             {%- for media in product.media -%}
-              <li class="w-[calc((100%-3rem)/7)] shrink-0">
+              <li class="w-[calc((100%-2.5rem)/6)] shrink-0">
                 <button
                   type="button"
                   data-gallery-thumb
-                  aria-label="Show photo {{ forloop.index }} of {{ media_count }}"
+                  aria-label="Show photo {{ forloop.index }} of {{ slide_count }}"
                   aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
                   class="gallery-thumb relative block aspect-[4/5] w-full cursor-pointer overflow-hidden rounded-lg bg-blush"
                 >
-                  {%- render 'media-image', image: media.preview_image, alt: '', sizes: '80px', class: 'absolute inset-0 size-full object-cover' -%}
+                  {%- render 'media-image', image: media.preview_image, alt: '', sizes: '100px', class: 'absolute inset-0 size-full object-cover' -%}
                   {%- if media.media_type == 'video' or media.media_type == 'external_video' -%}
                     <span class="absolute inset-0 grid place-items-center bg-ink/25 text-cream">
                       {%- render 'icon', name: 'play', class: 'size-5' -%}
@@ -151,15 +174,32 @@
                 </button>
               </li>
             {%- endfor -%}
+            {%- for block in shots -%}
+              <li class="w-[calc((100%-2.5rem)/6)] shrink-0" {{ block.shopify_attributes }}>
+                <button
+                  type="button"
+                  data-gallery-thumb
+                  aria-label="{{ block.settings.label | escape }} — photo still to come"
+                  aria-current="false"
+                  class="gallery-thumb grid aspect-[4/5] w-full cursor-pointer place-items-center rounded-lg border border-dashed border-line-strong bg-cream px-1 text-center text-[11px] leading-tight font-semibold text-wine"
+                >
+                  {{ block.settings.label }}
+                </button>
+              </li>
+            {%- endfor -%}
           </ul>
         {%- endif -%}
       </product-gallery>
     </div>
 
-    {%- comment -%} Product §3 Details, top to bottom as in the doc. {%- endcomment -%}
+    {%- comment -%} Buy box, top to bottom as on the PDF. {%- endcomment -%}
     <div class="mt-4 min-w-0 shorter:mt-3 lg:col-span-5 lg:mt-0">
       {%- if category != blank -%}
-        <p class="eyebrow shorter:hidden">{{ category }}</p>
+        {%- if category_visible -%}
+          <a href="{{ category_collection.url }}" class="eyebrow inline-flex items-center hover:underline hover:underline-offset-4 shorter:hidden touch:min-h-12">{{ category }}</a>
+        {%- else -%}
+          <p class="eyebrow shorter:hidden">{{ category }}</p>
+        {%- endif -%}
       {%- endif -%}
       {%- render 'product-name', name: product.title, tag: 'h1', class: 'mt-1.5 lg:mt-3' -%}
 
@@ -167,6 +207,9 @@
         assign line_parts = ''
         if look != blank
           assign line_parts = look
+          if section.settings.look_suffix != blank
+            assign line_parts = line_parts | append: ' ' | append: section.settings.look_suffix
+          endif
         endif
         assign size_text = length | append: ' ' | append: shape | strip | downcase | capitalize
         if size_text != blank
@@ -275,37 +318,36 @@
         </div>
       {%- endif -%}
 
-      {%- liquid
-        assign whatsapp_message = section.settings.whatsapp_message | replace: '[product]', product.title
-        capture whatsapp_link
-          render 'whatsapp-url', text: whatsapp_message
-        endcapture
-        assign whatsapp_link = whatsapp_link | strip
-      -%}
-      <div class="mt-2 flex flex-wrap items-center gap-x-5 text-sm lg:mt-4">
-        <a href="{{ size_guide_url }}" class="inline-flex items-center gap-1 touch:min-h-12">
-          {{- section.settings.size_guide_prompt }} <span class="font-semibold underline underline-offset-4 hover:text-wine">{{ section.settings.size_guide_label }}</span>
-        </a>
-        {%- if whatsapp_link != blank and section.settings.whatsapp_label != blank -%}
-          <a href="{{ whatsapp_link }}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-semibold underline underline-offset-4 hover:text-wine touch:min-h-12">
-            {%- render 'icon', name: 'message-circle', class: 'size-4 shrink-0', stroke: 1.75 -%}
-            {{- section.settings.whatsapp_label -}}
-          </a>
+      <div class="mt-3 flex flex-wrap items-center gap-x-6 text-sm font-semibold lg:mt-4">
+        {%- if section.settings.size_link_label != blank -%}
+          <a href="{{ size_anchor }}" class="text-link hover:text-wine">{{ section.settings.size_link_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.apply_link_label != blank -%}
+          <a href="{{ apply_url }}" class="text-link hover:text-wine">{{ section.settings.apply_link_label }}</a>
         {%- endif -%}
       </div>
 
       {%- comment -%} Delivery checker: never a guessed date (assets/delivery-estimate.js). {%- endcomment -%}
       {%- render 'delivery-estimate',
-        class: 'mt-6 lg:mt-8',
+        class: 'bg-snow mt-5 rounded-2xl border border-line p-4 sm:p-5 lg:mt-6',
         heading: section.settings.pincode_heading,
         note: section.settings.pincode_note,
         error: section.settings.pincode_error
       -%}
 
-      {%- render 'trust-items', variant: 'list', class: 'mt-6 border-t border-line pt-6' -%}
+      {%- render 'trust-items', variant: 'list', class: 'mt-6' -%}
+
+      {%- if section.settings.returns_note != blank -%}
+        <p class="mt-4 text-sm text-mist">
+          {{ section.settings.returns_note }}
+          {%- if section.settings.returns_policy_label != blank %}
+            <a href="{{ policy_url }}" class="font-semibold text-ink underline underline-offset-4 hover:text-wine">{{ section.settings.returns_policy_label }}</a>
+          {%- endif -%}
+        </p>
+      {%- endif -%}
 
       {%- comment -%}
-        Product §4 Make it two: one pair that reaches free shipping, no bundle link or discount.
+        "Make it two": one pair that reaches free shipping, no bundle link or discount.
         Best pair: 1) a sister set (same shape and length, different colour; same category first),
         2) else a set from the sister category in the same shape. Both in stock and the live total
         at least Theme settings → Free shipping from; otherwise the card is hidden.
@@ -367,12 +409,14 @@
         endif
       -%}
       {%- if partner -%}
-        <div class="mt-8">
-          <h2 class="text-base font-semibold">{{ section.settings.pair_heading }}</h2>
-          {%- if section.settings.pair_text != blank -%}
-            <p class="mt-0.5 text-sm text-mist">{% render 'policy-text', text: section.settings.pair_text %}</p>
-          {%- endif -%}
-          {%- render 'pair-card', a: product, b: partner, layout: 'compact', class: 'mt-3' -%}
+        <div class="mt-6 rounded-2xl bg-blush">
+          <div class="px-4 pt-4 sm:px-5 sm:pt-5">
+            <h2 class="text-base font-semibold">{{ section.settings.pair_heading }}</h2>
+            {%- if section.settings.pair_text != blank -%}
+              <p class="mt-0.5 text-sm text-mist">{% render 'policy-text', text: section.settings.pair_text %}</p>
+            {%- endif -%}
+          </div>
+          {%- render 'pair-card', a: product, b: partner, layout: 'compact' -%}
         </div>
       {%- endif -%}
     </div>
@@ -380,7 +424,7 @@
 </section>
 
 {%- comment -%}
-  Product §10 Phone sticky bar: name · price · struck-through MRP · Add to bag, fixed above the
+  Phone sticky bar: name · price · struck-through MRP · Add to bag, fixed above the
   bottom quick bar (4rem + safe area) below 1024px. Shown whenever the main Add to bag is out of
   view (assets/product.js); its button submits the main form, so the chosen quantity carries over.
 {%- endcomment -%}
@@ -413,8 +457,8 @@
 {%- comment -%}
   Product structured data (Document 4, SEO set up): name, image, description, sku, brand, color,
   material, pattern and the offer. No review or rating markup until 3 real reviews are shown
-  (Product §9 shows them from the same metafields). Shipping and returns markup lives once,
-  site-wide, not here. BreadcrumbList comes from the breadcrumbs snippet above.
+  (the reviews section shows them from the same metafields). Shipping and returns markup lives
+  once, site-wide, not here. BreadcrumbList comes from the breadcrumbs snippet above.
 {%- endcomment -%}
 {%- liquid
   assign rating_count = product.metafields.reviews.rating_count.value | default: 0
@@ -476,34 +520,48 @@
   "name": "Product information",
   "tag": "div",
   "class": "section-main-product",
+  "max_blocks": 8,
   "settings": [
-    { "type": "header", "content": "Breadcrumb (Product §2)" },
+    { "type": "header", "content": "Breadcrumb (PDF page 13)" },
     { "type": "checkbox", "id": "show_breadcrumb", "label": "Show breadcrumb", "default": true },
     { "type": "text", "id": "shop_label", "label": "Middle crumb when the set has no category", "default": "Shop", "info": "Links to /collections/all." },
-    { "type": "header", "content": "Buy box (Product §3)" },
+    { "type": "header", "content": "Buy box (PDF page 13)" },
+    { "type": "text", "id": "look_suffix", "label": "Words after the look in the line under the name", "default": "press-on nails", "info": "\"Chocolate brown French tip press-on nails · Medium almond · 15 nails\"." },
     { "type": "text", "id": "mrp_note", "label": "Line under the price", "default": "MRP inclusive of all taxes" },
     { "type": "text", "id": "add_label", "label": "Add to bag label", "default": "Add to bag", "info": "The button also shows the price for the chosen quantity." },
     { "type": "text", "id": "added_label", "label": "Added label", "default": "Added to bag" },
-    { "type": "text", "id": "size_guide_prompt", "label": "Size guide prompt", "default": "Not sure of your size?" },
-    { "type": "text", "id": "size_guide_label", "label": "Size guide link label", "default": "Size Guide" },
-    { "type": "url", "id": "size_guide_url", "label": "Size guide page", "info": "Defaults to /pages/nail-size-guide." },
-    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp link label", "default": "WhatsApp us a photo", "info": "Shows once a WhatsApp number is set in Theme settings → Contact & social." },
-    { "type": "text", "id": "whatsapp_message", "label": "WhatsApp message", "default": "Hi Zuve! Can you help me pick a size for [product]? I will attach a photo of my nails.", "info": "[product] is the product name." },
+    { "type": "text", "id": "size_link_label", "label": "First small link", "default": "Find your size ↓" },
+    { "type": "url", "id": "size_link_url", "label": "First small link target", "info": "Defaults to #size-fit, the Size & fit section on this page." },
+    { "type": "text", "id": "apply_link_label", "label": "Second small link", "default": "How to apply →" },
+    { "type": "url", "id": "apply_link_url", "label": "Second small link target", "info": "Defaults to /pages/how-to-apply-press-on-nails." },
     { "type": "header", "content": "Delivery checker" },
     { "type": "text", "id": "pincode_heading", "label": "Heading", "default": "When will it arrive?" },
     { "type": "text", "id": "pincode_note", "label": "Note under the result", "default": "Your exact delivery date is confirmed when your order ships." },
     { "type": "text", "id": "pincode_error", "label": "Invalid pincode message", "default": "Enter a valid 6-digit pincode." },
+    { "type": "header", "content": "Returns line" },
+    { "type": "text", "id": "returns_note", "label": "Text", "default": "No returns on press-on nails for hygiene reasons." },
+    { "type": "text", "id": "returns_policy_label", "label": "Policy link label", "default": "Refund & Replacement Policy" },
+    { "type": "url", "id": "returns_policy_url", "label": "Policy link", "info": "Defaults to /policies/refund-policy." },
     { "type": "header", "content": "Sold out" },
     { "type": "text", "id": "notify_label", "label": "Button label", "default": "Notify me" },
     { "type": "text", "id": "notify_text", "label": "Text", "default": "This set is sold out. Leave your email and we will tell you when it is back." },
     { "type": "text", "id": "notify_placeholder", "label": "Email placeholder", "default": "Your email" },
     { "type": "text", "id": "notify_success", "label": "Thank you message", "default": "Thank you. We will email you when [product] is back.", "info": "[product] is the product name." },
-    { "type": "header", "content": "Make it two (Product §4)" },
+    { "type": "header", "content": "Make it two (PDF page 13)" },
     { "type": "checkbox", "id": "show_pair", "label": "Show the pair card", "default": true, "info": "Hidden automatically when no in-stock pair reaches free shipping." },
     { "type": "text", "id": "pair_heading", "label": "Heading", "default": "Make it two" },
-    { "type": "text", "id": "pair_text", "label": "Text", "default": "Add a second set and your order ships free." },
-    { "type": "header", "content": "Phone sticky bar (Product §10)" },
+    { "type": "text", "id": "pair_text", "label": "Text", "default": "Add a second set and your order ships free (orders from [free_shipping_from]).", "info": "Tokens: [free_shipping_from]." },
+    { "type": "header", "content": "Phone sticky bar" },
     { "type": "checkbox", "id": "show_sticky_bar", "label": "Show the sticky Add to bag bar on phones", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "shot",
+      "name": "Shot still to come",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Shot", "default": "Close-up", "info": "A dashed placeholder after the product's real photos, named so the client knows what is missing. Delete the block once the photo is up." }
+      ]
+    }
   ]
 }
 {% endschema %}

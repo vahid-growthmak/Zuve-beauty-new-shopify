@@ -1,64 +1,70 @@
 {%- comment -%}
-  Homepage §15 Founders note and Zuve Beauty in brief. Founder photo on the
-  left, the note on the right; under it a separate box, "Zuve Beauty in brief"
-  (H3), the one clear paragraph about who Zuve is for Google and AI search.
+  Homepage founders note (PDF page 6). A full-bleed ink band: the founder photo
+  on the left (a dashed placeholder until the client sends one), the note on the
+  right — small label, H2 with the italic half in blush, the note, the sign-off,
+  a hairline, then "Zuve Beauty in brief", the one clear paragraph about who
+  Zuve is for Google and AI search, and the "Read our story" link.
   Real text only, never an image.
   [CONFIRM] Founder photo and names: placeholders until the client sends them.
 {%- endcomment -%}
-<section aria-labelledby="{{ section.id }}-title" class="px-gutter py-16 md:py-20 lg:py-24">
-  <div class="grid grid-cols-1 items-center gap-8 md:gap-10 lg:grid-cols-2 lg:gap-16">
-    <div class="relative aspect-square overflow-hidden rounded-2xl bg-blush sm:aspect-[4/3] md:aspect-[16/10] lg:aspect-[4/5]">
+{%- assign title_id = section.id | append: '-title' -%}
+<section aria-labelledby="{{ title_id }}" class="px-gutter bg-ink py-16 text-cream md:py-20 lg:py-24">
+  <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <div class="relative aspect-square overflow-hidden rounded-2xl sm:aspect-[4/3] md:aspect-[16/10] lg:aspect-[4/5]">
       {%- if section.settings.image != blank -%}
         {%- render 'media-image', image: section.settings.image, alt: section.settings.image_alt, sizes: '(min-width: 1024px) 46vw, 100vw', class: 'absolute inset-0 size-full object-cover' -%}
       {%- else -%}
-        <span class="absolute inset-0 grid place-items-center p-6 text-center text-xs font-semibold tracking-widest text-mist uppercase">{{ section.settings.image_placeholder }}</span>
+        <span class="absolute inset-0 grid place-items-center rounded-2xl border border-dashed border-cream/30 p-6 text-center text-xs font-semibold tracking-widest text-cream/70 uppercase">{{ section.settings.image_placeholder }}</span>
       {%- endif -%}
     </div>
     <div data-reveal>
       {%- if section.settings.eyebrow != blank -%}
-        <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        <p class="text-[11px] font-semibold tracking-[0.12em] text-blush uppercase lg:text-xs">{{ section.settings.eyebrow }}</p>
       {%- endif -%}
-      <h2 id="{{ section.id }}-title" class="text-h2 mt-3">{{ section.settings.heading }}</h2>
+      {%- render 'section-title',
+        top: section.settings.heading_top,
+        bottom: section.settings.heading_bottom,
+        id: title_id,
+        class: 'mt-3 [&_em]:text-blush'
+      -%}
       {%- if section.settings.text != blank -%}
-        <p class="text-lead mt-5 max-w-[34rem]">{{ section.settings.text }}</p>
+        <p class="mt-5 max-w-[34rem] text-[15px] leading-relaxed text-cream/85 sm:text-base">{{ section.settings.text }}</p>
       {%- endif -%}
       {%- if section.settings.signoff != blank -%}
-        <p class="mt-6 font-serif text-2xl italic">{{ section.settings.signoff }}</p>
+        <p class="mt-5 text-[15px] text-cream/70">{{ section.settings.signoff }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.brief_text != blank -%}
+        <div class="mt-8 border-t border-cream/15 pt-6 md:mt-10">
+          <h3 class="text-[11px] font-semibold tracking-[0.12em] text-blush uppercase lg:text-xs">{{ section.settings.brief_heading }}</h3>
+          <p class="mt-3 max-w-[38rem] text-[14px] leading-relaxed text-cream/80 sm:text-[15px]">{% render 'policy-text', text: section.settings.brief_text %}</p>
+        </div>
       {%- endif -%}
       {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
-        <a href="{{ section.settings.link_url }}" class="group text-link mt-4 gap-2 font-semibold">
-          {{- section.settings.link_label -}}
-          {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
-        </a>
+        <a href="{{ section.settings.link_url }}" class="text-link mt-5 text-sm font-semibold">{{ section.settings.link_label }}</a>
       {%- endif -%}
     </div>
   </div>
-
-  {%- if section.settings.brief_text != blank -%}
-    <div class="mt-10 rounded-2xl border border-line bg-blush p-6 sm:p-8 md:mt-14 lg:max-w-[56rem]">
-      <h3 class="text-h3">{{ section.settings.brief_heading }}</h3>
-      <p class="mt-3 text-[15px] leading-relaxed sm:text-base">{% render 'policy-text', text: section.settings.brief_text %}</p>
-    </div>
-  {%- endif -%}
 </section>
 
 {% schema %}
 {
   "name": "Home: founders note",
   "settings": [
-    { "type": "paragraph", "content": "Homepage §15. Keep \"Zuve Beauty in brief\" as real text: search and AI tools quote it." },
+    { "type": "paragraph", "content": "PDF page 6. Keep \"Zuve Beauty in brief\" as real text: search and AI tools quote it." },
     { "type": "image_picker", "id": "image", "label": "Founder photo", "info": "[CONFIRM] A real photo of the founders." },
-    { "type": "text", "id": "image_placeholder", "label": "Placeholder (no photo yet)", "default": "[FOUNDER PHOTO, real, with names]" },
+    { "type": "text", "id": "image_placeholder", "label": "Placeholder (no photo yet)", "default": "[FOUNDER PHOTO — real, with names]" },
     { "type": "text", "id": "image_alt", "label": "Photo alt text" },
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "A note from our founders" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Change your nails. Not your standards." },
+    { "type": "text", "id": "heading_top", "label": "Heading", "default": "Change your nails." },
+    { "type": "text", "id": "heading_bottom", "label": "Heading, italic half", "default": "Not your standards." },
     {
       "type": "textarea",
       "id": "text",
       "label": "Note",
-      "default": "Zuve started with a problem every salon regular knows. Extensions cost too much, take too long and cannot be worn twice. We wanted nails that look like a salon set, go on at home and can be worn again. So we made them."
+      "default": "Zuve began with a frustration every salon regular knows: extensions that cost too much, take too long and can't be worn twice. We believe you shouldn't have to choose between convenience and quality."
     },
-    { "type": "text", "id": "signoff", "label": "Sign off", "default": "[FOUNDER NAMES], Kerala and Bangalore", "info": "[CONFIRM] Founder names." },
+    { "type": "text", "id": "signoff", "label": "Sign off", "default": "— [FOUNDER NAMES], Kerala & Bangalore", "info": "[CONFIRM] Founder names." },
     { "type": "text", "id": "link_label", "label": "Link label", "default": "Read our story" },
     { "type": "url", "id": "link_url", "label": "Link" },
     { "type": "header", "content": "Zuve Beauty in brief" },
@@ -67,7 +73,7 @@
       "type": "textarea",
       "id": "brief_text",
       "label": "Box text",
-      "default": "Zuve Beauty is an Indian press on nail brand based in Thrissur, Kerala. We make reusable press on nails in 54 designs. Shapes include almond, oval, square and coffin. Prices start at [price_from]. Each box has 12 to 24 nails and goes on in [apply_time] with the adhesive tabs inside. We deliver across India with cash on delivery.",
+      "default": "Zuve Beauty is an Indian press-on nail brand from Zuve Beauty Private Limited, registered in Thrissur, Kerala. We make reusable press-on nail sets in 54 designs across almond, oval, square, coffin and squoval shapes, priced from [price_from] to ₹999, with 10 to 24 nails in each box. Every set goes on in [apply_time] with the adhesive tabs included, and we deliver across India with cash on delivery available.",
       "info": "[CONFIRM] \"54 designs\" needs all 54 sets live."
     }
   ],

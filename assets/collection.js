@@ -6,7 +6,8 @@
  *   - drops empty price fields before the filter form submits,
  *   - submits the sort form when the select changes,
  *   - turns "Load more" (a real ?page=2 link) into an in-place append through the
- *     Section Rendering API, keeping the current sort and filters.
+ *     Section Rendering API, keeping the current sort and filters, and brings the
+ *     "Showing all [n] sets" line (PDF page 9) with it.
  */
 (() => {
   if (customElements.get("collection-grid")) return
@@ -85,6 +86,10 @@
         const pager = this.querySelector("[data-pager]")
         const nextPager = doc.querySelector("[data-pager]")
         if (pager) nextPager ? pager.replaceWith(nextPager) : pager.remove()
+        // "Showing 24 of 39 sets" → "Showing all 39 sets" once the last page is in.
+        const showing = this.querySelector("[data-showing]")
+        const nextShowing = doc.querySelector("[data-showing]")
+        if (showing && nextShowing) showing.textContent = nextShowing.textContent
         const status = this.querySelector("[data-grid-status]")
         if (status) status.textContent = `${items.length} more ${items.length === 1 ? "set" : "sets"} loaded.`
         items[0].querySelector("a[href]")?.focus({ preventScroll: true })

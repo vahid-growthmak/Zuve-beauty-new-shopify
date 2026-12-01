@@ -1,0 +1,112 @@
+{%- comment -%}
+  PDF page 15: one "Product information" row at the foot of the page, closed,
+  with a hairline above and below. It opens into the shipping, payment and
+  returns detail that used to sit in the Shipping and Returns tab.
+
+  A native <details>, so the text is in the page code whether it is open or
+  closed and it works without JavaScript. Every figure comes from Theme
+  settings → Policies & claims through the policy tokens.
+{%- endcomment -%}
+<section class="px-gutter pb-16 md:pb-20 lg:pb-24">
+  <details class="pdp-row group border-y border-line" {% if section.settings.open_by_default %}open{% endif %}>
+    <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-5 text-left text-[17px] font-semibold">
+      {{ section.settings.heading }}
+      <span class="pdp-row-closed shrink-0 text-mist">{% render 'icon', name: 'plus', class: 'size-5' %}</span>
+      <span class="pdp-row-open shrink-0 text-mist">{% render 'icon', name: 'minus', class: 'size-5' %}</span>
+    </summary>
+
+    <div class="grid max-w-[64rem] grid-cols-1 gap-x-12 gap-y-7 pb-8 md:grid-cols-2">
+      {%- for block in section.blocks -%}
+        <div class="min-w-0" {{ block.shopify_attributes }}>
+          {%- if block.settings.heading != blank -%}
+            <h3 class="font-semibold">{{ block.settings.heading }}</h3>
+          {%- endif -%}
+          {%- case block.type -%}
+            {%- when 'group' -%}
+              <div class="rte shipping-copy mt-2 text-[15px] leading-relaxed text-mist">
+                {%- render 'policy-text', text: block.settings.text -%}
+              </div>
+            {%- when 'contact' -%}
+              {%- liquid
+                assign phone_href = settings.phone_href | default: settings.phone_display | remove: ' '
+                unless phone_href contains 'tel:'
+                  assign phone_href = 'tel:' | append: phone_href
+                endunless
+              -%}
+              <p class="mt-2 flex flex-wrap items-center gap-x-2 text-[15px] leading-relaxed text-mist">
+                {%- if settings.support_email != blank -%}
+                  <a href="mailto:{{ settings.support_email }}" class="text-ink underline underline-offset-4 hover:text-wine touch:inline-flex touch:min-h-12 touch:items-center">{{ settings.support_email }}</a>
+                {%- endif -%}
+                {%- if settings.phone_display != blank -%}
+                  <span aria-hidden="true">·</span>
+                  <a href="{{ phone_href }}" class="whitespace-nowrap text-ink underline underline-offset-4 hover:text-wine touch:inline-flex touch:min-h-12 touch:items-center">{{ settings.phone_display }}</a>
+                {%- endif -%}
+                {%- if settings.hours != blank -%}
+                  <span aria-hidden="true">·</span>
+                  <span>{{ settings.hours }}</span>
+                {%- endif -%}
+              </p>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+
+      {%- if section.settings.policy_label != blank -%}
+        <a href="{{ section.settings.policy_url | default: '/policies/refund-policy' }}" class="text-link font-semibold hover:text-wine md:col-span-2">
+          {{- section.settings.policy_label -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </details>
+</section>
+
+{% schema %}
+{
+  "name": "Product information",
+  "class": "section-product-information",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Product information" },
+    { "type": "checkbox", "id": "open_by_default", "label": "Open by default", "default": false },
+    { "type": "text", "id": "policy_label", "label": "Policy link label", "default": "Read our full Refund and Replacement Policy" },
+    { "type": "url", "id": "policy_url", "label": "Policy link", "info": "Defaults to /policies/refund-policy." }
+  ],
+  "blocks": [
+    {
+      "type": "group",
+      "name": "Text",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shipping" },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>We pack your order within [processing].</p>",
+          "info": "Tokens: [processing] [delivery] [free_shipping_from] [flat_shipping] [cod_fee] [replacement_window] [payment_gateway] [email] [phone]."
+        }
+      ]
+    },
+    {
+      "type": "contact",
+      "name": "Contact details",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Need help?" },
+        { "type": "paragraph", "content": "Shows the support email, phone and hours from Theme settings → Contact & social." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product information",
+      "blocks": [
+        { "type": "group", "settings": { "heading": "Shipping", "text": "<p>We pack your order within [processing].</p><p>Delivery takes [delivery] across India.</p><p>Orders of [free_shipping_from] and above ship free. Orders below [free_shipping_from] have a [flat_shipping] shipping charge.</p><p>We ship within India only.</p>" } },
+        { "type": "group", "settings": { "heading": "Payment", "text": "<p>UPI, cards, net banking and wallets through [payment_gateway].</p><p>Cash on delivery is available for a [cod_fee] handling fee.</p>" } },
+        { "type": "group", "settings": { "heading": "Returns", "text": "<p>For hygiene reasons we do not take back delivered orders.</p><p>Shipping charges are not refunded.</p>" } },
+        { "type": "group", "settings": { "heading": "Damaged, faulty or wrong item?", "text": "<ol><li>Contact us within [replacement_window] of delivery.</li><li>Share your order number and a clear unboxing video that shows the problem.</li><li>We will offer a replacement, store credit or a refund.</li></ol>" } },
+        { "type": "group", "settings": { "heading": "Cancelling an order", "text": "<p>Orders cannot be cancelled once we start packing them.</p>" } },
+        { "type": "contact", "settings": { "heading": "Need help?" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

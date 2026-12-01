@@ -1,21 +1,23 @@
 {%- comment -%}
-  Homepage §10 Shop by occasion. H2, then up to 4 tabs (assets/home.js
-  <home-tabs>). Each tab: small label, title, 1 or 2 lines of text, a short
-  note, a button to its occasion collection and 4 product cards.
+  Homepage "PRESS-ON NAILS for every occasion" (PDF page 4). A blush band: H2
+  on the left, the "All occasions" link on the right, then up to 4 pill tabs
+  (assets/home.js <home-tabs>). Each tab is a deep-wine card (small label,
+  serif italic title, text, the order-by line and a cream pill button) beside
+  4 product cards that each show one meta line, "Oval · 15 nails · ₹650".
   Seasons: each tab has a "months" setting (1 = January). The tabs in season
   this month are shown, in block order, up to "Tabs to show", so with the
   default order:
-    September to November  Festive · Brides · Wedding guest · Party
-    December               Brides · Wedding guest · Party · Office
-    January to February    Brides · Wedding guest · Party · Valentine
-    March to August        Brides · Wedding guest · Party · Office
+    September to November  Wedding & bridal · Party & New Year · Office & everyday · Festive
+    December to February   Wedding & bridal · Party & New Year · Office & everyday · Valentine's
+    March to August        Wedding & bridal · Party & New Year · Office & everyday · Date night
   Cards: the picked products that are in stock, topped up with the first
   in-stock sets of the tab's collection, 4 at most.
-  [CONFIRM] [ORDER BY DATE] for the current season stays a visible placeholder.
+  [ORDER-BY DATE] stays a visible placeholder until the client confirms it.
 {%- endcomment -%}
 {%- liquid
   assign month = 'now' | date: '%-m'
   assign max_tabs = section.settings.max_tabs
+  assign title_id = section.id | append: '-title'
   assign shown = 0
   assign visible = '|'
   for block in section.blocks
@@ -37,11 +39,22 @@
 -%}
 {%- if shown > 0 -%}
   <script src="{{ 'home.js' | asset_url }}" defer="defer"></script>
-  <section aria-labelledby="{{ section.id }}-title" class="px-gutter border-t border-line py-16 md:py-20 lg:py-24">
+  <section aria-labelledby="{{ title_id }}" class="px-gutter bg-blush py-16 md:py-20 lg:py-24">
     <home-tabs class="block">
-      <h2 id="{{ section.id }}-title" class="text-h2" data-reveal>{{ section.settings.heading }}</h2>
+      <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        {%- render 'section-title',
+          top: section.settings.heading_top,
+          bottom: section.settings.heading_bottom,
+          id: title_id,
+          class: 'max-w-[44rem]'
+        -%}
+        {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+          <a href="{{ section.settings.link_url }}" class="text-link shrink-0 text-sm font-semibold">{{ section.settings.link_label }}</a>
+        {%- endif -%}
+      </div>
+
       {%- if shown > 1 -%}
-        <div role="tablist" aria-label="{{ section.settings.heading | escape }}" class="mt-6 flex flex-wrap gap-2 md:mt-8">
+        <div role="tablist" aria-label="{{ section.settings.heading_top | escape }}" class="mt-6 flex flex-wrap gap-2 md:mt-8">
           {%- assign n = 0 -%}
           {%- for block in section.blocks -%}
             {%- assign block_key = '|' | append: block.id | append: '|' -%}
@@ -54,7 +67,7 @@
               aria-controls="{{ section.id }}-panel-{{ block.id }}"
               aria-selected="{% if n == 1 %}true{% else %}false{% endif %}"
               tabindex="{% if n == 1 %}0{% else %}-1{% endif %}"
-              class="chip"
+              class="chip bg-cream"
             >
               {{- block.settings.tab_label -}}
             </button>
@@ -71,70 +84,78 @@
           endunless
           assign n = n | plus: 1
           assign c = block.settings.collection
+          assign picks = block.settings.products
           assign picked = 0
           assign seen = '|'
-          capture cards
-            for p in block.settings.products
-              if picked >= 4
-                break
-              endif
-              assign handle_key = '|' | append: p.handle | append: '|'
-              if p.available
-                unless seen contains handle_key
-                  assign seen = seen | append: p.handle | append: '|'
-                  assign picked = picked | plus: 1
-                  echo '<li class="min-w-0">'
-                  render 'product-card', product: p, layout: 'grid', heading_tag: 'h4'
-                  echo '</li>'
-                endunless
-              endif
-            endfor
-            if c != blank
-              for p in c.products
-                if picked >= 4
-                  break
-                endif
-                assign handle_key = '|' | append: p.handle | append: '|'
-                if p.available
-                  unless seen contains handle_key
+        -%}
+        {%- comment -%} The picks that are in stock first, then the collection fills up to 4. {%- endcomment -%}
+        {%- capture cards -%}
+          {%- for source in (1..2) -%}
+            {%- if source == 1 -%}{%- assign pool = picks -%}{%- else -%}{%- assign pool = c.products -%}{%- endif -%}
+            {%- for p in pool -%}
+              {%- if picked >= 4 -%}{%- break -%}{%- endif -%}
+              {%- assign handle_key = '|' | append: p.handle | append: '|' -%}
+              {%- if p.available -%}
+                {%- unless seen contains handle_key -%}
+                  {%- liquid
                     assign seen = seen | append: p.handle | append: '|'
                     assign picked = picked | plus: 1
-                    echo '<li class="min-w-0">'
-                    render 'product-card', product: p, layout: 'grid', heading_tag: 'h4'
-                    echo '</li>'
-                  endunless
-                endif
-              endfor
-            endif
-          endcapture
-        -%}
+                    assign mini_name = p.title | remove: ' Press-On Nails'
+                    assign mini_alt = mini_name | append: ' press-on nails'
+                    assign mini_shape = p.metafields.custom.shape.value
+                    assign mini_nails = p.metafields.custom.nails.value
+                    assign mini_price = p.selected_or_first_available_variant.price | money_without_trailing_zeros
+                    assign mini_meta = ''
+                    if mini_shape != blank
+                      assign mini_meta = mini_shape | append: ' · '
+                    endif
+                    if mini_nails != blank
+                      assign mini_meta = mini_meta | append: mini_nails | append: ' nails · '
+                    endif
+                    assign mini_meta = mini_meta | append: mini_price
+                  -%}
+                  <li class="min-w-0">
+                    <a href="{{ p.url }}" class="group block">
+                      <span class="relative block aspect-[4/5] overflow-hidden rounded-xl bg-line">
+                        {%- if p.featured_image -%}
+                          {%- render 'media-image', image: p.featured_image, alt: mini_alt, sizes: '(min-width: 1024px) 16vw, 45vw', class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105' -%}
+                        {%- else -%}
+                          <span class="absolute inset-0 grid place-items-center px-2 text-center text-[11px] leading-snug text-wine">[Product photo — not yet published]</span>
+                        {%- endif -%}
+                      </span>
+                      <h4 class="mt-2.5 text-[13px] leading-snug font-semibold sm:text-sm">{{ mini_name }}</h4>
+                      <p class="mt-0.5 text-[13px] text-mist sm:text-sm">{{ mini_meta }}</p>
+                    </a>
+                  </li>
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endfor -%}
+        {%- endcapture -%}
         <div
           id="{{ section.id }}-panel-{{ block.id }}"
           {% if shown > 1 %}role="tabpanel" aria-labelledby="{{ section.id }}-tab-{{ block.id }}" tabindex="0"{% endif %}
-          class="mt-8 grid grid-cols-1 gap-8 md:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] lg:gap-12"
+          class="mt-8 grid grid-cols-1 gap-6 md:mt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-8"
           {{ block.shopify_attributes }}
           {% if n > 1 %}hidden{% endif %}
         >
-          <div class="max-w-[32rem]">
+          <div class="flex flex-col rounded-2xl bg-deep-wine p-6 text-cream sm:p-7 lg:p-8">
             {%- if block.settings.eyebrow != blank -%}
-              <p class="eyebrow">{{ block.settings.eyebrow }}</p>
+              <p class="text-[11px] font-semibold tracking-[0.12em] text-blush uppercase lg:text-xs">{{ block.settings.eyebrow }}</p>
             {%- endif -%}
-            <h3 class="text-h3 mt-3">{{ block.settings.title }}</h3>
+            <h3 class="text-serif-lg mt-3">{{ block.settings.title }}</h3>
             {%- if block.settings.text != blank -%}
-              <p class="mt-3 text-[15px] leading-relaxed text-mist sm:text-base">{{ block.settings.text }}</p>
+              <p class="mt-3 text-[15px] leading-relaxed text-cream/80">{{ block.settings.text }}</p>
             {%- endif -%}
             {%- if block.settings.note != blank -%}
-              <p class="mt-4 flex items-start gap-2 text-sm font-medium">
-                {%- render 'icon', name: 'calendar-days', class: 'mt-px size-[18px] shrink-0 text-wine', stroke: 1.5 -%}
-                <span>{% render 'policy-text', text: block.settings.note %}</span>
-              </p>
+              <p class="mt-5 text-[13px] leading-relaxed text-cream/70">{% render 'policy-text', text: block.settings.note %}</p>
             {%- endif -%}
             {%- if block.settings.button_label != blank and c != blank -%}
-              <a href="{{ c.url }}" class="btn btn-primary mt-6 w-full sm:w-auto">{{ block.settings.button_label }}</a>
+              <a href="{{ c.url }}" class="btn btn-light mt-7 w-full self-start sm:w-auto">{{ block.settings.button_label }}</a>
             {%- endif -%}
           </div>
           {%- if picked > 0 -%}
-            <ul class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:gap-5">
+            <ul class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
               {{- cards -}}
             </ul>
           {%- endif -%}
@@ -150,9 +171,12 @@
   "settings": [
     {
       "type": "paragraph",
-      "content": "Homepage §10. Tabs whose months include this month show, in block order. Out-of-season tabs aren't shown, in the editor too."
+      "content": "PDF page 4. Tabs whose months include this month show, in block order. Out-of-season tabs aren't shown, in the editor too."
     },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Nails for every occasion" },
+    { "type": "text", "id": "heading_top", "label": "Heading", "default": "Press-on nails" },
+    { "type": "text", "id": "heading_bottom", "label": "Heading, italic half", "default": "for every occasion" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "All occasions" },
+    { "type": "url", "id": "link_url", "label": "Link" },
     { "type": "range", "id": "max_tabs", "label": "Tabs to show", "min": 2, "max": 6, "step": 1, "default": 4 }
   ],
   "blocks": [
@@ -166,14 +190,14 @@
           "label": "Months in season",
           "info": "Month numbers separated by commas (1 = January, 12 = December), e.g. 9,10,11. Leave blank for all year."
         },
-        { "type": "text", "id": "tab_label", "label": "Tab label", "default": "Brides and Bridesmaids" },
-        { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Wedding season" },
-        { "type": "text", "id": "title", "label": "Title", "default": "Brides and Bridesmaids" },
+        { "type": "text", "id": "tab_label", "label": "Tab label", "default": "Wedding & bridal" },
+        { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Now · Wedding season" },
+        { "type": "text", "id": "title", "label": "Title (serif italic)", "default": "Wedding & bridal" },
         { "type": "textarea", "id": "text", "label": "Text" },
-        { "type": "text", "id": "note", "label": "Note", "default": "Order by [ORDER BY DATE] to get it before your function." },
+        { "type": "text", "id": "note", "label": "Note", "default": "Order by [ORDER-BY DATE] for delivery before your function." },
         { "type": "collection", "id": "collection", "label": "Collection", "info": "Fills the cards and is the button's link." },
         { "type": "product_list", "id": "products", "label": "Starting picks", "limit": 4, "info": "In-stock picks show first; the collection fills the rest." },
-        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop bridal nails" }
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop bridal & wedding guest" }
       ]
     }
   ],

@@ -1,14 +1,14 @@
 {%- comment -%}
-  Global footer (Global Layout §10, Homepage §18).
-  1. Sign-up row: hidden on the homepage, which has its own sign-up band.
+  Global footer (Final Homepage Design, pages 7, 11, 15). Ink band:
+  1. Sign-up row, hidden on the homepage, which has its own sign-up band.
   2. Brand block: logo, brand line, Instagram and WhatsApp.
-  3. Four link columns (Shop, Nail School, Help, Company): Shopify menus.
-     Phones get them as accordions; the contact block and bottom bar stay open.
-  4. Contact block: email, WhatsApp, hours (Theme settings → Contact & social).
-  5. Bottom bar: payment marks, the shipping line, © and registered office, legal links.
+  3. Four link columns (Shop, Nail School, Help, Company) from Shopify menus.
+     Phones get them as accordions; the brand and bottom bar stay open.
+  4. Bottom bar: payment marks, the shipping line, © and registered office,
+     and the legal links.
 {%- endcomment -%}
 {%- liquid
-  assign link_class = 'transition-colors hover:text-cream touch:flex touch:min-h-12 touch:items-center'
+  assign link_class = 'text-cream/75 transition-colors hover:text-cream touch:flex touch:min-h-12 touch:items-center'
   assign menus = ''
   for i in (1..4)
     assign key = 'menu_' | append: i
@@ -21,16 +21,24 @@
 {%- capture whatsapp_href -%}{% render 'whatsapp-url', text: section.settings.whatsapp_message %}{%- endcapture -%}
 {%- assign whatsapp_href = whatsapp_href | strip -%}
 
-<footer class="bg-ink text-cream/80">
+<footer class="bg-ink text-cream">
   {%- unless request.page_type == 'index' -%}
-    <div id="signup" class="scroll-mt-24 border-b border-cream/15">
-      <div class="px-gutter grid gap-6 py-12 md:grid-cols-12 md:items-center md:gap-8 lg:py-14">
+    <div id="signup" class="px-gutter scroll-mt-24 border-b border-cream/15 py-12 lg:py-14">
+      <div class="grid gap-6 md:grid-cols-12 md:items-start md:gap-8">
         <div class="md:col-span-5">
-          <h2 class="text-h2 text-cream">{% render 'policy-text', text: section.settings.signup_heading %}</h2>
-          <p class="mt-2">{% render 'policy-text', text: section.settings.signup_text %}</p>
+          <p class="text-serif-lg">{% render 'policy-text', text: section.settings.signup_heading %}</p>
+          <p class="mt-2 text-sm text-cream/75">{% render 'policy-text', text: section.settings.signup_text %}</p>
         </div>
-        <div class="md:col-span-6 md:col-start-7">
-          {%- render 'signup-form', form_id: 'FooterSignup', tone: 'dark', button_label: section.settings.signup_button, small_print: section.settings.signup_small_print, whatsapp_message: section.settings.signup_whatsapp_message -%}
+        <div class="md:col-span-7">
+          {%- render 'signup-form',
+            form_id: 'FooterSignup',
+            tone: 'dark',
+            field_label: section.settings.signup_field_label,
+            placeholder: section.settings.signup_placeholder,
+            button_label: section.settings.signup_button,
+            small_print: section.settings.signup_small_print,
+            whatsapp_message: section.settings.signup_whatsapp_message
+          -%}
         </div>
       </div>
     </div>
@@ -39,28 +47,30 @@
   <div class="px-gutter grid grid-cols-1 gap-10 pt-12 lg:grid-cols-12 lg:gap-8 lg:pt-16">
     {%- comment -%} Brand block {%- endcomment -%}
     <div class="lg:col-span-3">
-      {%- render 'logo', tone: 'light', class: 'size-16' -%}
-      <p class="mt-4 max-w-xs">{{ section.settings.brand_line }}</p>
-      <ul class="mt-4 space-y-1">
+      {%- render 'logo', tone: 'light', class: 'size-14' -%}
+      <p class="mt-4 max-w-xs text-sm text-cream/75">{{ section.settings.brand_line }}</p>
+      <ul class="mt-4 space-y-1 text-sm">
         {%- if settings.instagram_url != blank -%}
           <li><a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" class="{{ link_class }}">Instagram {{ settings.instagram_handle }}</a></li>
         {%- endif -%}
         {%- if whatsapp_href != blank -%}
           <li><a href="{{ whatsapp_href }}" target="_blank" rel="noopener" class="{{ link_class }}">WhatsApp {{ settings.phone_display }}</a></li>
+        {%- else -%}
+          <li class="text-cream/75">WhatsApp [NUMBER]</li>
         {%- endif -%}
       </ul>
     </div>
 
-    {%- comment -%} Link columns: accordions on phones, columns from 640px. {%- endcomment -%}
+    {%- comment -%} Link columns: accordions on phones, four columns from 640px. {%- endcomment -%}
     <div class="border-t border-cream/15 sm:hidden">
       {%- for handle in menu_handles -%}
         {%- assign column = linklists[handle] -%}
         <details name="footer-columns" class="group border-b border-cream/15">
-          <summary class="flex min-h-14 cursor-pointer items-center justify-between font-semibold text-cream">
+          <summary class="flex min-h-14 cursor-pointer items-center justify-between text-xs font-semibold tracking-[0.12em] uppercase">
             {{ column.title }}
             {%- render 'icon', name: 'chevron-down', class: 'size-5 transition-transform group-open:rotate-180' -%}
           </summary>
-          <ul class="pb-4">
+          <ul class="pb-4 text-sm">
             {%- for link in column.links -%}
               {%- capture visible %}{% render 'menu-link-visible', link: link %}{% endcapture -%}
               {%- if visible contains 'true' -%}
@@ -71,12 +81,12 @@
         </details>
       {%- endfor -%}
     </div>
-    <div class="grid grid-cols-2 gap-8 max-sm:hidden lg:col-span-6 lg:grid-cols-4">
+    <div class="grid grid-cols-2 gap-8 max-sm:hidden lg:col-span-9 lg:grid-cols-4">
       {%- for handle in menu_handles -%}
         {%- assign column = linklists[handle] -%}
         <nav aria-label="{{ column.title | escape }}">
-          <p class="font-semibold text-cream">{{ column.title }}</p>
-          <ul class="mt-4 space-y-2.5 text-[15px] max-lg:space-y-0">
+          <p class="text-xs font-semibold tracking-[0.12em] text-cream uppercase">{{ column.title }}</p>
+          <ul class="mt-4 space-y-2.5 text-sm max-lg:space-y-0">
             {%- for link in column.links -%}
               {%- capture visible %}{% render 'menu-link-visible', link: link %}{% endcapture -%}
               {%- if visible contains 'true' -%}
@@ -84,20 +94,14 @@
               {%- endif -%}
             {%- endfor -%}
           </ul>
+          {%- if forloop.last -%}
+            <ul class="mt-6 space-y-1 text-sm text-cream/75">
+              <li><a href="mailto:{{ settings.support_email }}" class="{{ link_class }}">{{ settings.support_email }}</a></li>
+              <li>{{ settings.hours }}</li>
+            </ul>
+          {%- endif -%}
         </nav>
       {%- endfor -%}
-    </div>
-
-    {%- comment -%} Contact block {%- endcomment -%}
-    <div class="lg:col-span-3">
-      <p class="font-semibold text-cream">{{ section.settings.contact_heading }}</p>
-      <ul class="mt-4 space-y-2.5 text-[15px] max-lg:space-y-0">
-        <li><a href="mailto:{{ settings.support_email }}" class="{{ link_class }}">{{ settings.support_email }}</a></li>
-        {%- if whatsapp_href != blank -%}
-          <li><a href="{{ whatsapp_href }}" target="_blank" rel="noopener" class="{{ link_class }}">WhatsApp {{ settings.phone_display }}</a></li>
-        {%- endif -%}
-        <li class="touch:flex touch:min-h-12 touch:items-center">{{ settings.hours }}</li>
-      </ul>
     </div>
   </div>
 
@@ -105,15 +109,15 @@
   <div class="px-gutter mt-12 flex flex-col gap-5 border-t border-cream/15 py-8 text-sm lg:mt-14">
     <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
       {%- render 'payment-marks', class: 'text-cream' -%}
-      <p>{% render 'policy-text', text: section.settings.trust_line %}</p>
+      <p class="text-cream/75">{% render 'policy-text', text: section.settings.trust_line %}</p>
     </div>
-    <div class="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+    <div class="flex flex-col gap-2 text-cream/75 lg:flex-row lg:items-center lg:justify-between">
       <p>
         © {{ 'now' | date: '%Y' }} {{ settings.legal_name }}
         {%- if settings.address_short != blank %} · Registered office: {{ settings.address_short }}{% endif -%}
       </p>
       {%- if section.settings.legal_menu != blank -%}
-        <ul class="flex flex-wrap gap-x-4">
+        <ul class="flex flex-wrap gap-x-5">
           {%- for link in section.settings.legal_menu.links -%}
             <li><a href="{{ link.url }}" class="{{ link_class }}">{{ link.title }}</a></li>
           {%- endfor -%}
@@ -131,18 +135,19 @@
     { "type": "header", "content": "Sign-up row", "info": "Hidden on the homepage, which has its own sign-up section." },
     { "type": "text", "id": "signup_heading", "label": "Heading", "default": "[first_order_offer]" },
     { "type": "text", "id": "signup_text", "label": "Line", "default": "Plus early access to new drops and restocks." },
+    { "type": "text", "id": "signup_field_label", "label": "Field label", "default": "Your WhatsApp number or email" },
+    { "type": "text", "id": "signup_placeholder", "label": "Field placeholder", "default": "+91 98765 43210 or you@example.com" },
     { "type": "text", "id": "signup_button", "label": "Button", "default": "Get my 10% code" },
     { "type": "textarea", "id": "signup_small_print", "label": "Small print", "default": "By signing up you agree to receive marketing messages from Zuve Beauty. Unsubscribe anytime." },
     { "type": "text", "id": "signup_whatsapp_message", "label": "WhatsApp message", "default": "Hi Zuve! Please send my 10% first-order code." },
     { "type": "header", "content": "Brand block" },
-    { "type": "textarea", "id": "brand_line", "label": "Brand line", "default": "Reusable press on nails for every mood. Designed in India, delivered across India." },
+    { "type": "textarea", "id": "brand_line", "label": "Brand line", "default": "Reusable press-on nails for every mood. Designed in India, delivered across India." },
     { "type": "text", "id": "whatsapp_message", "label": "WhatsApp message", "default": "Hi Zuve! I have a question.", "info": "WhatsApp links show once a number is set in Theme settings → Contact & social." },
     { "type": "header", "content": "Link columns" },
     { "type": "link_list", "id": "menu_1", "label": "Column 1", "default": "footer" },
     { "type": "link_list", "id": "menu_2", "label": "Column 2" },
     { "type": "link_list", "id": "menu_3", "label": "Column 3" },
-    { "type": "link_list", "id": "menu_4", "label": "Column 4" },
-    { "type": "text", "id": "contact_heading", "label": "Contact heading", "default": "Contact" },
+    { "type": "link_list", "id": "menu_4", "label": "Column 4", "info": "The support email and hours are added under this column." },
     { "type": "header", "content": "Bottom bar" },
     { "type": "text", "id": "trust_line", "label": "Shipping line", "default": "Ships in [processing] · Delivered across India in [delivery] · Free replacement for damage reported within [replacement_window]" },
     { "type": "link_list", "id": "legal_menu", "label": "Legal links" }

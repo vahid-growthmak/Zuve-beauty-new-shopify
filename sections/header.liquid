@@ -174,13 +174,25 @@
                       </div>
                     </div>
                   {%- elsif has_children -%}
-                    <div id="{{ panel_id }}" data-nav-panel hidden class="absolute top-full left-1/2 z-50 w-64 -translate-x-1/2 rounded-b-2xl border border-t-0 border-line bg-cream p-3 shadow-[0_30px_40px_-30px_rgb(20_16_18/0.35)]">
-                      <ul class="text-[15px] font-normal">
+                    {%- comment -%} Shop by Colour and Shop by Occasion: two columns, with a swatch before each colour (Global Layout §7, §8). {%- endcomment -%}
+                    {%- liquid
+                      assign panel_width = 'w-64'
+                      assign panel_columns = 'grid-cols-1'
+                      if link.links.size > 5
+                        assign panel_width = 'w-[32rem]'
+                        assign panel_columns = 'grid-cols-2'
+                      endif
+                    -%}
+                    <div id="{{ panel_id }}" data-nav-panel hidden class="absolute top-full left-1/2 z-50 {{ panel_width }} -translate-x-1/2 rounded-b-2xl border border-t-0 border-line bg-cream p-3 shadow-[0_30px_40px_-30px_rgb(20_16_18/0.35)]">
+                      <ul class="grid {{ panel_columns }} gap-x-2 text-[15px] font-normal">
                         {%- for child in link.links -%}
                           {%- capture visible %}{% render 'menu-link-visible', link: child %}{% endcapture -%}
                           {%- if visible contains 'true' -%}
                             <li>
-                              <a href="{{ child.url }}" class="flex min-h-11 items-center rounded-xl px-3 transition-colors hover:bg-blush hover:text-wine{% if child.active %} text-wine{% endif %}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title }}</a>
+                              <a href="{{ child.url }}" class="flex min-h-11 items-center gap-2.5 rounded-xl px-3 transition-colors hover:bg-blush hover:text-wine{% if child.active %} text-wine{% endif %}"{% if child.current %} aria-current="page"{% endif %}>
+                                {%- if child.type == 'collection_link' -%}{%- render 'colour-swatch', handle: child.object.handle -%}{%- endif -%}
+                                {{- child.title -}}
+                              </a>
                             </li>
                           {%- endif -%}
                         {%- endfor -%}
@@ -205,7 +217,7 @@
           <div class="px-gutter mx-auto max-w-3xl py-6">
             <form action="{{ routes.search_url }}" method="get" role="search" class="flex items-center gap-3 border-b border-ink pb-2">
               {%- render 'icon', name: 'search', class: 'size-5 shrink-0', stroke: 1.5 -%}
-              <label for="HeaderSearch" class="sr-only">Search press on nails</label>
+              <label for="HeaderSearch" class="sr-only">Search press-on nails</label>
               <input id="HeaderSearch" data-search-input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search sets, shapes, colours" autocomplete="off" class="min-h-12 flex-1 bg-transparent outline-none placeholder:text-mist">
               <input type="hidden" name="type" value="product">
               <button type="button" data-search-close aria-label="Close search" class="grid size-11 cursor-pointer place-items-center">
@@ -221,6 +233,12 @@
           {%- render 'icon', name: 'user', class: 'size-[22px]', stroke: 1.5 -%}
         </a>
       {%- endif -%}
+      <a href="{{ section.settings.wishlist_url | default: '/pages/wishlist' }}" aria-label="Saved sets" class="{{ icon_link }} max-sm:hidden">
+        {%- render 'icon', name: 'heart', class: 'size-[22px]', stroke: 1.5 -%}
+        <span class="absolute top-1 right-0 grid h-4 min-w-4 place-items-center rounded-full bg-wine px-1 text-[10px] leading-none font-semibold text-cream tabular-nums" data-wishlist-count-wrap hidden>
+          <span data-wishlist-count>0</span>
+        </span>
+      </a>
       <a
         href="{{ routes.cart_url }}"
         data-cart-link
@@ -320,7 +338,12 @@
                           {%- for child in link.links -%}
                             {%- capture visible %}{% render 'menu-link-visible', link: child %}{% endcapture -%}
                             {%- if visible contains 'true' -%}
-                              <li><a href="{{ child.url }}" class="flex min-h-12 items-center text-mist{% if child.active %} text-wine{% endif %}">{{ child.title }}</a></li>
+                              <li>
+                                <a href="{{ child.url }}" class="flex min-h-12 items-center gap-3 text-mist{% if child.active %} text-wine{% endif %}">
+                                  {%- if child.type == 'collection_link' -%}{%- render 'colour-swatch', handle: child.object.handle -%}{%- endif -%}
+                                  {{- child.title -}}
+                                </a>
+                              </li>
                             {%- endif -%}
                           {%- endfor -%}
                         </ul>
@@ -364,6 +387,7 @@
   "max_blocks": 8,
   "settings": [
     { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Top items; an item whose children have their own links opens the mega menu, one with plain links opens a dropdown." },
+    { "type": "url", "id": "wishlist_url", "label": "Saved sets page", "info": "Defaults to /pages/wishlist." },
     { "type": "header", "content": "Size help" },
     { "type": "text", "id": "size_help_text", "label": "Mega menu line", "default": "Not sure of your size?" },
     { "type": "text", "id": "size_help_label", "label": "Mega menu link label", "default": "Size Guide" },

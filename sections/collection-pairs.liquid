@@ -1,6 +1,7 @@
 {%- comment -%}
-  Collection §10: Pairs that ship free. Small label, H2, one line, then up to 3
-  pair cards (snippets/pair-card). Phones: the cards scroll sideways.
+  PDF pages 9 and 10: "PAIRS THAT ship free". A blush band with the small label
+  "ORDERS FROM [free_shipping_from] SHIP FREE", the H2, one line, then up to 3
+  cream pair cards (snippets/pair-card). Phones: the cards scroll sideways.
 
   Pairs come from collection.metafields.custom.pairs (json):
     [{ "label": "Date night pair", "a": "crimson-french", "b": "burgundy-with-benefits",
@@ -156,8 +157,8 @@
   {%- capture eyebrow -%}{% render 'policy-text', text: section.settings.eyebrow %}{%- endcapture -%}
   <section class="bg-blush py-16 md:py-20 lg:py-24">
     <div class="px-gutter">
-      <div class="max-w-[40rem]">
-        {%- render 'section-title', top: section.settings.heading, eyebrow: eyebrow -%}
+      <div class="max-w-[42rem]">
+        {%- render 'section-title', top: section.settings.heading, bottom: section.settings.heading_accent, eyebrow: eyebrow -%}
         {%- if section.settings.text != blank -%}
           <p class="mt-3 text-[15px] text-mist md:text-base">{% render 'policy-text', text: section.settings.text %}</p>
         {%- endif -%}
@@ -178,9 +179,10 @@
       "type": "paragraph",
       "content": "Pairs come from the collection metafield custom.pairs. Pairs that don't qualify (sold out, missing, or under the free shipping amount) are filled automatically from in-stock sets. The section hides when no pair qualifies."
     },
-    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Orders of [free_shipping_from] and above ship free" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Pairs that ship free" },
-    { "type": "text", "id": "text", "label": "Line", "default": "Two sets. One order. No shipping fee." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Orders from [free_shipping_from] ship free" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pairs that" },
+    { "type": "text", "id": "heading_accent", "label": "Heading: italic half", "default": "ship free" },
+    { "type": "text", "id": "text", "label": "Line", "default": "Two sets, one order, no shipping fee. Each pair below adds up to [free_shipping_from] or more." },
     { "type": "range", "id": "max_pairs", "label": "Pairs to show", "min": 1, "max": 3, "step": 1, "default": 3 },
     { "type": "text", "id": "auto_label", "label": "Label on automatic pairs", "info": "Optional. Listed pairs use their own label." },
     { "type": "text", "id": "button_label", "label": "Button", "default": "Add both to bag" }

@@ -1,20 +1,23 @@
 {%- comment -%}
-  Homepage §12 How to apply and what is in the box. Left: a short looping video
-  (muted, loop, playsinline, with a pause / play button; it never starts by
-  itself with reduced motion: assets/home.js <loop-video>). Until a video is
-  picked, a labelled "[TO SHOOT]" box holds its place. Right: H2 and the steps
-  as a real numbered list, then what is in the box (Theme settings →
-  Policies & claims → In the box), the glue line and the two guide links.
+  Homepage "HOW TO APPLY press-on nails in 10 minutes" (PDF page 5). Left: a
+  short looping video (muted, loop, playsinline, with a pause / play button; it
+  never starts by itself with reduced motion: assets/home.js <loop-video>).
+  Until a video is picked, a panel with a round play mark and the
+  "[15-SEC APPLICATION VIDEO]" label holds its place.
+  Right: the H2, the 4 steps numbered 01–04 in wine serif italic, the blush
+  "WHAT'S IN THE BOX" box (chips from Theme settings → Policies & claims →
+  In the box, plus the glue line) and the two guide links.
 {%- endcomment -%}
 {%- liquid
   assign steps = section.blocks | where: 'type', 'step'
   assign box_items = settings.in_the_box | split: ','
+  assign title_id = section.id | append: '-title'
 -%}
 {%- if section.settings.video != blank -%}
   <script src="{{ 'home.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
-<section aria-labelledby="{{ section.id }}-title" class="px-gutter bg-blush py-16 md:py-20 lg:py-24">
-  <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
+<section aria-labelledby="{{ title_id }}" class="px-gutter py-16 md:py-20 lg:py-24">
+  <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-16">
     <div class="min-w-0">
       {%- if section.settings.video != blank -%}
         <loop-video class="relative block aspect-square overflow-hidden rounded-2xl bg-line md:aspect-[16/10] lg:aspect-[4/5]">
@@ -34,61 +37,77 @@
           </button>
         </loop-video>
       {%- else -%}
-        <div class="grid aspect-square place-items-center rounded-2xl border border-dashed border-line-strong bg-cream p-6 text-center md:aspect-[16/10] lg:aspect-[4/5]">
-          <div>
-            {%- render 'icon', name: 'play', class: 'mx-auto size-10 text-wine', stroke: 1.5 -%}
-            <p class="mt-4 text-sm font-semibold tracking-wide text-mist uppercase">{{ section.settings.video_placeholder }}</p>
-          </div>
+        <div class="relative aspect-square overflow-hidden rounded-2xl bg-line md:aspect-[16/10] lg:aspect-[4/5]">
+          {%- if section.settings.poster != blank or section.settings.poster_asset != blank -%}
+            {%- render 'media-image',
+              image: section.settings.poster,
+              asset: section.settings.poster_asset,
+              alt: '',
+              sizes: '(min-width: 1024px) 46vw, 100vw',
+              width: 1200,
+              height: 1500,
+              class: 'absolute inset-0 size-full object-cover'
+            -%}
+          {%- endif -%}
+          <span aria-hidden="true" class="absolute inset-0 grid place-items-center">
+            <span class="grid size-16 place-items-center rounded-full bg-cream/90 text-ink shadow-sm backdrop-blur md:size-[72px]">
+              {%- render 'icon', name: 'play', class: 'size-6 translate-x-0.5' -%}
+            </span>
+          </span>
+          {%- if section.settings.video_placeholder != blank -%}
+            <span class="absolute bottom-3 left-3 rounded-full bg-ink/85 px-3.5 py-2 text-[11px] font-semibold tracking-[0.1em] text-cream uppercase">{{ section.settings.video_placeholder }}</span>
+          {%- endif -%}
         </div>
       {%- endif -%}
     </div>
 
     <div class="min-w-0">
-      <h2 id="{{ section.id }}-title" class="text-h2" data-reveal>{% render 'policy-text', text: section.settings.heading %}</h2>
+      {%- capture apply_heading_bottom -%}{% render 'policy-text', text: section.settings.heading_bottom %}{%- endcapture -%}
+      {%- assign apply_heading_bottom = apply_heading_bottom | strip -%}
+      {%- render 'section-title',
+        top: section.settings.heading_top,
+        bottom: apply_heading_bottom,
+        id: title_id,
+        class: 'max-w-[32rem]'
+      -%}
       {%- if steps.size > 0 -%}
-        <ol role="list" class="mt-8 space-y-5 md:mt-10">
+        <ol role="list" class="mt-8 space-y-6 md:mt-10">
           {%- for block in steps -%}
-            <li class="flex gap-4" {{ block.shopify_attributes }}>
-              <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full bg-ink text-sm font-semibold text-cream">{{ forloop.index }}</span>
-              <div class="pt-1.5">
-                <h3 class="text-base font-semibold"><span class="sr-only">Step {{ forloop.index }}: </span>{{ block.settings.title }}</h3>
-                <p class="mt-1 text-[15px] leading-relaxed text-mist">{% render 'policy-text', text: block.settings.text %}</p>
+            <li class="flex gap-4 sm:gap-6" {{ block.shopify_attributes }}>
+              <span aria-hidden="true" class="text-numeral w-8 shrink-0 tabular-nums">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+              <div class="min-w-0">
+                <h3 class="text-[15px] font-semibold sm:text-base"><span class="sr-only">Step {{ forloop.index }}: </span>{{ block.settings.title }}</h3>
+                <p class="mt-1 text-[14px] leading-relaxed text-mist sm:text-[15px]">{% render 'policy-text', text: block.settings.text %}</p>
               </div>
             </li>
           {%- endfor -%}
         </ol>
       {%- endif -%}
 
-      <div class="mt-8 rounded-2xl bg-cream p-5 sm:p-6 md:mt-10">
-        <h3 class="text-base font-semibold">{{ section.settings.box_heading }}</h3>
-        <ul class="mt-3 flex flex-wrap gap-2">
+      <div class="mt-8 rounded-2xl bg-blush p-5 sm:p-6 md:mt-10">
+        <h3 class="text-[11px] font-semibold tracking-[0.12em] text-mist uppercase lg:text-xs">{{ section.settings.box_heading }}</h3>
+        <ul class="mt-3.5 flex flex-wrap gap-2">
           {%- if section.settings.box_first != blank -%}
-            <li class="rounded-full border border-line-strong px-3 py-1.5 text-sm">{{ section.settings.box_first }}</li>
+            <li class="rounded-full bg-cream px-3.5 py-2 text-[13px] sm:text-sm">{{ section.settings.box_first }}</li>
           {%- endif -%}
           {%- for item in box_items -%}
             {%- assign item_text = item | strip -%}
             {%- if item_text != blank -%}
-              <li class="rounded-full border border-line-strong px-3 py-1.5 text-sm">{{ item_text }}</li>
+              <li class="rounded-full bg-cream px-3.5 py-2 text-[13px] sm:text-sm">{{ item_text }}</li>
             {%- endif -%}
           {%- endfor -%}
         </ul>
         {%- if section.settings.note != blank -%}
-          <p class="mt-3 text-sm font-medium text-wine">{{ section.settings.note }}</p>
+          <p class="mt-3.5 text-[13px] text-mist">{{ section.settings.note }}</p>
         {%- endif -%}
       </div>
 
       <div class="mt-6 flex flex-col gap-x-8 sm:flex-row sm:flex-wrap">
         {%- if section.settings.guide_label != blank and section.settings.guide_url != blank -%}
-          <a href="{{ section.settings.guide_url }}" class="group text-link gap-2 font-semibold">
-            {{- section.settings.guide_label -}}
-            {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
-          </a>
+          <a href="{{ section.settings.guide_url }}" class="text-link text-sm font-semibold">{{ section.settings.guide_label }}</a>
         {%- endif -%}
         {%- if section.settings.size_label != blank and section.settings.size_url != blank -%}
-          <a href="{{ section.settings.size_url }}" class="group text-link gap-2 font-semibold">
-            {{- section.settings.size_label -}}
-            {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
-          </a>
+          <a href="{{ section.settings.size_url }}" class="text-link text-sm font-semibold">{{ section.settings.size_label }}</a>
         {%- endif -%}
       </div>
     </div>
@@ -99,14 +118,17 @@
 {
   "name": "Home: how to apply",
   "settings": [
-    { "type": "paragraph", "content": "Homepage §12. The box list comes from Theme settings → Policies & claims → In the box." },
+    { "type": "paragraph", "content": "PDF page 5. The box list comes from Theme settings → Policies & claims → In the box." },
     { "type": "video", "id": "video", "label": "Application video", "info": "About 15 seconds. Plays muted on a loop with a pause button; not by itself with reduced motion." },
-    { "type": "text", "id": "video_placeholder", "label": "Placeholder (no video yet)", "default": "[TO SHOOT: 15 second application video]" },
+    { "type": "text", "id": "video_placeholder", "label": "Placeholder label (no video yet)", "default": "[15-sec application video]" },
+    { "type": "image_picker", "id": "poster", "label": "Placeholder photo", "info": "Shown behind the play mark until a video is picked." },
+    { "type": "text", "id": "poster_asset", "label": "Placeholder photo (theme asset)", "default": "white-french-black-bag.jpg" },
     { "type": "text", "id": "pause_label", "label": "Pause button label", "default": "Pause the application video" },
     { "type": "text", "id": "play_label", "label": "Play button label", "default": "Play the application video" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Put them on in [apply_time]" },
-    { "type": "text", "id": "box_heading", "label": "Box heading", "default": "What is in the box" },
-    { "type": "text", "id": "box_first", "label": "First box item", "default": "Press on nails" },
+    { "type": "text", "id": "heading_top", "label": "Heading", "default": "How to apply" },
+    { "type": "text", "id": "heading_bottom", "label": "Heading, italic half", "default": "press-on nails in [apply_time]" },
+    { "type": "text", "id": "box_heading", "label": "Box heading", "default": "What's in the box" },
+    { "type": "text", "id": "box_first", "label": "First box item", "default": "10–24 press-on nails" },
     { "type": "text", "id": "note", "label": "Small line", "default": "Nail glue is not included." },
     { "type": "text", "id": "guide_label", "label": "Guide link label", "default": "Full application guide" },
     { "type": "url", "id": "guide_url", "label": "Guide link" },
@@ -120,7 +142,7 @@
       "limit": 6,
       "settings": [
         { "type": "text", "id": "title", "label": "Title", "default": "Prep" },
-        { "type": "textarea", "id": "text", "label": "Text", "default": "Push back your cuticles and wipe each nail with the alcohol wipe." }
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Push back your cuticles, buff lightly and wipe each nail with the alcohol pad." }
       ]
     }
   ],

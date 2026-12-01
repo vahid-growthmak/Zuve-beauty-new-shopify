@@ -18,7 +18,7 @@
       <h1 id="{{ section.id }}-title" class="text-hero mt-4 lg:mt-5">
         <span class="block">{{ section.settings.heading_first }}</span>
         {%- if section.settings.heading_second != blank -%}
-          <span class="block italic">{{ section.settings.heading_second }}</span>
+          <span class="heading-accent block text-wine">{{ section.settings.heading_second }}</span>
         {%- endif -%}
       </h1>
       {%- if section.settings.subline != blank -%}
@@ -58,11 +58,11 @@
           endif
           assign name = section.settings[name_key]
           if name == blank and p != blank
-            assign name = p.title | remove: ' Press On Nails'
+            assign name = p.title | remove: ' Press-On Nails'
           endif
           assign alt = section.settings[alt_key]
           if alt == blank
-            assign alt = name | append: ' press on nails'
+            assign alt = name | append: ' press-on nails'
           endif
           assign first = false
           if forloop.first
@@ -107,10 +107,10 @@
   "class": "section-home-hero",
   "settings": [
     { "type": "paragraph", "content": "Homepage §3. The heading is the page's only H1." },
-    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Reusable press on nails · Designed in India" },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Reusable press-on nails · Designed in India" },
     { "type": "text", "id": "heading_first", "label": "Heading, line 1", "default": "Soft today." },
     { "type": "text", "id": "heading_second", "label": "Heading, line 2 (italic)", "default": "Bold tomorrow." },
-    { "type": "text", "id": "subline", "label": "Sub line", "default": "Press on nails for every mood." },
+    { "type": "text", "id": "subline", "label": "Sub line", "default": "Press-on nails for every mood." },
     {
       "type": "textarea",
       "id": "text",

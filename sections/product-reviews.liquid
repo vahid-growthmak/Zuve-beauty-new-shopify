@@ -1,13 +1,13 @@
 {%- comment -%}
-  Product §9 Reviews. Never made-up reviews or ratings.
-  Under Theme settings → rating_min_reviews (3) real reviews: one small box,
-  "[Name] reviews", a line saying there are none yet and a link to Instagram.
-  With 3 or more: a star summary from Shopify's reviews metafields, then the
-  review app's blocks (add Judge.me's "Review widget" app block here for the
-  photo strip, the list and the "Write a review" button).
+  PDF page 15 reviews: one white card, "[Name] reviews", the line saying there
+  are none yet, and the Instagram link on the right. Never made-up reviews or
+  ratings. From Theme settings → rating_min_reviews (3) real reviews the card
+  shows the star summary from Shopify's reviews metafields and then the review
+  app's blocks (add Judge.me's "Review widget" app block here for the photo
+  strip, the list and the "Write a review" button).
 {%- endcomment -%}
 {%- liquid
-  assign name = product.title | remove: ' Press On Nails' | remove: ' press on nails' | strip
+  assign name = product.title | remove: ' Press-On Nails' | remove: ' press-on nails' | strip
   assign heading = section.settings.heading | replace: '[product]', name
   assign rating = product.metafields.reviews.rating.value
   assign rating_count = product.metafields.reviews.rating_count.value | default: 0
@@ -18,45 +18,44 @@
   endif
   assign app_blocks = section.blocks | where: 'type', '@app'
 -%}
-<section id="reviews" class="scroll-mt-24 px-gutter pb-16 md:pb-20 lg:pb-24">
-  {%- if has_reviews -%}
-    {%- liquid
-      assign rating_value = rating.rating | round: 1
-      assign scale_max = rating.scale_max | default: 5
-      assign filled = rating.rating | round
-    -%}
-    <div data-reveal class="mx-auto max-w-[64rem]">
-      {%- render 'section-title', top: heading -%}
-      <p class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span class="flex text-wine" aria-hidden="true">
-          {%- for star in (1..5) -%}
-            {%- if star <= filled -%}
-              {%- render 'icon', name: 'star', class: 'size-5 fill-current' -%}
-            {%- else -%}
-              {%- render 'icon', name: 'star', class: 'size-5' -%}
-            {%- endif -%}
-          {%- endfor -%}
-        </span>
-        <span class="font-semibold tabular-nums">{{ rating_value }} out of {{ scale_max }}</span>
-        <span class="text-mist tabular-nums">{{ rating_count }} reviews</span>
-      </p>
-      {%- for block in app_blocks -%}
-        <div class="mt-8">{% render block %}</div>
-      {%- endfor -%}
-    </div>
-  {%- else -%}
-    <div data-reveal class="mx-auto max-w-[47.5rem] rounded-2xl bg-blush px-6 py-7 md:px-8">
-      <h2 class="text-h3">{{ heading }}</h2>
-      {%- if section.settings.empty_text != blank -%}
-        <p class="mt-2 text-mist">{{ section.settings.empty_text }}</p>
-      {%- endif -%}
+<section id="reviews" class="scroll-mt-24 px-gutter pt-4 pb-12 md:pb-16">
+  <div data-reveal class="bg-snow rounded-2xl border border-line px-6 py-7 md:px-8">
+    <div class="flex flex-wrap items-start justify-between gap-x-8 gap-y-3">
+      <div class="min-w-0">
+        <h2 class="text-h3">{{ heading }}</h2>
+        {%- if has_reviews -%}
+          {%- liquid
+            assign rating_value = rating.rating | round: 1
+            assign scale_max = rating.scale_max | default: 5
+            assign filled = rating.rating | round
+          -%}
+          <p class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="flex text-wine" aria-hidden="true">
+              {%- for star in (1..5) -%}
+                {%- if star <= filled -%}
+                  {%- render 'icon', name: 'star', class: 'size-5 fill-current' -%}
+                {%- else -%}
+                  {%- render 'icon', name: 'star', class: 'size-5' -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </span>
+            <span class="font-semibold tabular-nums">{{ rating_value }} out of {{ scale_max }}</span>
+            <span class="text-mist tabular-nums">{{ rating_count }} reviews</span>
+          </p>
+        {%- elsif section.settings.empty_text != blank -%}
+          <p class="mt-1 text-[15px] text-mist">{{ section.settings.empty_text }}</p>
+        {%- endif -%}
+      </div>
       {%- if settings.instagram_url != blank and section.settings.instagram_label != blank -%}
-        <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" class="text-link mt-2 font-semibold hover:text-wine lg:mt-3">
+        <a href="{{ settings.instagram_url }}" target="_blank" rel="noopener" class="text-link text-sm font-semibold hover:text-wine">
           {%- render 'policy-text', text: section.settings.instagram_label -%}
         </a>
       {%- endif -%}
     </div>
-  {%- endif -%}
+    {%- for block in app_blocks -%}
+      <div class="mt-8" {{ block.shopify_attributes }}>{% render block %}</div>
+    {%- endfor -%}
+  </div>
 </section>
 
 {% schema %}
@@ -69,10 +68,10 @@
       "type": "text",
       "id": "empty_text",
       "label": "Text until there are enough reviews",
-      "default": "No reviews yet. We will ask for yours once your order arrives.",
+      "default": "No reviews yet. We’ll ask for yours once your order is delivered.",
       "info": "Shown until the product has as many reviews as Theme settings → Policies & claims → Show a rating from this many reviews (3). Review app blocks show from then on."
     },
-    { "type": "text", "id": "instagram_label", "label": "Instagram link label", "default": "See sets on real hands at [instagram]", "info": "[instagram] is the handle from Theme settings → Contact & social." }
+    { "type": "text", "id": "instagram_label", "label": "Instagram link label", "default": "See sets on real hands at [instagram] →", "info": "[instagram] is the handle from Theme settings → Contact & social." }
   ],
   "blocks": [{ "type": "@app" }],
   "presets": [{ "name": "Product reviews" }]

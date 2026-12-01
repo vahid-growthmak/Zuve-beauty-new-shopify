@@ -1,7 +1,10 @@
 {%- comment -%}
-  Homepage §13 Mix any two: helps the order reach free shipping. Text on one
-  side, the pair card on the other (snippets/pair-card: two sets, "+", the live
-  pair total, "Ships free" and one "Add both to bag" button).
+  Homepage "Mix any two" (PDF page 5): helps the order reach free shipping. A
+  blush band with the eyebrow, H2 and text on the left and the white pair card
+  on the right (snippets/pair-card: two sets, "+", the live pair total,
+  "Ships free" and one "Add both to bag" button).
+  The PDF's "[BUNDLE OFFER — confirm price]" chip and "Build your own bundle"
+  link are left out: the bundle builder is out of scope.
   Shows only when both sets are in stock and the total is at least Theme
   settings → Free shipping from. If the picked pair doesn't qualify, the next
   soft + dark pair that does is used: keep the dark pick and find a soft set,
@@ -11,6 +14,7 @@
 {%- endcomment -%}
 {%- liquid
   assign threshold = settings.free_shipping_from | default: 0 | times: 100
+  assign title_id = section.id | append: '-title'
   assign a = section.settings.product_a
   assign b = section.settings.product_b
   assign soft = section.settings.soft_collection
@@ -72,13 +76,15 @@
   endif
 -%}
 {%- if found -%}
-  <section aria-labelledby="{{ section.id }}-title" class="px-gutter py-16 md:py-20 lg:py-24">
+  <section aria-labelledby="{{ title_id }}" class="px-gutter bg-blush py-16 md:py-20 lg:py-24">
     <div class="grid grid-cols-1 items-center gap-8 md:gap-10 lg:grid-cols-2 lg:gap-16">
       <div data-reveal>
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="eyebrow">{{ section.settings.eyebrow }}</p>
-        {%- endif -%}
-        <h2 id="{{ section.id }}-title" class="text-h2 mt-3">{{ section.settings.heading }}</h2>
+        {%- render 'section-title',
+          eyebrow: section.settings.eyebrow,
+          top: section.settings.heading_top,
+          bottom: section.settings.heading_bottom,
+          id: title_id
+        -%}
         {%- if section.settings.text != blank -%}
           <p class="mt-4 max-w-[32rem] text-[15px] leading-relaxed text-mist sm:text-base">{% render 'policy-text', text: section.settings.text %}</p>
         {%- endif -%}
@@ -105,19 +111,20 @@
 {
   "name": "Home: mix any two",
   "settings": [
-    { "type": "paragraph", "content": "Homepage §13. Shows only when both sets are in stock and the pair reaches Theme settings → Free shipping from; otherwise the next soft + dark pair that does." },
+    { "type": "paragraph", "content": "PDF page 5. Shows only when both sets are in stock and the pair reaches Theme settings → Free shipping from; otherwise the next soft + dark pair that does." },
     { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Mix any two" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "One for the week. One for the weekend." },
+    { "type": "text", "id": "heading_top", "label": "Heading", "default": "One for the week." },
+    { "type": "text", "id": "heading_bottom", "label": "Heading, italic half", "default": "One for the weekend." },
     {
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Pick a soft set for weekdays and a bold set for Saturday night. Orders of [free_shipping_from] and above ship free."
+      "default": "Pair a Soft Feminine set for weekdays with a Dark Feminine set for Saturday night. Orders from [free_shipping_from] ship free."
     },
     { "type": "product", "id": "product_a", "label": "Soft set", "info": "Doc pick: Ocean Luxe." },
-    { "type": "text", "id": "a_label", "label": "Soft set label", "default": "SOFT FEMININE" },
+    { "type": "text", "id": "a_label", "label": "Soft set label", "default": "Soft Feminine" },
     { "type": "product", "id": "product_b", "label": "Dark set", "info": "Doc pick: Crimson French." },
-    { "type": "text", "id": "b_label", "label": "Dark set label", "default": "DARK FEMININE" },
+    { "type": "text", "id": "b_label", "label": "Dark set label", "default": "Dark Feminine" },
     { "type": "collection", "id": "soft_collection", "label": "Soft sets to fall back on" },
     { "type": "collection", "id": "dark_collection", "label": "Dark sets to fall back on" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Add both to bag" }

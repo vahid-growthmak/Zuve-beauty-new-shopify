@@ -68,3 +68,17 @@
 html.filter-panel-open {
   overflow: hidden;
 }
+
+
+/*
+ * How to wear (PDF page 10) sits in a deep wine band, so the eyebrow, the
+ * italic half of the heading and the 01 / 02 / 03 numerals switch from wine to
+ * blush, which the wine background would otherwise swallow.
+ */
+.section-collection-how-to-wear .eyebrow {
+  color: color-mix(in oklab, var(--color-blush) 72%, transparent);
+}
+.section-collection-how-to-wear .heading-accent,
+.section-collection-how-to-wear .text-numeral {
+  color: var(--color-blush);
+}

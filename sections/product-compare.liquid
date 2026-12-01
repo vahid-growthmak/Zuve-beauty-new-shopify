@@ -1,0 +1,233 @@
+{%- comment -%}
+  PDF pages 14-15 "TOFFEE FRENCH vs Cloud French vs Peach French": a blush band
+  with the set next to its two sisters, so the only real difference is obvious.
+
+  The sister sets come from the product's custom.compare_handles metafield
+  (["cloud-french", "peach-french"]). Without it, the section falls back to the
+  sets in the same category collection with the same shape and length, in stock
+  only. With no sister set at all the whole section is hidden.
+{%- endcomment -%}
+{%- liquid
+  assign name = product.title | remove: ' Press-On Nails' | remove: ' press-on nails' | strip
+  assign name_upper = name | upcase
+  assign shape = product.metafields.custom.shape.value
+  assign length = product.metafields.custom.length.value
+  assign category_handle = product.metafields.custom.category.value | handleize
+  assign max_others = section.settings.limit | default: 2
+
+  assign picked = ''
+  assign picked_count = 0
+  assign handles = product.metafields.custom.compare_handles.value
+  if handles != blank
+    for handle in handles
+      if picked_count >= max_others
+        break
+      endif
+      assign candidate = all_products[handle]
+      if candidate != blank and candidate.id != product.id and candidate.available
+        assign picked = picked | append: handle | append: ','
+        assign picked_count = picked_count | plus: 1
+      endif
+    endfor
+  endif
+  if picked_count == 0 and shape != blank
+    assign pool = collections[category_handle].products
+    if collections[category_handle] == blank
+      assign pool = collections.all.products
+    endif
+    for candidate in pool
+      if picked_count >= max_others
+        break
+      endif
+      if candidate.id == product.id or candidate.available == false
+        continue
+      endif
+      if candidate.metafields.custom.shape.value == shape and candidate.metafields.custom.length.value == length
+        assign picked = picked | append: candidate.handle | append: ','
+        assign picked_count = picked_count | plus: 1
+      endif
+    endfor
+  endif
+  assign others = picked | split: ','
+
+  assign columns_list = product.handle | append: ',' | append: picked
+  assign columns = columns_list | split: ','
+
+  assign others_names = ''
+  for handle in others
+    assign other_name = all_products[handle].title | remove: ' Press-On Nails' | remove: ' press-on nails' | strip
+    assign others_names = others_names | append: ' ' | append: section.settings.versus | append: ' ' | append: other_name
+  endfor
+  assign others_names = others_names | strip
+
+  assign bottom_label = section.settings.bottom_label
+  assign rows = 'tip_colour,shape,length,material,nails,price,best_for' | split: ','
+-%}
+
+{%- if others.size > 0 -%}
+  <section class="bg-blush px-gutter py-14 md:py-16 lg:py-24">
+    <div data-reveal>
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow mb-3">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="text-h2 text-balance">
+        {{- name_upper }} <em class="heading-accent">{{ others_names }}</em>
+      </h2>
+      {%- if section.settings.text != blank -%}
+        <p class="mt-3 max-w-[46rem] text-[15px] md:text-base">{{ section.settings.text }}</p>
+      {%- endif -%}
+
+      <div class="no-scrollbar bleed-right mt-6 overflow-x-auto md:mt-8 lg:mr-0 lg:pr-0">
+        <table class="w-full min-w-[46rem] border-collapse overflow-hidden rounded-2xl bg-cream text-left text-sm">
+          <caption class="sr-only">{{ name }} compared with {{ others_names }}</caption>
+          <thead>
+            <tr>
+              <th scope="col" class="w-[22%] p-4"><span class="sr-only">{{ section.settings.row_label }}</span></th>
+              {%- for handle in columns -%}
+                {%- liquid
+                  assign item = all_products[handle]
+                  assign item_name = item.title | remove: ' Press-On Nails' | remove: ' press-on nails' | strip
+                  assign is_current = false
+                  if item.id == product.id
+                    assign is_current = true
+                  endif
+                -%}
+                <th scope="col" class="w-[26%] p-4 align-bottom font-normal{% if is_current %} bg-blush{% endif %}">
+                  <a href="{{ item.url }}" class="block aspect-[4/5] w-24 overflow-hidden rounded-lg bg-blush" tabindex="-1" aria-hidden="true">
+                    {%- if item.featured_image -%}
+                      {%- render 'media-image', image: item.featured_image, alt: '', sizes: '96px', class: 'size-full object-cover' -%}
+                    {%- endif -%}
+                  </a>
+                  <span class="mt-3 block text-[15px] font-semibold">
+                    {%- if is_current -%}
+                      {{ item_name }}
+                    {%- else -%}
+                      <a href="{{ item.url }}" class="underline underline-offset-4 hover:text-wine">{{ item_name }}</a>
+                    {%- endif -%}
+                  </span>
+                  {%- if is_current and section.settings.this_set != blank -%}
+                    <span class="mt-0.5 block text-xs font-semibold text-wine">{{ section.settings.this_set }}</span>
+                  {%- endif -%}
+                </th>
+              {%- endfor -%}
+            </tr>
+          </thead>
+          <tbody>
+            {%- for row in rows -%}
+              {%- liquid
+                case row
+                  when 'tip_colour'
+                    assign label = section.settings.label_tip_colour
+                  when 'shape'
+                    assign label = section.settings.label_shape
+                  when 'length'
+                    assign label = section.settings.label_length
+                  when 'material'
+                    assign label = section.settings.label_material
+                  when 'nails'
+                    assign label = section.settings.label_nails
+                  when 'price'
+                    assign label = section.settings.label_price
+                  else
+                    assign label = section.settings.label_best_for
+                endcase
+              -%}
+              {%- if label != blank -%}
+                <tr class="border-t border-line">
+                  <th scope="row" class="p-4 align-top font-medium">{{ label }}</th>
+                  {%- for handle in columns -%}
+                    {%- liquid
+                      assign item = all_products[handle]
+                      assign is_current = false
+                      if item.id == product.id
+                        assign is_current = true
+                      endif
+                      case row
+                        when 'tip_colour'
+                          assign cell = item.metafields.custom.colour_name.value | default: item.metafields.custom.look.value
+                        when 'shape'
+                          assign cell = item.metafields.custom.shape.value
+                        when 'length'
+                          assign cell = item.metafields.custom.length.value
+                        when 'material'
+                          assign cell = item.metafields.custom.material.value
+                        when 'nails'
+                          assign cell = item.metafields.custom.nails.value
+                        when 'price'
+                          assign cell = item.selected_or_first_available_variant.price | money_without_trailing_zeros
+                        else
+                          assign cell = item.metafields.custom.best_for.value | default: item.metafields.custom.blurb.value
+                      endcase
+                    -%}
+                    <td class="p-4 align-top{% if is_current %} bg-blush{% endif %}">
+                      {%- if cell != blank -%}
+                        {{- cell -}}
+                      {%- else -%}
+                        <span class="font-semibold text-wine">{{ section.settings.confirm }}</span>
+                      {%- endif -%}
+                    </td>
+                  {%- endfor -%}
+                </tr>
+              {%- endif -%}
+            {%- endfor -%}
+
+            <tr class="border-t border-line">
+              <td class="p-4"></td>
+              {%- for handle in columns -%}
+                {%- liquid
+                  assign item = all_products[handle]
+                  assign item_name = item.title | remove: ' Press-On Nails' | remove: ' press-on nails' | strip
+                  assign item_variant = item.selected_or_first_available_variant
+                -%}
+                <td class="p-4 align-top{% if item.id == product.id %} bg-blush{% endif %}">
+                  {%- if item.id == product.id -%}
+                    {%- if bottom_label != blank -%}
+                      <span class="text-sm text-mist">{{ bottom_label }}</span>
+                    {%- endif -%}
+                  {%- else -%}
+                    <quick-add data-variant-id="{{ item_variant.id }}" data-name="{{ item_name | escape }}" class="block">
+                      <button type="button" aria-label="Add {{ item_name | escape }} to bag" class="btn btn-primary btn-sm">
+                        <span data-icon-default>{{ section.settings.add_label }}</span>
+                        <span data-icon-added hidden class="inline-flex items-center gap-1.5">{% render 'icon', name: 'check', class: 'size-4', stroke: 2 %}{{ section.settings.added_label }}</span>
+                      </button>
+                    </quick-add>
+                  {%- endif -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Product comparison",
+  "class": "section-product-compare",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Compare" },
+    { "type": "text", "id": "versus", "label": "Word between the names", "default": "vs" },
+    { "type": "text", "id": "text", "label": "Text", "default": "All three share the same shape, length and nail count. The only difference is the tip colour." },
+    { "type": "range", "id": "limit", "label": "Sister sets to compare", "min": 1, "max": 3, "step": 1, "default": 2 },
+    { "type": "paragraph", "content": "The sister sets come from the product's Compare with field (custom.compare_handles). Without it, sets in the same category with the same shape and length are used. The section is hidden when there are none." },
+    { "type": "header", "content": "Rows" },
+    { "type": "text", "id": "row_label", "label": "Row heading column", "default": "Detail", "info": "Read by screen readers only." },
+    { "type": "text", "id": "label_tip_colour", "label": "Tip colour", "default": "Tip colour" },
+    { "type": "text", "id": "label_shape", "label": "Shape", "default": "Shape" },
+    { "type": "text", "id": "label_length", "label": "Length", "default": "Length" },
+    { "type": "text", "id": "label_material", "label": "Material", "default": "Material" },
+    { "type": "text", "id": "label_nails", "label": "Nails", "default": "Nails" },
+    { "type": "text", "id": "label_price", "label": "Price", "default": "Price" },
+    { "type": "text", "id": "label_best_for", "label": "Best for", "default": "Best for" },
+    { "type": "text", "id": "confirm", "label": "Missing value", "default": "[CONFIRM]", "info": "Shown in red wherever a set has no value yet." },
+    { "type": "header", "content": "Last row" },
+    { "type": "text", "id": "this_set", "label": "Marker on this set", "default": "This set" },
+    { "type": "text", "id": "bottom_label", "label": "Text under this set", "default": "You are viewing this set" },
+    { "type": "text", "id": "add_label", "label": "Add button", "default": "Add to bag" },
+    { "type": "text", "id": "added_label", "label": "Added label", "default": "Added" }
+  ],
+  "presets": [{ "name": "Product comparison" }]
+}
+{% endschema %}

@@ -1,15 +1,15 @@
 [
   {
     "handle": "all",
-    "title": "All press on nails",
+    "title": "All press-on nails",
     "descriptionHtml": "<p>Every set we make, from barely there nudes to full drama reds. Filter by shape, length and finish to find yours.</p>",
     "seo": {
-      "title": "All Press On Nails | Zuve Beauty",
-      "description": "Shop all Zuve Beauty press on nails. Reusable sets you put on at home in about 10 minutes. Cash on delivery across India."
+      "title": "All Press-On Nails | Zuve Beauty",
+      "description": "Shop all Zuve Beauty press-on nails. Reusable sets you put on at home in about 10 minutes. Cash on delivery across India."
     },
     "image": {
       "file": "box-set-red-tips.jpg",
-      "alt": "All press on nails"
+      "alt": "All press-on nails"
     },
     "metafields": [
       {
@@ -46,11 +46,11 @@
         {
           "column": "TYPE",
           "relation": "EQUALS",
-          "condition": "Press On Nails"
+          "condition": "Press-On Nails"
         }
       ]
     },
-    "expectedCount": 29,
+    "expectedCount": 36,
     "members": [
       "espresso-yourself",
       "midnight-moo",
@@ -80,7 +80,14 @@
       "blue-glossy",
       "rose-gold-glossy",
       "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte"
+      "burgundy-velvet-matte",
+      "roses-no-rules",
+      "scarlet-glow",
+      "ocean-luxe",
+      "sugar-bow",
+      "polka-doll",
+      "petal-haze",
+      "purple-hush"
     ],
     "fallbackProducts": [
       "espresso-yourself",
@@ -111,20 +118,27 @@
       "blue-glossy",
       "rose-gold-glossy",
       "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte"
+      "burgundy-velvet-matte",
+      "roses-no-rules",
+      "scarlet-glow",
+      "ocean-luxe",
+      "sugar-bow",
+      "polka-doll",
+      "petal-haze",
+      "purple-hush"
     ]
   },
   {
     "handle": "bestsellers",
-    "title": "Bestselling press on nails",
+    "title": "Bestselling press-on nails",
     "descriptionHtml": "<p>The sets most shoppers start with. French tips for every day, rich reds for evenings out, and a few nudes that go with everything.</p>",
     "seo": {
-      "title": "Bestselling Press On Nails | Zuve Beauty",
-      "description": "Shop Bestselling press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Bestselling Press-On Nails | Zuve Beauty",
+      "description": "Shop Bestselling press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "white-french-gold-rings.jpg",
-      "alt": "Bestselling press on nails"
+      "alt": "Bestselling press-on nails"
     },
     "metafields": [
       {
@@ -179,15 +193,15 @@
   },
   {
     "handle": "new-in",
-    "title": "New press on nails",
+    "title": "New press-on nails",
     "descriptionHtml": "<p>The latest designs, straight from the studio. New shades and shapes land here first.</p>",
     "seo": {
-      "title": "New Press On Nails | Zuve Beauty",
-      "description": "Shop New press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "New Press-On Nails | Zuve Beauty",
+      "description": "Shop New press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "floating-nails-logo.jpg",
-      "alt": "New press on nails"
+      "alt": "New press-on nails"
     },
     "metafields": [
       {
@@ -228,27 +242,37 @@
         }
       ]
     },
-    "expectedCount": 2,
+    "expectedCount": 7,
     "members": [
       "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte"
+      "burgundy-velvet-matte",
+      "scarlet-glow",
+      "ocean-luxe",
+      "sugar-bow",
+      "polka-doll",
+      "petal-haze"
     ],
     "fallbackProducts": [
       "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte"
+      "burgundy-velvet-matte",
+      "scarlet-glow",
+      "ocean-luxe",
+      "sugar-bow",
+      "polka-doll",
+      "petal-haze"
     ]
   },
   {
     "handle": "soft-gel-nails",
-    "title": "Soft gel press on nails",
+    "title": "Soft gel press-on nails",
     "descriptionHtml": "<p>Soft gel sets bend with your natural nail and feel light, so they look natural, not plastic.</p>",
     "seo": {
-      "title": "Soft gel Press On Nails | Zuve Beauty",
-      "description": "Shop Soft gel press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Soft gel Press-On Nails | Zuve Beauty",
+      "description": "Shop Soft gel press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "white-silk.jpg",
-      "alt": "Soft gel press on nails"
+      "alt": "Soft gel press-on nails"
     },
     "metafields": [
       {
@@ -303,15 +327,15 @@
   },
   {
     "handle": "dark-feminine",
-    "title": "Dark Feminine press on nails",
+    "title": "Dark Feminine press-on nails",
     "descriptionHtml": "<p>Deep reds, burgundy, cat eye shine and animal print. Dark Feminine is our edit for evenings out, date nights and anything after dark.</p>",
     "seo": {
-      "title": "Dark Feminine Press On Nails | Reds and Cat Eye | Zuve Beauty",
-      "description": "Shop Dark Feminine press on nails in deep red, burgundy, cat eye and animal print. 12 to 24 nails in every box. Cash on delivery across India."
+      "title": "Dark Feminine Press-On Nails | Reds & Cat Eye | Zuve",
+      "description": "Shop Dark Feminine press-on nails in deep red, burgundy, cat eye and animal print. 12 to 24 nails in every box. Cash on delivery across India."
     },
     "image": {
       "file": "lace-glove.jpg",
-      "alt": "Dark Feminine press on nails"
+      "alt": "Dark Feminine press-on nails"
     },
     "metafields": [
       {
@@ -342,25 +366,37 @@
         "namespace": "custom",
         "key": "pairs",
         "type": "json",
-        "value": "[{\"label\":\"Date night pair\",\"a\":\"crimson-french\",\"b\":\"burgundy-with-benefits\"},{\"label\":\"Glow pair\",\"a\":\"nude-chrome\",\"b\":\"scarlet-glow\"},{\"label\":\"Soft and dark pair\",\"a\":\"ocean-luxe\",\"b\":\"kiss-me-red\",\"a_label\":\"Soft Feminine\"}]"
+        "value": "[{\"label\":\"Date night pair\",\"a\":\"crimson-french\",\"b\":\"burgundy-with-benefits\"},{\"label\":\"Glow & gloss pair\",\"a\":\"nude-chrome\",\"b\":\"scarlet-glow\"},{\"label\":\"Soft + dark pair\",\"a\":\"ocean-luxe\",\"b\":\"kiss-me-red\"}]"
       },
       {
         "namespace": "custom",
         "key": "how_to_wear",
         "type": "json",
-        "value": "{\"text\":\"Three easy ways to wear it, from a dinner date to a late night party.\",\"cards\":[{\"title\":\"Date nights and dinners\",\"text\":\"Glossy reds and burgundy look rich in soft evening light. Start with Kiss Me Red, Unapologetic Red or Burgundy With Benefits.\",\"tags\":[\"Date night\",\"Dinner\"],\"product\":\"kiss-me-red\",\"button_label\":\"Shop Date Night Wear\",\"collection\":\"date-night-nails\"},{\"title\":\"Parties and receptions\",\"text\":\"Pick sets with detail that shines next to your jewellery. Try Royal Obsession with gold and stones, Roses, No Rules with ombre florals or Crimson French with cat eye tips.\",\"tags\":[\"Reception\",\"New Year\"],\"product\":\"royal-obsession\",\"button_label\":\"Shop Party Wear\",\"collection\":\"party-nails\"},{\"title\":\"Everyday with an edge\",\"text\":\"For work and weekends, go dark but quiet. Espresso Yourself has a bronze shimmer and Nude Chrome has a mocha shine. Midnight Moo adds a fun animal print.\",\"tags\":[\"Office\",\"Weekend\"],\"product\":\"espresso-yourself\",\"button_label\":\"Shop Office Wear\",\"collection\":\"office-nails\"}]}"
+        "value": "{\"text\":\"Three ways to wear the edit, from a dinner date to a late-night reception.\",\"cards\":[{\"title\":\"Date nights and dinners\",\"text\":\"Glossy reds and burgundy look polished by candlelight. Start with Kiss Me Red, Unapologetic Red or Burgundy With Benefits.\",\"tags\":[\"Date night\",\"Dinner\"],\"product\":\"kiss-me-red\",\"button_label\":\"Shop Kiss Me Red\"},{\"title\":\"Parties and receptions\",\"text\":\"Go for detail that holds its own next to jewellery: Royal Obsession's champagne gold and stones, Roses, No Rules' ombre florals or Crimson French's cat-eye tips.\",\"tags\":[\"Reception\",\"New Year\"],\"product\":\"royal-obsession\",\"button_label\":\"Shop Royal Obsession\"},{\"title\":\"Everyday with an edge\",\"text\":\"For workdays and weekends, Espresso Yourself's bronze shimmer and Nude Chrome's mocha gloss stay dark without shouting. Midnight Moo adds animal print.\",\"tags\":[\"Office\",\"Weekend\"],\"product\":\"espresso-yourself\",\"button_label\":\"Shop Espresso Yourself\"}]}"
       },
       {
         "namespace": "custom",
         "key": "explore",
         "type": "json",
-        "value": "[{\"collection\":\"almond-nails\",\"title\":\"Almond press on nails\",\"text\":\"The shape of most Dark Feminine sets\"},{\"collection\":\"red-nails\",\"title\":\"Red press on nails\",\"text\":\"Scarlet, cherry and oxblood\"},{\"collection\":\"cat-eye-nails\",\"title\":\"Cat eye press on nails\",\"text\":\"A shine that moves with the light\"},{\"collection\":\"soft-feminine\",\"title\":\"Soft Feminine\",\"text\":\"Nudes, pearls, pastels and florals\"}]"
+        "value": "[{\"collection\":\"almond-nails\",\"title\":\"Shop by shape\",\"text\":\"Oval · Almond · Square · Coffin\"},{\"collection\":\"red-nails\",\"title\":\"Shop by colour\",\"text\":\"Red · Pink · Nude · Blue and more\"},{\"collection\":\"festive-nails\",\"title\":\"Shop by occasion\",\"text\":\"Wedding · Party · Office · Everyday\"},{\"collection\":\"soft-feminine\",\"title\":\"Soft Feminine\",\"text\":\"Nudes, pearls, pastels and florals\"}]"
       },
       {
         "namespace": "custom",
         "key": "faqs",
         "type": "json",
-        "value": "[{\"q\":\"How is Dark Feminine different from Soft Feminine?\",\"a\":\"Dark Feminine is for evenings and bold looks. Think deep reds, burgundy, cat eye and animal print. Soft Feminine is the lighter side with nudes, pearls, pastels and florals for everyday wear.\"},{\"q\":\"Which shapes and lengths are there?\",\"a\":\"Most Dark Feminine sets are medium length. Siren Wine and Wine Me Up are short. Midnight Moo and Leopard Chic are long. Shapes include almond, square, oval, coffin and squoval.\"},{\"q\":\"How many nails are in a set, and what is in the box?\",\"a\":\"Most sets have 15 nails. Midnight Moo has 12 and Scarlet Glow has 24. Every box also has 24 adhesive tabs, a nail file, a cuticle stick and an alcohol wipe. Nail glue is not included.\"},{\"q\":\"How do I make a set last through a wedding or a long party?\",\"a\":\"Start with clean, dry nails. Wipe each one with the alcohol wipe so there is no oil. Then press each nail on from the cuticle to the tip and hold it for a few seconds. Good prep is the biggest reason a set stays on longer.\"}]"
+        "value": "[{\"q\":\"What is the Dark Feminine collection?\",\"a\":\"Dark Feminine is Zuve's edit of [count] press-on nail sets in deep reds, burgundy, cat-eye and animal print. It sits opposite Soft Feminine, which covers nudes, pearls, pastels and florals.\"},{\"q\":\"Which Dark Feminine set is best for a wedding or party?\",\"a\":\"Royal Obsession's champagne gold and stones, Roses, No Rules' ombre florals and Crimson French's cat-eye tips all hold their own next to jewellery. For a party, Kiss Me Red and Unapologetic Red are the easiest to wear. Whichever you pick, wipe each nail with the alcohol wipe in the box before you press it on: good prep is the biggest reason a set stays on longer.\"},{\"q\":\"Which shapes and lengths are available?\",\"a\":\"Most Dark Feminine sets are medium length. Siren Wine and Wine Me Up are short. Midnight Moo and Leopard Chic are long. Shapes include almond, square, oval, coffin and squoval.\"},{\"q\":\"How many nails come in a Dark Feminine set?\",\"a\":\"Most sets have 15 nails. Midnight Moo has 12 and Scarlet Glow has 24. Every box also has [in_the_box]. Nail glue is not included.\"},{\"q\":\"How fast will my order arrive?\",\"a\":\"Orders ship in [processing] and reach most addresses in [delivery]. Cash on delivery is available for a [cod_fee] fee, and orders from [free_shipping_from] ship free.\"}]"
+      },
+      {
+        "namespace": "custom",
+        "key": "intro",
+        "type": "multi_line_text_field",
+        "value": "Dark Feminine is Zuve's edit of deep reds, burgundy, cat-eye shine and animal print, made for evenings out, date nights and anything after dark. Choose from [count] sets in almond, square, oval, coffin and squoval shapes, priced from [price_range], with 12 to 24 nails in each box. Every set goes on in [apply_time] with the adhesive tabs included, and comes off by soaking — no drilling or filing."
+      },
+      {
+        "namespace": "custom",
+        "key": "second_image",
+        "type": "single_line_text_field",
+        "value": "red-satin.jpg"
       }
     ],
     "hidden": false,
@@ -376,7 +412,7 @@
         }
       ]
     },
-    "expectedCount": 10,
+    "expectedCount": 12,
     "members": [
       "espresso-yourself",
       "midnight-moo",
@@ -387,7 +423,9 @@
       "leopard-chic",
       "burgundy-with-benefits",
       "crimson-french",
-      "nude-chrome"
+      "nude-chrome",
+      "roses-no-rules",
+      "scarlet-glow"
     ],
     "fallbackProducts": [
       "espresso-yourself",
@@ -399,20 +437,22 @@
       "leopard-chic",
       "burgundy-with-benefits",
       "crimson-french",
-      "nude-chrome"
+      "nude-chrome",
+      "roses-no-rules",
+      "scarlet-glow"
     ]
   },
   {
     "handle": "soft-feminine",
-    "title": "Soft Feminine press on nails",
+    "title": "Soft Feminine press-on nails",
     "descriptionHtml": "<p>Nudes, pearls, pastels and florals. Made for everyday wear, brunches, mehndi and bridal mornings.</p>",
     "seo": {
-      "title": "Soft Feminine Press On Nails | Zuve Beauty",
-      "description": "Shop Soft Feminine press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Soft Feminine Press-On Nails | Zuve Beauty",
+      "description": "Shop Soft Feminine press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "pink-french-sweater.jpg",
-      "alt": "Soft Feminine press on nails"
+      "alt": "Soft Feminine press-on nails"
     },
     "metafields": [
       {
@@ -453,29 +493,37 @@
         }
       ]
     },
-    "expectedCount": 3,
+    "expectedCount": 7,
     "members": [
       "tiny-blossom",
       "glazed-blush",
-      "soft-girl-pearl"
+      "soft-girl-pearl",
+      "ocean-luxe",
+      "sugar-bow",
+      "polka-doll",
+      "petal-haze"
     ],
     "fallbackProducts": [
       "tiny-blossom",
       "glazed-blush",
-      "soft-girl-pearl"
+      "soft-girl-pearl",
+      "ocean-luxe",
+      "sugar-bow",
+      "polka-doll",
+      "petal-haze"
     ]
   },
   {
     "handle": "bare-necessities",
-    "title": "Bare Necessities press on nails",
+    "title": "Bare Necessities press-on nails",
     "descriptionHtml": "<p>Simple, clean sets for every day. French tips and easy shades that go with everything.</p>",
     "seo": {
-      "title": "Bare Necessities Press On Nails | Zuve Beauty",
-      "description": "Shop Bare Necessities press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Bare Necessities Press-On Nails | Zuve Beauty",
+      "description": "Shop Bare Necessities press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "nude-glass.jpg",
-      "alt": "Bare Necessities press on nails"
+      "alt": "Bare Necessities press-on nails"
     },
     "metafields": [
       {
@@ -554,15 +602,15 @@
   },
   {
     "handle": "everyday-essentials",
-    "title": "Everyday Essentials press on nails",
+    "title": "Everyday Essentials press-on nails",
     "descriptionHtml": "",
     "seo": {
-      "title": "Everyday Essentials Press On Nails | Zuve Beauty",
-      "description": "Shop Everyday Essentials press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Everyday Essentials Press-On Nails | Zuve Beauty",
+      "description": "Shop Everyday Essentials press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "ceramic-cup.jpg",
-      "alt": "Everyday Essentials press on nails"
+      "alt": "Everyday Essentials press-on nails"
     },
     "metafields": [
       {
@@ -609,15 +657,15 @@
   },
   {
     "handle": "almond-nails",
-    "title": "Almond press on nails",
+    "title": "Almond press-on nails",
     "descriptionHtml": "<p>Slim and tapered, our most worn shape. Almond makes fingers look longer, from French tips to deep reds.</p>",
     "seo": {
-      "title": "Almond Press On Nails | Zuve Beauty",
-      "description": "Shop Almond press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Almond Press-On Nails | Zuve Beauty",
+      "description": "Shop Almond press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "mauve-gold-rings.jpg",
-      "alt": "Almond press on nails"
+      "alt": "Almond press-on nails"
     },
     "metafields": [
       {
@@ -690,15 +738,15 @@
   },
   {
     "handle": "oval-nails",
-    "title": "Oval press on nails",
+    "title": "Oval press-on nails",
     "descriptionHtml": "<p>Soft and rounded, following the natural curve of the nail. Classic, feminine and easy every day.</p>",
     "seo": {
-      "title": "Oval Press On Nails | Zuve Beauty",
-      "description": "Shop Oval press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Oval Press-On Nails | Zuve Beauty",
+      "description": "Shop Oval press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "nude-satin.jpg",
-      "alt": "Oval press on nails"
+      "alt": "Oval press-on nails"
     },
     "metafields": [
       {
@@ -739,7 +787,7 @@
         }
       ]
     },
-    "expectedCount": 12,
+    "expectedCount": 14,
     "members": [
       "royal-obsession",
       "cherry-red-shimmer-cat-eye",
@@ -752,7 +800,9 @@
       "blue-glossy",
       "rose-gold-glossy",
       "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte"
+      "burgundy-velvet-matte",
+      "scarlet-glow",
+      "sugar-bow"
     ],
     "fallbackProducts": [
       "royal-obsession",
@@ -766,20 +816,22 @@
       "blue-glossy",
       "rose-gold-glossy",
       "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte"
+      "burgundy-velvet-matte",
+      "scarlet-glow",
+      "sugar-bow"
     ]
   },
   {
     "handle": "square-nails",
-    "title": "Square press on nails",
+    "title": "Square press-on nails",
     "descriptionHtml": "<p>A clean straight edge for a bold look. Square gives prints and bold shades a wide canvas.</p>",
     "seo": {
-      "title": "Square Press On Nails | Zuve Beauty",
-      "description": "Shop Square press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Square Press-On Nails | Zuve Beauty",
+      "description": "Shop Square press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "red-clutch.jpg",
-      "alt": "Square press on nails"
+      "alt": "Square press-on nails"
     },
     "metafields": [
       {
@@ -820,27 +872,31 @@
         }
       ]
     },
-    "expectedCount": 2,
+    "expectedCount": 4,
     "members": [
       "espresso-yourself",
-      "red-flag-energy"
+      "red-flag-energy",
+      "roses-no-rules",
+      "ocean-luxe"
     ],
     "fallbackProducts": [
       "espresso-yourself",
-      "red-flag-energy"
+      "red-flag-energy",
+      "roses-no-rules",
+      "ocean-luxe"
     ]
   },
   {
     "handle": "coffin-nails",
-    "title": "Coffin press on nails",
+    "title": "Coffin press-on nails",
     "descriptionHtml": "<p>Tapered sides with a flat tip, also called ballerina. A playful, fashion forward shape.</p>",
     "seo": {
-      "title": "Coffin Press On Nails | Zuve Beauty",
-      "description": "Shop Coffin press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Coffin Press-On Nails | Zuve Beauty",
+      "description": "Shop Coffin press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "leopard-print.jpg",
-      "alt": "Coffin press on nails"
+      "alt": "Coffin press-on nails"
     },
     "metafields": [
       {
@@ -893,15 +949,15 @@
   },
   {
     "handle": "short-nails",
-    "title": "Short press on nails",
-    "descriptionHtml": "<p>Polished without the length. Short sets are the easiest to type, cook and work in, and a good first set if you are new to press on nails.</p>",
+    "title": "Short press-on nails",
+    "descriptionHtml": "<p>Polished without the length. Short sets are the easiest to type, cook and work in, and a good first set if you are new to press-on nails.</p>",
     "seo": {
-      "title": "Short Press On Nails | Zuve Beauty",
-      "description": "Shop Short press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Short Press-On Nails | Zuve Beauty",
+      "description": "Shop Short press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "blue-white-bag.jpg",
-      "alt": "Short press on nails"
+      "alt": "Short press-on nails"
     },
     "metafields": [
       {
@@ -952,15 +1008,15 @@
   },
   {
     "handle": "medium-nails",
-    "title": "Medium press on nails",
+    "title": "Medium press-on nails",
     "descriptionHtml": "<p>The sweet spot. Enough length to look done, short enough to forget you are wearing them.</p>",
     "seo": {
-      "title": "Medium Press On Nails | Zuve Beauty",
-      "description": "Shop Medium press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Medium Press-On Nails | Zuve Beauty",
+      "description": "Shop Medium press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "almond-french-drive.jpg",
-      "alt": "Medium press on nails"
+      "alt": "Medium press-on nails"
     },
     "metafields": [
       {
@@ -1001,7 +1057,7 @@
         }
       ]
     },
-    "expectedCount": 24,
+    "expectedCount": 28,
     "members": [
       "espresso-yourself",
       "unapologetic-red",
@@ -1026,7 +1082,11 @@
       "blue-glossy",
       "rose-gold-glossy",
       "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte"
+      "burgundy-velvet-matte",
+      "roses-no-rules",
+      "scarlet-glow",
+      "ocean-luxe",
+      "sugar-bow"
     ],
     "fallbackProducts": [
       "espresso-yourself",
@@ -1052,20 +1112,24 @@
       "blue-glossy",
       "rose-gold-glossy",
       "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte"
+      "burgundy-velvet-matte",
+      "roses-no-rules",
+      "scarlet-glow",
+      "ocean-luxe",
+      "sugar-bow"
     ]
   },
   {
     "handle": "long-nails",
-    "title": "Long press on nails",
+    "title": "Long press-on nails",
     "descriptionHtml": "<p>Full drama for events, nights out and anything with a camera. Long sets make the boldest statement.</p>",
     "seo": {
-      "title": "Long Press On Nails | Zuve Beauty",
-      "description": "Shop Long press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Long Press-On Nails | Zuve Beauty",
+      "description": "Shop Long press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "leopard-tips-black-jacket.jpg",
-      "alt": "Long press on nails"
+      "alt": "Long press-on nails"
     },
     "metafields": [
       {
@@ -1120,15 +1184,15 @@
   },
   {
     "handle": "french-tip-nails",
-    "title": "French tip press on nails",
+    "title": "French tip press-on nails",
     "descriptionHtml": "<p>The French tip, done every way we like it: milky white, toffee, peach and a deep red cat eye. Clean enough for work, special enough for weddings.</p>",
     "seo": {
-      "title": "French tip Press On Nails | Zuve Beauty",
-      "description": "Shop French tip press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "French tip Press-On Nails | Zuve Beauty",
+      "description": "Shop French tip press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "white-french-black-bag.jpg",
-      "alt": "French tip press on nails"
+      "alt": "French tip press-on nails"
     },
     "metafields": [
       {
@@ -1169,33 +1233,35 @@
         }
       ]
     },
-    "expectedCount": 5,
+    "expectedCount": 6,
     "members": [
       "peach-french",
       "french-kissed",
       "crimson-french",
       "toffee-french",
-      "cloud-french"
+      "cloud-french",
+      "scarlet-glow"
     ],
     "fallbackProducts": [
       "peach-french",
       "french-kissed",
       "crimson-french",
       "toffee-french",
-      "cloud-french"
+      "cloud-french",
+      "scarlet-glow"
     ]
   },
   {
     "handle": "cat-eye-nails",
-    "title": "Cat eye press on nails",
+    "title": "Cat eye press-on nails",
     "descriptionHtml": "<p>A shine that moves with the light. Cat eye is our most elevated finish, made for evenings and photos.</p>",
     "seo": {
-      "title": "Cat eye Press On Nails | Zuve Beauty",
-      "description": "Shop Cat eye press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Cat eye Press-On Nails | Zuve Beauty",
+      "description": "Shop Cat eye press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "gold-chrome-satin.jpg",
-      "alt": "Cat eye press on nails"
+      "alt": "Cat eye press-on nails"
     },
     "metafields": [
       {
@@ -1262,15 +1328,15 @@
   },
   {
     "handle": "glossy-nails",
-    "title": "Glossy press on nails",
+    "title": "Glossy press-on nails",
     "descriptionHtml": "<p>High shine with a salon finish. Glossy sets look freshly painted from every angle.</p>",
     "seo": {
-      "title": "Glossy Press On Nails | Zuve Beauty",
-      "description": "Shop Glossy press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Glossy Press-On Nails | Zuve Beauty",
+      "description": "Shop Glossy press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "red-satin.jpg",
-      "alt": "Glossy press on nails"
+      "alt": "Glossy press-on nails"
     },
     "metafields": [
       {
@@ -1335,15 +1401,15 @@
   },
   {
     "handle": "shimmer-nails",
-    "title": "Shimmer press on nails",
+    "title": "Shimmer press-on nails",
     "descriptionHtml": "<p>A soft sheen that looks lit from within. Subtle enough for every day, special enough for a bride.</p>",
     "seo": {
-      "title": "Shimmer Press On Nails | Zuve Beauty",
-      "description": "Shop Shimmer press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Shimmer Press-On Nails | Zuve Beauty",
+      "description": "Shop Shimmer press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "white-silk.jpg",
-      "alt": "Shimmer press on nails"
+      "alt": "Shimmer press-on nails"
     },
     "metafields": [
       {
@@ -1406,15 +1472,15 @@
   },
   {
     "handle": "matte-nails",
-    "title": "Matte press on nails",
+    "title": "Matte press-on nails",
     "descriptionHtml": "<p>A soft, velvet finish with no shine. Matte makes deep shades look rich and modern.</p>",
     "seo": {
-      "title": "Matte Press On Nails | Zuve Beauty",
-      "description": "Shop Matte press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Matte Press-On Nails | Zuve Beauty",
+      "description": "Shop Matte press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "branded-set-velvet.jpg",
-      "alt": "Matte press on nails"
+      "alt": "Matte press-on nails"
     },
     "metafields": [
       {
@@ -1467,15 +1533,15 @@
   },
   {
     "handle": "floral-nails",
-    "title": "Floral press on nails",
+    "title": "Floral press-on nails",
     "descriptionHtml": "<p>Florals on soft bases. Pretty for mehndi, brunches and every spring to summer moment.</p>",
     "seo": {
-      "title": "Floral Press On Nails | Zuve Beauty",
-      "description": "Shop Floral press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Floral Press-On Nails | Zuve Beauty",
+      "description": "Shop Floral press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "pink-french-sweater.jpg",
-      "alt": "Floral press on nails"
+      "alt": "Floral press-on nails"
     },
     "metafields": [
       {
@@ -1516,25 +1582,29 @@
         }
       ]
     },
-    "expectedCount": 1,
+    "expectedCount": 3,
     "members": [
-      "tiny-blossom"
+      "tiny-blossom",
+      "roses-no-rules",
+      "ocean-luxe"
     ],
     "fallbackProducts": [
-      "tiny-blossom"
+      "tiny-blossom",
+      "roses-no-rules",
+      "ocean-luxe"
     ]
   },
   {
     "handle": "red-nails",
-    "title": "Red press on nails",
+    "title": "Red press-on nails",
     "descriptionHtml": "<p>Scarlet, cherry and oxblood. Red for every kind of red moment, from a classic glossy to a deep red cat eye French.</p>",
     "seo": {
-      "title": "Red Press On Nails | Zuve Beauty",
-      "description": "Shop Red press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Red Press-On Nails | Zuve Beauty",
+      "description": "Shop Red press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "red-satin.jpg",
-      "alt": "Red press on nails"
+      "alt": "Red press-on nails"
     },
     "metafields": [
       {
@@ -1575,33 +1645,35 @@
         }
       ]
     },
-    "expectedCount": 5,
+    "expectedCount": 6,
     "members": [
       "royal-obsession",
       "red-flag-energy",
       "kiss-me-red",
       "crimson-french",
-      "cherry-red-shimmer-cat-eye"
+      "cherry-red-shimmer-cat-eye",
+      "roses-no-rules"
     ],
     "fallbackProducts": [
       "royal-obsession",
       "red-flag-energy",
       "kiss-me-red",
       "crimson-french",
-      "cherry-red-shimmer-cat-eye"
+      "cherry-red-shimmer-cat-eye",
+      "roses-no-rules"
     ]
   },
   {
     "handle": "burgundy-nails",
-    "title": "Burgundy and wine press on nails",
+    "title": "Burgundy and wine press-on nails",
     "descriptionHtml": "<p>Wine, plum and oxblood. The deep red that works from the office to the after party.</p>",
     "seo": {
-      "title": "Burgundy and wine Press On Nails | Zuve Beauty",
-      "description": "Shop Burgundy and wine press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Burgundy and wine Press-On Nails | Zuve Beauty",
+      "description": "Shop Burgundy and wine press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "burgundy-car.jpg",
-      "alt": "Burgundy and wine press on nails"
+      "alt": "Burgundy and wine press-on nails"
     },
     "metafields": [
       {
@@ -1656,15 +1728,15 @@
   },
   {
     "handle": "pink-nails",
-    "title": "Pink and mauve press on nails",
+    "title": "Pink and mauve press-on nails",
     "descriptionHtml": "<p>Blush to mauve, with florals, glossy finishes and soft French tips.</p>",
     "seo": {
-      "title": "Pink and mauve Press On Nails | Zuve Beauty",
-      "description": "Shop Pink and mauve press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Pink and mauve Press-On Nails | Zuve Beauty",
+      "description": "Shop Pink and mauve press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "mauve-gold-rings.jpg",
-      "alt": "Pink and mauve press on nails"
+      "alt": "Pink and mauve press-on nails"
     },
     "metafields": [
       {
@@ -1725,15 +1797,15 @@
   },
   {
     "handle": "nude-nails",
-    "title": "Nude press on nails",
+    "title": "Nude press-on nails",
     "descriptionHtml": "<p>Nudes that look like your own nails, only better. Soft neutrals in French tips and solids.</p>",
     "seo": {
-      "title": "Nude Press On Nails | Zuve Beauty",
-      "description": "Shop Nude press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Nude Press-On Nails | Zuve Beauty",
+      "description": "Shop Nude press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "nude-glass.jpg",
-      "alt": "Nude press on nails"
+      "alt": "Nude press-on nails"
     },
     "metafields": [
       {
@@ -1774,29 +1846,31 @@
         }
       ]
     },
-    "expectedCount": 3,
+    "expectedCount": 4,
     "members": [
       "midnight-moo",
       "french-kissed",
-      "leopard-chic"
+      "leopard-chic",
+      "scarlet-glow"
     ],
     "fallbackProducts": [
       "midnight-moo",
       "french-kissed",
-      "leopard-chic"
+      "leopard-chic",
+      "scarlet-glow"
     ]
   },
   {
     "handle": "brown-nails",
-    "title": "Brown and mocha press on nails",
+    "title": "Brown and mocha press-on nails",
     "descriptionHtml": "<p>Toffee, mocha and bronze. Warm, rich and quietly bold.</p>",
     "seo": {
-      "title": "Brown and mocha Press On Nails | Zuve Beauty",
-      "description": "Shop Brown and mocha press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Brown and mocha Press-On Nails | Zuve Beauty",
+      "description": "Shop Brown and mocha press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "ceramic-cup.jpg",
-      "alt": "Brown and mocha press on nails"
+      "alt": "Brown and mocha press-on nails"
     },
     "metafields": [
       {
@@ -1853,15 +1927,15 @@
   },
   {
     "handle": "white-nails",
-    "title": "White and pearl press on nails",
+    "title": "White and pearl press-on nails",
     "descriptionHtml": "<p>Milky whites and pearls, made for brides and clean everyday looks.</p>",
     "seo": {
-      "title": "White and pearl Press On Nails | Zuve Beauty",
-      "description": "Shop White and pearl press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "White and pearl Press-On Nails | Zuve Beauty",
+      "description": "Shop White and pearl press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "white-french-gold-rings.jpg",
-      "alt": "White and pearl press on nails"
+      "alt": "White and pearl press-on nails"
     },
     "metafields": [
       {
@@ -1916,15 +1990,15 @@
   },
   {
     "handle": "blue-nails",
-    "title": "Blue press on nails",
+    "title": "Blue press-on nails",
     "descriptionHtml": "<p>Icy and soft blues for when you want something different.</p>",
     "seo": {
-      "title": "Blue Press On Nails | Zuve Beauty",
-      "description": "Shop Blue press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Blue Press-On Nails | Zuve Beauty",
+      "description": "Shop Blue press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "blue-white-bag.jpg",
-      "alt": "Blue press on nails"
+      "alt": "Blue press-on nails"
     },
     "metafields": [
       {
@@ -1965,27 +2039,29 @@
         }
       ]
     },
-    "expectedCount": 2,
+    "expectedCount": 3,
     "members": [
       "ice-blue-shimmer-cat-eye",
-      "blue-glossy"
+      "blue-glossy",
+      "ocean-luxe"
     ],
     "fallbackProducts": [
       "ice-blue-shimmer-cat-eye",
-      "blue-glossy"
+      "blue-glossy",
+      "ocean-luxe"
     ]
   },
   {
     "handle": "purple-nails",
-    "title": "Purple and lilac press on nails",
+    "title": "Purple and lilac press-on nails",
     "descriptionHtml": "<p>Lilac to deep purple, soft or bold.</p>",
     "seo": {
-      "title": "Purple and lilac Press On Nails | Zuve Beauty",
-      "description": "Shop Purple and lilac press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Purple and lilac Press-On Nails | Zuve Beauty",
+      "description": "Shop Purple and lilac press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "mauve-gold-rings.jpg",
-      "alt": "Purple and lilac press on nails"
+      "alt": "Purple and lilac press-on nails"
     },
     "metafields": [
       {
@@ -2026,25 +2102,27 @@
         }
       ]
     },
-    "expectedCount": 1,
+    "expectedCount": 2,
     "members": [
-      "lilac-shimmer-cat-eye"
+      "lilac-shimmer-cat-eye",
+      "purple-hush"
     ],
     "fallbackProducts": [
-      "lilac-shimmer-cat-eye"
+      "lilac-shimmer-cat-eye",
+      "purple-hush"
     ]
   },
   {
     "handle": "green-nails",
-    "title": "Green press on nails",
+    "title": "Green press-on nails",
     "descriptionHtml": "<p>Emerald and soft greens for a look that stands out.</p>",
     "seo": {
-      "title": "Green Press On Nails | Zuve Beauty",
-      "description": "Shop Green press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Green Press-On Nails | Zuve Beauty",
+      "description": "Shop Green press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "floating-nail.jpg",
-      "alt": "Green press on nails"
+      "alt": "Green press-on nails"
     },
     "metafields": [
       {
@@ -2095,15 +2173,15 @@
   },
   {
     "handle": "pastel-nails",
-    "title": "Pastel press on nails",
+    "title": "Pastel press-on nails",
     "descriptionHtml": "<p>Soft pastel shades for brunches, summer days and every light look.</p>",
     "seo": {
-      "title": "Pastel Press On Nails | Zuve Beauty",
-      "description": "Shop Pastel press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Pastel Press-On Nails | Zuve Beauty",
+      "description": "Shop Pastel press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "pink-french-sweater.jpg",
-      "alt": "Pastel press on nails"
+      "alt": "Pastel press-on nails"
     },
     "metafields": [
       {
@@ -2144,21 +2222,25 @@
         }
       ]
     },
-    "expectedCount": 0,
-    "members": [],
-    "fallbackProducts": []
+    "expectedCount": 1,
+    "members": [
+      "petal-haze"
+    ],
+    "fallbackProducts": [
+      "petal-haze"
+    ]
   },
   {
     "handle": "festive-nails",
-    "title": "Festive press on nails",
+    "title": "Festive press-on nails",
     "descriptionHtml": "<p>Reds, gold and a little shine for Diwali, Eid and every celebration in between.</p>",
     "seo": {
-      "title": "Festive Press On Nails | Zuve Beauty",
-      "description": "Shop Festive press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Festive Press-On Nails | Zuve Beauty",
+      "description": "Shop Festive press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "gold-chrome-satin.jpg",
-      "alt": "Festive press on nails"
+      "alt": "Festive press-on nails"
     },
     "metafields": [
       {
@@ -2223,15 +2305,15 @@
   },
   {
     "handle": "bridal-nails",
-    "title": "Bridal press on nails",
+    "title": "Bridal press-on nails",
     "descriptionHtml": "<p>Sets for the mehndi, the sangeet and the big day. Reds, golds and soft florals that sit well with your jewellery.</p>",
     "seo": {
-      "title": "Bridal Press On Nails | Zuve Beauty",
-      "description": "Shop Bridal press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Bridal Press-On Nails | Zuve Beauty",
+      "description": "Shop Bridal press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "lace-glove-portrait.jpg",
-      "alt": "Bridal press on nails"
+      "alt": "Bridal press-on nails"
     },
     "metafields": [
       {
@@ -2272,7 +2354,7 @@
         }
       ]
     },
-    "expectedCount": 8,
+    "expectedCount": 9,
     "members": [
       "royal-obsession",
       "peach-french",
@@ -2281,7 +2363,8 @@
       "crimson-french",
       "glazed-blush",
       "soft-girl-pearl",
-      "cloud-french"
+      "cloud-french",
+      "purple-hush"
     ],
     "fallbackProducts": [
       "royal-obsession",
@@ -2291,20 +2374,21 @@
       "crimson-french",
       "glazed-blush",
       "soft-girl-pearl",
-      "cloud-french"
+      "cloud-french",
+      "purple-hush"
     ]
   },
   {
     "handle": "wedding-guest-nails",
-    "title": "Wedding guest press on nails",
+    "title": "Wedding guest press-on nails",
     "descriptionHtml": "<p>Pretty sets that go with a lehenga or a saree. Soft pinks, pearls and florals.</p>",
     "seo": {
-      "title": "Wedding guest Press On Nails | Zuve Beauty",
-      "description": "Shop Wedding guest press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Wedding guest Press-On Nails | Zuve Beauty",
+      "description": "Shop Wedding guest press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "lace-glove.jpg",
-      "alt": "Wedding guest press on nails"
+      "alt": "Wedding guest press-on nails"
     },
     "metafields": [
       {
@@ -2345,21 +2429,31 @@
         }
       ]
     },
-    "expectedCount": 0,
-    "members": [],
-    "fallbackProducts": []
+    "expectedCount": 4,
+    "members": [
+      "scarlet-glow",
+      "ocean-luxe",
+      "sugar-bow",
+      "petal-haze"
+    ],
+    "fallbackProducts": [
+      "scarlet-glow",
+      "ocean-luxe",
+      "sugar-bow",
+      "petal-haze"
+    ]
   },
   {
     "handle": "party-nails",
-    "title": "Party press on nails",
+    "title": "Party press-on nails",
     "descriptionHtml": "<p>Deep reds and burgundy for late nights, Christmas dinners and the New Year countdown.</p>",
     "seo": {
-      "title": "Party Press On Nails | Zuve Beauty",
-      "description": "Shop Party press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Party Press-On Nails | Zuve Beauty",
+      "description": "Shop Party press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "champagne-wine.jpg",
-      "alt": "Party press on nails"
+      "alt": "Party press-on nails"
     },
     "metafields": [
       {
@@ -2400,7 +2494,7 @@
         }
       ]
     },
-    "expectedCount": 11,
+    "expectedCount": 12,
     "members": [
       "midnight-moo",
       "unapologetic-red",
@@ -2412,7 +2506,8 @@
       "burgundy-with-benefits",
       "crimson-french",
       "glazed-blush",
-      "nude-chrome"
+      "nude-chrome",
+      "roses-no-rules"
     ],
     "fallbackProducts": [
       "midnight-moo",
@@ -2425,20 +2520,21 @@
       "burgundy-with-benefits",
       "crimson-french",
       "glazed-blush",
-      "nude-chrome"
+      "nude-chrome",
+      "roses-no-rules"
     ]
   },
   {
     "handle": "office-nails",
-    "title": "Office press on nails",
+    "title": "Office press-on nails",
     "descriptionHtml": "<p>Clean French tips and soft neutrals that look neat in a meeting and still feel like you on the weekend.</p>",
     "seo": {
-      "title": "Office Press On Nails | Zuve Beauty",
-      "description": "Shop Office press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Office Press-On Nails | Zuve Beauty",
+      "description": "Shop Office press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "white-french-black-bag.jpg",
-      "alt": "Office press on nails"
+      "alt": "Office press-on nails"
     },
     "metafields": [
       {
@@ -2501,15 +2597,15 @@
   },
   {
     "handle": "everyday-nails",
-    "title": "Everyday press on nails",
+    "title": "Everyday press-on nails",
     "descriptionHtml": "<p>Easy shades and comfortable lengths that keep up with errands, coffee runs and everything after.</p>",
     "seo": {
-      "title": "Everyday Press On Nails | Zuve Beauty",
-      "description": "Shop Everyday press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Everyday Press-On Nails | Zuve Beauty",
+      "description": "Shop Everyday press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "ceramic-cup.jpg",
-      "alt": "Everyday press on nails"
+      "alt": "Everyday press-on nails"
     },
     "metafields": [
       {
@@ -2578,15 +2674,15 @@
   },
   {
     "handle": "date-night-nails",
-    "title": "Date night press on nails",
+    "title": "Date night press-on nails",
     "descriptionHtml": "<p>Glossy reds and burgundy that look rich in soft evening light.</p>",
     "seo": {
-      "title": "Date night Press On Nails | Zuve Beauty",
-      "description": "Shop Date night press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Date night Press-On Nails | Zuve Beauty",
+      "description": "Shop Date night press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "champagne-wine.jpg",
-      "alt": "Date night press on nails"
+      "alt": "Date night press-on nails"
     },
     "metafields": [
       {
@@ -2641,15 +2737,15 @@
   },
   {
     "handle": "valentines-nails",
-    "title": "Valentine's press on nails",
+    "title": "Valentine's press-on nails",
     "descriptionHtml": "<p>Reds and pinks for date night or a night in.</p>",
     "seo": {
-      "title": "Valentine's Press On Nails | Zuve Beauty",
-      "description": "Shop Valentine's press on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
+      "title": "Valentine's Press-On Nails | Zuve Beauty",
+      "description": "Shop Valentine's press-on nails from Zuve Beauty. Reusable sets you put on at home. Cash on delivery across India."
     },
     "image": {
       "file": "red-clutch.jpg",
-      "alt": "Valentine's press on nails"
+      "alt": "Valentine's press-on nails"
     },
     "metafields": [
       {

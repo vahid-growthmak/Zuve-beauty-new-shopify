@@ -3,7 +3,7 @@
     "hero": {
       "type": "content-hero",
       "settings": {
-        "top": "Press on nails",
+        "top": "Press-on nails",
         "bottom": "in [city]",
         "compact_on_mobile": false
       }

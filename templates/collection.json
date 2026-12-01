@@ -8,8 +8,8 @@
           "settings": {
             "position": 8,
             "heading": "Not sure of your size?",
-            "text": "Every box has nails in many sizes. Not sure which will fit? Send us a photo and we will help.",
-            "guide_label": "Size Guide",
+            "text": "Match one nail to each finger before you stick it on — or send us a photo and we'll help.",
+            "guide_label": "Size & Fit Guide",
             "guide_link": "/pages/nail-size-guide",
             "whatsapp_label": "WhatsApp a photo"
           }
@@ -19,6 +19,11 @@
       "settings": {
         "show_filters": true,
         "products_per_page": 24,
+        "box_label": "Every box:",
+        "box_text": "press-on nails, [in_the_box]. Nail glue not included.",
+        "sort_label": "Sort by",
+        "showing_all": "Showing all [count] sets",
+        "showing_some": "Showing [shown] of [count] sets",
         "delivery_heading": "Need it by a date? Enter your pincode."
       }
     },
@@ -39,9 +44,10 @@
     "pairs": {
       "type": "collection-pairs",
       "settings": {
-        "eyebrow": "Orders of [free_shipping_from] and above ship free",
-        "heading": "Pairs that ship free",
-        "text": "Two sets. One order. No shipping fee.",
+        "eyebrow": "Orders from [free_shipping_from] ship free",
+        "heading": "Pairs that",
+        "heading_accent": "ship free",
+        "text": "Two sets, one order, no shipping fee. Each pair below adds up to [free_shipping_from] or more.",
         "max_pairs": 3,
         "button_label": "Add both to bag"
       }
@@ -49,15 +55,17 @@
     "how-to-wear": {
       "type": "collection-how-to-wear",
       "settings": {
-        "eyebrow": "Style guide",
-        "heading": "How to wear [name]",
-        "great_for_label": "Great for"
+        "eyebrow": "Collection guide",
+        "heading": "How to wear",
+        "heading_accent": "[name]",
+        "best_for_label": "Best for:"
       }
     },
     "explore": {
       "type": "collection-explore",
       "settings": {
-        "heading": "Explore more press on nails",
+        "heading": "Explore more",
+        "heading_accent": "press-on nails",
         "link_label": "See all products",
         "link_url": "/collections/all"
       }
@@ -71,27 +79,35 @@
       "blocks": {
         "guide-shape": {
           "type": "guide",
-          "settings": { "label": "Nail shape guide", "link": "/blogs/news/nail-shape-guide-almond-coffin-square" }
+          "settings": {
+            "label": "Nail shape guide: almond, coffin or square?",
+            "link": "/blogs/news/nail-shape-guide-almond-coffin-square"
+          }
         },
         "guide-size": {
           "type": "guide",
-          "settings": { "label": "Nail size guide", "link": "/pages/nail-size-guide" }
+          "settings": { "label": "Nail size & fit guide", "link": "/pages/nail-size-guide" }
         },
         "guide-apply": {
           "type": "guide",
-          "settings": { "label": "How to apply press on nails", "link": "/pages/how-to-apply-press-on-nails" }
+          "settings": { "label": "How to apply press-on nails", "link": "/pages/how-to-apply-press-on-nails" }
         },
-        "guide-reuse": {
+        "guide-almond": {
           "type": "guide",
-          "settings": { "label": "How to remove and reuse", "link": "/pages/how-to-reuse-press-on-nails" }
+          "settings": { "label": "Almond press-on nails", "link": "/collections/almond-nails" }
+        },
+        "guide-soft-feminine": {
+          "type": "guide",
+          "settings": { "label": "Soft Feminine collection", "link": "/collections/soft-feminine" }
         }
       },
-      "block_order": ["guide-shape", "guide-size", "guide-apply", "guide-reuse"],
+      "block_order": ["guide-shape", "guide-size", "guide-apply", "guide-almond", "guide-soft-feminine"],
       "settings": {
         "eyebrow": "Quick answers",
-        "heading": "[name] FAQs",
-        "link_intro": "More questions?",
-        "link_label": "See all FAQs",
+        "heading": "[name]",
+        "heading_accent": "FAQs",
+        "link_intro": "More questions? See the full",
+        "link_label": "FAQ",
         "link_url": "/pages/faq",
         "guides_heading": "Helpful guides"
       }

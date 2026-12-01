@@ -1,13 +1,16 @@
 {%- comment -%}
-  Collection §12: Explore more. H2 with a "See all products" link on the right,
-  then up to 4 image tiles (title and a short line). Phones: 2 by 2.
+  PDF page 11: "EXPLORE MORE press-on nails". The H2 with a "See all products"
+  link on the right, then up to 4 photo tiles — each with its link text and an
+  arrow, and a small line under it. Phones: 2 by 2.
   A tile's image is the target collection's image, else its custom.image_asset
-  theme asset. Tiles whose collection doesn't exist, is this page, is already
-  linked from How to wear, or has fewer than Theme settings → Navigation
-  minimum products are left out; the section hides when none is left.
+  theme asset, else the tile's own image asset. Tiles whose collection doesn't
+  exist, is this page, is already linked from How to wear, or has fewer than
+  Theme settings → Navigation minimum products are left out; the section hides
+  when none is left.
 
   Data: collection.metafields.custom.explore (json):
-    [{ "collection": "almond-nails", "title": "Almond press on nails", "text": "The shape of most Dark Feminine sets" }, …]
+    [{ "collection": "almond-nails", "title": "Shop by shape", "text": "Oval · Almond · Square · Coffin" }, …]
+    A tile can use "url" and "image" (a theme asset file name) instead of "collection".
 {%- endcomment -%}
 {%- liquid
   assign tiles = collection.metafields.custom.explore.value
@@ -28,32 +31,48 @@
         break
       endif
       assign target = collections[tile.collection]
-      if target.handle == blank
+      assign tile_url = tile.url
+      assign tile_image = nil
+      assign tile_asset = tile.image
+      if tile.collection != blank
+        if target.handle == blank
+          continue
+        endif
+        assign key = '|' | append: target.handle | append: '|'
+        if skip contains key
+          continue
+        endif
+        if target.all_products_count < min_products
+          continue
+        endif
+        assign skip = skip | append: target.handle | append: '|'
+        assign tile_url = target.url
+        assign tile_image = target.image
+        if tile_asset == blank
+          assign tile_asset = target.metafields.custom.image_asset.value
+        endif
+      endif
+      if tile_url == blank
         continue
       endif
-      assign key = '|' | append: target.handle | append: '|'
-      if skip contains key
-        continue
-      endif
-      if target.all_products_count < min_products
-        continue
-      endif
-      assign skip = skip | append: target.handle | append: '|'
       assign tile_count = tile_count | plus: 1
       assign tile_title = tile.title | default: target.title
     -%}
     <li class="min-w-0">
-      <a href="{{ target.url }}" class="group block">
+      <a href="{{ tile_url }}" class="group block">
         <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-blush">
           {%- render 'media-image',
-            image: target.image,
-            asset: target.metafields.custom.image_asset.value,
+            image: tile_image,
+            asset: tile_asset,
             alt: '',
             sizes: '(min-width: 1024px) 25vw, 50vw',
             class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
           -%}
         </div>
-        <h3 class="mt-3 text-[16px] leading-snug font-semibold transition-colors group-hover:text-wine sm:text-lg">{{ tile_title }}</h3>
+        <h3 class="mt-3 flex items-center gap-1.5 text-[16px] leading-snug font-semibold transition-colors group-hover:text-wine sm:text-lg">
+          {{- tile_title -}}
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+        </h3>
         {%- if tile.text != blank -%}
           <p class="mt-1 text-[13px] leading-snug text-mist sm:text-sm">{{ tile.text }}</p>
         {%- endif -%}
@@ -66,12 +85,9 @@
   <section class="py-16 md:py-20 lg:py-24">
     <div class="px-gutter">
       <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-        {%- render 'section-title', top: section.settings.heading, class: 'min-w-0' -%}
+        {%- render 'section-title', top: section.settings.heading, bottom: section.settings.heading_accent, class: 'min-w-0' -%}
         {%- if section.settings.link_label != blank -%}
-          <a href="{{ link_url }}" class="text-link shrink-0 gap-2 text-sm font-semibold hover:text-wine">
-            {{- section.settings.link_label -}}
-            {%- render 'icon', name: 'arrow-right', class: 'size-4', stroke: 1.75 -%}
-          </a>
+          <a href="{{ link_url }}" class="text-link shrink-0 text-sm font-semibold hover:text-wine">{{ section.settings.link_label }}</a>
         {%- endif -%}
       </div>
       <ul class="mt-8 grid grid-cols-2 gap-x-3 gap-y-8 md:gap-x-4 lg:mt-10 lg:gap-x-5 {% if tile_count == 3 %}lg:grid-cols-3{% else %}lg:grid-cols-4{% endif %}">
@@ -90,7 +106,8 @@
       "type": "paragraph",
       "content": "Tiles come from the collection metafield custom.explore. Tiles for pages under Theme settings → Navigation minimum are hidden, and so is the section when no tile is left."
     },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Explore more press on nails" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Explore more" },
+    { "type": "text", "id": "heading_accent", "label": "Heading: italic half", "default": "press-on nails" },
     { "type": "text", "id": "link_label", "label": "Link", "default": "See all products" },
     { "type": "url", "id": "link_url", "label": "Link URL", "info": "Defaults to /collections/all." }
   ],

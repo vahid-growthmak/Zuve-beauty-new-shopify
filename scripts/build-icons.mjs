@@ -4,7 +4,7 @@
 //   npm run icons    (after adding a lucide name below)
 import { readFileSync, writeFileSync } from "node:fs"
 
-const lucide = ["arrow-left","arrow-right","arrow-up-right","banknote","calendar-days","camera","check","chevron-down","chevron-up","clock","droplet","droplets","flask-conical","gift","handshake","heart","history","house","lock","mail","menu","message-circle","minus","package","package-search","pause","phone","play","plus","refresh-cw","rotate-ccw","ruler","search","send","shield-check","shopping-bag","sliders-horizontal","sparkles","star","store","truck","user","x"]
+const lucide = ["arrow-left","arrow-right","arrow-up-right","banknote","calendar-days","camera","check","chevron-down","chevron-up","clock","droplet","droplets","flask-conical","gift","handshake","heart","history","house","instagram","lock","mail","menu","message-circle","minus","package","package-search","pause","phone","play","plus","refresh-cw","rotate-ccw","ruler","search","send","shield-check","shopping-bag","sliders-horizontal","sparkles","star","store","truck","user","x"]
 
 const target = new URL("../snippets/icon.liquid", import.meta.url)
 const brandSlugs = ["hand-sparkles", "hand-press", "circle-check-solid", "ruler-solid"]

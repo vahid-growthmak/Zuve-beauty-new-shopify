@@ -134,7 +134,7 @@
           "type": "faq",
           "settings": {
             "question": "Is cash on delivery available?",
-            "answer": "Yes, cash on delivery is available. [CONFIRM: COD fee, if any]"
+            "answer": "Yes, cash on delivery is available for a ₹100 handling fee."
           }
         },
         "faq-20": {
@@ -161,7 +161,7 @@
           "type": "faq",
           "settings": {
             "question": "Can I return a set?",
-            "answer": "For hygiene reasons we can't accept returns on press on nails."
+            "answer": "For hygiene reasons we can't accept returns on press-on nails."
           }
         },
         "faq-24": {

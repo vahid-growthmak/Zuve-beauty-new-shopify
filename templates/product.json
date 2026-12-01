@@ -2,32 +2,213 @@
   "sections": {
     "main": {
       "type": "main-product",
+      "blocks": {
+        "close-up": {
+          "type": "shot",
+          "settings": {
+            "label": "Close-up"
+          }
+        },
+        "flat-lay": {
+          "type": "shot",
+          "settings": {
+            "label": "15 nails flat-lay"
+          }
+        },
+        "in-the-box": {
+          "type": "shot",
+          "settings": {
+            "label": "In the box"
+          }
+        },
+        "video": {
+          "type": "shot",
+          "settings": {
+            "label": "Video"
+          }
+        }
+      },
+      "block_order": [
+        "close-up",
+        "flat-lay",
+        "in-the-box",
+        "video"
+      ],
       "settings": {
         "show_breadcrumb": true,
         "shop_label": "Shop",
+        "look_suffix": "press-on nails",
         "mrp_note": "MRP inclusive of all taxes",
         "add_label": "Add to bag",
         "added_label": "Added to bag",
-        "size_guide_prompt": "Not sure of your size?",
-        "size_guide_label": "Size Guide",
-        "size_guide_url": "/pages/nail-size-guide",
-        "whatsapp_label": "WhatsApp us a photo",
-        "whatsapp_message": "Hi Zuve! Can you help me pick a size for [product]? I will attach a photo of my nails.",
+        "size_link_label": "Find your size ↓",
+        "apply_link_label": "How to apply →",
         "pincode_heading": "When will it arrive?",
         "pincode_note": "Your exact delivery date is confirmed when your order ships.",
         "pincode_error": "Enter a valid 6-digit pincode.",
+        "returns_note": "No returns on press-on nails for hygiene reasons.",
+        "returns_policy_label": "Refund & Replacement Policy",
         "notify_label": "Notify me",
         "notify_text": "This set is sold out. Leave your email and we will tell you when it is back.",
         "notify_placeholder": "Your email",
         "notify_success": "Thank you. We will email you when [product] is back.",
         "show_pair": true,
         "pair_heading": "Make it two",
-        "pair_text": "Add a second set and your order ships free.",
+        "pair_text": "Add a second set and your order ships free (orders from [free_shipping_from]).",
         "show_sticky_bar": true
       }
     },
-    "tabs": {
-      "type": "product-tabs",
+    "about": {
+      "type": "product-about",
+      "settings": {
+        "eyebrow": "The set",
+        "heading": "About",
+        "occasions_label": "Wear it to:",
+        "collection_line": "Part of our [collection] collection."
+      }
+    },
+    "specs": {
+      "type": "product-specs",
+      "settings": {
+        "eyebrow": "Details",
+        "heading": "specifications",
+        "note": "Red text = waiting for client data. Do not publish until filled.",
+        "label_shape": "Shape",
+        "label_length": "Length",
+        "label_style": "Style",
+        "label_tip_colour": "Tip colour",
+        "label_base_colour": "Base colour",
+        "label_finish": "Finish",
+        "label_material": "Material",
+        "label_nails": "Nails per set",
+        "label_sizes": "Sizes in the set",
+        "label_sticks": "How it sticks",
+        "label_apply": "Application time",
+        "label_wear": "Wear time with tabs",
+        "label_reuse": "Reusable",
+        "label_box": "In the box",
+        "label_sku": "SKU",
+        "sticks_text": "24 adhesive tabs included · nail glue not included",
+        "box_text": "[nails] press-on nails, [in_the_box]",
+        "reuse_text": "Yes · up to [CONFIRM] wears",
+        "confirm_generic": "[CONFIRM]",
+        "confirm_base_colour": "[CONFIRM]",
+        "confirm_finish": "[CONFIRM — e.g. glossy]",
+        "confirm_sizes": "[CONFIRM — number of sizes + width range in mm]",
+        "confirm_wear": "[CONFIRM — one tested range]"
+      }
+    },
+    "size": {
+      "type": "product-size",
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "text": "Lay the set out and hold one nail against each natural nail."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "text": "Choose the one that covers your nail from side to side without touching the skin."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "text": "Between two sizes?",
+            "confirm": "[CONFIRM — pick the smaller or the larger, and file the sides?]"
+          }
+        },
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "size": "[Size 0]",
+            "width": "[mm]",
+            "nails": "[n]"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "size": "[Size 1]",
+            "width": "[mm]",
+            "nails": "[n]"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "size": "[Size 2]",
+            "width": "[mm]",
+            "nails": "[n]"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "size": "[… one row per size]",
+            "width": " ",
+            "nails": " "
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ],
+      "settings": {
+        "eyebrow": "Size & fit",
+        "heading_before": "Find your",
+        "heading_after": "size",
+        "intro": "The set has [nails] nails in [CONFIRM] sizes, so you can match one nail to each finger.",
+        "whatsapp_label": "WhatsApp us a photo",
+        "whatsapp_message": "Hi Zuve! Can you help me pick a size for [product]? I will attach a photo of my nails.",
+        "guide_label": "Full Size & Fit Guide",
+        "chart_caption": "[product] size chart",
+        "col_size": "Size",
+        "col_width": "Nail width (mm)",
+        "col_nails": "Nails in set",
+        "chart_note": "One row per size from the client's measurements. A real text table, not an image, so search and AI tools can read it."
+      }
+    },
+    "compare": {
+      "type": "product-compare",
+      "settings": {
+        "eyebrow": "Compare",
+        "versus": "vs",
+        "text": "All three share the same shape, length and nail count. The only difference is the tip colour.",
+        "limit": 2,
+        "row_label": "Detail",
+        "label_tip_colour": "Tip colour",
+        "label_shape": "Shape",
+        "label_length": "Length",
+        "label_material": "Material",
+        "label_nails": "Nails",
+        "label_price": "Price",
+        "label_best_for": "Best for",
+        "confirm": "[CONFIRM]",
+        "this_set": "This set",
+        "bottom_label": "You are viewing this set",
+        "add_label": "Add to bag",
+        "added_label": "Added"
+      }
+    },
+    "reviews": {
+      "type": "product-reviews",
+      "settings": {
+        "heading": "[product] reviews",
+        "empty_text": "No reviews yet. We’ll ask for yours once your order is delivered.",
+        "instagram_label": "See sets on real hands at [instagram] →"
+      }
+    },
+    "information": {
+      "type": "product-information",
       "blocks": {
         "shipping": {
           "type": "group",
@@ -40,7 +221,7 @@
           "type": "group",
           "settings": {
             "heading": "Payment",
-            "text": "<p>UPI, cards, net banking and wallets through [payment_gateway].</p><p>Cash on delivery is available. [CONFIRM: COD fee, if any]</p>"
+            "text": "<p>UPI, cards, net banking and wallets through [payment_gateway].</p><p>Cash on delivery is available for a [cod_fee] handling fee.</p>"
           }
         },
         "returns": {
@@ -66,79 +247,42 @@
         },
         "help": {
           "type": "contact",
-          "settings": { "heading": "Need help?" }
+          "settings": {
+            "heading": "Need help?"
+          }
         }
       },
-      "block_order": ["shipping", "payment", "returns", "damaged", "cancelling", "help"],
+      "block_order": [
+        "shipping",
+        "payment",
+        "returns",
+        "damaged",
+        "cancelling",
+        "help"
+      ],
       "settings": {
-        "tab_description": "Description",
-        "tab_specs": "Specifications",
-        "tab_shipping": "Shipping and Returns",
-        "label_shape": "Shape",
-        "label_length": "Length",
-        "label_style": "Style",
-        "label_colour": "Colour",
-        "label_material": "Material",
-        "label_nails": "Nails in a set",
-        "label_sizes": "Sizes in the set",
-        "label_sticks": "How it sticks",
-        "sticks_text": "24 adhesive tabs in the box. Nail glue is not included.",
-        "label_apply": "Time to apply",
-        "label_box": "In the box",
-        "box_text": "[nails] press on nails, [in_the_box]",
-        "label_sku": "SKU",
-        "specs_note": "Colours may look a little different on your screen.",
-        "policy_label": "Read our full Refund and Replacement Policy",
-        "policy_url": "/policies/refund-policy"
-      }
-    },
-    "also-like": {
-      "type": "product-related",
-      "settings": {
-        "heading": "You may also like",
-        "limit": 4
-      }
-    },
-    "explore": {
-      "type": "product-collections",
-      "blocks": {
-        "dark-feminine": {
-          "type": "tile",
-          "settings": { "collection": "dark-feminine", "text": "Deep reds, burgundy, cat eye and animal print" }
-        },
-        "soft-feminine": {
-          "type": "tile",
-          "settings": { "collection": "soft-feminine", "text": "Nudes, pearls, pastels and florals" }
-        },
-        "bare-necessities": {
-          "type": "tile",
-          "settings": { "collection": "bare-necessities", "text": "[CONFIRM: one short line]" }
-        },
-        "everyday-essentials": {
-          "type": "tile",
-          "settings": { "collection": "everyday-essentials", "text": "[CONFIRM: one short line]" }
-        }
-      },
-      "block_order": ["dark-feminine", "soft-feminine", "bare-necessities", "everyday-essentials"],
-      "settings": {
-        "heading": "Explore other collections",
-        "limit": 3
+        "heading": "Product information",
+        "open_by_default": false,
+        "policy_label": "Read our full Refund and Replacement Policy"
       }
     },
     "faq": {
       "type": "product-faq",
       "settings": {
-        "heading": "[product] questions"
-      }
-    },
-    "reviews": {
-      "type": "product-reviews",
-      "settings": {
-        "heading": "[product] reviews",
-        "empty_text": "No reviews yet. We will ask for yours once your order arrives.",
-        "instagram_label": "See sets on real hands at [instagram]"
+        "eyebrow": "Quick answers",
+        "heading": "[product]",
+        "heading_accent": "questions"
       }
     }
   },
-  "order": ["main", "tabs", "also-like", "explore", "faq", "reviews"]
+  "order": [
+    "main",
+    "about",
+    "specs",
+    "size",
+    "compare",
+    "faq",
+    "reviews",
+    "information"
+  ]
 }

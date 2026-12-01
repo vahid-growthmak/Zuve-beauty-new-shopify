@@ -34,7 +34,7 @@
             ]
           },
           {
-            "title": "Category",
+            "title": "Shop by Category",
             "url": "/collections/all",
             "items": [
               {
@@ -56,7 +56,7 @@
             ]
           },
           {
-            "title": "Shape",
+            "title": "Shop by Shape",
             "url": "/collections/all",
             "items": [
               {
@@ -78,7 +78,7 @@
             ]
           },
           {
-            "title": "Length",
+            "title": "Shop by Length",
             "url": "/collections/all",
             "items": [
               {
@@ -96,7 +96,7 @@
             ]
           },
           {
-            "title": "Finish and Style",
+            "title": "Finish & Style",
             "url": "/collections/all",
             "items": [
               {
@@ -104,7 +104,7 @@
                 "url": "/collections/french-tip-nails"
               },
               {
-                "title": "Cat Eye",
+                "title": "Cat-Eye",
                 "url": "/collections/cat-eye-nails"
               },
               {
@@ -124,122 +124,92 @@
                 "url": "/collections/floral-nails"
               }
             ]
-          },
-          {
-            "title": "Colour",
-            "url": "/collections/all",
-            "items": [
-              {
-                "title": "Red",
-                "url": "/collections/red-nails"
-              },
-              {
-                "title": "Burgundy and Wine",
-                "url": "/collections/burgundy-nails"
-              },
-              {
-                "title": "Pink and Mauve",
-                "url": "/collections/pink-nails"
-              },
-              {
-                "title": "Nude",
-                "url": "/collections/nude-nails"
-              },
-              {
-                "title": "Brown and Mocha",
-                "url": "/collections/brown-nails"
-              },
-              {
-                "title": "White and Pearl",
-                "url": "/collections/white-nails"
-              },
-              {
-                "title": "Blue",
-                "url": "/collections/blue-nails"
-              },
-              {
-                "title": "Purple and Lilac",
-                "url": "/collections/purple-nails"
-              },
-              {
-                "title": "Green",
-                "url": "/collections/green-nails"
-              },
-              {
-                "title": "Pastels",
-                "url": "/collections/pastel-nails"
-              }
-            ]
-          },
-          {
-            "title": "Occasion",
-            "url": "/collections/all",
-            "items": [
-              {
-                "title": "Festive Wear",
-                "url": "/collections/festive-nails"
-              },
-              {
-                "title": "Brides and Bridesmaids",
-                "url": "/collections/bridal-nails"
-              },
-              {
-                "title": "Wedding Guest Wear",
-                "url": "/collections/wedding-guest-nails"
-              },
-              {
-                "title": "Party Wear",
-                "url": "/collections/party-nails"
-              },
-              {
-                "title": "Office Wear",
-                "url": "/collections/office-nails"
-              },
-              {
-                "title": "Everyday Wear",
-                "url": "/collections/everyday-nails"
-              },
-              {
-                "title": "Date Night Wear",
-                "url": "/collections/date-night-nails"
-              },
-              {
-                "title": "Valentine Wear",
-                "url": "/collections/valentines-nails"
-              }
-            ]
           }
         ]
       },
       {
-        "title": "Nail School",
-        "url": "/pages/nail-school",
+        "title": "Shop by Colour",
+        "url": "/collections/red-nails",
         "items": [
           {
-            "title": "How to Apply",
-            "url": "/pages/how-to-apply-press-on-nails"
+            "title": "Red",
+            "url": "/collections/red-nails"
           },
           {
-            "title": "How to Remove and Reuse",
-            "url": "/pages/how-to-reuse-press-on-nails"
+            "title": "Burgundy & Wine",
+            "url": "/collections/burgundy-nails"
           },
           {
-            "title": "Nail Size Guide",
-            "url": "/pages/nail-size-guide"
+            "title": "Pink & Mauve",
+            "url": "/collections/pink-nails"
           },
           {
-            "title": "Nail Shape Guide",
-            "url": "/blogs/news/nail-shape-guide-almond-coffin-square"
+            "title": "Nude",
+            "url": "/collections/nude-nails"
           },
           {
-            "title": "Safety and Materials",
-            "url": "/pages/safety-and-materials"
+            "title": "Brown & Mocha",
+            "url": "/collections/brown-nails"
+          },
+          {
+            "title": "White & Pearl",
+            "url": "/collections/white-nails"
+          },
+          {
+            "title": "Blue",
+            "url": "/collections/blue-nails"
+          },
+          {
+            "title": "Purple & Lilac",
+            "url": "/collections/purple-nails"
+          },
+          {
+            "title": "Green",
+            "url": "/collections/green-nails"
+          },
+          {
+            "title": "Pastels",
+            "url": "/collections/pastel-nails"
           }
         ]
       },
       {
-        "title": "Blog",
-        "url": "/blogs/news"
+        "title": "Shop by Occasion",
+        "url": "/collections/festive-nails",
+        "items": [
+          {
+            "title": "Festive Wear",
+            "url": "/collections/festive-nails"
+          },
+          {
+            "title": "Brides & Bridesmaids",
+            "url": "/collections/bridal-nails"
+          },
+          {
+            "title": "Wedding Guest Wear",
+            "url": "/collections/wedding-guest-nails"
+          },
+          {
+            "title": "Party Wear",
+            "url": "/collections/party-nails"
+          },
+          {
+            "title": "Office Wear",
+            "url": "/collections/office-nails"
+          },
+          {
+            "title": "Everyday Wear",
+            "url": "/collections/everyday-nails"
+          },
+          {
+            "title": "Date Night Wear",
+            "url": "/collections/date-night-nails"
+          },
+          {
+            "title": "Valentine Wear",
+            "url": "/collections/valentines-nails"
+          }
+        ]
       },
       {
         "title": "About Us",
@@ -298,15 +268,15 @@
         "url": "/pages/nail-school"
       },
       {
-        "title": "How to Apply Press On Nails",
+        "title": "How to Apply Press-On Nails",
         "url": "/pages/how-to-apply-press-on-nails"
       },
       {
-        "title": "How to Remove and Reuse",
+        "title": "How to Remove & Reuse",
         "url": "/pages/how-to-reuse-press-on-nails"
       },
       {
-        "title": "Nail Size and Fit Guide",
+        "title": "Nail Size & Fit Guide",
         "url": "/pages/nail-size-guide"
       },
       {
@@ -314,15 +284,11 @@
         "url": "/blogs/news/nail-shape-guide-almond-coffin-square"
       },
       {
-        "title": "Safety and Materials",
-        "url": "/pages/safety-and-materials"
-      },
-      {
-        "title": "Press On Nails vs Nail Extensions",
+        "title": "Press-On Nails vs Nail Extensions",
         "url": "/pages/press-on-nails-vs-nail-extensions"
       },
       {
-        "title": "Blog",
+        "title": "Journal",
         "url": "/blogs/news"
       }
     ]
@@ -344,7 +310,7 @@
         "url": "/policies/shipping-policy"
       },
       {
-        "title": "Refund and Replacement Policy",
+        "title": "Refund & Replacement Policy",
         "url": "/policies/refund-policy"
       },
       {

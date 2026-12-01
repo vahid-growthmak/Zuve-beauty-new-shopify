@@ -5,8 +5,11 @@ plus the tooling that builds its CSS and seeds a store with its content.
 The theme folders sit at the repo root, so the repo can be connected
 directly with Shopify's GitHub integration.
 
-The spec is the four client documents in `Updation/` (final, November 2026):
-Global Layout, Homepage, Collection Page and Product Page.
+The design is `Zuve Beauty — Final Homepage Design.pdf` in the repo root
+(home pages 1–7, collection 8–12, product 13–15). It is the newest source and
+overrides the four client documents in `Updation/` (Global Layout, Homepage,
+Collection Page, Product Page), which still hold the longer copy, the
+collection list and the client's open questions.
 
 ```
 assets/  config/  layout/  locales/  sections/  snippets/  templates/
@@ -30,11 +33,12 @@ CONTRACT.md Section names, setting IDs and metafield keys shared by the theme an
 | Blog | Blog `news` + articles with metafields |
 | Legal policies | Shopify's own policies (`/policies/*`) |
 | Figures, claims, contact details | Theme settings → Policies & claims, Contact & social |
-| Navigation | Menus: `main-menu` (Home · Shop ▾ 7-column mega menu · Nail School ▾ · Blog · About Us), `footer-shop`, `footer-nail-school`, `footer-help`, `footer-company`, `footer-legal`, `mobile-help`. Collection links hide until the collection has 4 products (Theme settings → Navigation) |
+| Navigation | Menus: `main-menu` (Home · Shop ▾ mega menu · Shop by Colour ▾ · Shop by Occasion ▾ · About Us), `footer-shop`, `footer-nail-school`, `footer-help`, `footer-company`, `footer-legal`, `mobile-help`. Collection links hide until the collection has 4 products (Theme settings → Navigation) |
 | Bag and checkout | Shopify's cart (AJAX Cart API) and checkout |
 | 10% sign-up | Shopify customer form: sign-ups land in Customers, tagged `newsletter`. A WhatsApp option appears once a number is set |
 | Contact form | Shopify contact form: messages go to the store email |
-| Styling | Brand tokens (Ink, Cream, Wine, Blush, Deep wine) and Tailwind v4 compiled to one CSS file; motion is CSS + IntersectionObserver; icons are `snippets/icon.liquid` |
+| Styling | Brand tokens (Ink, Cream, Wine, Blush, Deep wine) and Tailwind v4 compiled to one CSS file; headings pair bold uppercase Inter Tight with Instrument Serif italic; motion is CSS + IntersectionObserver; icons are `snippets/icon.liquid` |
+| Saved sets | A heart on every product card, kept in the shopper's browser; `/pages/wishlist` lists them |
 | Fonts | Inter Tight + Instrument Serif, self-hosted in `assets/` |
 | Delivery checker | States the policy times for a pincode, never a guessed date, until a Shiprocket lookup is wired in (`assets/delivery-estimate.js`) |
 | Images | `snippets/media-image.liquid` (Shopify CDN sizes for uploaded images, theme assets as fallback) |
@@ -159,17 +163,37 @@ These can't be done from the theme or the Admin API:
 
 ## Things still waiting on the client
 
-From the four docs: the 10% offer channel (WhatsApp, email or both), the
-WhatsApp number, the COD fee, wear time, prices that differ between the master
-sheet and the live site, nail counts (Leopard Chic, Red Flag Energy, Glazed
-Blush, Eyes That Lie), which sets are soft gel, Eyes That Lie's shape, length
-and colour, publishing the 14 unpublished sets, Bare Basics vs Bare
-Necessities (where "Shop Bare Basics" links), occasion tags, at least 2 more
-Everyday Essentials sets, sizes in each set, the legal company name, grievance
-officer / manufacturer / country of origin (needed from 1 January 2027),
-founder names and photo, order-by dates, real product photos, and the
-application and creator videos. The Festive and Valentine homepage tabs have
-no doc copy yet; their text comes from the collection intros.
+Every item from the four documents' confirm lists, in one place.
+
+| # | Item | Where it shows |
+|---|---|---|
+| 1 | The 10% offer channel: WhatsApp, email or both | Announcement bar, homepage sign-up, footer |
+| 2 | WhatsApp number (is it +91 99953 62285?) | Footer, size help, contact, every WhatsApp button |
+| 3 | Cash on delivery fee (the site now states ₹100) | Trust bars, product page, shipping policy |
+| 4 | Wear time with the adhesive tabs, and the tested reuse count | Homepage FAQ, comparison table, product specifications |
+| 5 | Prices: 13 products differ between the master sheet and the live site; 6 nail-art sets have sale and original prices swapped | Every price and the "Save X%" marks |
+| 6 | Nail counts for Leopard Chic, Red Flag Energy, Glazed Blush and Eyes That Lie | Product cards, specifications, filters |
+| 7 | Which sets are soft gel (live titles say all; the master sheet says 9) | The Soft Gel collection, product specifications |
+| 8 | Eyes That Lie: no shape, length or colour in the master sheet | It can't appear on any shape, length or colour page |
+| 9 | Publish the 14 unpublished sets | Short, Long, Coffin and Green stay hidden until then |
+| 10 | Bare Basics (17 sets at ₹450) vs Bare Necessities: where "Shop Bare Basics" and "Shop sets from ₹450" link | Homepage sections 9 and 11 |
+| 11 | Occasion tags for every product | 7 of the 8 occasion pages |
+| 12 | At least 2 more Everyday Essentials sets | The page needs 4 to appear in menus |
+| 13 | Which sizes are in each set (12, 15 and 24 nail sets), with widths in mm | Product "Sizes in the set" row and the size chart |
+| 14 | Legal company name (Terms say "ZUVĒ BEAUTY", elsewhere "Zuve Beauty Private Limited") | Footer, policies |
+| 15 | Grievance officer, manufacturer and country of origin | Required on the site from 1 January 2027 |
+| 16 | Founder names and a real photo | Homepage founder section |
+| 17 | Order-by dates for the current season | Homepage occasions, occasion collection pages |
+| 18 | Real product photos (4 per set) and the application and creator videos | Galleries, homepage, reviews |
+| 19 | One short line for Everyday Essentials | Product page "Explore other collections" |
+| 20 | "54 designs": all 54 need to be live at launch | Homepage hero, comparison, Zuve Beauty in brief |
+
+Two more that came out of the build: the Festive and Valentine homepage tabs
+have no copy in the documents, so their text comes from the collection intros;
+and nine sets the documents name (Roses No Rules, Scarlet Glow, Siren Wine,
+Sahara Chic, Ocean Luxe, Sugar Bow, Polka Doll, Petal Haze, Purple Hush) are
+in the repo as `sample` products built only from the facts the documents
+state, pending the master sheet.
 
 ## Deploying and the GitHub sync
 

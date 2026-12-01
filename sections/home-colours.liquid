@@ -1,22 +1,31 @@
 {%- comment -%}
-  Homepage §7 Shop by colour. H2, one line, 10 tiles: a photo of a set in that
-  colour with the colour name under it. Phones: one row that scrolls sideways;
-  tablets and up: 5 by 2.
+  Homepage "SHOP BY colour" (PDF page 2). H2 on the left, the "All colours"
+  link on the right, then round photo tiles with the colour name centred under
+  each. Tablets and up: one row that shares the width; phones: one row that
+  scrolls sideways.
   Photo: the tile's image, else the picked product's photo, else the
   collection's image, else a theme asset, else a "[PRODUCT PHOTO]" placeholder.
   Tiles hide while their collection has fewer than menu_min_products (4)
   products (Global Layout §1, e.g. Green today).
 {%- endcomment -%}
-{%- assign min_products = settings.menu_min_products | default: 4 -%}
-<section aria-labelledby="{{ section.id }}-title" class="px-gutter overflow-hidden py-16 md:py-20 lg:py-24">
-  <div data-reveal class="max-w-[40rem]">
-    <h2 id="{{ section.id }}-title" class="text-h2">{{ section.settings.heading }}</h2>
-    {%- if section.settings.text != blank -%}
-      <p class="mt-4 text-[15px] leading-relaxed text-mist sm:text-base">{{ section.settings.text }}</p>
+{%- liquid
+  assign min_products = settings.menu_min_products | default: 4
+  assign title_id = section.id | append: '-title'
+-%}
+<section aria-labelledby="{{ title_id }}" class="px-gutter overflow-hidden py-16 md:py-20 lg:py-24">
+  <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+    {%- render 'section-title',
+      top: section.settings.heading_top,
+      bottom: section.settings.heading_bottom,
+      id: title_id,
+      class: 'max-w-[40rem]'
+    -%}
+    {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+      <a href="{{ section.settings.link_url }}" class="text-link shrink-0 text-sm font-semibold">{{ section.settings.link_label }}</a>
     {%- endif -%}
   </div>
 
-  <ul class="no-scrollbar bleed-right mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain md:mt-10 md:mr-0 md:grid md:grid-cols-5 md:gap-4 md:overflow-visible md:pr-0 lg:gap-5">
+  <ul class="no-scrollbar bleed-right mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain md:mt-10 md:mr-0 md:grid md:grid-flow-col md:auto-cols-fr md:overflow-visible md:pr-0 lg:gap-5">
     {%- for block in section.blocks -%}
       {%- liquid
         assign c = block.settings.collection
@@ -28,33 +37,30 @@
         assign alt = ''
         if photo == blank and p != blank and p.featured_image != blank
           assign photo = p.featured_image
-          assign alt = p.title | remove: ' Press On Nails' | append: ' press on nails'
+          assign alt = p.title | remove: ' Press-On Nails' | append: ' press-on nails'
         endif
         if photo == blank and c.image != blank
           assign photo = c.image
         endif
       -%}
-      <li class="w-[38%] shrink-0 snap-start sm:w-[27%] md:w-auto" {{ block.shopify_attributes }}>
-        <a href="{{ c.url }}" class="group block">
-          <span class="relative block aspect-[4/5] overflow-hidden rounded-2xl bg-blush">
+      <li class="w-[34%] shrink-0 snap-start sm:w-[24%] md:w-auto" {{ block.shopify_attributes }}>
+        <a href="{{ c.url }}" class="group block text-center">
+          <span class="relative block aspect-square overflow-hidden rounded-full bg-blush">
             {%- if photo != blank or block.settings.image_asset != blank -%}
               {%- render 'media-image',
                 image: photo,
                 asset: block.settings.image_asset,
                 alt: alt,
-                sizes: '(min-width: 768px) 18vw, 38vw',
+                sizes: '(min-width: 768px) 14vw, 34vw',
                 width: 800,
-                height: 1000,
+                height: 800,
                 class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
               -%}
             {%- else -%}
-              <span class="absolute inset-0 grid place-items-center text-[11px] font-semibold tracking-widest text-mist uppercase">[Product photo]</span>
+              <span class="absolute inset-0 grid place-items-center px-3 text-center text-[11px] font-semibold tracking-widest text-mist uppercase">[Product photo]</span>
             {%- endif -%}
           </span>
-          <span class="mt-2.5 flex items-start gap-2 text-[15px] leading-snug font-medium">
-            {%- render 'colour-swatch', handle: c.handle, class: 'mt-1' -%}
-            <span>{{ block.settings.label }}</span>
-          </span>
+          <span class="mt-3 block text-[13px] leading-snug font-medium transition-colors group-hover:text-wine sm:text-sm">{{ block.settings.label }}</span>
         </a>
       </li>
     {%- endfor -%}
@@ -65,9 +71,11 @@
 {
   "name": "Home: colours",
   "settings": [
-    { "type": "paragraph", "content": "Homepage §7. Tiles hide while their collection has fewer than Theme settings → Navigation → minimum products." },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by colour" },
-    { "type": "text", "id": "text", "label": "Text", "default": "Find your shade in one tap." }
+    { "type": "paragraph", "content": "PDF page 2. Tiles hide while their collection has fewer than Theme settings → Navigation → minimum products." },
+    { "type": "text", "id": "heading_top", "label": "Heading", "default": "Shop by" },
+    { "type": "text", "id": "heading_bottom", "label": "Heading, italic half", "default": "colour" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "All colours" },
+    { "type": "url", "id": "link_url", "label": "Link" }
   ],
   "blocks": [
     {

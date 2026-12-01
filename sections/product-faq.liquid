@@ -1,20 +1,36 @@
 {%- comment -%}
-  Product §8 Product FAQs: "[Name] questions" and the product's own questions
-  from the custom.faqs metafield (JSON: [{"q": "…", "a": "…"}]), as an
-  accordion with the first one open. Answers stay in the page code when
-  closed. About 760px wide on desktop. Hidden when the product has no FAQs.
+  Product FAQs (Product Page doc §8): "[Name] questions", the six questions
+  about this set only, from the custom.faqs metafield
+  (JSON: [{"q": "…", "a": "…"}]). Rows open with a + / − sign and the answers
+  stay in the page code when closed, matching the accordions on PDF pages 7
+  and 11. Hidden when the product has no FAQs.
+
+  The design PDF doesn't draw this section; it's here because the Product Page
+  document asks for it and the answers are real, product-specific copy that
+  search and AI tools quote. Remove the section in the theme editor to drop it.
 {%- endcomment -%}
 {%- assign faqs = product.metafields.custom.faqs.value -%}
 {%- if faqs != blank and faqs.size > 0 -%}
   {%- liquid
-    assign name = product.title | remove: ' Press On Nails' | remove: ' press on nails' | strip
+    assign name = product.title | remove: ' Press-On Nails' | remove: ' press-on nails' | strip
     assign heading = section.settings.heading | replace: '[product]', name
+    assign accent = section.settings.heading_accent | replace: '[product]', name
     assign faq_group = 'product-faq-' | append: section.id
   -%}
-  <section class="px-gutter py-14 md:py-16 lg:py-24">
+  <section class="px-gutter pb-14 md:pb-16 lg:pb-20">
     <div data-reveal class="mx-auto max-w-[47.5rem]">
-      {%- render 'section-title', top: heading -%}
-      {%- render 'faq-list', items: faqs, group: faq_group, first_open: true, class: 'mt-6 md:mt-8' -%}
+      {%- render 'section-title', top: heading, bottom: accent, eyebrow: section.settings.eyebrow, eyebrow_class: 'text-mist' -%}
+      <div class="mt-6 border-t border-line md:mt-8">
+        {%- for item in faqs -%}
+          <details class="faq-row group border-b border-line" name="{{ faq_group }}"{% if forloop.first %} open{% endif %}>
+            <summary class="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-medium md:text-[17px]">
+              <span>{% render 'policy-text', text: item.q %}</span>
+              <span aria-hidden="true" class="faq-sign relative size-4 shrink-0 text-mist"></span>
+            </summary>
+            <div class="max-w-[46rem] pb-5 text-[15px] leading-relaxed text-mist">{% render 'policy-text', text: item.a %}</div>
+          </details>
+        {%- endfor -%}
+      </div>
     </div>
   </section>
 {%- endif -%}
@@ -24,13 +40,10 @@
   "name": "Product FAQs",
   "class": "section-product-faq",
   "settings": [
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
-      "default": "[product] questions",
-      "info": "[product] is the product name. Questions come from the product's Product FAQs field (custom.faqs)."
-    }
+    { "type": "paragraph", "content": "Questions about this set only, from the product's FAQs metafield. The section hides itself when a product has none." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Quick answers" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "[product]", "info": "[product] becomes the set's name." },
+    { "type": "text", "id": "heading_accent", "label": "Heading, italic half", "default": "questions" }
   ],
   "presets": [{ "name": "Product FAQs" }]
 }

@@ -1,32 +1,45 @@
 {%- comment -%}
-  Homepage §9 Press on nails vs salon extensions. Small label, H2, short text,
-  then a real HTML table (AI search quotes it) with the Zuve column
-  highlighted. Phones keep the table: the first column stays put and the rest
-  scrolls sideways. Each row is a block; figures use policy tokens.
+  Homepage "PRESS-ON NAILS vs salon extensions" (PDF page 3). Small label, H2,
+  short text and the "Full comparison" link, then a real HTML table (AI search
+  quotes it) with the Zuve column highlighted: dark header, blush body.
+  Phones keep the table: the first column stays put and the rest scrolls
+  sideways. Each row is a block; figures use policy tokens.
+  [TESTED REUSE COUNT] in the "Reusable" row stays a visible placeholder until
+  the client confirms the tested figure.
   [CONFIRM] Where the "from [price_from]" sets live (button collection).
 {%- endcomment -%}
-{%- assign rows = section.blocks | where: 'type', 'row' -%}
-<section aria-labelledby="{{ section.id }}-title" class="px-gutter py-16 md:py-20 lg:py-24">
-  <div data-reveal class="max-w-[46rem]">
-    {%- if section.settings.eyebrow != blank -%}
-      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
-    {%- endif -%}
-    <h2 id="{{ section.id }}-title" class="text-h2 mt-3">{{ section.settings.heading }}</h2>
-    {%- if section.settings.text != blank -%}
-      <p class="mt-4 text-[15px] leading-relaxed text-mist sm:text-base">{% render 'policy-text', text: section.settings.text %}</p>
+{%- liquid
+  assign rows = section.blocks | where: 'type', 'row'
+  assign title_id = section.id | append: '-title'
+-%}
+<section aria-labelledby="{{ title_id }}" class="px-gutter py-16 md:py-20 lg:py-24">
+  <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
+    <div data-reveal class="max-w-[46rem]">
+      {%- render 'section-title',
+        eyebrow: section.settings.eyebrow,
+        top: section.settings.heading_top,
+        bottom: section.settings.heading_bottom,
+        id: title_id
+      -%}
+      {%- if section.settings.text != blank -%}
+        <p class="mt-4 text-[15px] leading-relaxed text-mist sm:text-base">{% render 'policy-text', text: section.settings.text %}</p>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
+      <a href="{{ section.settings.link_url }}" class="text-link shrink-0 text-sm font-semibold">{{ section.settings.link_label }}</a>
     {%- endif -%}
   </div>
 
   {%- if rows.size > 0 -%}
-    <div role="region" aria-labelledby="{{ section.id }}-title" tabindex="0" class="mt-8 overflow-x-auto overscroll-x-contain rounded-2xl border border-line md:mt-10">
-      <table class="w-full min-w-[40rem] border-collapse text-left text-sm sm:text-[15px]">
-        <caption class="sr-only">{{ section.settings.heading }}</caption>
+    <div role="region" aria-labelledby="{{ title_id }}" tabindex="0" class="mt-8 overflow-x-auto overscroll-x-contain rounded-2xl border border-line md:mt-10">
+      <table class="w-full min-w-[44rem] border-collapse text-left text-sm sm:text-[15px]">
+        <caption class="sr-only">{{ section.settings.heading_top }} {{ section.settings.heading_bottom }}</caption>
         <thead>
           <tr>
             <td class="sticky left-0 z-10 w-28 bg-cream shadow-[1px_0_0_var(--color-line)] sm:w-40"></td>
-            <th scope="col" class="px-4 py-4 align-bottom font-semibold sm:px-5">{{ section.settings.col_salon }}</th>
-            <th scope="col" class="px-4 py-4 align-bottom font-semibold sm:px-5">{{ section.settings.col_cheap }}</th>
-            <th scope="col" class="bg-deep-wine px-4 py-4 align-bottom font-semibold text-cream sm:px-5">{{ section.settings.col_zuve }}</th>
+            <th scope="col" class="px-4 py-4 align-bottom text-[11px] font-semibold tracking-[0.1em] uppercase sm:px-5 sm:text-xs">{{ section.settings.col_salon }}</th>
+            <th scope="col" class="px-4 py-4 align-bottom text-[11px] font-semibold tracking-[0.1em] uppercase sm:px-5 sm:text-xs">{{ section.settings.col_cheap }}</th>
+            <th scope="col" class="bg-deep-wine px-4 py-4 align-bottom text-[11px] font-semibold tracking-[0.1em] text-cream uppercase sm:px-5 sm:text-xs">{{ section.settings.col_zuve }}</th>
           </tr>
         </thead>
         <tbody>
@@ -58,38 +71,31 @@
     </div>
   {%- endif -%}
 
-  <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 md:mt-10">
-    {%- if section.settings.button_label != blank and section.settings.button_collection != blank -%}
-      <a href="{{ section.settings.button_collection.url }}" class="btn btn-primary w-full sm:w-auto">{% render 'policy-text', text: section.settings.button_label %}</a>
-    {%- endif -%}
-    {%- if section.settings.link_label != blank and section.settings.link_url != blank -%}
-      <a href="{{ section.settings.link_url }}" class="group text-link justify-center gap-2 font-semibold sm:justify-start">
-        {{- section.settings.link_label -}}
-        {%- render 'icon', name: 'arrow-right', class: 'size-4 transition-transform group-hover:translate-x-1' -%}
-      </a>
-    {%- endif -%}
-  </div>
+  {%- if section.settings.button_label != blank and section.settings.button_collection != blank -%}
+    <a href="{{ section.settings.button_collection.url }}" class="btn btn-primary mt-8 w-full sm:w-auto md:mt-10">{% render 'policy-text', text: section.settings.button_label %}</a>
+  {%- endif -%}
 </section>
 
 {% schema %}
 {
   "name": "Home: comparison",
   "settings": [
-    { "type": "paragraph", "content": "Homepage §9. A real HTML table; each row is a block. Tokens such as [salon_price] or [price_from] come from Theme settings → Policies & claims." },
-    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Skip the salon bill" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Press on nails vs salon extensions" },
+    { "type": "paragraph", "content": "PDF page 3. A real HTML table; each row is a block. Tokens such as [salon_price] or [price_from] come from Theme settings → Policies & claims." },
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "You've seen the bill" },
+    { "type": "text", "id": "heading_top", "label": "Heading", "default": "Press-on nails" },
+    { "type": "text", "id": "heading_bottom", "label": "Heading, italic half", "default": "vs salon extensions" },
     {
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "A salon set can cost [salon_price] and take up to 2 hours. A Zuve set starts at [price_from] and goes on at home in [apply_time]. No drilling and no harsh removal."
+      "default": "A salon set costs [salon_price] a visit and takes up to two hours. A Zuve set starts at [price_from], goes on at home in [apply_time], and comes off without drilling."
     },
     { "type": "text", "id": "col_salon", "label": "Column 1 heading", "default": "Salon extensions" },
-    { "type": "text", "id": "col_cheap", "label": "Column 2 heading", "default": "Cheap press ons" },
-    { "type": "text", "id": "col_zuve", "label": "Column 3 heading (highlighted)", "default": "Zuve press on nails" },
+    { "type": "text", "id": "col_cheap", "label": "Column 2 heading", "default": "Cheap press-ons" },
+    { "type": "text", "id": "col_zuve", "label": "Column 3 heading (highlighted)", "default": "Zuve press-ons" },
     { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop sets from [price_from]" },
     { "type": "collection", "id": "button_collection", "label": "Button collection", "info": "[CONFIRM] where the sets from [price_from] live." },
-    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read the full comparison" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Full comparison" },
     { "type": "url", "id": "link_url", "label": "Link" }
   ],
   "blocks": [
@@ -98,9 +104,9 @@
       "name": "Table row",
       "settings": [
         { "type": "text", "id": "label", "label": "Row heading", "default": "Cost" },
-        { "type": "text", "id": "salon", "label": "Salon extensions", "default": "[salon_price] a visit" },
-        { "type": "text", "id": "cheap", "label": "Cheap press ons", "default": "Low" },
-        { "type": "text", "id": "zuve", "label": "Zuve press on nails", "default": "From [price_from] a set" }
+        { "type": "text", "id": "salon", "label": "Salon extensions", "default": "[salon_price] per visit" },
+        { "type": "text", "id": "cheap", "label": "Cheap press-ons", "default": "Low upfront" },
+        { "type": "text", "id": "zuve", "label": "Zuve press-ons", "default": "From [price_from] a set" }
       ]
     }
   ],

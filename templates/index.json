@@ -1,18 +1,18 @@
 /*
- * Homepage: Zuve_02_Homepage (26 November 2026), sections 3 to 17 in order,
- * one section each, then the homepage structured data.
- * The announcement bar and header (§1, §2) come from the header group and
- * the footer (§18) from the footer group. Text in [BRACKETS] is waiting on the client.
+ * Homepage, built to "Zuve Beauty — Final Homepage Design" (PDF pages 1 to 7),
+ * top to bottom, then the homepage structured data.
+ * The announcement bar and header come from the header group and the footer
+ * from the footer group. Text in [BRACKETS] is waiting on the client.
  */
 {
   "sections": {
     "hero": {
       "type": "home-hero",
       "settings": {
-        "eyebrow": "Reusable press on nails · Designed in India",
+        "eyebrow": "Reusable press-on nails · Designed in India",
         "heading_first": "Soft today.",
         "heading_second": "Bold tomorrow.",
-        "subline": "Press on nails for every mood.",
+        "subline": "Press-on nails for every mood.",
         "text": "Get a salon look at home in [apply_time]. Choose from 54 designs starting at [price_from]. We deliver across India.",
         "primary_label": "Shop bestsellers",
         "primary_link": "/collections/bestsellers",
@@ -59,7 +59,8 @@
         "tab-new-in"
       ],
       "settings": {
-        "heading": "Shop press on nails",
+        "heading_top": "Shop",
+        "heading_bottom": "press-on nails",
         "limit": 8
       }
     },
@@ -71,7 +72,8 @@
           "settings": {
             "shape": "Almond",
             "title": "Almond",
-            "text": "Slim and tapered. Our most worn shape.",
+            "text": "Slim, tapered, the most-worn shape",
+            "link_label": "Shop almond",
             "collection": "almond-nails"
           }
         },
@@ -80,7 +82,8 @@
           "settings": {
             "shape": "Oval",
             "title": "Oval",
-            "text": "Soft and rounded. Easy every day.",
+            "text": "Soft and rounded, easy every day",
+            "link_label": "Shop oval",
             "collection": "oval-nails"
           }
         },
@@ -89,7 +92,8 @@
           "settings": {
             "shape": "Square",
             "title": "Square",
-            "text": "A clean straight edge for a bold look.",
+            "text": "Clean straight edge, bold finish",
+            "link_label": "Shop square",
             "collection": "square-nails"
           }
         },
@@ -98,7 +102,8 @@
           "settings": {
             "shape": "Coffin",
             "title": "Coffin",
-            "text": "Tapered sides with a flat tip.",
+            "text": "Tapered sides, flat tip, statement",
+            "link_label": "Shop coffin",
             "collection": "coffin-nails"
           }
         },
@@ -126,15 +131,22 @@
         "finish-french": {
           "type": "finish",
           "settings": {
-            "label": "French Tips",
+            "label": "French tips",
             "collection": "french-tip-nails"
           }
         },
         "finish-cat-eye": {
           "type": "finish",
           "settings": {
-            "label": "Cat Eye",
+            "label": "Cat-eye",
             "collection": "cat-eye-nails"
+          }
+        },
+        "finish-floral": {
+          "type": "finish",
+          "settings": {
+            "label": "Floral",
+            "collection": "floral-nails"
           }
         },
         "finish-glossy": {
@@ -154,15 +166,8 @@
         "finish-matte": {
           "type": "finish",
           "settings": {
-            "label": "Matte",
+            "label": "Velvet matte",
             "collection": "matte-nails"
-          }
-        },
-        "finish-floral": {
-          "type": "finish",
-          "settings": {
-            "label": "Floral",
-            "collection": "floral-nails"
           }
         }
       },
@@ -176,14 +181,15 @@
         "length-long",
         "finish-french",
         "finish-cat-eye",
+        "finish-floral",
         "finish-glossy",
         "finish-shimmer",
-        "finish-matte",
-        "finish-floral"
+        "finish-matte"
       ],
       "settings": {
-        "heading": "Shop by shape, length and finish",
-        "text": "Pick the shape you already love at the salon. Almond and oval are easy for every day. Square and coffin give a bolder look.",
+        "heading_top": "Shop by shape,",
+        "heading_bottom": "length & finish",
+        "text": "Pick the silhouette you already love at the salon. Almond and oval suit everyday wear; square and coffin make a sharper statement.",
         "guide_label": "Nail shape guide",
         "guide_link": "/blogs/news/nail-shape-guide-almond-coffin-square",
         "length_label": "Length",
@@ -205,7 +211,7 @@
         "colour-burgundy": {
           "type": "colour",
           "settings": {
-            "label": "Burgundy and Wine",
+            "label": "Burgundy & Plum",
             "collection": "burgundy-nails",
             "image_asset": "burgundy-car.jpg",
             "product": "burgundy-velvet-matte"
@@ -214,7 +220,7 @@
         "colour-pink": {
           "type": "colour",
           "settings": {
-            "label": "Pink and Mauve",
+            "label": "Pink",
             "collection": "pink-nails",
             "image_asset": "mauve-gold-rings.jpg",
             "product": "peachy-pink-glossy"
@@ -229,22 +235,22 @@
             "image_asset": "nude-glass.jpg"
           }
         },
-        "colour-brown": {
-          "type": "colour",
-          "settings": {
-            "label": "Brown and Mocha",
-            "collection": "brown-nails",
-            "image_asset": "leopard-print.jpg",
-            "product": "mocha-glossy"
-          }
-        },
         "colour-white": {
           "type": "colour",
           "settings": {
-            "label": "White and Pearl",
+            "label": "White & Pearl",
             "collection": "white-nails",
             "image_asset": "white-french-gold-rings.jpg",
             "product": "white-pearl-shimmer-cat-eye"
+          }
+        },
+        "colour-brown": {
+          "type": "colour",
+          "settings": {
+            "label": "Brown",
+            "collection": "brown-nails",
+            "image_asset": "leopard-print.jpg",
+            "product": "mocha-glossy"
           }
         },
         "colour-blue": {
@@ -259,7 +265,7 @@
         "colour-purple": {
           "type": "colour",
           "settings": {
-            "label": "Purple and Lilac",
+            "label": "Purple & Lilac",
             "collection": "purple-nails",
             "image_asset": "lace-glove-portrait.jpg",
             "product": "lilac-shimmer-cat-eye"
@@ -287,33 +293,37 @@
         "colour-burgundy",
         "colour-pink",
         "colour-nude",
-        "colour-brown",
         "colour-white",
+        "colour-brown",
         "colour-blue",
         "colour-purple",
         "colour-green",
         "colour-pastel"
       ],
       "settings": {
-        "heading": "Shop by colour",
-        "text": "Find your shade in one tap."
+        "heading_top": "Shop by",
+        "heading_bottom": "colour",
+        "link_label": "All colours",
+        "link_url": "/collections/all"
       }
     },
     "mood": {
       "type": "home-mood",
       "settings": {
         "eyebrow": "Pick your mood",
-        "heading": "Soft Feminine or Dark Feminine",
+        "heading_soft": "Soft Feminine",
+        "heading_join": "or",
+        "heading_dark": "Dark Feminine",
         "toggle_label": "Pick your mood",
         "soft_label": "Soft Feminine",
-        "soft_text": "Nudes, pearls, pastels and florals. Made for everyday wear, brunches, mehndi and bridal mornings.",
+        "soft_text": "Nudes, pearls, pastels and florals for everyday wear, bridal mornings, mehndi and gifting.",
         "soft_products": [],
         "soft_collection": "soft-feminine",
         "soft_button": "Shop Soft Feminine",
-        "soft_image_asset": "pink-french-sweater.jpg",
-        "soft_image_alt": "Soft pink French tip press on nails with a cream sweater",
+        "soft_image_asset": "white-silk.jpg",
+        "soft_image_alt": "Soft floral press-on nails resting on white silk",
         "dark_label": "Dark Feminine",
-        "dark_text": "Deep reds, burgundy, cat eye and animal print. Made for evenings out, parties and date nights.",
+        "dark_text": "Deep reds, burgundy, cat-eye and animal print for evenings out, parties and date nights.",
         "dark_products": [
           "royal-obsession",
           "unapologetic-red",
@@ -322,7 +332,7 @@
         "dark_collection": "dark-feminine",
         "dark_button": "Shop Dark Feminine",
         "dark_image_asset": "lace-glove.jpg",
-        "dark_image_alt": "Deep wine cat eye press on nails with a black lace glove"
+        "dark_image_alt": "Deep wine cat-eye press-on nails with a black lace glove"
       }
     },
     "comparison": {
@@ -332,8 +342,8 @@
           "type": "row",
           "settings": {
             "label": "Cost",
-            "salon": "[salon_price] a visit",
-            "cheap": "Low",
+            "salon": "[salon_price] per visit",
+            "cheap": "Low upfront",
             "zuve": "From [price_from] a set"
           }
         },
@@ -341,7 +351,7 @@
           "type": "row",
           "settings": {
             "label": "Time",
-            "salon": "[salon_time] plus travel",
+            "salon": "[salon_time], plus travel",
             "cheap": "Quick",
             "zuve": "[apply_time] at home"
           }
@@ -349,10 +359,10 @@
         "row-nails": {
           "type": "row",
           "settings": {
-            "label": "Your natural nails",
-            "salon": "Drilling and filing",
-            "cheap": "Depends",
-            "zuve": "Adhesive tabs, soak off removal"
+            "label": "Nail health",
+            "salon": "Drilling, filing, chemical removal",
+            "cheap": "Varies",
+            "zuve": "Adhesive tabs, soak-off removal"
           }
         },
         "row-look": {
@@ -367,19 +377,19 @@
         "row-wear": {
           "type": "row",
           "settings": {
-            "label": "Wear again",
+            "label": "Reusable",
             "salon": "No",
             "cheap": "Sometimes",
-            "zuve": "Yes"
+            "zuve": "Yes — [TESTED REUSE COUNT]"
           }
         },
         "row-choice": {
           "type": "row",
           "settings": {
             "label": "Choice",
-            "salon": "What the salon has",
-            "cheap": "Many",
-            "zuve": "54 designs, 4 shapes"
+            "salon": "Limited to salon stock",
+            "cheap": "High",
+            "zuve": "54 designs, 5 shapes"
           }
         }
       },
@@ -392,73 +402,46 @@
         "row-choice"
       ],
       "settings": {
-        "eyebrow": "Skip the salon bill",
-        "heading": "Press on nails vs salon extensions",
-        "text": "A salon set can cost [salon_price] and take up to 2 hours. A Zuve set starts at [price_from] and goes on at home in [apply_time]. No drilling and no harsh removal.",
+        "eyebrow": "You've seen the bill",
+        "heading_top": "Press-on nails",
+        "heading_bottom": "vs salon extensions",
+        "text": "A salon set costs [salon_price] a visit and takes up to two hours. A Zuve set starts at [price_from], goes on at home in [apply_time], and comes off without drilling.",
         "col_salon": "Salon extensions",
-        "col_cheap": "Cheap press ons",
-        "col_zuve": "Zuve press on nails",
+        "col_cheap": "Cheap press-ons",
+        "col_zuve": "Zuve press-ons",
         "button_label": "Shop sets from [price_from]",
         "button_collection": "bare-necessities",
-        "link_label": "Read the full comparison",
+        "link_label": "Full comparison",
         "link_url": "/blogs/news/press-on-nails-vs-salon-extensions-cost-india"
       }
     },
     "occasions": {
       "type": "home-occasions",
       "blocks": {
-        "occasion-festive": {
-          "type": "occasion",
-          "settings": {
-            "months": "9,10,11",
-            "tab_label": "Festive Wear",
-            "eyebrow": "Festive season",
-            "title": "Festive Wear",
-            "text": "Reds, gold and a little shine for Diwali, Eid and every celebration in between.",
-            "note": "Order by [ORDER BY DATE] to get it before your celebration.",
-            "collection": "festive-nails",
-            "products": [],
-            "button_label": "Shop festive nails"
-          }
-        },
-        "occasion-bridal": {
+        "occasion-wedding": {
           "type": "occasion",
           "settings": {
             "months": "",
-            "tab_label": "Brides and Bridesmaids",
-            "eyebrow": "Wedding season",
-            "title": "Brides and Bridesmaids",
-            "text": "Sets for the mehndi, the sangeet and the big day. Reds, golds and soft florals that sit well with your jewellery.",
-            "note": "Order by [ORDER BY DATE] to get it before your function.",
+            "tab_label": "Wedding & bridal",
+            "eyebrow": "Now · Wedding season",
+            "title": "Wedding & bridal",
+            "text": "Statement sets for the mehndi, the sangeet and the big day: reds, golds and soft florals that sit right next to your jewellery.",
+            "note": "Order by [ORDER-BY DATE] for delivery before your function.",
             "collection": "bridal-nails",
             "products": [
               "royal-obsession",
               "crimson-french"
             ],
-            "button_label": "Shop bridal nails"
-          }
-        },
-        "occasion-wedding-guest": {
-          "type": "occasion",
-          "settings": {
-            "months": "",
-            "tab_label": "Wedding Guest Wear",
-            "eyebrow": "Wedding season",
-            "title": "Wedding Guest Wear",
-            "text": "Pretty sets that go with a lehenga or a saree. Soft pinks, pearls and florals.",
-            "note": "Order by [ORDER BY DATE] to get it before the wedding.",
-            "collection": "wedding-guest-nails",
-            "products": [],
-            "button_label": "Shop wedding guest nails"
+            "button_label": "Shop bridal & wedding guest"
           }
         },
         "occasion-party": {
           "type": "occasion",
           "settings": {
             "months": "",
-            "tab_label": "Party Wear",
-            "eyebrow": "Party and New Year",
-            "title": "Party Wear",
+            "tab_label": "Party & New Year",
+            "eyebrow": "Party season",
+            "title": "Party & New Year",
             "text": "Deep reds and burgundy for late nights, Christmas dinners and the New Year countdown.",
             "note": "Short on time? Sets ship in [processing].",
             "collection": "party-nails",
@@ -470,27 +453,13 @@
             "button_label": "Shop party nails"
           }
         },
-        "occasion-valentine": {
-          "type": "occasion",
-          "settings": {
-            "months": "1,2",
-            "tab_label": "Valentine Wear",
-            "eyebrow": "Valentine's Day",
-            "title": "Valentine Wear",
-            "text": "Reds and pinks for date night or a night in.",
-            "note": "Order by [ORDER BY DATE] to get it before Valentine's Day.",
-            "collection": "valentines-nails",
-            "products": [],
-            "button_label": "Shop Valentine nails"
-          }
-        },
         "occasion-office": {
           "type": "occasion",
           "settings": {
-            "months": "3,4,5,6,7,8,12",
-            "tab_label": "Office Wear",
+            "months": "",
+            "tab_label": "Office & everyday",
             "eyebrow": "Office and everyday",
-            "title": "Office Wear",
+            "title": "Office & everyday",
             "text": "Clean French tips and soft neutrals that look neat in a meeting and still feel like you on the weekend.",
             "note": "Neutral shades that go with any outfit.",
             "collection": "office-nails",
@@ -502,18 +471,63 @@
             ],
             "button_label": "Shop office nails"
           }
+        },
+        "occasion-festive": {
+          "type": "occasion",
+          "settings": {
+            "months": "9,10,11",
+            "tab_label": "Festive",
+            "eyebrow": "Festive season",
+            "title": "Festive",
+            "text": "Reds, gold and a little shine for Diwali, Eid and every celebration in between.",
+            "note": "Order by [ORDER-BY DATE] to get it before your celebration.",
+            "collection": "festive-nails",
+            "products": [],
+            "button_label": "Shop festive nails"
+          }
+        },
+        "occasion-valentine": {
+          "type": "occasion",
+          "settings": {
+            "months": "12,1,2",
+            "tab_label": "Valentine's",
+            "eyebrow": "Valentine's Day",
+            "title": "Valentine's",
+            "text": "Reds and pinks for date night, or for a night in.",
+            "note": "Order by [ORDER-BY DATE] for delivery before Valentine's Day.",
+            "collection": "valentines-nails",
+            "products": [],
+            "button_label": "Shop Valentine nails"
+          }
+        },
+        "occasion-date-night": {
+          "type": "occasion",
+          "settings": {
+            "months": "3,4,5,6,7,8",
+            "tab_label": "Date night",
+            "eyebrow": "Date night",
+            "title": "Date night",
+            "text": "Cat-eye, chrome and deep reds for dinner, drinks and the photos afterwards.",
+            "note": "Sets ship in [processing].",
+            "collection": "date-night-nails",
+            "products": [],
+            "button_label": "Shop date night nails"
+          }
         }
       },
       "block_order": [
-        "occasion-festive",
-        "occasion-bridal",
-        "occasion-wedding-guest",
+        "occasion-wedding",
         "occasion-party",
+        "occasion-office",
+        "occasion-festive",
         "occasion-valentine",
-        "occasion-office"
+        "occasion-date-night"
       ],
       "settings": {
-        "heading": "Nails for every occasion",
+        "heading_top": "Press-on nails",
+        "heading_bottom": "for every occasion",
+        "link_label": "All occasions",
+        "link_url": "/pages/occasions",
         "max_tabs": 4
       }
     },
@@ -524,27 +538,31 @@
           "type": "photo",
           "settings": {
             "image_asset": "red-satin.jpg",
-            "product": "cherry-red-shimmer-cat-eye"
+            "product": "cherry-red-shimmer-cat-eye",
+            "caption": "Shimmer Cat Eye · Cherry Red"
           }
         },
         "photo-emerald-green": {
           "type": "photo",
           "settings": {
-            "product": "emerald-green-shimmer-cat-eye"
+            "product": "emerald-green-shimmer-cat-eye",
+            "caption": "Shimmer Cat Eye · Emerald"
           }
         },
         "photo-ice-blue": {
           "type": "photo",
           "settings": {
             "image_asset": "blue-white-bag.jpg",
-            "product": "ice-blue-shimmer-cat-eye"
+            "product": "ice-blue-shimmer-cat-eye",
+            "caption": "Shimmer Cat Eye · Ice Blue"
           }
         },
         "photo-velvet-mauve": {
           "type": "photo",
           "settings": {
             "image_asset": "mauve-gold-rings.jpg",
-            "product": "mauve-velvet-matte"
+            "product": "mauve-velvet-matte",
+            "caption": "Velvet Matte · Mauve"
           }
         }
       },
@@ -555,9 +573,10 @@
         "photo-velvet-mauve"
       ],
       "settings": {
-        "eyebrow": "Bare Basics",
-        "heading": "24 nails. 17 shades. [price_from].",
-        "text": "Simple everyday sets in a medium oval shape. Pick from shimmer cat eye, velvet matte and glossy. Every box has 24 nails, so you have spares.",
+        "eyebrow": "New line · Bare Basics",
+        "heading_top": "24 nails. 17 shades.",
+        "heading_bottom": "[price_from].",
+        "text": "Our everyday sets in a medium oval: shimmer cat-eye, velvet matte and glossy solids. 24 nails in every box, so there's a spare for every finger.",
         "line": "7 Shimmer Cat Eye · 3 Velvet Matte · 7 Glossy",
         "button_label": "Shop Bare Basics",
         "collection": "bare-necessities"
@@ -570,28 +589,28 @@
           "type": "step",
           "settings": {
             "title": "Prep",
-            "text": "Push back your cuticles and wipe each nail with the alcohol wipe."
+            "text": "Push back your cuticles, buff lightly and wipe each nail with the alcohol pad."
           }
         },
         "step-size": {
           "type": "step",
           "settings": {
             "title": "Size",
-            "text": "Match one nail to each finger before you stick anything."
+            "text": "Match one nail to each finger before you stick anything. It should cover your nail side to side without touching the skin."
           }
         },
         "step-stick": {
           "type": "step",
           "settings": {
             "title": "Stick",
-            "text": "Press an adhesive tab onto your natural nail."
+            "text": "Press an adhesive tab onto your natural nail, or use nail glue for longer wear."
           }
         },
         "step-press": {
           "type": "step",
           "settings": {
             "title": "Press",
-            "text": "Press the nail on from the cuticle to the tip and hold for a few seconds."
+            "text": "Press from cuticle to tip and hold firmly for a few seconds. Done."
           }
         }
       },
@@ -602,12 +621,14 @@
         "step-press"
       ],
       "settings": {
-        "video_placeholder": "[TO SHOOT: 15 second application video]",
+        "video_placeholder": "[15-sec application video]",
+        "poster_asset": "white-french-black-bag.jpg",
         "pause_label": "Pause the application video",
         "play_label": "Play the application video",
-        "heading": "Put them on in [apply_time]",
-        "box_heading": "What is in the box",
-        "box_first": "Press on nails",
+        "heading_top": "How to apply",
+        "heading_bottom": "press-on nails in [apply_time]",
+        "box_heading": "What's in the box",
+        "box_first": "10–24 press-on nails",
         "note": "Nail glue is not included.",
         "guide_label": "Full application guide",
         "guide_url": "/pages/how-to-apply-press-on-nails",
@@ -619,11 +640,12 @@
       "type": "home-mix-two",
       "settings": {
         "eyebrow": "Mix any two",
-        "heading": "One for the week. One for the weekend.",
-        "text": "Pick a soft set for weekdays and a bold set for Saturday night. Orders of [free_shipping_from] and above ship free.",
-        "a_label": "SOFT FEMININE",
+        "heading_top": "One for the week.",
+        "heading_bottom": "One for the weekend.",
+        "text": "Pair a Soft Feminine set for weekdays with a Dark Feminine set for Saturday night. Orders from [free_shipping_from] ship free.",
+        "a_label": "Soft Feminine",
         "product_b": "crimson-french",
-        "b_label": "DARK FEMININE",
+        "b_label": "Dark Feminine",
         "soft_collection": "soft-feminine",
         "dark_collection": "dark-feminine",
         "button_label": "Add both to bag"
@@ -635,25 +657,29 @@
         "tile-reel-1": {
           "type": "tile",
           "settings": {
-            "label": "[CREATOR REEL with permission]"
+            "label": "[CREATOR REEL]",
+            "note": "@handle · with permission"
           }
         },
         "tile-reel-2": {
           "type": "tile",
           "settings": {
-            "label": "[CREATOR REEL with permission]"
+            "label": "[CREATOR REEL]",
+            "note": "@handle · with permission"
           }
         },
         "tile-photo-1": {
           "type": "tile",
           "settings": {
-            "label": "[CUSTOMER PHOTO from a real order]"
+            "label": "[CUSTOMER PHOTO]",
+            "note": "From a real order"
           }
         },
         "tile-photo-2": {
           "type": "tile",
           "settings": {
-            "label": "[CUSTOMER PHOTO from a real order]"
+            "label": "[CUSTOMER PHOTO]",
+            "note": "From a real order"
           }
         }
       },
@@ -664,26 +690,29 @@
         "tile-photo-2"
       ],
       "settings": {
-        "heading": "Real hands. Real words.",
-        "text": "Zuve launched in February 2026, so our reviews are just starting. Every review here comes from a real order. We will never make one up.",
+        "heading_top": "Real hands,",
+        "heading_bottom": "real words",
+        "text": "Zuve launched in February 2026, so our reviews are just getting started. Every review you see here comes from a real order. We'll never invent one.",
         "reviews_label": "Read reviews",
         "reviews_url": "/pages/reviews",
         "feed_label": "Shop the feed",
-        "small_line": "Share your set. Tag [instagram]"
+        "reviews_placeholder": "[JUDGE.ME REVIEWS — star summary + 3 photo reviews appear here once there are 3 or more verified reviews]",
+        "share_label": "Share your set · tag [instagram]"
       }
     },
     "founder": {
       "type": "home-founder",
       "settings": {
-        "image_placeholder": "[FOUNDER PHOTO, real, with names]",
+        "image_placeholder": "[FOUNDER PHOTO — real, with names]",
         "eyebrow": "A note from our founders",
-        "heading": "Change your nails. Not your standards.",
-        "text": "Zuve started with a problem every salon regular knows. Extensions cost too much, take too long and cannot be worn twice. We wanted nails that look like a salon set, go on at home and can be worn again. So we made them.",
-        "signoff": "[FOUNDER NAMES], Kerala and Bangalore",
+        "heading_top": "Change your nails.",
+        "heading_bottom": "Not your standards.",
+        "text": "Zuve began with a frustration every salon regular knows: extensions that cost too much, take too long and can't be worn twice. We believe you shouldn't have to choose between convenience and quality.",
+        "signoff": "— [FOUNDER NAMES], Kerala & Bangalore",
         "link_label": "Read our story",
         "link_url": "/pages/about-us",
         "brief_heading": "Zuve Beauty in brief",
-        "brief_text": "Zuve Beauty is an Indian press on nail brand based in Thrissur, Kerala. We make reusable press on nails in 54 designs. Shapes include almond, oval, square and coffin. Prices start at [price_from]. Each box has 12 to 24 nails and goes on in [apply_time] with the adhesive tabs inside. We deliver across India with cash on delivery."
+        "brief_text": "Zuve Beauty is an Indian press-on nail brand from Zuve Beauty Private Limited, registered in Thrissur, Kerala. We make reusable press-on nail sets in 54 designs across almond, oval, square, coffin and squoval shapes, priced from [price_from] to ₹999, with 10 to 24 nails in each box. Every set goes on in [apply_time] with the adhesive tabs included, and we deliver across India with cash on delivery available."
       }
     },
     "faq": {
@@ -692,92 +721,92 @@
         "faq-1": {
           "type": "faq",
           "settings": {
-            "question": "Will press on nails fit my nails?",
-            "answer": "Each box has nails in many sizes. Match one nail to each finger before you stick it on. It should cover your nail from side to side without touching the skin. Not sure? Send us a photo and we will help."
+            "question": "Will press-on nails fit my nails?",
+            "answer": "Each Zuve set comes with 10 to 24 nails in a range of sizes. Match one nail to each finger before you stick it on: it should cover your nail side to side without touching the skin. Not sure? Send us a photo and we'll help you choose."
           }
         },
         "faq-2": {
           "type": "faq",
           "settings": {
-            "question": "How long do press on nails last?",
-            "answer": "With the adhesive tabs in the box, a set lasts about [wear_time]. Clean, dry nails help them stay on longer."
+            "question": "How long do press-on nails last, and can I reuse them?",
+            "answer": "With the adhesive tabs in the box, a set lasts about [wear_time]. Take it off gently, clean off the old adhesive and keep it in the box: a set can be worn [reuse]."
           }
         },
         "faq-3": {
           "type": "faq",
           "settings": {
-            "question": "Can I wear them again?",
-            "answer": "Yes. Take them off gently, clean off the old adhesive and keep them in the box for next time."
+            "question": "Will press-on nails damage my natural nails?",
+            "answer": "No drilling or filing is needed, as it is at a salon. Use the adhesive tabs and soak them off. Never pull them off."
           }
         },
         "faq-4": {
           "type": "faq",
           "settings": {
-            "question": "Will press on nails damage my natural nails?",
-            "answer": "No drilling or filing is needed, like at a salon. Use the adhesive tabs and soak them off. Never pull them off."
+            "question": "How do I remove press-on nails?",
+            "answer": "Soak your fingertips in warm soapy water for 5 to 10 minutes. Then gently lift each nail from the side with the cuticle stick. Do not use acetone."
           }
         },
         "faq-5": {
           "type": "faq",
           "settings": {
-            "question": "How do I take them off?",
-            "answer": "Soak your fingertips in warm soapy water for 5 to 10 minutes. Then gently lift each nail from the side with the cuticle stick. Do not use acetone."
+            "question": "Is nail glue included?",
+            "answer": "No. Every box has press-on nails, 24 adhesive tabs, a nail file, a cuticle stick and an alcohol wipe. Nail glue is sold separately and the adhesive tabs are enough for most wears."
           }
         },
         "faq-6": {
           "type": "faq",
           "settings": {
-            "question": "Is nail glue included?",
-            "answer": "No. Every box has press on nails, 24 adhesive tabs, a nail file, a cuticle stick and an alcohol wipe."
+            "question": "How many nails come in a set?",
+            "answer": "Between 10 and 24, depending on the set. Every Bare Basics box has 24 nails in a medium oval, so there's a spare for every finger. The nail count is on each set's product page."
           }
         },
         "faq-7": {
           "type": "faq",
           "settings": {
             "question": "When will my order arrive? Is cash on delivery available?",
-            "answer": "Orders ship in [processing] and arrive in [delivery]. Cash on delivery is available. We ship within India only."
+            "answer": "Orders ship in [processing] and arrive in [delivery]. Cash on delivery is available for a [cod_fee] handling fee. We ship within India only."
           }
         },
         "faq-8": {
           "type": "faq",
           "settings": {
             "question": "What if my set arrives damaged?",
-            "answer": "Tell us within [replacement_window] of delivery and share your unboxing video. We will help with a replacement."
+            "answer": "Tell us within [replacement_window] of delivery and share [replacement_proof]. We will help with a free replacement."
           }
         },
         "guide-apply": {
           "type": "guide",
           "settings": {
-            "label": "How to apply",
+            "label": "How to apply press-on nails",
             "link": "/pages/how-to-apply-press-on-nails"
           }
         },
         "guide-reuse": {
           "type": "guide",
           "settings": {
-            "label": "How to remove and reuse",
+            "label": "How to remove and reuse your set",
             "link": "/pages/how-to-reuse-press-on-nails"
           }
         },
         "guide-size": {
           "type": "guide",
           "settings": {
-            "label": "Nail size guide",
+            "label": "Nail size & fit guide",
             "link": "/pages/nail-size-guide"
+          }
+        },
+        "guide-extensions": {
+          "type": "guide",
+          "settings": {
+            "label": "Press-on nails vs nail extensions",
+            "link": "/pages/press-on-nails-vs-nail-extensions"
           }
         },
         "guide-shape": {
           "type": "guide",
           "settings": {
-            "label": "Nail shape guide",
+            "label": "Nail shape guide: almond, coffin or square?",
             "link": "/blogs/news/nail-shape-guide-almond-coffin-square"
-          }
-        },
-        "guide-safety": {
-          "type": "guide",
-          "settings": {
-            "label": "Safety and materials",
-            "link": "/pages/safety-and-materials"
           }
         }
       },
@@ -793,15 +822,16 @@
         "guide-apply",
         "guide-reuse",
         "guide-size",
-        "guide-shape",
-        "guide-safety"
+        "guide-extensions",
+        "guide-shape"
       ],
       "settings": {
-        "heading": "Press on nails FAQs",
-        "text": "Quick answers before you order. For step by step help, visit Nail School.",
-        "guides_heading": "Nail School",
-        "help_text": "Still not sure? Send us a photo of your nails and we will help you pick a size.",
-        "help_label": "Chat on WhatsApp",
+        "heading_top": "Press-on nails",
+        "heading_bottom": "FAQs",
+        "text": "Quick answers before you order. For more, Nail School has step-by-step guides.",
+        "help_text": "Still unsure?",
+        "help_label": "Send us a photo of your nails",
+        "help_tail": "and we'll help you pick a size.",
         "whatsapp_message": "Hi Zuve! Can you help me pick a size? I'll send a photo of my nails.",
         "faq_schema": true
       }
@@ -809,11 +839,17 @@
     "signup": {
       "type": "home-signup",
       "settings": {
-        "eyebrow": "Join the list",
-        "heading": "[first_order_offer]",
-        "text": "Get early access to new designs, restocks and festive order dates.",
+        "eyebrow": "Join the inner circle",
+        "heading_lead": "10% off",
+        "heading_top": "Your first order",
+        "text": "Plus early access to new drops, restocks and festive order-by dates.",
+        "field_label": "Your WhatsApp number",
+        "placeholder": "+91 98765 43210",
+        "email_field_label": "Your email address",
+        "email_placeholder": "you@example.com",
         "button_label": "Get my 10% code",
-        "small_print": "By signing up you agree to get messages from Zuve Beauty. You can unsubscribe at any time.",
+        "small_print": "By signing up you agree to receive marketing messages from Zuve Beauty. Unsubscribe anytime. See our",
+        "privacy_label": "Privacy Policy",
         "whatsapp_message": "Hi Zuve! Please send my 10% first order code."
       }
     },

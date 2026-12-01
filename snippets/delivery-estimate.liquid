@@ -3,7 +3,7 @@
   Never a guessed date: until the Shiprocket serviceability API is connected it
   states the shipping times from Theme settings → Policies & claims for the
   pincode entered (see assets/delivery-estimate.js).
-  Params: class, heading, note, error (copy; defaults below)
+  Params: class, heading, placeholder, note, error (copy; defaults below)
 {%- endcomment -%}
 {%- liquid
   assign estimate_heading = heading | default: 'When will it arrive?'
@@ -27,7 +27,7 @@
         inputmode="numeric"
         autocomplete="postal-code"
         maxlength="6"
-        placeholder="Enter pincode"
+        placeholder="{{ placeholder | default: 'Enter 6-digit pincode' }}"
         class="h-12 w-full rounded-full border border-ink/30 bg-cream px-5 outline-none focus:border-ink"
       >
     </label>

@@ -8,17 +8,23 @@ changing every side.
 
 ## Conventions
 
-- **Spec**: the four documents in `Updation/` (Global Layout, Homepage,
-  Collection Page, Product Page). Section comments cite them ("Homepage §7").
+- **Design**: `Zuve Beauty — Final Homepage Design.pdf` in the repo root (home
+  1–7, collection 8–12, product 13–15); section comments cite its pages
+  ("PDF page 4"). It overrides the four documents in `Updation/`, which still
+  hold the longer copy and the client's open questions.
 - **Markup**: Tailwind utility classes written directly in Liquid.
   `npm run build:css` compiles `src/theme.css` → `assets/theme.css`, scanning
   `layout/`, `sections/`, `snippets/`, `blocks/`, `templates/` and `assets/*.js`.
   Classes must appear literally in a file (no string-built class names).
 - **Brand utilities** (`src/theme.css`): colours `ink`, `cream`, `wine`, `blush`,
-  `deep-wine`, `mist`, `line`, `line-strong`, `success`; type `text-hero`,
-  `text-h1`, `text-h2`, `text-h3`, `text-lead`, `eyebrow`; buttons `btn` +
-  `btn-primary` | `btn-secondary` | `btn-light` | `btn-outline-light`, `btn-sm`;
-  chips/tabs `chip` (selected by aria-selected / aria-pressed / aria-current).
+  `deep-wine`, `mist`, `line`, `line-strong`, `success`. Headings pair a bold
+  uppercase grotesque phrase with an Instrument Serif italic phrase inside it
+  ("SHOP *press-on nails*"): `text-hero`, `text-h1`, `text-h2`, `text-h3`,
+  `heading-accent` (the italic half), `text-serif-xl` / `text-serif-lg` (serif
+  italic alone), `text-numeral` (01, 02 … in wine), `text-lead`, `eyebrow`.
+  Buttons `btn` + `btn-primary` | `btn-secondary` | `btn-light` |
+  `btn-outline-light`, `btn-sm`; chips/tabs `chip` (selected by aria-selected /
+  aria-pressed / aria-current). Sections alternate cream → blush → dark bands.
 - **Area CSS** (non-utility CSS) goes only in its area's file under
   `src/components/` (home, product, collection, pages, tools, cart, layout).
 - **Images** → `{% render 'media-image', image: <img or blank>, asset: 'file.jpg', sizes: '…', class: 'absolute inset-0 size-full object-cover' %}`.
@@ -35,7 +41,7 @@ changing every side.
 - **Figures** never hard-coded: write tokens and output through
   `{% render 'policy-text', text: … %}` (token list in that snippet; values in
   Theme settings → Policies & claims). Inside Liquid logic use `settings.*` directly.
-- **Copy**: the docs' text as written; "press on nails" without a hyphen, no
+- **Copy**: the design's text as written; "press-on nails" with a hyphen, no
   long dashes, ranges "1 to 2"; `[BRACKETS]` are visible client placeholders.
 - **Every merchant-facing string is a setting or block setting** with the doc
   text as its default. Repeated items are **blocks** with `{{ block.shopify_attributes }}`.
@@ -60,16 +66,18 @@ changing every side.
 ## Shared snippets (foundation)
 
 `icon`, `media-image`, `policy-text`, `section-title` (top, bottom, eyebrow,
-tag, size, align, class), `product-card` (product, layout 'rail'|'grid',
-show_blurb, heading_tag, priority, class), `pair-card` (a, b, label, a_label,
+tag, size 'xl'|'lg'|'md', lead, align, class, id), `product-card` (product, layout 'rail'|'grid',
+show_blurb, heading_tag, priority, class; 4:5 photo, wishlist heart, chips,
+blurb, price with "Save X%", Add or Notify me), `pair-card` (a, b, label, a_label,
 b_label, layout 'card'|'compact', button_label, class; renders nothing unless
 both are in stock and reach free shipping), `product-rail` (top, bottom,
 products, limit, exclude, link_label, link_url, class), `carousel` (title,
 items, label, footer, class, track_class — captured HTML), `arrow-button`,
 `arrow-circle`, `faq-item` (question, answer, group, open), `faq-list` (items |
 blocks, group, first_open, class), `trust-items` (variant 'bar'|'strip'|'list'),
+`colour-swatch` (handle), `nail-shape` (shape), `menu-link-visible` (link),
 `delivery-estimate` (heading, note, error, class), `signup-form` (form_id,
-tone, button_label, small_print, whatsapp_message, class), `newsletter-form`,
+tone, field_label, placeholder, button_label, small_print, whatsapp_message, class), `newsletter-form`,
 `payment-marks`, `logo`, `giant-word`, `nail-shape` (shape), `colour-swatch`
 (handle), `menu-link-visible` (link; capture it, "true" when it should show),
 `breadcrumbs` (crumbs: `'Label::/url||Label 2::/url'`, Home is prepended),

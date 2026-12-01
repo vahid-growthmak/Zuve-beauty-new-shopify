@@ -22,8 +22,8 @@
         "guide-1": {
           "type": "tile",
           "settings": {
-            "title": "How to Apply Press On Nails",
-            "text": "How to apply press on nails at home in [apply_time]: prep, sizing, adhesive tabs or glue, and how to make your set last.",
+            "title": "How to Apply Press-On Nails",
+            "text": "How to apply press-on nails at home in [apply_time]: prep, sizing, adhesive tabs or glue, and how to make your set last.",
             "link": "/pages/how-to-apply-press-on-nails",
             "image_asset": "leopard-tips-black-jacket.jpg"
           }
@@ -31,8 +31,8 @@
         "guide-2": {
           "type": "tile",
           "settings": {
-            "title": "How to Remove and Reuse Press On Nails",
-            "text": "How to take press on nails off without damage, clean them up and store them to wear again, [reuse].",
+            "title": "How to Remove and Reuse Press-On Nails",
+            "text": "How to take press-on nails off without damage, clean them up and store them to wear again, [reuse].",
             "link": "/pages/how-to-reuse-press-on-nails",
             "image_asset": "branded-set-velvet.jpg"
           }
@@ -41,7 +41,7 @@
           "type": "tile",
           "settings": {
             "title": "Nail Size & Fit Guide",
-            "text": "How to find your press on nail size: the hold-and-check method, what to do between sizes, and how to get photo help from Zuve.",
+            "text": "How to find your press-on nail size: the hold-and-check method, what to do between sizes, and how to get photo help from Zuve.",
             "link": "/pages/nail-size-guide",
             "image_asset": "white-french-gold-rings.jpg"
           }
@@ -49,10 +49,19 @@
         "guide-4": {
           "type": "tile",
           "settings": {
-            "title": "Press On Nails vs Nail Extensions",
-            "text": "Press on nails vs salon nail extensions: cost ([salon_price] per salon visit vs from [price_from]), time, nail health and reuse compared.",
+            "title": "Press-On Nails vs Nail Extensions",
+            "text": "Press-on nails vs salon nail extensions: cost ([salon_price] per salon visit vs from [price_from]), time, nail health and reuse compared.",
             "link": "/pages/press-on-nails-vs-nail-extensions",
             "image_asset": "red-clutch.jpg"
+          }
+        },
+        "guide-5": {
+          "type": "tile",
+          "settings": {
+            "title": "Safety and Materials",
+            "text": "What Zuve press-on nails are made of, how the adhesive tabs work and how to take them off without harming your natural nails.",
+            "link": "/pages/safety-and-materials",
+            "image_asset": "flatlay.jpg"
           }
         }
       },
@@ -60,7 +69,8 @@
         "guide-1",
         "guide-2",
         "guide-3",
-        "guide-4"
+        "guide-4",
+        "guide-5"
       ]
     },
     "tutorials": {

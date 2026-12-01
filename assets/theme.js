@@ -9,6 +9,7 @@
  *   Zuve.cart.add(items)               → POST /cart/add.js, refreshes counts, fires `cart:updated`
  *   Zuve.cart.change(line, qty, ids)   → POST /cart/change.js (+ re-rendered sections), fires `cart:updated`
  *   Zuve.cart.refresh()                → GET /cart.js, refreshes counts, fires `cart:updated`
+ *   Zuve.wishlist.get/has/toggle       → saved product handles, fires `wishlist:change`
  *   Zuve.fetchCards(handles, layout)   → product-card HTML via the Section Rendering API
  *   Zuve.reveal(root)                  → start reveal-on-scroll inside newly inserted HTML
  */
@@ -514,6 +515,71 @@
     }
   }
   customElements.define("signup-form", SignupForm)
+
+  /* --------------------------------------------------------------- storage */
+  const store = (key) => ({
+    read() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || "[]")
+        return Array.isArray(parsed) ? parsed : []
+      } catch {
+        return []
+      }
+    },
+    write(value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value))
+      } catch {
+        // Storage unavailable (private mode): the feature just stays empty.
+      }
+    },
+  })
+
+  // Saved sets, kept on this device (the heart on every product card).
+  const wishlistStore = store("zuve-wishlist")
+  Zuve.wishlist = {
+    get: () => wishlistStore.read(),
+    has: (handle) => wishlistStore.read().includes(handle),
+    toggle(handle) {
+      const current = wishlistStore.read()
+      const next = current.includes(handle) ? current.filter((h) => h !== handle) : [handle, ...current]
+      wishlistStore.write(next)
+      document.dispatchEvent(new CustomEvent("wishlist:change", { detail: next }))
+      return next.includes(handle)
+    },
+  }
+
+  /** Save-for-later heart. Markup: <wishlist-button data-handle data-name><button>…</button></wishlist-button> */
+  class WishlistButton extends HTMLElement {
+    connectedCallback() {
+      this.button = this.querySelector("button")
+      this.sync = () => this.render()
+      this.button?.addEventListener("click", (event) => {
+        event.preventDefault()
+        event.stopPropagation()
+        Zuve.wishlist.toggle(this.dataset.handle)
+      })
+      document.addEventListener("wishlist:change", this.sync)
+      this.render()
+    }
+    disconnectedCallback() {
+      document.removeEventListener("wishlist:change", this.sync)
+    }
+    render() {
+      const saved = Zuve.wishlist.has(this.dataset.handle)
+      const name = this.dataset.name
+      this.button?.setAttribute("aria-pressed", String(saved))
+      this.button?.setAttribute("aria-label", saved ? `Remove ${name} from saved sets` : `Save ${name} for later`)
+      this.querySelector("svg")?.classList.toggle("fill-current", saved)
+      this.querySelector("svg")?.classList.toggle("text-wine", saved)
+      document.querySelectorAll("[data-wishlist-count]").forEach((el) => {
+        const count = Zuve.wishlist.get().length
+        el.textContent = count
+        ;(el.closest("[data-wishlist-count-wrap]") || el).hidden = count === 0
+      })
+    }
+  }
+  customElements.define("wishlist-button", WishlistButton)
 
   /**
    * Product cards for a list of handles, rendered by sections/product-card-ajax.liquid

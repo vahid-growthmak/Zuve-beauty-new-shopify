@@ -1,13 +1,13 @@
 /*
  * Homepage behaviour, loaded by the home-* sections that need it (each guards
  * its custom element, so loading the file more than once is harmless).
- *   <home-tabs>    Accessible tabs: §5 Bestsellers / New In and §10 occasions.
- *                  Roving focus with the arrow keys, Home and End. Elements with
- *                  [data-tab-link="<panel id>"] (the "Shop all" link) show only with
- *                  their panel; [data-tabs-prev] / [data-tabs-next] scroll the visible rail.
- *   <mood-toggle>  §8 Soft or Dark: aria-pressed buttons swap the panels and set
- *                  data-mood, which recolours the band (blush / deep wine).
- *   <loop-video>   §12 muted, looping application video with a pause / play
+ *   <home-tabs>    Accessible tabs: "Shop press-on nails" (PDF pages 1–2) and
+ *                  the occasions (PDF page 4). Roving focus with the arrow keys,
+ *                  Home and End. Elements with [data-tab-link="<panel id>"] (the
+ *                  "Shop all" link) show only with their panel.
+ *   <mood-toggle>  PDF page 3, Soft or Dark: aria-pressed buttons swap the photo
+ *                  and the panel beside it.
+ *   <loop-video>   PDF page 5: muted, looping application video with a pause / play
  *                  button. Plays only while in view, never by itself with reduced motion.
  */
 (() => {
@@ -21,8 +21,6 @@
           tab.addEventListener("click", () => this.select(tab))
           tab.addEventListener("keydown", (event) => this.onKey(event, tab))
         })
-        this.querySelector("[data-tabs-prev]")?.addEventListener("click", () => this.move(-1))
-        this.querySelector("[data-tabs-next]")?.addEventListener("click", () => this.move(1))
         // Theme Editor: selecting a tab's block shows its panel.
         this.onBlockSelect = (event) => {
           if (!this.contains(event.target)) return
@@ -54,16 +52,6 @@
         })
         this.querySelectorAll("[data-tab-link]").forEach((link) => (link.hidden = link.dataset.tabLink !== id))
         if (focus) tab.focus()
-      }
-      move(direction) {
-        const track = [...this.querySelectorAll("[data-carousel-track]")].find((el) => !el.closest("[hidden]"))
-        if (!track) return
-        const card = track.firstElementChild
-        const gap = parseFloat(getComputedStyle(track).columnGap) || 0
-        track.scrollBy({
-          left: direction * ((card ? card.offsetWidth : track.clientWidth * 0.8) + gap),
-          behavior: reduceMotion() ? "auto" : "smooth",
-        })
       }
     }
     customElements.define("home-tabs", HomeTabs)

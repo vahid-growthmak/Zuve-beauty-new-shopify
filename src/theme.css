@@ -75,6 +75,8 @@
   --color-line: #e6ddd7;
   --color-line-strong: #d9cdc8;
   --color-success: #1d6a3a;
+  /* Pure white, for the panels the design floats on the cream page (Tailwind's white is cream). */
+  --color-snow: #ffffff;
   --color-paper: #fbf8f4;
   --color-slate: #2b1519;
   --color-cloud: #e6ddd7;
@@ -100,69 +102,83 @@
   letter-spacing: -0.02em;
 }
 
-/* Hero H1 (Homepage §3): Instrument Serif, 76–88px on desktop. */
-@utility text-hero {
+/*
+ * Headings (Final Homepage Design): a bold uppercase grotesque line with an
+ * Instrument Serif italic phrase inside it, e.g. "SHOP *press-on nails*".
+ * Put the italic half in <em class="heading-accent"> (snippets/section-title).
+ */
+@utility heading-accent {
   font-family: var(--font-serif);
   font-weight: 400;
-  font-size: 2.75rem;
-  line-height: 1;
-  letter-spacing: -0.015em;
+  font-style: italic;
+  text-transform: none;
+  letter-spacing: -0.005em;
+}
+
+/* Home hero H1: 76 to 88px on desktop. */
+@utility text-hero {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 2.5rem;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
   @media (width >= 430px) {
-    font-size: 3.125rem;
+    font-size: 2.875rem;
   }
   @media (width >= 768px) {
-    font-size: 3.75rem;
+    font-size: 3.5rem;
   }
   @media (width >= 1024px) {
-    font-size: clamp(4.75rem, 6.1vw, 5.5rem);
+    font-size: clamp(4rem, 5.6vw, 5.25rem);
     line-height: 0.98;
   }
 }
 
-/* Page H1 (collection, product and content pages): Instrument Serif. */
+/* Page H1 (collection, product, content pages). */
 @utility text-h1 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 2.25rem;
-  line-height: 1.04;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 2rem;
+  line-height: 1.06;
+  letter-spacing: -0.015em;
   @media (width >= 430px) {
-    font-size: 2.5rem;
+    font-size: 2.25rem;
   }
   @media (width >= 768px) {
-    font-size: 3rem;
+    font-size: 2.75rem;
   }
   @media (width >= 1024px) {
-    font-size: clamp(2.75rem, 3.75vw, 3.5rem);
-    line-height: 1.02;
+    font-size: clamp(2.75rem, 3.4vw, 3.25rem);
+    line-height: 1.03;
   }
 }
 
-/* Section H2: Instrument Serif, about 36px on desktop. */
+/* Section H2: about 36 to 40px on desktop. */
 @utility text-h2 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.875rem;
-  line-height: 1.08;
-  letter-spacing: -0.005em;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 1.625rem;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   @media (width >= 768px) {
-    font-size: 2.125rem;
+    font-size: 2rem;
   }
   @media (width >= 1024px) {
-    font-size: clamp(2rem, 2.5vw, 2.375rem);
+    font-size: clamp(2rem, 2.6vw, 2.5rem);
   }
 }
 
 @utility text-h3 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 1.5rem;
-  line-height: 1.15;
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   @media (width >= 1024px) {
-    font-size: clamp(1.5rem, 2vw, 1.875rem);
+    font-size: 1.25rem;
   }
 }
 
+/* Serif italic display line, used on its own (card titles, dark bands). */
 @utility text-serif-xl {
   font-family: var(--font-serif);
   font-style: italic;
@@ -177,7 +193,7 @@
     font-size: 2.75rem;
   }
   @media (width >= 1024px) {
-    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-size: clamp(2.5rem, 3.4vw, 3.25rem);
     line-height: 1;
   }
 }
@@ -186,14 +202,26 @@
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.75rem;
-  line-height: 1.05;
+  font-size: 1.5rem;
+  line-height: 1.1;
   @media (width >= 768px) {
-    font-size: 2.125rem;
+    font-size: 1.75rem;
   }
   @media (width >= 1024px) {
-    font-size: clamp(2rem, 3.35vw, 3rem);
-    line-height: 1;
+    font-size: clamp(1.75rem, 2.2vw, 2.125rem);
+  }
+}
+
+/* Serif italic step/number mark (01, 02 …) in wine. */
+@utility text-numeral {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-wine);
+  @media (width >= 1024px) {
+    font-size: 1.75rem;
   }
 }
 
@@ -538,6 +566,41 @@ giant-word .giant-letter {
 @media (prefers-reduced-motion: reduce) {
   .fade-swap {
     animation: none;
+  }
+}
+
+/*
+ * FAQ rows (PDF pages 7, 11): the rows open with a + / − sign, not a
+ * chevron. The bar and the stem are drawn on the empty .faq-sign span, and the
+ * stem fades out when the row is open.
+ */
+.faq-sign::before,
+.faq-sign::after {
+  content: "";
+  position: absolute;
+  background-color: currentColor;
+  border-radius: 1px;
+}
+.faq-sign::before {
+  inset-inline: 0;
+  top: calc(50% - 0.75px);
+  height: 1.5px;
+}
+.faq-sign::after {
+  inset-block: 0;
+  left: calc(50% - 0.75px);
+  width: 1.5px;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.faq-row[open] > summary .faq-sign::after {
+  opacity: 0;
+  transform: rotate(90deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq-sign::after {
+    transition: none;
   }
 }
 

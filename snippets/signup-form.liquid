@@ -4,8 +4,8 @@
   'newsletter' with email-marketing consent. Once Theme settings → Contact has
   a WhatsApp number, a WhatsApp · Email toggle appears and WhatsApp opens a chat
   with the request already typed. [CONFIRM: WhatsApp, email or both]
-  Params: form_id (unique per page), tone ('dark'|'light'), button_label,
-          small_print, whatsapp_message, class
+  Params: form_id (unique per page), tone ('dark'|'light'), field_label,
+          placeholder, button_label, small_print, whatsapp_message, class
 {%- endcomment -%}
 {%- liquid
   assign dark = false
@@ -33,13 +33,13 @@
       <input type="hidden" name="contact[tags]" value="newsletter">
       <div class="flex flex-col gap-3 sm:flex-row">
         <label class="flex-1">
-          <span class="sr-only">Your email address</span>
+          <span class="{% if field_label != blank %}mb-1.5 block text-sm {% if dark %}text-cream/75{% else %}text-mist{% endif %}{% else %}sr-only{% endif %}">{{ field_label | default: 'Your email address' }}</span>
           <input
             type="email"
             name="contact[email]"
             required
             autocomplete="email"
-            placeholder="Your email address"
+            placeholder="{{ placeholder | default: 'you@example.com' }}"
             class="h-12 w-full rounded-full border px-5 outline-none touch:h-12 {% if dark %}border-cream/50 bg-transparent text-cream placeholder:text-cream/70 focus:border-cream{% else %}border-ink/40 bg-cream text-ink placeholder:text-mist focus:border-ink{% endif %}"
           >
         </label>

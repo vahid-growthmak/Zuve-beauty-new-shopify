@@ -1,9 +1,10 @@
 {%- comment -%}
-  Homepage §4 Trust bar: the four biggest worries answered before the visitor
-  scrolls on. One row of 4 (icon, bold line, short line); 2 by 2 on phones.
+  Homepage trust bar (PDF page 1): the four biggest worries answered before the
+  visitor scrolls on. A cream band under the hero: one row of 4 (wine icon,
+  bold lead, detail line); 2 by 2 on phones.
   The wording comes from Theme settings → Policies & claims (snippets/trust-items).
 {%- endcomment -%}
-<section aria-label="{{ section.settings.label | escape }}" class="px-gutter border-y border-line py-8 md:py-10">
+<section aria-label="{{ section.settings.label | escape }}" class="px-gutter border-y border-line bg-cream py-8 md:py-10">
   {%- render 'trust-items', variant: 'bar' -%}
 </section>
 
@@ -11,7 +12,7 @@
 {
   "name": "Home: trust bar",
   "settings": [
-    { "type": "paragraph", "content": "Homepage §4. Shipping, COD, replacement and payment facts come from Theme settings → Policies & claims." },
+    { "type": "paragraph", "content": "PDF page 1. Shipping, COD, replacement and payment facts come from Theme settings → Policies & claims." },
     { "type": "text", "id": "label", "label": "Accessible label", "default": "Shopping with Zuve" }
   ],
   "presets": [{ "name": "Home: trust bar" }]

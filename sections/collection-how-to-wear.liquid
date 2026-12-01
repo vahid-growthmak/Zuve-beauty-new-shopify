@@ -1,88 +1,91 @@
 {%- comment -%}
-  Collection §11: How to wear this collection. Small label, H2, one line, then
-  3 cards: number, photo (a product's featured image), title, 2 short
-  sentences, "Great for" tags and one button to an occasion page. The button
-  shows only when that collection exists and has at least Theme settings →
-  Navigation minimum products (the same rule as the menus). Phones: the cards
-  scroll sideways. The section hides when the collection has no content.
+  PDF page 10: "HOW TO WEAR [name]". A full deep-wine band: the small label
+  "COLLECTION GUIDE", the H2 with the collection name in blush serif italic, one
+  line, then 3 cards on a lighter wine panel — photo on top, 01 / 02 / 03 in
+  wine serif italic, title, text, "Best for:" chips and an underlined link.
+  The link goes to the card's set, or to an occasion page when the card names a
+  collection that exists and has at least Theme settings → Navigation minimum
+  products (the same rule as the menus). Phones: the cards scroll sideways.
+  The section hides when the collection has no content.
 
   Data: collection.metafields.custom.how_to_wear (json):
-    { "text": "Three easy ways to wear it…",
+    { "text": "Three ways to wear the edit…",
       "eyebrow": "optional, overrides the setting", "heading": "optional, overrides the setting",
       "cards": [{ "title": "", "text": "", "tags": ["Date night", "Dinner"],
-                  "product": "kiss-me-red", "button_label": "Shop Date Night Wear",
-                  "collection": "date-night-nails" }, …] }
-  [name] in the heading = custom.menu_name (else the title without "press on nails").
+                  "product": "kiss-me-red", "button_label": "Shop Kiss Me Red",
+                  "collection": "optional: link to this page instead of the set" }, …] }
+  [name] in the heading = custom.menu_name (else the title without "press-on nails").
 {%- endcomment -%}
 {%- liquid
   assign content = collection.metafields.custom.how_to_wear.value
   assign cards = content.cards
-  assign name = collection.metafields.custom.menu_name.value | default: collection.title | remove: ' press on nails'
+  assign name = collection.metafields.custom.menu_name.value | default: collection.title | remove: ' press-on nails'
   assign heading = content.heading | default: section.settings.heading | replace: '[name]', name
+  assign heading_accent = content.heading_accent | default: section.settings.heading_accent | replace: '[name]', name
   assign eyebrow = content.eyebrow | default: section.settings.eyebrow
   assign line = content.text | default: section.settings.text
   assign min_products = settings.menu_min_products | default: 4
 -%}
 {%- if cards.size > 0 -%}
-  <section class="py-16 md:py-20 lg:py-24">
+  <section class="bg-deep-wine py-16 text-cream md:py-20 lg:py-24">
     <div class="px-gutter">
-      <div class="max-w-[40rem]">
-        {%- render 'section-title', top: heading, eyebrow: eyebrow -%}
+      <div class="max-w-[46rem]">
+        {%- render 'section-title', top: heading, bottom: heading_accent, eyebrow: eyebrow -%}
         {%- if line != blank -%}
-          <p class="mt-3 text-[15px] text-mist md:text-base">{% render 'policy-text', text: line %}</p>
+          <p class="mt-3 text-[15px] text-cream/75 md:text-base">{% render 'policy-text', text: line %}</p>
         {%- endif -%}
       </div>
-      <ol class="no-scrollbar bleed-right mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain md:grid md:grid-cols-3 md:gap-5 md:overflow-visible lg:mt-10 lg:gap-8">
+      <ol class="no-scrollbar bleed-right mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain md:grid md:grid-cols-3 md:gap-5 md:overflow-visible lg:mt-10 lg:gap-6">
         {%- for card in cards limit: 3 -%}
           {%- liquid
             assign card_product = all_products[card.product]
             assign target = collections[card.collection]
-            assign show_button = false
-            if card.button_label != blank and target.handle != blank and target.handle != collection.handle
+            assign link_url = card_product.url
+            if card.collection != blank and target.handle != blank and target.handle != collection.handle
               if target.all_products_count >= min_products
-                assign show_button = true
+                assign link_url = target.url
               endif
             endif
-            assign product_name = card_product.title | remove: ' Press On Nails' | remove: ' press on nails'
-            assign photo_alt = product_name | append: ' press on nails'
+            assign product_name = card_product.title | remove: ' Press-On Nails' | remove: ' press-on nails'
+            assign photo_alt = product_name | append: ' press-on nails'
             assign number = forloop.index | prepend: '0'
           -%}
           <li class="w-[78%] max-w-[22rem] shrink-0 snap-start sm:w-[55%] md:w-auto md:max-w-none">
-            <article class="flex h-full flex-col">
-              <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-blush">
+            <article class="flex h-full flex-col overflow-hidden rounded-2xl bg-cream/[0.07]">
+              <div class="relative aspect-[16/10] overflow-hidden bg-cream/10">
                 {%- if card_product.featured_image -%}
-                  <a href="{{ card_product.url }}" class="group block size-full">
-                    {%- render 'media-image',
-                      image: card_product.featured_image,
-                      alt: photo_alt,
-                      sizes: '(min-width: 768px) 33vw, 78vw',
-                      class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
-                    -%}
-                  </a>
+                  {%- render 'media-image',
+                    image: card_product.featured_image,
+                    alt: photo_alt,
+                    sizes: '(min-width: 768px) 33vw, 78vw',
+                    class: 'absolute inset-0 size-full object-cover'
+                  -%}
                 {%- else -%}
-                  <span class="absolute inset-0 grid place-items-center text-xs font-semibold tracking-widest text-mist uppercase">[Product photo]</span>
+                  <span class="absolute inset-0 grid place-items-center px-4 text-center text-[11px] leading-snug text-cream/70">[Product photo — not yet published]</span>
                 {%- endif -%}
-                <span aria-hidden="true" class="pointer-events-none absolute top-3 left-3 grid size-11 place-items-center rounded-full bg-cream font-serif text-xl">{{ number }}</span>
               </div>
-              <h3 class="mt-5 text-h3"><span class="sr-only">{{ forloop.index }}. </span>{{ card.title }}</h3>
-              {%- if card.text != blank -%}
-                <p class="mt-2 text-[15px] leading-relaxed text-mist">{% render 'policy-text', text: card.text %}</p>
-              {%- endif -%}
-              {%- if card.tags.size > 0 -%}
-                <div class="mt-4">
-                  <p class="text-xs font-semibold tracking-wider text-mist uppercase">{{ section.settings.great_for_label }}</p>
-                  <ul class="mt-2 flex flex-wrap gap-1.5">
-                    {%- for tag in card.tags -%}
-                      <li class="rounded-full border border-line-strong px-3 py-1 text-[13px]">{{ tag }}</li>
-                    {%- endfor -%}
-                  </ul>
-                </div>
-              {%- endif -%}
-              {%- if show_button -%}
-                <div class="mt-auto pt-5">
-                  <a href="{{ target.url }}" class="btn btn-secondary btn-sm">{{ card.button_label }}</a>
-                </div>
-              {%- endif -%}
+              <div class="flex flex-1 flex-col p-5 sm:p-6">
+                <p aria-hidden="true" class="text-numeral">{{ number }}</p>
+                <h3 class="mt-3 text-h3"><span class="sr-only">{{ forloop.index }}. </span>{{ card.title }}</h3>
+                {%- if card.text != blank -%}
+                  <p class="mt-2 text-[14px] leading-relaxed text-cream/75">{% render 'policy-text', text: card.text %}</p>
+                {%- endif -%}
+                {%- if card.tags.size > 0 -%}
+                  <div class="mt-4 flex flex-wrap items-center gap-2">
+                    <p class="text-[13px] font-semibold">{{ section.settings.best_for_label }}</p>
+                    <ul class="flex flex-wrap gap-1.5">
+                      {%- for tag in card.tags -%}
+                        <li class="rounded-full border border-cream/25 px-3 py-1 text-[13px] text-cream/85">{{ tag }}</li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+                {%- if card.button_label != blank and link_url != blank -%}
+                  <div class="mt-auto pt-5">
+                    <a href="{{ link_url }}" class="text-link text-sm font-semibold text-cream">{{ card.button_label }}</a>
+                  </div>
+                {%- endif -%}
+              </div>
             </article>
           </li>
         {%- endfor -%}
@@ -100,10 +103,11 @@
       "type": "paragraph",
       "content": "Cards come from the collection metafield custom.how_to_wear. The section hides on collections without it. [name] = the collection's menu name."
     },
-    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Style guide" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "How to wear [name]" },
-    { "type": "text", "id": "text", "label": "Line (when the collection has none)" },
-    { "type": "text", "id": "great_for_label", "label": "Tags label", "default": "Great for" }
+    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "Collection guide" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How to wear" },
+    { "type": "text", "id": "heading_accent", "label": "Heading: italic half", "default": "[name]" },
+    { "type": "text", "id": "text", "label": "Line (when the collection has none)", "default": "Three ways to wear the edit." },
+    { "type": "text", "id": "best_for_label", "label": "Tags label", "default": "Best for:" }
   ],
   "presets": [{ "name": "Collection how to wear" }],
   "enabled_on": { "templates": ["collection"] }

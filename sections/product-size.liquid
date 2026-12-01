@@ -1,0 +1,175 @@
+{%- comment -%}
+  PDF page 14 "FIND YOUR Toffee French size". The buy box's "Find your size ↓"
+  link points at this section (#size-fit).
+
+  Left: the three steps, a WhatsApp button and the full guide.
+  Right: a real text size chart (not an image, so search and AI tools can read
+  it). Rows come from the product's custom.size_chart metafield
+  ([{"size": "0", "mm": "15", "nails": "2"}, …]); until the client sends the
+  measurements the blocks below stand in with the PDF's placeholder rows.
+
+  Anything in [brackets] in this section's copy is rendered in wine: it is
+  waiting on the client and must never be invented.
+{%- endcomment -%}
+{%- liquid
+  assign name = product.title | remove: ' Press-On Nails' | remove: ' press-on nails' | strip
+  assign nails = product.metafields.custom.nails.value
+  assign chart = product.metafields.custom.size_chart.value
+  assign guide_url = section.settings.guide_url | default: '/pages/nail-size-guide'
+  assign caption = section.settings.chart_caption | replace: '[product]', name
+
+  assign intro = section.settings.intro | replace: '[nails]', nails
+  assign chunks = intro | split: '['
+  assign intro_html = chunks[0]
+  for chunk in chunks offset: 1
+    assign bits = chunk | split: ']'
+    assign intro_html = intro_html | append: '<span class="font-semibold text-wine">[' | append: bits[0] | append: ']</span>'
+    if bits.size > 1
+      assign intro_html = intro_html | append: bits[1]
+    endif
+  endfor
+
+  assign whatsapp_message = section.settings.whatsapp_message | replace: '[product]', product.title
+  capture whatsapp_link
+    render 'whatsapp-url', text: whatsapp_message
+  endcapture
+  assign whatsapp_link = whatsapp_link | strip
+-%}
+
+<section id="size-fit" class="scroll-mt-24 px-gutter py-14 md:py-16 lg:py-24">
+  <div data-reveal class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 xl:gap-16">
+    <div class="lg:col-span-6">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="eyebrow mb-3">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      <h2 class="text-h2 text-balance">
+        {{- section.settings.heading_before }} <em class="heading-accent">{{ name }} {{ section.settings.heading_after }}</em>
+      </h2>
+
+      {%- if intro != blank -%}
+        <p class="mt-4 max-w-[34rem] text-[15px] leading-relaxed md:text-base">{{ intro_html }}</p>
+      {%- endif -%}
+
+      {%- assign steps = section.blocks | where: 'type', 'step' -%}
+      {%- if steps.size > 0 -%}
+        <ol class="mt-5 max-w-[34rem] list-decimal space-y-2 pl-5 text-[15px] leading-relaxed marker:text-mist md:text-base">
+          {%- for block in steps -%}
+            <li {{ block.shopify_attributes }}>
+              {{- block.settings.text -}}
+              {%- if block.settings.confirm != blank %} <span class="font-semibold text-wine">{{ block.settings.confirm }}</span>{% endif -%}
+            </li>
+          {%- endfor -%}
+        </ol>
+      {%- endif -%}
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        {%- if whatsapp_link != blank and section.settings.whatsapp_label != blank -%}
+          <a href="{{ whatsapp_link }}" target="_blank" rel="noopener" class="btn btn-primary max-[479px]:w-full">{{ section.settings.whatsapp_label }}</a>
+        {%- endif -%}
+        {%- if section.settings.guide_label != blank -%}
+          <a href="{{ guide_url }}" class="btn btn-secondary max-[479px]:w-full">{{ section.settings.guide_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="lg:col-span-6">
+      {%- if caption != blank -%}
+        <p id="SizeChart-{{ section.id }}" class="text-sm font-semibold">{{ caption }}</p>
+      {%- endif -%}
+      <div class="bg-snow mt-3 overflow-hidden rounded-xl border border-line">
+        <table class="w-full border-collapse text-left text-sm" aria-labelledby="SizeChart-{{ section.id }}">
+          <thead>
+            <tr class="bg-blush">
+              <th scope="col" class="w-1/2 px-4 py-3 font-medium">{{ section.settings.col_size }}</th>
+              <th scope="col" class="px-4 py-3 font-medium">{{ section.settings.col_width }}</th>
+              <th scope="col" class="px-4 py-3 font-medium">{{ section.settings.col_nails }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- if chart != blank and chart.size > 0 -%}
+              {%- for line in chart -%}
+                <tr class="border-t border-line">
+                  <td class="px-4 py-3">{{ line.size }}</td>
+                  <td class="px-4 py-3 tabular-nums">{{ line.mm }}</td>
+                  <td class="px-4 py-3 tabular-nums">{{ line.nails }}</td>
+                </tr>
+              {%- endfor -%}
+            {%- else -%}
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'row' -%}
+                  <tr class="border-t border-line font-semibold text-wine" {{ block.shopify_attributes }}>
+                    <td class="px-4 py-3">{{ block.settings.size }}</td>
+                    <td class="px-4 py-3">{{ block.settings.width }}</td>
+                    <td class="px-4 py-3">{{ block.settings.nails }}</td>
+                  </tr>
+                {%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+          </tbody>
+        </table>
+      </div>
+      {%- if section.settings.chart_note != blank -%}
+        <p class="mt-3 text-xs text-mist">{{ section.settings.chart_note }}</p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product size and fit",
+  "class": "section-product-size",
+  "max_blocks": 16,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Size & fit" },
+    { "type": "text", "id": "heading_before", "label": "Heading, before the name", "default": "Find your" },
+    { "type": "text", "id": "heading_after", "label": "Heading, after the name", "default": "size" },
+    { "type": "text", "id": "intro", "label": "Intro", "default": "The set has [nails] nails in [CONFIRM] sizes, so you can match one nail to each finger.", "info": "[nails] is the product's nail count. Anything else in [brackets] shows in red: it is waiting on the client." },
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "whatsapp_label", "label": "WhatsApp button", "default": "WhatsApp us a photo", "info": "Shows once a WhatsApp number is set in Theme settings → Contact & social." },
+    { "type": "text", "id": "whatsapp_message", "label": "WhatsApp message", "default": "Hi Zuve! Can you help me pick a size for [product]? I will attach a photo of my nails.", "info": "[product] is the product name." },
+    { "type": "text", "id": "guide_label", "label": "Guide button", "default": "Full Size & Fit Guide" },
+    { "type": "url", "id": "guide_url", "label": "Guide page", "info": "Defaults to /pages/nail-size-guide." },
+    { "type": "header", "content": "Size chart" },
+    { "type": "text", "id": "chart_caption", "label": "Caption", "default": "[product] size chart", "info": "[product] is the product name." },
+    { "type": "text", "id": "col_size", "label": "First column", "default": "Size" },
+    { "type": "text", "id": "col_width", "label": "Second column", "default": "Nail width (mm)" },
+    { "type": "text", "id": "col_nails", "label": "Third column", "default": "Nails in set" },
+    { "type": "text", "id": "chart_note", "label": "Note under the chart", "default": "One row per size from the client's measurements. A real text table, not an image, so search and AI tools can read it." },
+    { "type": "paragraph", "content": "Real rows come from the product's Size chart field (custom.size_chart). The placeholder rows below show in red until that field is filled." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Step", "default": "Lay the set out and hold one nail against each natural nail." },
+        { "type": "text", "id": "confirm", "label": "Waiting on the client", "info": "Shown in red after the step, e.g. [CONFIRM — …]. Leave empty when nothing is missing." }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Placeholder chart row",
+      "settings": [
+        { "type": "text", "id": "size", "label": "Size", "default": "[Size 0]" },
+        { "type": "text", "id": "width", "label": "Nail width (mm)", "default": "[mm]" },
+        { "type": "text", "id": "nails", "label": "Nails in set", "default": "[n]" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product size and fit",
+      "blocks": [
+        { "type": "step", "settings": { "text": "Lay the set out and hold one nail against each natural nail." } },
+        { "type": "step", "settings": { "text": "Choose the one that covers your nail from side to side without touching the skin." } },
+        { "type": "step", "settings": { "text": "Between two sizes?", "confirm": "[CONFIRM — pick the smaller or the larger, and file the sides?]" } },
+        { "type": "row", "settings": { "size": "[Size 0]", "width": "[mm]", "nails": "[n]" } },
+        { "type": "row", "settings": { "size": "[Size 1]", "width": "[mm]", "nails": "[n]" } },
+        { "type": "row", "settings": { "size": "[Size 2]", "width": "[mm]", "nails": "[n]" } },
+        { "type": "row", "settings": { "size": "[… one row per size]", "width": " ", "nails": " " } }
+      ]
+    }
+  ]
+}
+{% endschema %}

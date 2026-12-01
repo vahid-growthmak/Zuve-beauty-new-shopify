@@ -1,24 +1,24 @@
 [
   {
     "handle": "occasions",
-    "title": "Press On Nails for Every Occasion",
+    "title": "Press-On Nails for Every Occasion",
     "bodyHtml": "",
     "templateSuffix": "occasions",
     "seo": {
-      "title": "Press On Nails for Every Occasion",
-      "description": "Press on nails for Diwali, Karwa Chauth, weddings, work and nights out, with an order-by calculator so your set arrives in time."
+      "title": "Press-On Nails for Every Occasion",
+      "description": "Press-on nails for Diwali, Karwa Chauth, weddings, work and nights out, with an order-by calculator so your set arrives in time."
     },
     "hidden": false,
     "metafields": []
   },
   {
     "handle": "nail-school",
-    "title": "Nail School: Press On Nail Guides",
+    "title": "Nail School: Press-On Nail Guides",
     "bodyHtml": "",
     "templateSuffix": "nail-school",
     "seo": {
-      "title": "Nail School: Press On Nail Guides",
-      "description": "How to size, apply, remove and reuse press on nails, plus how they compare with salon extensions. Guides and tutorials from Zuve."
+      "title": "Nail School: Press-On Nail Guides",
+      "description": "How to size, apply, remove and reuse press-on nails, plus how they compare with salon extensions. Guides and tutorials from Zuve."
     },
     "hidden": false,
     "metafields": []
@@ -30,7 +30,7 @@
     "templateSuffix": "reviews",
     "seo": {
       "title": "Reviews",
-      "description": "Real reviews of Zuve press on nails from real orders. We never invent reviews or ratings."
+      "description": "Real reviews of Zuve press-on nails from real orders. We never invent reviews or ratings."
     },
     "hidden": false,
     "metafields": []
@@ -42,19 +42,19 @@
     "templateSuffix": "about-us",
     "seo": {
       "title": "Our Story",
-      "description": "Zuve is an Indian press on nail brand from Kerala and Bangalore making reusable sets. Our story, values and business details."
+      "description": "Zuve is an Indian press-on nail brand from Kerala and Bangalore making reusable sets. Our story, values and business details."
     },
     "hidden": false,
     "metafields": []
   },
   {
     "handle": "find-my-set",
-    "title": "Find My Set: Press On Nail Quiz",
+    "title": "Find My Set: Press-On Nail Quiz",
     "bodyHtml": "",
     "templateSuffix": "find-my-set",
     "seo": {
-      "title": "Find My Set: Press On Nail Quiz",
-      "description": "Answer four quick questions about your occasion, mood, length and shape, and we’ll match you to a Zuve press on set."
+      "title": "Find My Set: Press-On Nail Quiz",
+      "description": "Answer four quick questions about your occasion, mood, length and shape, and we’ll match you to a Zuve press-on set."
     },
     "hidden": false,
     "metafields": []
@@ -66,19 +66,19 @@
     "templateSuffix": "shop-the-feed",
     "seo": {
       "title": "Shop the Feed",
-      "description": "Shop the Zuve Instagram feed: tap a photo to shop the press on set in it."
+      "description": "Shop the Zuve Instagram feed: tap a photo to shop the press-on set in it."
     },
     "hidden": false,
     "metafields": []
   },
   {
     "handle": "gifting",
-    "title": "Press On Nail Gifts",
+    "title": "Press-On Nail Gifts",
     "bodyHtml": "",
     "templateSuffix": "gifting",
     "seo": {
-      "title": "Press On Nail Gifts",
-      "description": "Press on nails make an easy gift: every set includes a range of sizes and everything needed to apply it. Group and bridesmaid orders welcome."
+      "title": "Press-On Nail Gifts",
+      "description": "Press-on nails make an easy gift: every set includes a range of sizes and everything needed to apply it. Group and bridesmaid orders welcome."
     },
     "hidden": false,
     "metafields": []
@@ -90,7 +90,7 @@
     "templateSuffix": "faq",
     "seo": {
       "title": "FAQ",
-      "description": "Answers on fit, wear time, application, delivery, cash on delivery and replacements for Zuve press on nails."
+      "description": "Answers on fit, wear time, application, delivery, cash on delivery and replacements for Zuve press-on nails."
     },
     "hidden": false,
     "metafields": []
@@ -128,12 +128,12 @@
   },
   {
     "handle": "how-to-apply-press-on-nails",
-    "title": "How to Apply Press On Nails",
+    "title": "How to Apply Press-On Nails",
     "bodyHtml": "<h2>What's in the box</h2><p>Every Zuve set comes with the nails plus [in_the_box]. Nail glue isn't included, so if you want to use glue, keep your own to hand.</p><h2>Tabs or glue?</h2><p>Adhesive tabs are the gentle option. They're quick, easy to remove and ideal if you like to change your nails with your mood. With tabs, expect about [wear_time] of wear.</p><p>Nail glue holds for longer, which makes it the better choice for weddings, festivals and long events. Use a thin layer: too much glue floods the edges and makes removal harder.</p><h2>Getting the fit right</h2><p>Sizing is the step that makes press ons look natural. A nail that's too wide lifts at the sides and catches; one that's too narrow shows a gap of natural nail. Hold each nail against your own before you apply it and swap until it sits edge to edge.</p><p>If you're between two sizes or unsure, send us a photo of your nails next to the set and we'll help you choose.</p><h2>Make your set last</h2><p>A few habits make a real difference in the first hour and the days after.</p><ul><li>Avoid soaking your hands in hot water for the first hour after applying.</li><li>Wear gloves for washing up and cleaning.</li><li>Use your fingertips, not your nails, to open cans, peel labels or press buttons.</li><li>If a nail lifts, press it back down straight away with a fresh tab or a dot of glue.</li></ul>",
     "templateSuffix": "guide",
     "seo": {
-      "title": "How to Apply Press On Nails",
-      "description": "How to apply press on nails at home in under 10 minutes: prep, sizing, adhesive tabs or glue, and how to make your set last."
+      "title": "How to Apply Press-On Nails",
+      "description": "How to apply press-on nails at home in under 10 minutes: prep, sizing, adhesive tabs or glue, and how to make your set last."
     },
     "hidden": false,
     "metafields": [
@@ -147,7 +147,7 @@
         "namespace": "custom",
         "key": "heading_bottom",
         "type": "single_line_text_field",
-        "value": "press on nails"
+        "value": "press-on nails"
       },
       {
         "namespace": "custom",
@@ -183,13 +183,13 @@
         "namespace": "custom",
         "key": "description",
         "type": "single_line_text_field",
-        "value": "How to apply press on nails at home in under 10 minutes: prep, sizing, adhesive tabs or glue, and how to make your set last."
+        "value": "How to apply press-on nails at home in under 10 minutes: prep, sizing, adhesive tabs or glue, and how to make your set last."
       },
       {
         "namespace": "custom",
         "key": "steps",
         "type": "json",
-        "value": "[{\"title\":\"Prep\",\"text\":\"Wash and dry your hands, push back your cuticles with the cuticle stick and buff the shine off each natural nail with the file.\"},{\"title\":\"Cleanse\",\"text\":\"Wipe every nail with the alcohol prep wipe. It removes oil, which is what stops tabs and glue from gripping.\"},{\"title\":\"Size\",\"text\":\"Lay the set out and match a nail to each finger before you stick anything down. Each one should cover your nail from side to side without touching the skin.\"},{\"title\":\"Stick\",\"text\":\"Press an adhesive tab onto your natural nail and peel off the backing, or use a thin layer of nail glue for longer wear.\"},{\"title\":\"Press\",\"text\":\"Place the press on at a slight angle near the cuticle, press down towards the tip and hold firmly for a few seconds.\"}]"
+        "value": "[{\"title\":\"Prep\",\"text\":\"Wash and dry your hands, push back your cuticles with the cuticle stick and buff the shine off each natural nail with the file.\"},{\"title\":\"Cleanse\",\"text\":\"Wipe every nail with the alcohol prep wipe. It removes oil, which is what stops tabs and glue from gripping.\"},{\"title\":\"Size\",\"text\":\"Lay the set out and match a nail to each finger before you stick anything down. Each one should cover your nail from side to side without touching the skin.\"},{\"title\":\"Stick\",\"text\":\"Press an adhesive tab onto your natural nail and peel off the backing, or use a thin layer of nail glue for longer wear.\"},{\"title\":\"Press\",\"text\":\"Place the press-on at a slight angle near the cuticle, press down towards the tip and hold firmly for a few seconds.\"}]"
       },
       {
         "namespace": "custom",
@@ -207,12 +207,12 @@
   },
   {
     "handle": "how-to-reuse-press-on-nails",
-    "title": "How to Remove and Reuse Press On Nails",
+    "title": "How to Remove and Reuse Press-On Nails",
     "bodyHtml": "<h2>Why removal matters</h2><p>Salon extensions are usually drilled, filed and soaked off with chemicals. Press ons skip all of that, but only if you remove them gently. Pulling a nail off takes a layer of your natural nail with it.</p><h2>Removing nails applied with glue</h2><p>Glue holds harder than tabs, so give it longer in warm, soapy water and be patient with the cuticle stick. Work from the sides inwards rather than lifting from the tip.</p><h2>Getting a set ready to wear again</h2><p>With gentle removal and storage, a Zuve set can be worn again [reuse]. That's what brings the cost per wear down well below a salon visit.</p><ul><li>Clean every bit of old adhesive off the back of each nail.</li><li>Buff the edges lightly with the file if they've picked up any roughness.</li><li>Keep the nails in their box, away from heat and direct sunlight.</li><li>Use fresh adhesive tabs or glue each time you re-apply.</li></ul><h2>Look after your natural nails between sets</h2><p>Give your nails a day off between sets when you can, keep cuticles moisturised and file away any rough edges before your next application.</p>",
     "templateSuffix": "guide",
     "seo": {
-      "title": "How to Remove and Reuse Press On Nails",
-      "description": "How to take press on nails off without damage, clean them up and store them to wear again, 5+ times."
+      "title": "How to Remove and Reuse Press-On Nails",
+      "description": "How to take press-on nails off without damage, clean them up and store them to wear again, 5+ times."
     },
     "hidden": false,
     "metafields": [
@@ -262,13 +262,13 @@
         "namespace": "custom",
         "key": "description",
         "type": "single_line_text_field",
-        "value": "How to take press on nails off without damage, clean them up and store them to wear again, 5+ times."
+        "value": "How to take press-on nails off without damage, clean them up and store them to wear again, 5+ times."
       },
       {
         "namespace": "custom",
         "key": "steps",
         "type": "json",
-        "value": "[{\"title\":\"Soak\",\"text\":\"Soak your fingertips in warm, soapy water for a few minutes to soften the adhesive. A few drops of cuticle oil in the water helps.\"},{\"title\":\"Ease off\",\"text\":\"Slide the cuticle stick under the side of each nail and gently rock it loose. If it resists, soak for a little longer.\"},{\"title\":\"Clean\",\"text\":\"Peel or rub the old adhesive off the back of each press on and off your natural nails.\"},{\"title\":\"Store\",\"text\":\"Dry the nails and put them back in their box, in order, so the set is ready for next time.\"}]"
+        "value": "[{\"title\":\"Soak\",\"text\":\"Soak your fingertips in warm, soapy water for a few minutes to soften the adhesive. A few drops of cuticle oil in the water helps.\"},{\"title\":\"Ease off\",\"text\":\"Slide the cuticle stick under the side of each nail and gently rock it loose. If it resists, soak for a little longer.\"},{\"title\":\"Clean\",\"text\":\"Peel or rub the old adhesive off the back of each press-on and off your natural nails.\"},{\"title\":\"Store\",\"text\":\"Dry the nails and put them back in their box, in order, so the set is ready for next time.\"}]"
       },
       {
         "namespace": "custom",
@@ -287,11 +287,11 @@
   {
     "handle": "nail-size-guide",
     "title": "Nail Size & Fit Guide",
-    "bodyHtml": "<h2>Why fit matters</h2><p>A good fit is what makes press ons look natural and stay put. Too wide and the sides lift or press on your skin; too narrow and you'll see a strip of natural nail at the edge.</p><h2>Between two sizes?</h2><p>Hands aren't symmetrical, so it's normal for each hand to use slightly different sizes. If a nail sits between two sizes, send us a photo of your nails next to the set and we'll help you choose.</p><h2>Shape your fit</h2><p>Small adjustments help the nail sit flush.</p><ul><li>File the sides of a press on gently if it's only slightly too wide.</li><li>Match the curve: press the nail against your own and check there's no gap underneath.</li><li>Short natural nails are fine. Press ons sit on top, so length doesn't matter.</li></ul><h2>Buying as a gift</h2><p>Not sure of the wearer's size? Because every set includes a range of sizes, most people find a fit. If in doubt, share this guide with them along with the set.</p>",
+    "bodyHtml": "<h2>Why fit matters</h2><p>A good fit is what makes press ons look natural and stay put. Too wide and the sides lift or press on your skin; too narrow and you'll see a strip of natural nail at the edge.</p><h2>Between two sizes?</h2><p>Hands aren't symmetrical, so it's normal for each hand to use slightly different sizes. If a nail sits between two sizes, send us a photo of your nails next to the set and we'll help you choose.</p><h2>Shape your fit</h2><p>Small adjustments help the nail sit flush.</p><ul><li>File the sides of a press-on gently if it's only slightly too wide.</li><li>Match the curve: press the nail against your own and check there's no gap underneath.</li><li>Short natural nails are fine. Press ons sit on top, so length doesn't matter.</li></ul><h2>Buying as a gift</h2><p>Not sure of the wearer's size? Because every set includes a range of sizes, most people find a fit. If in doubt, share this guide with them along with the set.</p>",
     "templateSuffix": "guide",
     "seo": {
       "title": "Nail Size & Fit Guide",
-      "description": "How to find your press on nail size: the hold-and-check method, what to do between sizes, and how to get photo help from Zuve."
+      "description": "How to find your press-on nail size: the hold-and-check method, what to do between sizes, and how to get photo help from Zuve."
     },
     "hidden": false,
     "metafields": [
@@ -341,7 +341,7 @@
         "namespace": "custom",
         "key": "description",
         "type": "single_line_text_field",
-        "value": "How to find your press on nail size: the hold-and-check method, what to do between sizes, and how to get photo help from Zuve."
+        "value": "How to find your press-on nail size: the hold-and-check method, what to do between sizes, and how to get photo help from Zuve."
       },
       {
         "namespace": "custom",
@@ -365,12 +365,12 @@
   },
   {
     "handle": "press-on-nails-vs-nail-extensions",
-    "title": "Press On Nails vs Nail Extensions",
+    "title": "Press-On Nails vs Nail Extensions",
     "bodyHtml": "<h2>Cost</h2><p>Salon extensions cost [salon_price] per visit, every time you want new nails. Zuve sets start at ₹599 and can be worn again, [reuse], so the cost per wear keeps falling.</p><h2>Time</h2><p>A salon set takes [salon_time], plus travel and booking. Press ons take [apply_time] at home, and you can change them the same evening if your plans change.</p><h2>Nail health</h2><p>Extensions usually involve drilling, filing and chemical removal. Press ons go on with adhesive tabs and come off by soaking in warm, soapy water, so your natural nails stay as they are.</p><h2>Look and variety</h2><p>Cheap plastic press ons often look obviously fake. Soft gel gives the shine, shape and finish of a salon set, and you're not limited to what one salon offers: change from a Soft Muse nude to a Dark Siren red whenever your mood does.</p><h2>When a salon still makes sense</h2><p>If you want fully custom nail art or need nails that stay on for several weeks without a break, a salon may suit you better. For everyday polish, workweeks, functions and switching looks often, press ons win on cost and time.</p>",
     "templateSuffix": "guide",
     "seo": {
-      "title": "Press On Nails vs Nail Extensions",
-      "description": "Press on nails vs salon nail extensions: cost (₹800 to ₹3,000 per salon visit vs from ₹450), time, nail health and reuse compared."
+      "title": "Press-On Nails vs Nail Extensions",
+      "description": "Press-on nails vs salon nail extensions: cost (₹800 to ₹3,000 per salon visit vs from ₹450), time, nail health and reuse compared."
     },
     "hidden": false,
     "metafields": [
@@ -420,7 +420,7 @@
         "namespace": "custom",
         "key": "description",
         "type": "single_line_text_field",
-        "value": "Press on nails vs salon nail extensions: cost (₹800 to ₹3,000 per salon visit vs from ₹450), time, nail health and reuse compared."
+        "value": "Press-on nails vs salon nail extensions: cost (₹800 to ₹3,000 per salon visit vs from ₹450), time, nail health and reuse compared."
       },
       {
         "namespace": "custom",
@@ -432,7 +432,7 @@
         "namespace": "custom",
         "key": "table",
         "type": "json",
-        "value": "{\"caption\":\"Salon extensions vs cheap press ons vs Zuve press on nails\",\"columns\":[\"\",\"Salon extensions\",\"Cheap press ons\",\"Zuve press on nails\"],\"rows\":[[\"Cost\",\"[salon_price] per visit\",\"Low upfront\",\"From [price_from], reusable\"],[\"Time\",\"[salon_time] plus travel and booking\",\"Quick\",\"[apply_time] at home\"],[\"Nail health\",\"Drilling, filing, chemical removal\",\"Varies\",\"Adhesive tabs, soak-off removal\"],[\"Look\",\"Salon finish\",\"Often looks plastic\",\"Salon shapes and finishes\"],[\"Variety\",\"Limited to salon stock\",\"High\",\"Mood-led drops: Soft Muse and Dark Siren\"],[\"Reuse\",\"No\",\"Sometimes\",\"Yes, [reuse]\"]],\"note\":\"Salon figures are the typical cost and time of a salon extension visit, as stated on zuvebeauty.com.\"}"
+        "value": "{\"caption\":\"Salon extensions vs cheap press ons vs Zuve press-on nails\",\"columns\":[\"\",\"Salon extensions\",\"Cheap press ons\",\"Zuve press-on nails\"],\"rows\":[[\"Cost\",\"[salon_price] per visit\",\"Low upfront\",\"From [price_from], reusable\"],[\"Time\",\"[salon_time] plus travel and booking\",\"Quick\",\"[apply_time] at home\"],[\"Nail health\",\"Drilling, filing, chemical removal\",\"Varies\",\"Adhesive tabs, soak-off removal\"],[\"Look\",\"Salon finish\",\"Often looks plastic\",\"Salon shapes and finishes\"],[\"Variety\",\"Limited to salon stock\",\"High\",\"Mood-led drops: Soft Muse and Dark Siren\"],[\"Reuse\",\"No\",\"Sometimes\",\"Yes, [reuse]\"]],\"note\":\"Salon figures are the typical cost and time of a salon extension visit, as stated on zuvebeauty.com.\"}"
       },
       {
         "namespace": "custom",
@@ -450,12 +450,12 @@
   },
   {
     "handle": "press-on-nails-bangalore",
-    "title": "Press On Nails in Bangalore",
+    "title": "Press-On Nails in Bangalore",
     "bodyHtml": "",
     "templateSuffix": "city",
     "seo": {
-      "title": "Press On Nails in Bangalore",
-      "description": "Reusable press on nails delivered across Bangalore in 4 to 5 business days after dispatch. COD available. Free shipping from ₹1,500."
+      "title": "Press-On Nails in Bangalore",
+      "description": "Reusable press-on nails delivered across Bangalore in 4 to 5 business days after dispatch. COD available. Free shipping from ₹1,500."
     },
     "hidden": false,
     "metafields": [
@@ -463,7 +463,7 @@
         "namespace": "custom",
         "key": "heading_top",
         "type": "single_line_text_field",
-        "value": "Press on nails"
+        "value": "Press-on nails"
       },
       {
         "namespace": "custom",
@@ -505,12 +505,12 @@
   },
   {
     "handle": "press-on-nails-mumbai",
-    "title": "Press On Nails in Mumbai",
+    "title": "Press-On Nails in Mumbai",
     "bodyHtml": "",
     "templateSuffix": "city",
     "seo": {
-      "title": "Press On Nails in Mumbai",
-      "description": "press on nails delivered to Mumbai in 4 to 5 business days after dispatch, from ₹450. Cash on delivery available."
+      "title": "Press-On Nails in Mumbai",
+      "description": "press-on nails delivered to Mumbai in 4 to 5 business days after dispatch, from ₹450. Cash on delivery available."
     },
     "hidden": false,
     "metafields": [
@@ -518,7 +518,7 @@
         "namespace": "custom",
         "key": "heading_top",
         "type": "single_line_text_field",
-        "value": "Press on nails"
+        "value": "Press-on nails"
       },
       {
         "namespace": "custom",
@@ -560,12 +560,12 @@
   },
   {
     "handle": "press-on-nails-delhi",
-    "title": "Press On Nails in Delhi NCR",
+    "title": "Press-On Nails in Delhi NCR",
     "bodyHtml": "",
     "templateSuffix": "city",
     "seo": {
-      "title": "Press On Nails in Delhi NCR",
-      "description": "Reusable press on nails delivered across Delhi NCR in 4 to 5 business days after dispatch. Free shipping from ₹1,500."
+      "title": "Press-On Nails in Delhi NCR",
+      "description": "Reusable press-on nails delivered across Delhi NCR in 4 to 5 business days after dispatch. Free shipping from ₹1,500."
     },
     "hidden": false,
     "metafields": [
@@ -573,7 +573,7 @@
         "namespace": "custom",
         "key": "heading_top",
         "type": "single_line_text_field",
-        "value": "Press on nails"
+        "value": "Press-on nails"
       },
       {
         "namespace": "custom",
@@ -615,12 +615,12 @@
   },
   {
     "handle": "press-on-nails-hyderabad",
-    "title": "Press On Nails in Hyderabad",
+    "title": "Press-On Nails in Hyderabad",
     "bodyHtml": "",
     "templateSuffix": "city",
     "seo": {
-      "title": "Press On Nails in Hyderabad",
-      "description": "press on nails delivered to Hyderabad in 4 to 5 business days after dispatch. Reusable sets from ₹450."
+      "title": "Press-On Nails in Hyderabad",
+      "description": "press-on nails delivered to Hyderabad in 4 to 5 business days after dispatch. Reusable sets from ₹450."
     },
     "hidden": false,
     "metafields": [
@@ -628,7 +628,7 @@
         "namespace": "custom",
         "key": "heading_top",
         "type": "single_line_text_field",
-        "value": "Press on nails"
+        "value": "Press-on nails"
       },
       {
         "namespace": "custom",
@@ -670,12 +670,12 @@
   },
   {
     "handle": "press-on-nails-kochi",
-    "title": "Press On Nails in Kochi",
+    "title": "Press-On Nails in Kochi",
     "bodyHtml": "",
     "templateSuffix": "city",
     "seo": {
-      "title": "Press On Nails in Kochi",
-      "description": "press on nails from Zuve, a Kerala-registered brand, delivered to Kochi in 4 to 7 business days after dispatch."
+      "title": "Press-On Nails in Kochi",
+      "description": "press-on nails from Zuve, a Kerala-registered brand, delivered to Kochi in 4 to 7 business days after dispatch."
     },
     "hidden": false,
     "metafields": [
@@ -683,7 +683,7 @@
         "namespace": "custom",
         "key": "heading_top",
         "type": "single_line_text_field",
-        "value": "Press on nails"
+        "value": "Press-on nails"
       },
       {
         "namespace": "custom",
@@ -725,12 +725,12 @@
   },
   {
     "handle": "press-on-nails-india",
-    "title": "Press On Nails India: Salon-Quality Soft Gel Nails at Home",
+    "title": "Press-On Nails India: Salon-Quality Soft Gel Nails at Home",
     "bodyHtml": "",
     "templateSuffix": "landing",
     "seo": {
-      "title": "Press On Nails India: Salon-Quality Soft Gel Nails at Home",
-      "description": "Reusable press on nails, designed for Indian nail sizes. On in under 10 minutes, from ₹450, delivered across India."
+      "title": "Press-On Nails India: Salon-Quality Soft Gel Nails at Home",
+      "description": "Reusable press-on nails, designed for Indian nail sizes. On in under 10 minutes, from ₹450, delivered across India."
     },
     "hidden": false,
     "metafields": [
@@ -738,7 +738,7 @@
         "namespace": "custom",
         "key": "heading_top",
         "type": "single_line_text_field",
-        "value": "Press on nails India"
+        "value": "Press-on nails India"
       },
       {
         "namespace": "custom",
@@ -750,7 +750,7 @@
         "namespace": "custom",
         "key": "intro",
         "type": "multi_line_text_field",
-        "value": "Zuve makes reusable press on nails for Indian women who want salon nails without the salon. Pick a shape, length and colour, press them on in [apply_time], and wear them again [reuse]."
+        "value": "Zuve makes reusable press-on nails for Indian women who want salon nails without the salon. Pick a shape, length and colour, press them on in [apply_time], and wear them again [reuse]."
       },
       {
         "namespace": "custom",
@@ -762,13 +762,13 @@
         "namespace": "custom",
         "key": "faqs",
         "type": "json",
-        "value": "[{\"q\":\"Are press on nails good for Indian nails?\",\"a\":\"Zuve sets are designed for Indian nail sizes and come in a range of sizes, so you can match a nail to each finger.\"},{\"q\":\"How long do press on nails last?\",\"a\":\"About [wear_time] with the adhesive tabs in the box. Nail glue holds longer for weddings and long events.\"},{\"q\":\"Can press on nails be reused?\",\"a\":\"Yes. With gentle removal and storage, a Zuve set can be worn again [reuse].\"},{\"q\":\"Do press on nails damage natural nails?\",\"a\":\"Not when applied with tabs and removed by soaking in warm, soapy water. Never pull or prise them off.\"},{\"q\":\"How much do press on nails cost in India?\",\"a\":\"Zuve sets start at ₹599. A salon extension visit typically costs [salon_price].\"},{\"q\":\"How long does delivery take?\",\"a\":\"Orders are processed in [processing] and delivered in [delivery].\"},{\"q\":\"Is cash on delivery available?\",\"a\":\"Yes, for a ₹100 handling fee. Shipping is free on orders from [free_shipping_from].\"},{\"q\":\"Is nail glue included?\",\"a\":\"Each set includes adhesive tabs, a nail file, a cuticle stick and an alcohol prep wipe. Nail glue isn't included.\"}]"
+        "value": "[{\"q\":\"Are press-on nails good for Indian nails?\",\"a\":\"Zuve sets are designed for Indian nail sizes and come in a range of sizes, so you can match a nail to each finger.\"},{\"q\":\"How long do press-on nails last?\",\"a\":\"About [wear_time] with the adhesive tabs in the box. Nail glue holds longer for weddings and long events.\"},{\"q\":\"Can press-on nails be reused?\",\"a\":\"Yes. With gentle removal and storage, a Zuve set can be worn again [reuse].\"},{\"q\":\"Do press-on nails damage natural nails?\",\"a\":\"Not when applied with tabs and removed by soaking in warm, soapy water. Never pull or prise them off.\"},{\"q\":\"How much do press-on nails cost in India?\",\"a\":\"Zuve sets start at ₹599. A salon extension visit typically costs [salon_price].\"},{\"q\":\"How long does delivery take?\",\"a\":\"Orders are processed in [processing] and delivered in [delivery].\"},{\"q\":\"Is cash on delivery available?\",\"a\":\"Yes, for a ₹100 handling fee. Shipping is free on orders from [free_shipping_from].\"},{\"q\":\"Is nail glue included?\",\"a\":\"Each set includes adhesive tabs, a nail file, a cuticle stick and an alcohol prep wipe. Nail glue isn't included.\"}]"
       },
       {
         "namespace": "custom",
         "key": "what_are",
         "type": "json",
-        "value": "{\"heading\":\"What are press on nails?\",\"paragraphs\":[\"Press on nails are pre-shaped, pre-finished nails that you stick onto your natural nails with adhesive tabs or nail glue, giving you a full manicure at home without a salon visit.\",\"They come in sets of different sizes so each nail can be matched to a finger, and they come off again by soaking in warm, soapy water. Good sets can be cleaned and worn more than once.\"]}"
+        "value": "{\"heading\":\"What are press-on nails?\",\"paragraphs\":[\"Press-on nails are pre-shaped, pre-finished nails that you stick onto your natural nails with adhesive tabs or nail glue, giving you a full manicure at home without a salon visit.\",\"They come in sets of different sizes so each nail can be matched to a finger, and they come off again by soaking in warm, soapy water. Good sets can be cleaned and worn more than once.\"]}"
       },
       {
         "namespace": "custom",
@@ -780,18 +780,18 @@
         "namespace": "custom",
         "key": "table",
         "type": "json",
-        "value": "{\"caption\":\"Salon extensions vs cheap press ons vs Zuve press on nails\",\"columns\":[\"\",\"Salon extensions\",\"Cheap press ons\",\"Zuve press on nails\"],\"rows\":[[\"Cost\",\"[salon_price] per visit\",\"Low upfront\",\"From [price_from], reusable\"],[\"Time\",\"[salon_time] plus travel and booking\",\"Quick\",\"[apply_time] at home\"],[\"Nail health\",\"Drilling, filing, chemical removal\",\"Varies\",\"Adhesive tabs, soak-off removal\"],[\"Look\",\"Salon finish\",\"Often looks plastic\",\"Salon shapes and finishes\"],[\"Reuse\",\"No\",\"Sometimes\",\"Yes, [reuse]\"]],\"note\":\"Salon figures are the typical cost and time of a salon extension visit, as stated on zuvebeauty.com.\"}"
+        "value": "{\"caption\":\"Salon extensions vs cheap press ons vs Zuve press-on nails\",\"columns\":[\"\",\"Salon extensions\",\"Cheap press ons\",\"Zuve press-on nails\"],\"rows\":[[\"Cost\",\"[salon_price] per visit\",\"Low upfront\",\"From [price_from], reusable\"],[\"Time\",\"[salon_time] plus travel and booking\",\"Quick\",\"[apply_time] at home\"],[\"Nail health\",\"Drilling, filing, chemical removal\",\"Varies\",\"Adhesive tabs, soak-off removal\"],[\"Look\",\"Salon finish\",\"Often looks plastic\",\"Salon shapes and finishes\"],[\"Reuse\",\"No\",\"Sometimes\",\"Yes, [reuse]\"]],\"note\":\"Salon figures are the typical cost and time of a salon extension visit, as stated on zuvebeauty.com.\"}"
       }
     ]
   },
   {
     "handle": "custom-sets",
-    "title": "Custom Press On Nail Sets",
+    "title": "Custom Press-On Nail Sets",
     "bodyHtml": "",
     "templateSuffix": "reserved",
     "seo": {
-      "title": "Custom Press On Nail Sets",
-      "description": "Custom press on nails from Zuve: ask about custom sizes, colours or a design for your wedding or event."
+      "title": "Custom Press-On Nail Sets",
+      "description": "Custom press-on nails from Zuve: ask about custom sizes, colours or a design for your wedding or event."
     },
     "hidden": false,
     "metafields": [
@@ -840,7 +840,7 @@
     "templateSuffix": "reserved",
     "seo": {
       "title": "Wholesale & Salon Partners",
-      "description": "Stock Zuve press on nails in your salon or store, or order in bulk for events. Contact our team by email."
+      "description": "Stock Zuve press-on nails in your salon or store, or order in bulk for events. Contact our team by email."
     },
     "hidden": false,
     "metafields": [
@@ -950,7 +950,7 @@
     "templateSuffix": "reserved",
     "seo": {
       "title": "Stockists",
-      "description": "Where to buy Zuve press on nails. Right now Zuve is sold only on zuvebeauty.com."
+      "description": "Where to buy Zuve press-on nails. Right now Zuve is sold only on zuvebeauty.com."
     },
     "hidden": true,
     "metafields": [
@@ -1054,7 +1054,7 @@
     "templateSuffix": "reserved",
     "seo": {
       "title": "Gift Wrap",
-      "description": "Gift wrap for Zuve press on nails: a wrapped box with a handwritten message card. Coming soon."
+      "description": "Gift wrap for Zuve press-on nails: a wrapped box with a handwritten message card. Coming soon."
     },
     "hidden": true,
     "metafields": [
@@ -1193,8 +1193,8 @@
     "bodyHtml": "<h2>What the nails are made of</h2><p>Our soft gel sets are made of soft gel, so they bend with your natural nail and feel light. Each product page lists its material in the Specifications tab. [CONFIRM: material for the sets that are not soft gel]</p><h2>How they stick</h2><p>Every box has 24 adhesive tabs. Nail glue is not included. The tabs hold the nail without drilling or filing your natural nail, like at a salon.</p><h2>Kind to your natural nails</h2><ul><li>Start with clean, dry nails and wipe each one with the alcohol wipe in the box.</li><li>Never pull a nail off. Soak it off instead.</li><li>Do not use acetone. It harms the soft gel finish.</li></ul><h2>Taking them off</h2><p>Soak your fingertips in warm soapy water for 5 to 10 minutes. Then gently lift each nail from the side with the cuticle stick.</p><h2>Product details</h2><p>[CONFIRM: manufacturer, country of origin and grievance officer details, needed on the website from 1 January 2027]</p>",
     "templateSuffix": "guide",
     "seo": {
-      "title": "Press On Nails Safety and Materials | Zuve Beauty",
-      "description": "What Zuve press on nails are made of, how the adhesive tabs work and how to take them off without harming your natural nails."
+      "title": "Press-On Nails Safety and Materials | Zuve Beauty",
+      "description": "What Zuve press-on nails are made of, how the adhesive tabs work and how to take them off without harming your natural nails."
     },
     "hidden": false,
     "metafields": [
@@ -1238,13 +1238,56 @@
         "namespace": "custom",
         "key": "description",
         "type": "single_line_text_field",
-        "value": "What Zuve press on nails are made of, how the adhesive tabs work and how to take them off without harming your natural nails."
+        "value": "What Zuve press-on nails are made of, how the adhesive tabs work and how to take them off without harming your natural nails."
       },
       {
         "namespace": "custom",
         "key": "faqs",
         "type": "json",
-        "value": "[{\"q\": \"Is nail glue included?\", \"a\": \"No. Every box has press on nails, 24 adhesive tabs, a nail file, a cuticle stick and an alcohol wipe.\"}, {\"q\": \"Will press on nails damage my natural nails?\", \"a\": \"No drilling or filing is needed, like at a salon. Use the adhesive tabs and soak them off. Never pull them off.\"}, {\"q\": \"Can I use acetone to take them off?\", \"a\": \"No. Soak them in warm soapy water instead. Acetone harms the soft gel finish.\"}]"
+        "value": "[{\"q\": \"Is nail glue included?\", \"a\": \"No. Every box has press-on nails, 24 adhesive tabs, a nail file, a cuticle stick and an alcohol wipe.\"}, {\"q\": \"Will press-on nails damage my natural nails?\", \"a\": \"No drilling or filing is needed, like at a salon. Use the adhesive tabs and soak them off. Never pull them off.\"}, {\"q\": \"Can I use acetone to take them off?\", \"a\": \"No. Soak them in warm soapy water instead. Acetone harms the soft gel finish.\"}]"
+      }
+    ]
+  },
+  {
+    "handle": "wishlist",
+    "title": "Saved Sets",
+    "bodyHtml": "",
+    "templateSuffix": "wishlist",
+    "seo": {
+      "title": "Saved Sets | Zuve Beauty",
+      "description": "The press-on nail sets you saved on this device."
+    },
+    "hidden": true,
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "heading_top",
+        "type": "single_line_text_field",
+        "value": "Saved"
+      },
+      {
+        "namespace": "custom",
+        "key": "heading_bottom",
+        "type": "single_line_text_field",
+        "value": "sets"
+      },
+      {
+        "namespace": "custom",
+        "key": "intro",
+        "type": "multi_line_text_field",
+        "value": "The sets you saved on this device. They stay here until you remove them or clear your browser."
+      },
+      {
+        "namespace": "custom",
+        "key": "parent_label",
+        "type": "single_line_text_field",
+        "value": "Shop All"
+      },
+      {
+        "namespace": "custom",
+        "key": "parent_url",
+        "type": "single_line_text_field",
+        "value": "/collections/all"
       }
     ]
   }

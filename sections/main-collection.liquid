@@ -1,24 +1,30 @@
 {%- comment -%}
-  Collection page body, shared by all 39 collections (Collection Page doc §3 to §9):
-    Collection §3  Breadcrumb: Home › Shop › [page name] (BreadcrumbList via snippets/breadcrumbs)
-    Collection §4  Header: "[label] · [COUNT] sets", H1 = collection title, intro = collection description
-    Collection §5  Related collections: chips of the sister pages in the same main-menu Shop group
-                   (current page filled; links under Theme settings → Navigation minimum hidden)
-                   Occasion pages only: delivery checker above the trust strip (never a guessed date)
-    Collection §6  Trust strip
-    Collection §7  Filter and sort: sticky bar under the sticky header; the filter panel is a
-                   <dialog> (side panel on desktop, bottom sheet on phones), Shopify storefront
-                   filters from Search & Discovery. The filter group that matches this page's
-                   group is hidden, and so are options with 0 products. Filtered and sorted URLs
-                   canonicalise to the collection URL (canonical_url in layout/theme.liquid).
-    Collection §8  Grid: 4 per row on desktop, 2 on phones, in-stock first and sold out last
-                   (within the page), 24 per page, "Load more" = a real ?page=2 link that
-                   assets/collection.js turns into an in-place append.
-    Collection §9  Size help card (block) after the 8th product on page 1.
+  Collection page body, shared by all 39 collections (PDF pages 8 and 9):
+    PDF p8  Breadcrumb: Home › Shop › [page name] (BreadcrumbList via snippets/breadcrumbs)
+    PDF p8  Header: "[label] · [COUNT] sets", H1 = the collection title in the
+            uppercase + serif-italic pairing, a long intro (custom.intro, else
+            the collection description), the "Every box:" line, and two photos
+            at the right on desktop (the collection image + custom.second_image).
+    PDF p8  Related collections: chips of the sister pages in the same main-menu Shop group
+            (current page filled; links under Theme settings → Navigation minimum hidden)
+            Occasion pages only: delivery checker above the trust strip (never a guessed date)
+    PDF p8  Trust strip: a full-width blush band of 4 one-liners
+    PDF p8  Filter and sort: sticky bar under the sticky header, dark "Filter" pill with the
+            live set count, "Sort by" and a bordered select on the right. The filter panel is
+            a <dialog> (side panel on desktop, bottom sheet on phones) fed by Shopify
+            storefront filters from Search & Discovery. The filter group that matches this
+            page's group is hidden, and so are options with 0 products. Filtered and sorted
+            URLs canonicalise to the collection URL (canonical_url in layout/theme.liquid).
+    PDF p8  Grid: 4 per row on desktop, 2 on phones, in-stock first and sold out last
+            (within the page), 24 per page, "Load more" = a real ?page=2 link that
+            assets/collection.js turns into an in-place append.
+    PDF p9  Size help: a full-width deep-wine banner across the grid after the 8th product.
+    PDF p9  "Showing all [n] sets" under the grid.
   Structured data: CollectionPage with an ItemList of the products shown. No review markup.
 
   Data: collection.title, collection.description, metafields custom.group
-  (shop|category|shape|length|finish|colour|occasion), custom.menu_name, custom.label.
+  (shop|category|shape|length|finish|colour|occasion), custom.menu_name, custom.label,
+  custom.intro (long intro, tokens plus [count] and [price_range]), custom.second_image.
 {%- endcomment -%}
 {%- liquid
   assign mf = collection.metafields.custom
@@ -27,13 +33,24 @@
   assign total = collection.all_products_count
 
   comment
-    Collection §3: breadcrumb
+    PDF p8: breadcrumb
   endcomment
   assign shop_label = section.settings.shop_label | default: 'Shop'
   if collection.handle == 'all'
     assign crumbs = page_name | append: '::' | append: collection.url
   else
     assign crumbs = shop_label | append: '::' | append: routes.all_products_collection_url | append: '||' | append: page_name | append: '::' | append: collection.url
+  endif
+
+  comment
+    PDF p8: the H1 pairs the uppercase name with "press-on nails" in serif italic.
+  endcomment
+  assign title_top = collection.title
+  assign title_accent = ''
+  assign title_parts = collection.title | split: ' press-on '
+  if title_parts.size > 1
+    assign title_top = title_parts[0]
+    assign title_accent = 'press-on ' | append: title_parts[1]
   endif
 
   comment
@@ -54,7 +71,7 @@
   endfor
 
   comment
-    Collection §5: the main-menu Shop group that lists this collection, else the group named after custom.group.
+    PDF p8: the main-menu Shop group that lists this collection, else the group named after custom.group.
   endcomment
   assign group_link = nil
   for top_link in linklists['main-menu'].links
@@ -88,7 +105,7 @@
   endif
 
   comment
-    Collection §7: the filter group that matches this page's group stays hidden.
+    PDF p8: the filter group that matches this page's group stays hidden.
     Its param names are collected in hidden_params ('|param|param|').
   endcomment
   assign active_count = 0
@@ -142,22 +159,33 @@
     assign best_value = 'manual'
   endif
   assign current_sort = collection.sort_by | default: collection.default_sort_by
-  case current_sort
-    when 'created-descending'
-      assign sort_name = section.settings.sort_newest
-    when 'price-ascending'
-      assign sort_name = section.settings.sort_price_asc
-    when 'price-descending'
-      assign sort_name = section.settings.sort_price_desc
-    else
-      assign sort_name = section.settings.sort_best
-  endcase
 
   assign per_page = section.settings.products_per_page | default: 24
   assign help_block = section.blocks | where: 'type', 'size_help' | first
   assign help_after = help_block.settings.position | default: 8
-  assign grid_heading = collection.title | remove: ' press on nails' | remove: ' Press On Nails' | append: ' press on nail sets'
+  assign grid_heading = collection.title | remove: ' press-on nails' | remove: ' Press-On Nails' | append: ' press-on nail sets'
   assign filters_id = 'CollectionFilters-' | append: section.id
+  assign sort_id = 'CollectionSort-' | append: section.id
+
+  comment
+    PDF p8: the intro. [count] = sets on this page, [price_range] = the live prices
+    of the sets shown, so the sentence never carries a figure typed by hand.
+  endcomment
+  assign intro_text = mf.intro.value | default: collection.description | replace: '[count]', total
+  if intro_text contains '[price_range]'
+    assign low_price = 99999999
+    assign high_price = 0
+    for item in collection.products
+      if item.price_min < low_price
+        assign low_price = item.price_min
+      endif
+      if item.price_max > high_price
+        assign high_price = item.price_max
+      endif
+    endfor
+    assign price_range = low_price | money_without_trailing_zeros | append: ' to ' | append: high_price | money_without_trailing_zeros
+    assign intro_text = intro_text | replace: '[price_range]', price_range
+  endif
 -%}
 
 {%- capture hidden_filter_inputs -%}
@@ -174,86 +202,134 @@
 <div class="px-gutter pt-4 md:pt-6">
   {%- render 'breadcrumbs', crumbs: crumbs -%}
 
-  {%- comment -%} Collection §4: header {%- endcomment -%}
-  <header class="mt-6 max-w-[40rem] md:mt-8">
-    <p class="eyebrow">
-      {%- if mf.label.value != blank -%}{{ mf.label.value }} · {% endif -%}
-      {{ total }} {% if total == 1 %}{{ section.settings.count_one }}{% else %}{{ section.settings.count_other }}{% endif -%}
-    </p>
-    <h1 class="mt-3 text-h1 text-balance">{{ collection.title }}</h1>
-    {%- if collection.description != blank -%}
-      <div class="rte mt-4 text-lead text-mist">{% render 'policy-text', text: collection.description %}</div>
-    {%- endif -%}
-  </header>
+  {%- comment -%} PDF p8: header, with the two photos at the right on desktop {%- endcomment -%}
+  <div class="mt-6 flex flex-col gap-8 md:mt-8 lg:flex-row lg:items-start lg:gap-12 xl:gap-16">
+    <div class="min-w-0 lg:flex-1">
+      <header class="max-w-[42rem]">
+        <p class="eyebrow">
+          {%- if mf.label.value != blank -%}{{ mf.label.value }} · {% endif -%}
+          {{ total }} {% if total == 1 %}{{ section.settings.count_one }}{% else %}{{ section.settings.count_other }}{% endif -%}
+        </p>
+        {%- render 'section-title', top: title_top, bottom: title_accent, tag: 'h1', size: 'xl', class: 'mt-3' -%}
+        {%- if intro_text != blank -%}
+          <div class="rte mt-5 text-[15px] leading-relaxed text-mist md:text-base md:leading-relaxed">
+            {%- render 'policy-text', text: intro_text -%}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.box_text != blank -%}
+          <p class="mt-5 flex items-start gap-2.5 text-[13px] leading-snug text-mist sm:text-sm">
+            {%- render 'icon', name: 'package', class: 'mt-px size-[18px] shrink-0 text-wine', stroke: 1.5 -%}
+            <span>
+              <span class="font-semibold text-ink">{{ section.settings.box_label }}</span>
+              {{ ' ' }}{%- render 'policy-text', text: section.settings.box_text -%}
+            </span>
+          </p>
+        {%- endif -%}
+      </header>
 
-  {%- comment -%} Collection §5: related collections {%- endcomment -%}
-  {%- if section.settings.show_related and group_link -%}
-    {%- assign chip_count = 0 -%}
-    {%- capture chips -%}
-      {%- for item in group_link.links -%}
-        {%- liquid
-          assign is_current = false
-          if item.url == collection.url
-            assign is_current = true
-          endif
-          unless is_current
-            capture visible
-              render 'menu-link-visible', link: item
-            endcapture
-            if visible contains 'false'
-              continue
-            endif
-          endunless
-          assign chip_count = chip_count | plus: 1
-        -%}
-        <li class="shrink-0">
-          <a href="{{ item.url }}" class="chip"{% if is_current %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
-        </li>
-      {%- endfor -%}
-    {%- endcapture -%}
-    {%- if chip_count > 1 -%}
-      <nav aria-label="{{ group_link.title | escape }} pages" class="mt-6 md:mt-8">
-        <ul class="no-scrollbar bleed-left bleed-right flex gap-2 overflow-x-auto overscroll-x-contain lg:flex-wrap lg:overflow-visible">
-          {{- chips -}}
-        </ul>
-      </nav>
-    {%- endif -%}
-  {%- endif -%}
+      {%- comment -%} PDF p8: related collections {%- endcomment -%}
+      {%- if section.settings.show_related and group_link -%}
+        {%- assign chip_count = 0 -%}
+        {%- capture chips -%}
+          {%- for item in group_link.links -%}
+            {%- liquid
+              assign is_current = false
+              if item.url == collection.url
+                assign is_current = true
+              endif
+              unless is_current
+                capture visible
+                  render 'menu-link-visible', link: item
+                endcapture
+                if visible contains 'false'
+                  continue
+                endif
+              endunless
+              assign chip_count = chip_count | plus: 1
+            -%}
+            <li class="shrink-0">
+              <a href="{{ item.url }}" class="chip"{% if is_current %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+            </li>
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if chip_count > 1 -%}
+          <nav aria-label="{{ group_link.title | escape }} pages" class="mt-7 md:mt-8">
+            <ul class="no-scrollbar bleed-left bleed-right flex gap-2 overflow-x-auto overscroll-x-contain lg:flex-wrap lg:overflow-visible">
+              {{- chips -}}
+            </ul>
+          </nav>
+        {%- endif -%}
+      {%- endif -%}
 
-  {%- comment -%} Occasion pages only: delivery checker between the header and the trust strip. {%- endcomment -%}
-  {%- if group == 'occasion' and section.settings.show_delivery -%}
-    <div class="mt-6 rounded-2xl bg-blush p-4 sm:p-5 md:max-w-xl">
-      {%- render 'delivery-estimate', heading: section.settings.delivery_heading -%}
+      {%- comment -%} Occasion pages only: delivery checker between the header and the trust strip. {%- endcomment -%}
+      {%- if group == 'occasion' and section.settings.show_delivery -%}
+        <div class="mt-6 rounded-2xl bg-blush p-4 sm:p-5 md:max-w-xl">
+          {%- render 'delivery-estimate', heading: section.settings.delivery_heading -%}
+        </div>
+      {%- endif -%}
     </div>
-  {%- endif -%}
 
-  {%- comment -%} Collection §6: trust strip {%- endcomment -%}
-  {%- if section.settings.show_trust -%}
-    <div class="mt-6 border-y border-line py-4 md:mt-8">
-      {%- render 'trust-items', variant: 'strip' -%}
-    </div>
-  {%- endif -%}
+    {%- comment -%} PDF p8: two photos, staggered on desktop, hidden on phones. {%- endcomment -%}
+    {%- liquid
+      assign second_asset = mf.second_image.value
+      assign second_image = section.settings.second_image
+      if second_asset != blank
+        assign second_image = nil
+      endif
+    -%}
+    {%- if collection.image != blank or mf.image_asset.value != blank -%}
+      <div class="hidden max-lg:max-w-2xl md:flex md:items-start md:gap-3 lg:w-[38%] lg:shrink-0 lg:gap-4">
+        <div class="aspect-[3/4] flex-1 overflow-hidden rounded-2xl bg-blush">
+          {%- render 'media-image',
+            image: collection.image,
+            asset: mf.image_asset.value,
+            alt: collection.title,
+            sizes: '(min-width: 1024px) 19vw, 45vw',
+            class: 'size-full object-cover'
+          -%}
+        </div>
+        {%- if second_image != blank or second_asset != blank -%}
+          <div class="aspect-[3/4] flex-1 overflow-hidden rounded-2xl bg-blush lg:mt-10">
+            {%- render 'media-image',
+              image: second_image,
+              asset: second_asset,
+              alt: '',
+              sizes: '(min-width: 1024px) 19vw, 45vw',
+              class: 'size-full object-cover'
+            -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
 </div>
 
-<collection-grid class="mt-6 block md:mt-8" data-section-id="{{ section.id }}">
+{%- comment -%} PDF p8: trust strip, a full-width blush band {%- endcomment -%}
+{%- if section.settings.show_trust -%}
+  <div class="mt-8 bg-blush md:mt-10">
+    <div class="px-gutter py-3.5 md:py-4">
+      {%- render 'trust-items', variant: 'strip' -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<collection-grid class="block" data-section-id="{{ section.id }}">
   {%- if total == 0 -%}
     {%- comment -%} A page with no live sets yet (kept out of menus until it has enough). {%- endcomment -%}
-    <div class="px-gutter pb-16 md:pb-20 lg:pb-24">
+    <div class="px-gutter pt-10 pb-16 md:pb-20 lg:pb-24">
       <div class="rounded-2xl bg-blush p-6 md:p-10">
         <h2 class="text-h2">{{ section.settings.empty_heading }}</h2>
-        {%- if section.settings.empty_link_label != blank -%}
-          <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary mt-6 max-[479px]:w-full">{{ section.settings.empty_link_label }}</a>
-        {%- endif -%}
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn-primary mt-6 max-[479px]:w-full">{{ section.settings.empty_link_label }}</a>
       </div>
     </div>
   {%- else -%}
     {%- paginate collection.products by per_page -%}
-      {%- comment -%} Collection §7: filter and sort bar. It sticks under the sticky header (h-16 / lg:h-[76px]) while the grid scrolls. {%- endcomment -%}
-      <div class="sticky top-16 z-30 border-y border-line bg-cream lg:top-[76px]">
+      {%- comment -%} PDF p8: filter and sort bar. It sticks under the sticky header (h-16 / lg:h-[76px]) while the grid scrolls. {%- endcomment -%}
+      <div class="sticky top-16 z-30 border-b border-line bg-cream lg:top-[76px]">
         <div class="px-gutter flex min-h-16 items-center justify-between gap-3">
           <div class="flex min-w-0 items-center gap-3">
             {%- if show_filters -%}
-              <button type="button" data-filter-open aria-haspopup="dialog" aria-controls="{{ filters_id }}" class="btn btn-secondary btn-sm shrink-0 px-4">
+              <button type="button" data-filter-open aria-haspopup="dialog" aria-controls="{{ filters_id }}" class="btn btn-primary btn-sm shrink-0 px-4">
                 {%- render 'icon', name: 'sliders-horizontal', class: 'size-4', stroke: 1.75 -%}
                 {{ section.settings.filter_label }}
                 {%- if active_count > 0 %} ({{ active_count }}){% endif -%}
@@ -263,20 +339,27 @@
               {{ collection.products_count }} {% if collection.products_count == 1 %}{{ section.settings.count_one }}{% else %}{{ section.settings.count_other }}{% endif %}
             </p>
           </div>
-          <form action="{{ collection.url }}" method="get" data-sort-form class="shrink-0">
+          <form action="{{ collection.url }}" method="get" data-sort-form class="flex shrink-0 items-center gap-2 sm:gap-3">
             {{ hidden_filter_inputs }}
-            <label class="relative inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-ink px-4 text-sm font-semibold has-[select:focus-visible]:outline-2 has-[select:focus-visible]:outline-offset-2 has-[select:focus-visible]:outline-wine touch:min-h-12">
-              <span aria-hidden="true">{{ section.settings.sort_label }}<span class="max-sm:hidden">: {{ sort_name }}</span></span>
-              {%- render 'icon', name: 'chevron-down', class: 'size-4 shrink-0', stroke: 1.75 -%}
-              <select name="sort_by" data-sort-select aria-label="{{ section.settings.sort_label | escape }}" class="absolute inset-0 size-full cursor-pointer appearance-none opacity-0">
+            <label for="{{ sort_id }}" class="shrink-0 text-sm text-mist max-[479px]:sr-only">{{ section.settings.sort_label }}</label>
+            <div class="relative">
+              <select
+                id="{{ sort_id }}"
+                name="sort_by"
+                data-sort-select
+                class="min-h-11 cursor-pointer appearance-none rounded-xl border border-line-strong bg-cream py-2 pr-10 pl-4 text-sm font-medium text-ink touch:min-h-12"
+              >
                 <option value="{{ best_value }}"{% if current_sort == best_value %} selected{% endif %}>{{ section.settings.sort_best }}</option>
                 <option value="created-descending"{% if current_sort == 'created-descending' %} selected{% endif %}>{{ section.settings.sort_newest }}</option>
                 <option value="price-ascending"{% if current_sort == 'price-ascending' %} selected{% endif %}>{{ section.settings.sort_price_asc }}</option>
                 <option value="price-descending"{% if current_sort == 'price-descending' %} selected{% endif %}>{{ section.settings.sort_price_desc }}</option>
               </select>
-            </label>
+              <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-3 grid place-items-center text-mist">
+                {%- render 'icon', name: 'chevron-down', class: 'size-4', stroke: 1.75 -%}
+              </span>
+            </div>
             <noscript>
-              <button type="submit" class="btn btn-secondary btn-sm ml-2">{{ section.settings.sort_label }}</button>
+              <button type="submit" class="btn btn-secondary btn-sm">{{ section.settings.sort_label }}</button>
             </noscript>
           </form>
         </div>
@@ -390,8 +473,8 @@
         </div>
       {%- endif -%}
 
-      {%- comment -%} Collection §8: product grid {%- endcomment -%}
-      <div class="px-gutter pt-6 pb-16 md:pt-8 md:pb-20 lg:pb-24">
+      {%- comment -%} PDF p8 and p9: product grid {%- endcomment -%}
+      <div class="px-gutter pt-8 pb-16 md:pt-10 md:pb-20 lg:pb-24">
         <h2 class="sr-only">{{ grid_heading }}</h2>
 
         {%- if paginate.previous -%}
@@ -411,7 +494,10 @@
             assign ld_items = ''
           -%}
           {%- if show_help -%}
-            {%- comment -%} Collection §9: size help card, the size of one product card, on a blush background. {%- endcomment -%}
+            {%- comment -%}
+              PDF p9: size help. A deep-wine banner the full width of the grid, not a card
+              inside it: nail outline, a serif italic line, one sentence and two pills.
+            {%- endcomment -%}
             {%- capture help_card -%}
               {%- liquid
                 assign guide_url = help_block.settings.guide_link | default: '/pages/nail-size-guide'
@@ -420,15 +506,19 @@
                 endcapture
                 assign whatsapp_link = whatsapp_link | strip
               -%}
-              <li class="min-w-0" {{ help_block.shopify_attributes }}>
-                <div class="flex h-full flex-col rounded-2xl bg-blush p-3 min-[390px]:p-4 sm:p-6">
-                  {%- render 'icon', name: 'ruler', class: 'size-6 text-wine max-sm:hidden', stroke: 1.5 -%}
-                  <h3 class="font-serif text-[1.375rem] leading-tight sm:mt-4 lg:text-[1.75rem]">{{ help_block.settings.heading }}</h3>
-                  <p class="mt-2 text-[13px] leading-snug text-mist sm:mt-3 sm:text-[15px]">{{ help_block.settings.text }}</p>
-                  <div class="mt-auto flex flex-col gap-2 pt-5">
-                    <a href="{{ guide_url }}" class="btn btn-primary btn-sm w-full px-2 sm:px-4">{{ help_block.settings.guide_label }}</a>
+              <li class="col-span-full" {{ help_block.shopify_attributes }}>
+                <div class="flex flex-col gap-5 rounded-2xl bg-deep-wine px-5 py-6 text-cream sm:px-7 lg:flex-row lg:items-center lg:justify-between lg:gap-10 lg:px-9 lg:py-7">
+                  <div class="flex items-start gap-4 sm:gap-5">
+                    {%- render 'nail-shape', shape: 'Almond', class: 'h-12 w-8 shrink-0 text-cream/60 sm:h-14 sm:w-9' -%}
+                    <div class="min-w-0">
+                      <h3 class="text-serif-lg">{{ help_block.settings.heading }}</h3>
+                      <p class="mt-1.5 text-[13px] leading-snug text-cream/75 sm:text-sm">{% render 'policy-text', text: help_block.settings.text %}</p>
+                    </div>
+                  </div>
+                  <div class="flex flex-col gap-3 sm:flex-row lg:shrink-0">
+                    <a href="{{ guide_url }}" class="btn btn-light max-sm:w-full">{{ help_block.settings.guide_label }}</a>
                     {%- if whatsapp_link != blank and help_block.settings.whatsapp_label != blank -%}
-                      <a href="{{ whatsapp_link }}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm w-full px-2 whitespace-nowrap sm:px-4">
+                      <a href="{{ whatsapp_link }}" target="_blank" rel="noopener" class="btn btn-outline-light max-sm:w-full">
                         {{- help_block.settings.whatsapp_label -}}
                         <span class="sr-only"> (opens WhatsApp)</span>
                       </a>
@@ -462,17 +552,30 @@
                 {%- endcapture -%}
                 {%- if ld_items != blank -%}{%- assign ld_items = ld_items | append: ',' -%}{%- endif -%}
                 {%- assign ld_items = ld_items | append: ld_entry -%}
-                {%- if show_help and help_done == false and shown == help_after -%}
+                {%- comment -%} help_card is only captured on the first page, so it is blank elsewhere. {%- endcomment -%}
+                {%- if help_done == false and shown == help_after -%}
                   {%- assign help_done = true -%}
                   {{- help_card -}}
                 {%- endif -%}
               {%- endfor -%}
             {%- endfor -%}
-            {%- comment -%} Fewer products than the card's position: it closes the grid instead. {%- endcomment -%}
-            {%- if show_help and help_done == false -%}
+            {%- comment -%} Fewer products than the banner's position: it closes the grid instead. {%- endcomment -%}
+            {%- unless help_done -%}
               {{- help_card -}}
-            {%- endif -%}
+            {%- endunless -%}
           </ul>
+
+          {%- comment -%} PDF p9: "Showing all 15 sets" under the grid. {%- endcomment -%}
+          {%- liquid
+            assign shown_total = paginate.current_offset | plus: collection.products.size
+            if shown_total >= collection.products_count
+              assign showing_text = section.settings.showing_all
+            else
+              assign showing_text = section.settings.showing_some
+            endif
+            assign showing_text = showing_text | replace: '[shown]', shown_total | replace: '[count]', collection.products_count
+          -%}
+          <p data-showing class="mt-10 text-center text-sm text-mist md:mt-12">{{ showing_text }}</p>
         {%- else -%}
           <div class="rounded-2xl bg-blush p-8 text-center">
             <p class="text-lg">{{ section.settings.no_results_text }}</p>
@@ -483,7 +586,7 @@
         <p data-grid-status aria-live="polite" class="sr-only"></p>
 
         {%- if paginate.next -%}
-          <div data-pager class="mt-10 flex justify-center md:mt-12">
+          <div data-pager class="mt-6 flex justify-center md:mt-8">
             <a href="{{ paginate.next.url }}" data-load-more class="btn btn-secondary w-full min-[480px]:w-auto min-[480px]:min-w-60">{{ section.settings.load_more_label }}</a>
           </div>
         {%- endif -%}
@@ -496,8 +599,8 @@
             "@type": "CollectionPage",
             "name": {{ collection.title | json }},
             "url": {{ request.origin | append: collection.url | json }},
-            {%- if collection.description != blank -%}
-              {%- capture description_text -%}{% render 'policy-text', text: collection.description %}{%- endcapture -%}
+            {%- if intro_text != blank -%}
+              {%- capture description_text -%}{% render 'policy-text', text: intro_text %}{%- endcapture -%}
               "description": {{ description_text | strip_html | strip | json }},
             {%- endif -%}
             "mainEntity": {
@@ -525,7 +628,15 @@
     { "type": "text", "id": "count_other", "label": "Count word (many)", "default": "sets" },
     {
       "type": "paragraph",
-      "content": "The label, H1 and intro come from the collection: custom.label, its title and its description."
+      "content": "The label, H1 and intro come from the collection: custom.label, its title and custom.intro (else its description). An intro can use [count] for the number of sets and [price_range] for their live prices."
+    },
+    { "type": "text", "id": "box_label", "label": "In the box: lead", "default": "Every box:" },
+    { "type": "text", "id": "box_text", "label": "In the box: line", "default": "press-on nails, [in_the_box]. Nail glue not included." },
+    {
+      "type": "image_picker",
+      "id": "second_image",
+      "label": "Second header photo",
+      "info": "Shown beside the collection image on desktop. A collection can override it with the metafield custom.second_image (a theme asset file name)."
     },
     { "type": "checkbox", "id": "show_related", "label": "Show related collections", "default": true, "info": "Sister pages from the same Shop menu group. Pages under Theme settings → Navigation minimum stay hidden." },
     { "type": "checkbox", "id": "show_delivery", "label": "Show the delivery checker on occasion pages", "default": true },
@@ -546,7 +657,7 @@
     { "type": "text", "id": "remove_label", "label": "Remove filter (screen readers)", "default": "Remove filter" },
     { "type": "text", "id": "price_from_label", "label": "Price from", "default": "From" },
     { "type": "text", "id": "price_to_label", "label": "Price to", "default": "To" },
-    { "type": "text", "id": "sort_label", "label": "Sort", "default": "Sort" },
+    { "type": "text", "id": "sort_label", "label": "Sort", "default": "Sort by" },
     { "type": "text", "id": "sort_best", "label": "Sort: best selling", "default": "Best selling" },
     { "type": "text", "id": "sort_newest", "label": "Sort: newest", "default": "Newest" },
     { "type": "text", "id": "sort_price_asc", "label": "Sort: price low to high", "default": "Price: low to high" },
@@ -561,23 +672,25 @@
       "step": 4,
       "default": 24
     },
+    { "type": "text", "id": "showing_all", "label": "Count line (everything shown)", "default": "Showing all [count] sets" },
+    { "type": "text", "id": "showing_some", "label": "Count line (more to load)", "default": "Showing [shown] of [count] sets" },
     { "type": "text", "id": "load_more_label", "label": "Load more", "default": "Load more" },
     { "type": "text", "id": "previous_label", "label": "Link to the previous page", "default": "Show previous sets" },
     { "type": "text", "id": "no_results_text", "label": "No results", "default": "No sets match these filters." },
     { "type": "text", "id": "empty_heading", "label": "Empty collection heading", "default": "New sets land here soon" },
-    { "type": "text", "id": "empty_link_label", "label": "Empty collection link", "default": "Shop all press on nails" }
+    { "type": "text", "id": "empty_link_label", "label": "Empty collection link", "default": "Shop all press-on nails" }
   ],
   "blocks": [
     {
       "type": "size_help",
-      "name": "Size help card",
+      "name": "Size help banner",
       "limit": 1,
       "settings": [
-        { "type": "paragraph", "content": "A card the size of one product card, inside the grid on the first page." },
+        { "type": "paragraph", "content": "A deep wine banner across the grid on the first page." },
         { "type": "range", "id": "position", "label": "Show after product", "min": 4, "max": 24, "step": 1, "default": 8 },
         { "type": "text", "id": "heading", "label": "Heading", "default": "Not sure of your size?" },
-        { "type": "textarea", "id": "text", "label": "Text", "default": "Every box has nails in many sizes. Not sure which will fit? Send us a photo and we will help." },
-        { "type": "text", "id": "guide_label", "label": "Size guide button", "default": "Size Guide" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Match one nail to each finger before you stick it on — or send us a photo and we'll help." },
+        { "type": "text", "id": "guide_label", "label": "Size guide button", "default": "Size & Fit Guide" },
         { "type": "url", "id": "guide_link", "label": "Size guide link", "info": "Defaults to /pages/nail-size-guide." },
         { "type": "text", "id": "whatsapp_label", "label": "WhatsApp button", "default": "WhatsApp a photo", "info": "Shows once Theme settings → Contact & social has a WhatsApp number." },
         { "type": "text", "id": "whatsapp_message", "label": "WhatsApp message", "default": "Hi Zuve, can you help me find my nail size? I will send a photo." }

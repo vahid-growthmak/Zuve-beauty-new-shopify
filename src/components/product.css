@@ -1,6 +1,18 @@
-/* Product page styles (Document 4). Utilities live in the Liquid markup; this file holds states set by assets/product.js. */
+/* Product page styles (PDF pages 13-15). Utilities live in the Liquid markup; this file holds the
+   few things utilities can't do: the states set by assets/product.js and the pure white panels. */
 
-/* §3 Quantity field in the Add to bag stepper: a plain number, no browser spinners. */
+/*
+ * Eyebrows: wine in the buy box (the set's category, PDF page 13) but mist above the section
+ * headings on pages 13-15 ("THE SET", "DETAILS", "SIZE & FIT", "COMPARE").
+ */
+.section-product-about .eyebrow,
+.section-product-specs .eyebrow,
+.section-product-size .eyebrow,
+.section-product-compare .eyebrow {
+  color: var(--color-mist);
+}
+
+/* Quantity field in the Add to bag stepper: a plain number, no browser spinners. */
 .quantity-input {
   appearance: textfield;
   -moz-appearance: textfield;
@@ -11,7 +23,7 @@
   margin: 0;
 }
 
-/* §3 Gallery: phone dots and desktop thumbnails follow the photo in view. */
+/* Gallery: phone dots and desktop thumbnails follow the photo in view. */
 .gallery-dot {
   display: block;
   width: 0.375rem;
@@ -41,60 +53,18 @@
     0 0 0 3px var(--color-ink);
 }
 
-/* §5 Tabs: the active tab is bold and underlined. */
-.product-tab-button {
-  border-color: transparent;
-  color: var(--color-mist);
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease;
-}
-.product-tab-button:hover {
-  color: var(--color-ink);
-}
-.product-tab-button[aria-selected="true"] {
-  border-color: var(--color-ink);
-  color: var(--color-ink);
-  font-weight: 600;
-}
-
-/*
- * §5 Panels are always in the HTML. With JavaScript: phones and tablets show the
- * open accordions, desktop shows the active tab. Without it, everything shows.
- */
-.js .product-tab .product-tab-body {
-  display: none;
-}
-.js .product-tab[data-open] .product-tab-body {
-  display: block;
-}
-.product-tab[data-open] .product-tab-chevron {
-  transform: rotate(180deg);
-}
-.product-tab-chevron {
-  transition: transform 0.2s ease;
-}
-@media (width >= 1024px) {
-  .js .product-tab {
-    display: none;
-  }
-  .js .product-tab[data-active] {
-    display: block;
-  }
-  .js .product-tab .product-tab-body {
-    display: block;
-  }
-}
-html:not(.js) [data-tablist] {
+/* "Product information" row: + when closed, − when open. */
+.pdp-row[open] .pdp-row-closed,
+.pdp-row:not([open]) .pdp-row-open {
   display: none;
 }
 
-/* §5 Shipping and Returns: tighter lines than long-form rich text. */
+/* Product information panel: tighter lines than long-form rich text. */
 .shipping-copy.rte > * + * {
   margin-top: 0.375rem;
 }
 
-/* §10 Phone sticky bar: slides up once the main Add to bag is out of view. */
+/* Phone sticky bar: slides up once the main Add to bag is out of view. */
 .sticky-buy-bar {
   transform: translateY(100%);
   visibility: hidden;
