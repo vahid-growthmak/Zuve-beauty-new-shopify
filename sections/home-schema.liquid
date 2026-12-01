@@ -9,6 +9,9 @@
 {%- liquid
   assign origin = request.origin
   assign home_url = origin | append: routes.root_url
+  assign brace_open = '{'
+  assign brace_close = '}'
+  assign search_target = origin | append: routes.search_url | append: '?q=' | append: brace_open | append: 'search_term_string' | append: brace_close
   if settings.logo_dark != blank
     assign logo_url = settings.logo_dark | image_url: width: 600 | prepend: 'https:'
   else
@@ -118,7 +121,7 @@
           "@type": "SearchAction",
           "target": {
             "@type": "EntryPoint",
-            "urlTemplate": {{ origin | append: routes.search_url | append: '?q={search_term_string}' | json }}
+            "urlTemplate": {{ search_target | json }}
           },
           "query-input": "required name=search_term_string"
         }
