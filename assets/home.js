@@ -11,6 +11,45 @@
  *                  button. Plays only while in view, never by itself with reduced motion.
  */
 (() => {
+  if (!customElements.get("hero-video")) {
+    class HeroVideo extends HTMLElement {
+      connectedCallback() {
+        this.wide = window.matchMedia("(min-width: 768px)")
+        this.reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
+        this.update = () => this.render()
+        this.wide.addEventListener("change", this.update)
+        this.reduce.addEventListener("change", this.update)
+        this.render()
+      }
+      disconnectedCallback() {
+        this.wide.removeEventListener("change", this.update)
+        this.reduce.removeEventListener("change", this.update)
+      }
+      render() {
+        const show = this.wide.matches && !this.reduce.matches && Boolean(this.dataset.src)
+        if (show && !this.video) {
+          const video = document.createElement("video")
+          video.setAttribute("aria-hidden", "true")
+          video.muted = true
+          video.autoplay = true
+          video.loop = true
+          video.playsInline = true
+          video.preload = "metadata"
+          if (this.dataset.poster) video.poster = this.dataset.poster
+          video.className = "absolute inset-0 size-full object-cover"
+          video.src = this.dataset.src
+          this.append(video)
+          this.video = video
+          video.play?.().catch(() => {})
+        } else if (!show && this.video) {
+          this.video.remove()
+          this.video = null
+        }
+      }
+    }
+    customElements.define("hero-video", HeroVideo)
+  }
+
   const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
   if (!customElements.get("home-tabs")) {

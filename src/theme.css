@@ -484,6 +484,22 @@
   }
 }
 
+/*
+ * Shopify wraps every section in a div. The home hero is sticky and the rest of
+ * the page slides up over it like a curtain, so its wrapper steps out of the
+ * layout and every later wrapper stacks above it. Only the hero's wrapper uses
+ * `display: contents`; the others stay real boxes so the Theme Editor can
+ * still outline them.
+ */
+.shopify-section:has(> [data-curtain-hero]) {
+  display: contents;
+}
+.shopify-section:has(> [data-curtain-hero]) ~ .shopify-section {
+  position: relative;
+  z-index: 10;
+  background-color: var(--color-cream);
+}
+
 /* ---------------------------------------------------------------------------
  * Motion primitives (replace Motion's Reveal / Parallax / GiantWord).
  * theme.js adds `.js` to <html> and `.is-revealed` as elements enter view.

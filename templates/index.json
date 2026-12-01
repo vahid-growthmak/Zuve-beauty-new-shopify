@@ -7,25 +7,18 @@
 {
   "sections": {
     "hero": {
-      "type": "home-hero",
+      "type": "hero",
       "settings": {
-        "eyebrow": "Reusable press-on nails · Designed in India",
         "heading_first": "Soft today.",
         "heading_second": "Bold tomorrow.",
-        "subline": "Press-on nails for every mood.",
-        "text": "Get a salon look at home in [apply_time]. Choose from 54 designs starting at [price_from]. We deliver across India.",
+        "promise": "Salon-look press-on nails, on in [apply_time] at home. 54 designs from [price_from], delivered across India.",
         "primary_label": "Shop bestsellers",
-        "primary_link": "/collections/bestsellers",
+        "primary_link": "shopify://collections/bestsellers",
         "secondary_label": "Shop by shape",
         "secondary_link": "#shop-by-shape",
-        "small_line": "Ships in [processing] · Cash on delivery · Secure payments",
-        "image_1_asset": "gold-chrome-satin.jpg",
-        "label_1": "Soft",
-        "name_1": "Glossy Rose Gold",
-        "image_2_asset": "champagne-wine.jpg",
-        "label_2": "Bold",
-        "name_2": "Roses, No Rules",
-        "product_1": "rose-gold-glossy-press-on-nails"
+        "word": "ZUVE BEAUTY",
+        "poster_asset": "zuve-intro-poster.jpg",
+        "video_url": "https://cdn.shopify.com/videos/c/o/v/6fc2e063d6a24cabbb3a2b8de810d6bc.mp4"
       }
     },
     "trust": {
