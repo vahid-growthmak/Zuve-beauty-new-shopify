@@ -50,7 +50,7 @@
         }
       ]
     },
-    "expectedCount": 36,
+    "expectedCount": 44,
     "members": [
       "espresso-yourself",
       "midnight-moo",
@@ -70,24 +70,32 @@
       "toffee-french",
       "nude-chrome",
       "cloud-french",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "mauve-velvet-matte",
-      "peachy-pink-glossy",
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "mauve-velvet-matte-press-on-nails",
+      "peachy-pink-glossy-press-on-nails",
       "mocha-glossy",
       "blue-glossy",
-      "rose-gold-glossy",
-      "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte",
+      "rose-gold-glossy-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
       "roses-no-rules",
-      "scarlet-glow",
-      "ocean-luxe",
-      "sugar-bow",
-      "polka-doll",
-      "petal-haze",
-      "purple-hush"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails",
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "polka-doll-polka-dot-french-tip-press-on-nails",
+      "petal-haze-matte-pastel-floral-press-on-nails",
+      "purple-hush-mauve-purple-floral-chrome-accent-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "plum-velvet-matte-press-on-nails",
+      "mocha-brown-glossy-press-on-nails",
+      "plum-glossy-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "dark-blue-glossy-press-on-nails",
+      "cherry-red-glossy-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ],
     "fallbackProducts": [
       "espresso-yourself",
@@ -108,24 +116,32 @@
       "toffee-french",
       "nude-chrome",
       "cloud-french",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "mauve-velvet-matte",
-      "peachy-pink-glossy",
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "mauve-velvet-matte-press-on-nails",
+      "peachy-pink-glossy-press-on-nails",
       "mocha-glossy",
       "blue-glossy",
-      "rose-gold-glossy",
-      "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte",
+      "rose-gold-glossy-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
       "roses-no-rules",
-      "scarlet-glow",
-      "ocean-luxe",
-      "sugar-bow",
-      "polka-doll",
-      "petal-haze",
-      "purple-hush"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails",
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "polka-doll-polka-dot-french-tip-press-on-nails",
+      "petal-haze-matte-pastel-floral-press-on-nails",
+      "purple-hush-mauve-purple-floral-chrome-accent-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "plum-velvet-matte-press-on-nails",
+      "mocha-brown-glossy-press-on-nails",
+      "plum-glossy-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "dark-blue-glossy-press-on-nails",
+      "cherry-red-glossy-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ]
   },
   {
@@ -244,22 +260,22 @@
     },
     "expectedCount": 7,
     "members": [
-      "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte",
-      "scarlet-glow",
-      "ocean-luxe",
-      "sugar-bow",
-      "polka-doll",
-      "petal-haze"
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails",
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "polka-doll-polka-dot-french-tip-press-on-nails",
+      "petal-haze-matte-pastel-floral-press-on-nails"
     ],
     "fallbackProducts": [
-      "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte",
-      "scarlet-glow",
-      "ocean-luxe",
-      "sugar-bow",
-      "polka-doll",
-      "petal-haze"
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails",
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "polka-doll-polka-dot-french-tip-press-on-nails",
+      "petal-haze-matte-pastel-floral-press-on-nails"
     ]
   },
   {
@@ -425,7 +441,7 @@
       "crimson-french",
       "nude-chrome",
       "roses-no-rules",
-      "scarlet-glow"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails"
     ],
     "fallbackProducts": [
       "espresso-yourself",
@@ -439,7 +455,7 @@
       "crimson-french",
       "nude-chrome",
       "roses-no-rules",
-      "scarlet-glow"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails"
     ]
   },
   {
@@ -498,19 +514,19 @@
       "tiny-blossom",
       "glazed-blush",
       "soft-girl-pearl",
-      "ocean-luxe",
-      "sugar-bow",
-      "polka-doll",
-      "petal-haze"
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "polka-doll-polka-dot-french-tip-press-on-nails",
+      "petal-haze-matte-pastel-floral-press-on-nails"
     ],
     "fallbackProducts": [
       "tiny-blossom",
       "glazed-blush",
       "soft-girl-pearl",
-      "ocean-luxe",
-      "sugar-bow",
-      "polka-doll",
-      "petal-haze"
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "polka-doll-polka-dot-french-tip-press-on-nails",
+      "petal-haze-matte-pastel-floral-press-on-nails"
     ]
   },
   {
@@ -564,40 +580,56 @@
         }
       ]
     },
-    "expectedCount": 15,
+    "expectedCount": 23,
     "members": [
       "peach-french",
       "french-kissed",
       "toffee-french",
       "cloud-french",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "mauve-velvet-matte",
-      "peachy-pink-glossy",
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "mauve-velvet-matte-press-on-nails",
+      "peachy-pink-glossy-press-on-nails",
       "mocha-glossy",
       "blue-glossy",
-      "rose-gold-glossy",
-      "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte"
+      "rose-gold-glossy-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "plum-velvet-matte-press-on-nails",
+      "mocha-brown-glossy-press-on-nails",
+      "plum-glossy-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "dark-blue-glossy-press-on-nails",
+      "cherry-red-glossy-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ],
     "fallbackProducts": [
       "peach-french",
       "french-kissed",
       "toffee-french",
       "cloud-french",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "mauve-velvet-matte",
-      "peachy-pink-glossy",
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "mauve-velvet-matte-press-on-nails",
+      "peachy-pink-glossy-press-on-nails",
       "mocha-glossy",
       "blue-glossy",
-      "rose-gold-glossy",
-      "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte"
+      "rose-gold-glossy-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "plum-velvet-matte-press-on-nails",
+      "mocha-brown-glossy-press-on-nails",
+      "plum-glossy-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "dark-blue-glossy-press-on-nails",
+      "cherry-red-glossy-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ]
   },
   {
@@ -787,38 +819,54 @@
         }
       ]
     },
-    "expectedCount": 14,
+    "expectedCount": 22,
     "members": [
       "royal-obsession",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "mauve-velvet-matte",
-      "peachy-pink-glossy",
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "mauve-velvet-matte-press-on-nails",
+      "peachy-pink-glossy-press-on-nails",
       "mocha-glossy",
       "blue-glossy",
-      "rose-gold-glossy",
-      "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte",
-      "scarlet-glow",
-      "sugar-bow"
+      "rose-gold-glossy-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "plum-velvet-matte-press-on-nails",
+      "mocha-brown-glossy-press-on-nails",
+      "plum-glossy-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "dark-blue-glossy-press-on-nails",
+      "cherry-red-glossy-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ],
     "fallbackProducts": [
       "royal-obsession",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "mauve-velvet-matte",
-      "peachy-pink-glossy",
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "mauve-velvet-matte-press-on-nails",
+      "peachy-pink-glossy-press-on-nails",
       "mocha-glossy",
       "blue-glossy",
-      "rose-gold-glossy",
-      "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte",
-      "scarlet-glow",
-      "sugar-bow"
+      "rose-gold-glossy-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "plum-velvet-matte-press-on-nails",
+      "mocha-brown-glossy-press-on-nails",
+      "plum-glossy-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "dark-blue-glossy-press-on-nails",
+      "cherry-red-glossy-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ]
   },
   {
@@ -877,13 +925,13 @@
       "espresso-yourself",
       "red-flag-energy",
       "roses-no-rules",
-      "ocean-luxe"
+      "ocean-luxe-light-blue-floral-press-on-nails"
     ],
     "fallbackProducts": [
       "espresso-yourself",
       "red-flag-energy",
       "roses-no-rules",
-      "ocean-luxe"
+      "ocean-luxe-light-blue-floral-press-on-nails"
     ]
   },
   {
@@ -1057,7 +1105,7 @@
         }
       ]
     },
-    "expectedCount": 28,
+    "expectedCount": 36,
     "members": [
       "espresso-yourself",
       "unapologetic-red",
@@ -1072,21 +1120,29 @@
       "toffee-french",
       "nude-chrome",
       "cloud-french",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "mauve-velvet-matte",
-      "peachy-pink-glossy",
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "mauve-velvet-matte-press-on-nails",
+      "peachy-pink-glossy-press-on-nails",
       "mocha-glossy",
       "blue-glossy",
-      "rose-gold-glossy",
-      "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte",
+      "rose-gold-glossy-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
       "roses-no-rules",
-      "scarlet-glow",
-      "ocean-luxe",
-      "sugar-bow"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails",
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "plum-velvet-matte-press-on-nails",
+      "mocha-brown-glossy-press-on-nails",
+      "plum-glossy-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "dark-blue-glossy-press-on-nails",
+      "cherry-red-glossy-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ],
     "fallbackProducts": [
       "espresso-yourself",
@@ -1102,21 +1158,29 @@
       "toffee-french",
       "nude-chrome",
       "cloud-french",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "mauve-velvet-matte",
-      "peachy-pink-glossy",
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "mauve-velvet-matte-press-on-nails",
+      "peachy-pink-glossy-press-on-nails",
       "mocha-glossy",
       "blue-glossy",
-      "rose-gold-glossy",
-      "lilac-shimmer-cat-eye",
-      "burgundy-velvet-matte",
+      "rose-gold-glossy-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
       "roses-no-rules",
-      "scarlet-glow",
-      "ocean-luxe",
-      "sugar-bow"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails",
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "plum-velvet-matte-press-on-nails",
+      "mocha-brown-glossy-press-on-nails",
+      "plum-glossy-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "dark-blue-glossy-press-on-nails",
+      "cherry-red-glossy-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ]
   },
   {
@@ -1240,7 +1304,7 @@
       "crimson-french",
       "toffee-french",
       "cloud-french",
-      "scarlet-glow"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails"
     ],
     "fallbackProducts": [
       "peach-french",
@@ -1248,7 +1312,7 @@
       "crimson-french",
       "toffee-french",
       "cloud-french",
-      "scarlet-glow"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails"
     ]
   },
   {
@@ -1302,28 +1366,32 @@
         }
       ]
     },
-    "expectedCount": 9,
+    "expectedCount": 11,
     "members": [
       "eyes-that-lie",
       "leopard-chic",
       "burgundy-with-benefits",
       "crimson-french",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "lilac-shimmer-cat-eye"
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ],
     "fallbackProducts": [
       "eyes-that-lie",
       "leopard-chic",
       "burgundy-with-benefits",
       "crimson-french",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "lilac-shimmer-cat-eye"
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ]
   },
   {
@@ -1377,26 +1445,36 @@
         }
       ]
     },
-    "expectedCount": 8,
+    "expectedCount": 13,
     "members": [
       "unapologetic-red",
       "kiss-me-red",
       "burgundy-with-benefits",
       "glazed-blush",
-      "peachy-pink-glossy",
+      "peachy-pink-glossy-press-on-nails",
       "mocha-glossy",
       "blue-glossy",
-      "rose-gold-glossy"
+      "rose-gold-glossy-press-on-nails",
+      "mocha-brown-glossy-press-on-nails",
+      "plum-glossy-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "dark-blue-glossy-press-on-nails",
+      "cherry-red-glossy-press-on-nails"
     ],
     "fallbackProducts": [
       "unapologetic-red",
       "kiss-me-red",
       "burgundy-with-benefits",
       "glazed-blush",
-      "peachy-pink-glossy",
+      "peachy-pink-glossy-press-on-nails",
       "mocha-glossy",
       "blue-glossy",
-      "rose-gold-glossy"
+      "rose-gold-glossy-press-on-nails",
+      "mocha-brown-glossy-press-on-nails",
+      "plum-glossy-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "dark-blue-glossy-press-on-nails",
+      "cherry-red-glossy-press-on-nails"
     ]
   },
   {
@@ -1450,24 +1528,28 @@
         }
       ]
     },
-    "expectedCount": 7,
+    "expectedCount": 9,
     "members": [
       "espresso-yourself",
       "soft-girl-pearl",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "lilac-shimmer-cat-eye"
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ],
     "fallbackProducts": [
       "espresso-yourself",
       "soft-girl-pearl",
-      "cherry-red-shimmer-cat-eye",
-      "emerald-green-shimmer-cat-eye",
-      "ice-blue-shimmer-cat-eye",
-      "white-pearl-shimmer-cat-eye",
-      "lilac-shimmer-cat-eye"
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
+      "white-pearl-shimmer-cat-eye-press-on-nails",
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ]
   },
   {
@@ -1521,14 +1603,16 @@
         }
       ]
     },
-    "expectedCount": 2,
+    "expectedCount": 3,
     "members": [
-      "mauve-velvet-matte",
-      "burgundy-velvet-matte"
+      "mauve-velvet-matte-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
+      "plum-velvet-matte-press-on-nails"
     ],
     "fallbackProducts": [
-      "mauve-velvet-matte",
-      "burgundy-velvet-matte"
+      "mauve-velvet-matte-press-on-nails",
+      "burgundy-velvet-matte-press-on-nails",
+      "plum-velvet-matte-press-on-nails"
     ]
   },
   {
@@ -1586,12 +1670,12 @@
     "members": [
       "tiny-blossom",
       "roses-no-rules",
-      "ocean-luxe"
+      "ocean-luxe-light-blue-floral-press-on-nails"
     ],
     "fallbackProducts": [
       "tiny-blossom",
       "roses-no-rules",
-      "ocean-luxe"
+      "ocean-luxe-light-blue-floral-press-on-nails"
     ]
   },
   {
@@ -1645,22 +1729,24 @@
         }
       ]
     },
-    "expectedCount": 6,
+    "expectedCount": 7,
     "members": [
       "royal-obsession",
       "red-flag-energy",
       "kiss-me-red",
       "crimson-french",
-      "cherry-red-shimmer-cat-eye",
-      "roses-no-rules"
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "roses-no-rules",
+      "cherry-red-glossy-press-on-nails"
     ],
     "fallbackProducts": [
       "royal-obsession",
       "red-flag-energy",
       "kiss-me-red",
       "crimson-french",
-      "cherry-red-shimmer-cat-eye",
-      "roses-no-rules"
+      "cherry-red-shimmer-cat-eye-press-on-nails",
+      "roses-no-rules",
+      "cherry-red-glossy-press-on-nails"
     ]
   },
   {
@@ -1714,16 +1800,20 @@
         }
       ]
     },
-    "expectedCount": 3,
+    "expectedCount": 5,
     "members": [
       "unapologetic-red",
       "burgundy-with-benefits",
-      "burgundy-velvet-matte"
+      "burgundy-velvet-matte-press-on-nails",
+      "plum-velvet-matte-press-on-nails",
+      "plum-glossy-press-on-nails"
     ],
     "fallbackProducts": [
       "unapologetic-red",
       "burgundy-with-benefits",
-      "burgundy-velvet-matte"
+      "burgundy-velvet-matte-press-on-nails",
+      "plum-velvet-matte-press-on-nails",
+      "plum-glossy-press-on-nails"
     ]
   },
   {
@@ -1782,17 +1872,17 @@
       "tiny-blossom",
       "peach-french",
       "glazed-blush",
-      "mauve-velvet-matte",
-      "peachy-pink-glossy",
-      "rose-gold-glossy"
+      "mauve-velvet-matte-press-on-nails",
+      "peachy-pink-glossy-press-on-nails",
+      "rose-gold-glossy-press-on-nails"
     ],
     "fallbackProducts": [
       "tiny-blossom",
       "peach-french",
       "glazed-blush",
-      "mauve-velvet-matte",
-      "peachy-pink-glossy",
-      "rose-gold-glossy"
+      "mauve-velvet-matte-press-on-nails",
+      "peachy-pink-glossy-press-on-nails",
+      "rose-gold-glossy-press-on-nails"
     ]
   },
   {
@@ -1851,13 +1941,13 @@
       "midnight-moo",
       "french-kissed",
       "leopard-chic",
-      "scarlet-glow"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails"
     ],
     "fallbackProducts": [
       "midnight-moo",
       "french-kissed",
       "leopard-chic",
-      "scarlet-glow"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails"
     ]
   },
   {
@@ -1911,18 +2001,20 @@
         }
       ]
     },
-    "expectedCount": 4,
+    "expectedCount": 5,
     "members": [
       "espresso-yourself",
       "toffee-french",
       "nude-chrome",
-      "mocha-glossy"
+      "mocha-glossy",
+      "mocha-brown-glossy-press-on-nails"
     ],
     "fallbackProducts": [
       "espresso-yourself",
       "toffee-french",
       "nude-chrome",
-      "mocha-glossy"
+      "mocha-glossy",
+      "mocha-brown-glossy-press-on-nails"
     ]
   },
   {
@@ -1980,12 +2072,12 @@
     "members": [
       "soft-girl-pearl",
       "cloud-french",
-      "white-pearl-shimmer-cat-eye"
+      "white-pearl-shimmer-cat-eye-press-on-nails"
     ],
     "fallbackProducts": [
       "soft-girl-pearl",
       "cloud-french",
-      "white-pearl-shimmer-cat-eye"
+      "white-pearl-shimmer-cat-eye-press-on-nails"
     ]
   },
   {
@@ -2039,16 +2131,20 @@
         }
       ]
     },
-    "expectedCount": 3,
+    "expectedCount": 5,
     "members": [
-      "ice-blue-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
       "blue-glossy",
-      "ocean-luxe"
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "dark-blue-glossy-press-on-nails"
     ],
     "fallbackProducts": [
-      "ice-blue-shimmer-cat-eye",
+      "ice-blue-shimmer-cat-eye-press-on-nails",
       "blue-glossy",
-      "ocean-luxe"
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "cosmic-blue-shimmer-cat-eye-press-on-nails",
+      "dark-blue-glossy-press-on-nails"
     ]
   },
   {
@@ -2104,12 +2200,12 @@
     },
     "expectedCount": 2,
     "members": [
-      "lilac-shimmer-cat-eye",
-      "purple-hush"
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "purple-hush-mauve-purple-floral-chrome-accent-press-on-nails"
     ],
     "fallbackProducts": [
-      "lilac-shimmer-cat-eye",
-      "purple-hush"
+      "lilac-shimmer-cat-eye-press-on-nails",
+      "purple-hush-mauve-purple-floral-chrome-accent-press-on-nails"
     ]
   },
   {
@@ -2163,12 +2259,16 @@
         }
       ]
     },
-    "expectedCount": 1,
+    "expectedCount": 3,
     "members": [
-      "emerald-green-shimmer-cat-eye"
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ],
     "fallbackProducts": [
-      "emerald-green-shimmer-cat-eye"
+      "emerald-green-shimmer-cat-eye-press-on-nails",
+      "hunter-green-glossy-press-on-nails",
+      "mint-green-shimmer-cat-eye-press-on-nails"
     ]
   },
   {
@@ -2224,10 +2324,10 @@
     },
     "expectedCount": 1,
     "members": [
-      "petal-haze"
+      "petal-haze-matte-pastel-floral-press-on-nails"
     ],
     "fallbackProducts": [
-      "petal-haze"
+      "petal-haze-matte-pastel-floral-press-on-nails"
     ]
   },
   {
@@ -2364,7 +2464,7 @@
       "glazed-blush",
       "soft-girl-pearl",
       "cloud-french",
-      "purple-hush"
+      "purple-hush-mauve-purple-floral-chrome-accent-press-on-nails"
     ],
     "fallbackProducts": [
       "royal-obsession",
@@ -2375,7 +2475,7 @@
       "glazed-blush",
       "soft-girl-pearl",
       "cloud-french",
-      "purple-hush"
+      "purple-hush-mauve-purple-floral-chrome-accent-press-on-nails"
     ]
   },
   {
@@ -2431,16 +2531,16 @@
     },
     "expectedCount": 4,
     "members": [
-      "scarlet-glow",
-      "ocean-luxe",
-      "sugar-bow",
-      "petal-haze"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails",
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "petal-haze-matte-pastel-floral-press-on-nails"
     ],
     "fallbackProducts": [
-      "scarlet-glow",
-      "ocean-luxe",
-      "sugar-bow",
-      "petal-haze"
+      "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails",
+      "ocean-luxe-light-blue-floral-press-on-nails",
+      "sugar-bow-blush-pink-glitter-tip-press-on-nails",
+      "petal-haze-matte-pastel-floral-press-on-nails"
     ]
   },
   {

@@ -270,6 +270,8 @@ async function waitForJob(job, label) {
 }
 
 const fileUrl = (file) => {
+  // A product image may carry the client's live CDN URL instead of a theme asset name.
+  if (/^https?:\/\//.test(file)) return file
   const entry = uploads[file]
   if (entry?.url) return entry.url
   if (DRY) return `https://cdn.shopify.com/dry-run/${file}`
@@ -478,7 +480,7 @@ const STEP_IMPL = {
       const files =
         media.length >= product.images.length
           ? media.slice(0, product.images.length).map((m, i) => ({ id: m.id, alt: product.images[i].alt }))
-          : product.images.map((img) => ({ originalSource: fileUrl(img.file), alt: img.alt, contentType: "IMAGE" }))
+          : product.images.map((img) => ({ originalSource: fileUrl(img.src || img.file), alt: img.alt, contentType: "IMAGE" }))
       const input = {
         ...(existing ? { id: existing.id } : {}),
         title: product.title,

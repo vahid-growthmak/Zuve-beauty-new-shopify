@@ -97,7 +97,7 @@
   {
     "handle": "espresso-yourself",
     "title": "Espresso Yourself Press-On Nails",
-    "descriptionHtml": "<p>Warm bronze shimmer on a medium square.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Espresso Yourself press-on nails showcase a warm bronze chestnut hue with a shimmer effect for a rich, radiant finish. The medium square shape frames the shade cleanly for a modern, polished look.</p>\n<p>Made from premium soft gel instead of rigid plastic, each nail flexes with your natural nail for a lightweight, natural feel. With gentle application and removal, the set is reusable over multiple wears and typically lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: warm bronze chestnut with a shimmer effect</li>\n<li>Shape: square · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 15 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -113,23 +113,15 @@
       "drop:2026-02"
     ],
     "price": "650.00",
-    "sku": "ZUVE-ESPRESSO-YOURSELF",
+    "sku": "ZV-ESY-SQR",
     "seo": {
       "title": "Espresso Yourself Press-On Nails | Zuve Beauty",
       "description": "Warm bronze shimmer press-on nails in a medium square shape. 15 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "leopard-print.jpg",
-        "alt": "Espresso Yourself press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "burgundy-car.jpg",
-        "alt": "Espresso Yourself press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Espresso Yourself press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/ESPRESSO_YOURSELF.webp",
+        "alt": "Espresso Yourself press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -192,13 +184,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Warm bronze or chestnut hue with shimmer effect."
       }
-    ]
+    ],
+    "compareAtPrice": "799.00"
   },
   {
     "handle": "midnight-moo",
     "title": "Midnight Moo Press-On Nails",
-    "descriptionHtml": "<p>Nude and black animal print on a long almond.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Midnight Moo press-on nails pair a nude and black base with gold accents and an animal-print decal for a bold, high-fashion finish. The long almond shape makes a striking, elongating statement.</p>\n<p>Each nail is crafted from premium soft gel that flexes with your natural nail for a lightweight, realistic feel. Applied and removed gently, the set is reusable across multiple wears and generally lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: nude and black with gold accents and animal-print decal</li>\n<li>Shape: almond · Length: long</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 12 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -212,23 +211,15 @@
       "drop:2026-02"
     ],
     "price": "599.00",
-    "sku": "ZUVE-MIDNIGHT-MOO",
+    "sku": "ZV-MIM-ALM",
     "seo": {
       "title": "Midnight Moo Press-On Nails | Zuve Beauty",
       "description": "Nude and black animal print press-on nails in a long almond shape. 12 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "leopard-tips-black-jacket.jpg",
-        "alt": "Midnight Moo press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "black-gold-rings.jpg",
-        "alt": "Midnight Moo press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Midnight Moo press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/midnight_moo.webp",
+        "alt": "Midnight Moo press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -285,13 +276,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Nude &amp; Black with Gold accents ( Animal print Decal)"
       }
-    ]
+    ],
+    "compareAtPrice": "799.00"
   },
   {
     "handle": "unapologetic-red",
     "title": "Unapologetic Red Press-On Nails",
-    "descriptionHtml": "<p>Glossy dark plum on a medium almond.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Unapologetic Red press-on nails showcase a deep, moody dark plum shade with a smooth glossy finish for a confident, statement look. The medium almond shape lengthens the fingers for a flattering, salon-style result.</p>\n<p>Made from premium soft gel rather than standard plastic, each nail flexes with your natural nail so it feels lightweight and natural. With gentle application and removal, the set is reusable for multiple wears and typically lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: dark plum with a glossy finish</li>\n<li>Shape: almond · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 15 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -308,23 +306,19 @@
       "drop:2026-02"
     ],
     "price": "650.00",
-    "sku": "ZUVE-UNAPOLOGETIC-RED",
+    "sku": "ZV-UNR-ALM",
     "seo": {
       "title": "Unapologetic Red Press-On Nails | Zuve Beauty",
       "description": "Glossy dark plum press-on nails in a medium almond shape. 15 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "red-satin.jpg",
-        "alt": "Unapologetic Red press-on nails, photo 1 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/UNAPOLOGETIC.webp",
+        "alt": "Unapologetic Red press-on nails, photo 1 of 2"
       },
       {
-        "file": "red-clutch.jpg",
-        "alt": "Unapologetic Red press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Unapologetic Red press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/IMG-3972.jpg",
+        "alt": "Unapologetic Red press-on nails, photo 2 of 2"
       }
     ],
     "metafields": [
@@ -387,13 +381,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Dark Plum shade with glossy finish."
       }
-    ]
+    ],
+    "compareAtPrice": "799.00"
   },
   {
     "handle": "royal-obsession",
     "title": "Royal Obsession Press-On Nails",
-    "descriptionHtml": "<p>Red and champagne gold with stones on a medium oval.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Royal Obsession press-on nails bring a luxurious pairing of rich red and champagne gold, finished with gold accents and a stone detail for a regal, occasion-ready look. The medium oval shape softens the edges for an elegant silhouette.</p>\n<p>Made from premium soft gel instead of rigid plastic, each nail is flexible and lightweight against your natural nail. With gentle application and removal, the set is reusable over multiple wears and typically lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: luxury red and champagne gold with gold accents and a stone detail</li>\n<li>Shape: oval · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 15 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -410,23 +411,15 @@
       "drop:2026-02"
     ],
     "price": "650.00",
-    "sku": "ZUVE-ROYAL-OBSESSION",
+    "sku": "ZV-ROO-OVA",
     "seo": {
       "title": "Royal Obsession Press-On Nails | Zuve Beauty",
       "description": "Red and champagne gold with stones press-on nails in a medium oval shape. 15 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "flatlay.jpg",
-        "alt": "Royal Obsession press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "red-satin.jpg",
-        "alt": "Royal Obsession press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Royal Obsession press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/ROYAL_OBESSION.webp",
+        "alt": "Royal Obsession press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -483,8 +476,15 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Luxury Red and Champagne Gold with gold accents and stone."
       }
-    ]
+    ],
+    "compareAtPrice": "799.00"
   },
   {
     "handle": "tiny-blossom",
@@ -584,7 +584,7 @@
   {
     "handle": "peach-french",
     "title": "Peach French Press-On Nails",
-    "descriptionHtml": "<p>Peach French tip on a medium almond.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Peach French press-on nails offer soft peach French tips with a subtle pink undertone for a warm, delicate take on the classic French look. The medium almond shape keeps it elegant and easy to wear every day.</p>\n<p>Made from premium soft gel instead of rigid plastic, each nail flexes with your natural nail for a lightweight, natural feel. With gentle application and removal, the set is reusable over multiple wears and typically lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: peach French tips with a pink undertone</li>\n<li>Shape: almond · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 15 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -602,23 +602,15 @@
       "drop:2026-02"
     ],
     "price": "799.00",
-    "sku": "ZUVE-PEACH-FRENCH",
+    "sku": "ZV-PEFR-ALM",
     "seo": {
       "title": "Peach French Press-On Nails | Zuve Beauty",
       "description": "Peach French tip press-on nails in a medium almond shape. 15 soft gel nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "almond-french-drive.jpg",
-        "alt": "Peach French press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "nude-glass.jpg",
-        "alt": "Peach French press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Peach French press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/peach_french.webp",
+        "alt": "Peach French press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -700,12 +692,13 @@
         "type": "single_line_text_field",
         "value": "A soft, warm-pink French"
       }
-    ]
+    ],
+    "compareAtPrice": "999.00"
   },
   {
     "handle": "french-kissed",
     "title": "French Kissed Press-On Nails",
-    "descriptionHtml": "<p>Classic French tip on a medium almond.</p>",
+    "descriptionHtml": "<p>Zuve Beauty French Kissed press-on nails offer classic white French tips finished with a playful kiss-print detail for a flirty spin on a timeless style. The medium almond shape keeps the look elegant and easy to wear.</p>\n<p>Made from premium soft gel instead of rigid plastic, each nail flexes with your natural nail for a lightweight, natural feel. With gentle application and removal, the set is reusable over multiple wears and typically lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: white French tips with kiss-print art</li>\n<li>Shape: almond · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 15 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -722,23 +715,15 @@
       "drop:2026-02"
     ],
     "price": "699.00",
-    "sku": "ZUVE-FRENCH-KISSED",
+    "sku": "ZV-FRK-ALM",
     "seo": {
       "title": "French Kissed Press-On Nails | Zuve Beauty",
       "description": "Classic French tip press-on nails in a medium almond shape. 15 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "white-french-black-bag.jpg",
-        "alt": "French Kissed press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "white-french-gold-rings.jpg",
-        "alt": "French Kissed press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "French Kissed press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/FRENCH_KISSED.webp",
+        "alt": "French Kissed press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -801,13 +786,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "White French Tips with kiss print art"
       }
-    ]
+    ],
+    "compareAtPrice": "799.00"
   },
   {
     "handle": "red-flag-energy",
     "title": "Red Flag Energy Press-On Nails",
-    "descriptionHtml": "<p>Oxblood red with a glass finish on a medium square.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Red Flag Energy press-on nails deliver a moody oxblood, dark cherry red with a glass-like finish for a bold, high-shine statement. The medium square shape gives the deep shade a clean, modern frame.</p>\n<p>Made from premium soft gel rather than standard plastic, each nail flexes with your natural nail so it feels lightweight and natural. With gentle application and removal, the set is reusable for multiple wears and typically lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: oxblood dark cherry red with a glass finish</li>\n<li>Shape: square · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 30 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -823,22 +815,22 @@
       "drop:2026-02"
     ],
     "price": "799.00",
-    "sku": "ZUVE-RED-FLAG-ENERGY",
+    "sku": "ZV-RF1-SQR",
     "seo": {
       "title": "Red Flag Energy Press-On Nails | Zuve Beauty",
       "description": "Oxblood red with a glass finish press-on nails in a medium square shape. 15 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "red-clutch.jpg",
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/RED_FLAG_ENERGY.webp",
         "alt": "Red Flag Energy press-on nails, photo 1 of 3"
       },
       {
-        "file": "red-satin.jpg",
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/red_flag_energy_red_variant_e50d75d6-7f17-4a98-8317-4111920d00d9.jpg",
         "alt": "Red Flag Energy press-on nails, photo 2 of 3"
       },
       {
-        "file": "box-set-red-tips.jpg",
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/IMG-3971.jpg",
         "alt": "Red Flag Energy press-on nails, photo 3 of 3"
       }
     ],
@@ -896,13 +888,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Black base tone"
       }
-    ]
+    ],
+    "compareAtPrice": "999.00"
   },
   {
     "handle": "eyes-that-lie",
     "title": "Eyes That Lie Press-On Nails",
-    "descriptionHtml": "<p>A shifting cat-eye shimmer on a medium almond.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Eyes That Lie press-on nails feature a jet-black base with a glossy magnetic cat-eye finish that shifts and catches the light. The medium almond shape gives the dramatic finish a refined, everyday-luxe feel.</p>\n<p>Crafted from premium soft gel, each nail is flexible and lightweight, sitting comfortably against your natural nail. Applied and removed gently, the set is reusable for multiple wears and generally lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: jet black with a glossy magnetic cat-eye finish</li>\n<li>Shape: almond · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 30 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -914,23 +913,15 @@
       "drop:2026-02"
     ],
     "price": "899.00",
-    "sku": "ZUVE-EYES-THAT-LIE",
+    "sku": "ZV-ETL-ALM",
     "seo": {
       "title": "Eyes That Lie Press-On Nails | Zuve Beauty",
       "description": "A shifting cat-eye shimmer on a medium almond press-on nails. 30 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "lace-glove-portrait.jpg",
-        "alt": "Eyes That Lie press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "lace-glove.jpg",
-        "alt": "Eyes That Lie press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Eyes That Lie press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/eyesthatlie_3180ab7e-368d-4f63-8173-15b23762ccce.jpg",
+        "alt": "Eyes That Lie press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -964,12 +955,13 @@
         "type": "single_line_text_field",
         "value": "2026-02"
       }
-    ]
+    ],
+    "compareAtPrice": "1199.00"
   },
   {
     "handle": "kiss-me-red",
     "title": "Kiss Me Red Press-On Nails",
-    "descriptionHtml": "<p>Glossy scarlet red on a medium almond.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Kiss Me Red press-on nails deliver a striking scarlet red with a smooth gloss finish for a timeless, bold statement. The medium almond shape lengthens the fingers for a flattering, salon-style look.</p>\n<p>Each nail is crafted from premium soft gel that flexes with your natural nail for a lightweight, realistic feel. Applied and removed gently, the set is reusable across multiple wears and generally lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: scarlet red with a gloss finish</li>\n<li>Shape: almond · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 15 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -988,23 +980,19 @@
       "drop:2026-02"
     ],
     "price": "650.00",
-    "sku": "ZUVE-KISS-ME-RED",
+    "sku": "ZV-KMR-ALM",
     "seo": {
       "title": "Kiss Me Red Press-On Nails | Zuve Beauty",
       "description": "Glossy scarlet red press-on nails in a medium almond shape. 15 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "champagne-wine.jpg",
-        "alt": "Kiss Me Red press-on nails, photo 1 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/KISS_ME_RED.webp",
+        "alt": "Kiss Me Red press-on nails, photo 1 of 2"
       },
       {
-        "file": "red-clutch.jpg",
-        "alt": "Kiss Me Red press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "box-set-red-tips.jpg",
-        "alt": "Kiss Me Red press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/IMG-3968.jpg",
+        "alt": "Kiss Me Red press-on nails, photo 2 of 2"
       }
     ],
     "metafields": [
@@ -1067,13 +1055,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Scarlet red with gloss finish."
       }
-    ]
+    ],
+    "compareAtPrice": "799.00"
   },
   {
     "handle": "leopard-chic",
     "title": "Leopard Chic Press-On Nails",
-    "descriptionHtml": "<p>Cat eye nude with animal print on a long coffin.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Leopard Chic press-on nails combine a nude cat-eye base with gold accents and an animal-print decal for a chic, statement-ready finish from the Dark Siren range. The short square shape keeps the look neat and modern.</p>\n<p>Made from premium soft gel instead of rigid plastic, each nail flexes with your natural nail for a lightweight, natural feel. With gentle application and removal, the set is reusable over multiple wears and typically lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: nude cat-eye with gold accents and animal-print decal</li>\n<li>Shape: square · Length: short</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 30 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -1089,23 +1084,15 @@
       "drop:2026-02"
     ],
     "price": "899.00",
-    "sku": "ZUVE-LEOPARD-CHIC",
+    "sku": "ZV-LEC-SQR",
     "seo": {
       "title": "Leopard Chic Press-On Nails | Zuve Beauty",
       "description": "Cat eye nude with animal print press-on nails in a long coffin shape. 15 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "leopard-print.jpg",
-        "alt": "Leopard Chic press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "leopard-tips-black-jacket.jpg",
-        "alt": "Leopard Chic press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Leopard Chic press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/leopard_chic.webp",
+        "alt": "Leopard Chic press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -1168,13 +1155,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Cat eye Nude with Gold Accents (Animal print Decal)"
       }
-    ]
+    ],
+    "compareAtPrice": "999.00"
   },
   {
     "handle": "burgundy-with-benefits",
     "title": "Burgundy With Benefits Press-On Nails",
-    "descriptionHtml": "<p>Deep burgundy glossy cat eye on a medium almond.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Burgundy With Benefits press-on nails feature a deep burgundy base with a glossy cat-eye finish that catches the light, from the Dark Siren range. The medium almond shape keeps the rich shade refined and wearable.</p>\n<p>Each nail is crafted from premium soft gel that flexes with your natural nail for a lightweight, realistic feel rather than a stiff plastic one. Applied and removed with care, the set is reusable across multiple wears and generally lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: deep burgundy with a glossy cat-eye finish</li>\n<li>Shape: almond · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 15 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -1194,23 +1188,15 @@
       "drop:2026-02"
     ],
     "price": "899.00",
-    "sku": "ZUVE-BURGUNDY-WITH-BENEFITS",
+    "sku": "ZV-BWB-ALM",
     "seo": {
       "title": "Burgundy With Benefits Press-On Nails | Zuve Beauty",
       "description": "Deep burgundy glossy cat eye press-on nails in a medium almond shape. 15 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "burgundy-car.jpg",
-        "alt": "Burgundy With Benefits press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "champagne-wine.jpg",
-        "alt": "Burgundy With Benefits press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "box-set-red-tips.jpg",
-        "alt": "Burgundy With Benefits press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/BURGUNDY_WITH_BENEFITS.webp",
+        "alt": "Burgundy With Benefits press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -1273,13 +1259,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Deep Burgundy base with gloss cateye finish."
       }
-    ]
+    ],
+    "compareAtPrice": "1199.00"
   },
   {
     "handle": "crimson-french",
     "title": "Crimson French Press-On Nails",
-    "descriptionHtml": "<p>Deep red cat eye French tip on a medium almond.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Crimson French press-on nails put a bold twist on the classic French with deep red cat-eye tips that shift in the light. The medium almond shape keeps the dramatic finish refined and wearable.</p>\n<p>Each nail is crafted from premium soft gel that flexes with your natural nail for a lightweight, realistic feel. Applied and removed gently, the set is reusable across multiple wears and generally lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: deep red cat-eye French tips</li>\n<li>Shape: almond · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 15 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -1298,31 +1291,15 @@
       "drop:2026-02"
     ],
     "price": "999.00",
-    "sku": "ZUVE-CRIMSON-FRENCH",
+    "sku": "ZV-CRFR-ALM",
     "seo": {
       "title": "Crimson French Press-On Nails | Zuve Beauty",
       "description": "Deep red cat eye French tip press-on nails in a medium almond shape. 15 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "box-set-red-tips.jpg",
-        "alt": "Crimson French press-on nails, photo 1 of 5"
-      },
-      {
-        "file": "red-clutch.jpg",
-        "alt": "Crimson French press-on nails, photo 2 of 5"
-      },
-      {
-        "file": "champagne-wine.jpg",
-        "alt": "Crimson French press-on nails, photo 3 of 5"
-      },
-      {
-        "file": "red-satin.jpg",
-        "alt": "Crimson French press-on nails, photo 4 of 5"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Crimson French press-on nails, photo 5 of 5"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/crimson_french.webp",
+        "alt": "Crimson French press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -1385,13 +1362,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Cat eye Deep Red French Tips"
       }
-    ]
+    ],
+    "compareAtPrice": "1299.00"
   },
   {
     "handle": "glazed-blush",
     "title": "Glazed Blush Press-On Nails",
-    "descriptionHtml": "<p>A glazed blush on a long almond.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Glazed Blush press-on nails feature a pearl white shade with a glossy glazed finish for a luminous, editorial look. The long almond shape gives an elegant, elongating silhouette that makes a statement.</p>\n<p>Made from premium soft gel rather than standard plastic, each nail flexes with your natural nail so it feels lightweight and natural. With gentle application and removal, the set is reusable for multiple wears and typically lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: pearl white with a glossy glazed finish</li>\n<li>Shape: almond · Length: long</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes</li>\n</ul>\n<p><strong>Box contains:</strong> 30 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -1408,23 +1392,15 @@
       "drop:2026-02"
     ],
     "price": "899.00",
-    "sku": "ZUVE-GLAZED-BLUSH",
+    "sku": "ZV-NSI-ALM",
     "seo": {
       "title": "Glazed Blush Press-On Nails | Zuve Beauty",
       "description": "A glazed blush on a long almond press-on nails in a long almond shape. 30 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "pink-french-sweater.jpg",
-        "alt": "Glazed Blush press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "ceramic-cup.jpg",
-        "alt": "Glazed Blush press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Glazed Blush press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/notsoinnocent.jpg",
+        "alt": "Glazed Blush press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -1481,8 +1457,15 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Pearl white with a glossy glazed finish."
       }
-    ]
+    ],
+    "compareAtPrice": "1199.00"
   },
   {
     "handle": "soft-girl-pearl",
@@ -1582,7 +1565,7 @@
   {
     "handle": "toffee-french",
     "title": "Toffee French Press-On Nails",
-    "descriptionHtml": "<p>Toffee French is a modern take on the classic French manicure: warm <strong>chocolate brown tips</strong> in place of the usual white, on a <strong>medium almond</strong> shape. The brown tip feels richer than a white French, yet it stays neutral enough to wear every day.</p><p>The set is made from <strong>soft gel</strong>, which flexes with your natural nail, so it feels light and looks natural rather than stiff and plastic. You get <strong>15 nails</strong> and <strong>24 adhesive tabs</strong> in the box, and you can have the set on in about 10 minutes without a salon visit.</p><p><strong>Style tip:</strong> Brown French tips go well with earthy and neutral outfits: beige, cream, olive, camel and chocolate. They work just as well with gold or silver jewellery.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Toffee French press-on nails feature warm chocolate brown French tips for a rich, modern update on the timeless French style. The medium almond shape gives a naturally flattering, salon-style result.</p>\n<p>Each nail is crafted from premium soft gel that flexes with your natural nail for a lightweight, realistic feel rather than a stiff plastic one. Applied and removed with care, the set is reusable across multiple wears and generally lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: chocolate brown French tips</li>\n<li>Shape: almond · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 15 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -1607,16 +1590,12 @@
     },
     "images": [
       {
-        "file": "nude-glass.jpg",
-        "alt": "Toffee French chocolate brown French tip press-on nails on a hand"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/toffe_french_2.webp",
+        "alt": "Toffee French press-on nails, photo 1 of 2"
       },
       {
-        "file": "ceramic-cup.jpg",
-        "alt": "Toffee French press-on nails worn with a medium almond shape, close to the face"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "The Toffee French set of 15 press-on nails in its Zuve box"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/toffe_french_1.webp",
+        "alt": "Toffee French press-on nails, photo 2 of 2"
       }
     ],
     "metafields": [
@@ -1716,7 +1695,7 @@
   {
     "handle": "nude-chrome",
     "title": "Nude Chrome Press-On Nails",
-    "descriptionHtml": "<p>Earthy mocha with high shine on a medium almond.</p>",
+    "descriptionHtml": "\n\n\n\n<p>Zuve Beauty Nude Chrome press-on nails offer a rich, earthy mocha brown finished with a high-gloss shine. The medium almond shape delivers a polished, salon-style look that works from workdays to evenings out.</p>\n\n<p>Made from premium soft gel rather than standard plastic, each nail flexes with your natural nail for a lightweight, natural feel. With gentle application and removal, the set is reusable across multiple wears and typically lasts 5 to 10 days.</p>\n\n<p><strong>Details</strong></p>\n\n<ul>\n\n<li>Colour: earthy mocha brown with a high-gloss finish</li>\n\n<li>Shape: almond · Length: medium</li>\n\n<li>Material: reusable soft gel</li>\n\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n\n</ul>\n\n<p><strong>Box contains:</strong> 15 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n\n\n\n\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -1733,23 +1712,15 @@
       "drop:2026-02"
     ],
     "price": "799.00",
-    "sku": "ZUVE-NUDE-CHROME",
+    "sku": "ZV-NUC-ALM",
     "seo": {
       "title": "Nude Chrome Press-On Nails | Zuve Beauty",
       "description": "Earthy mocha with high shine press-on nails in a medium almond shape. 15 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "gold-chrome-satin.jpg",
-        "alt": "Nude Chrome press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "nude-satin.jpg",
-        "alt": "Nude Chrome press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Nude Chrome press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/nude_chrome.webp",
+        "alt": "Nude Chrome press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -1806,13 +1777,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-02"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Earthy mocha brown with a high gloss finish."
       }
-    ]
+    ],
+    "compareAtPrice": "999.00"
   },
   {
     "handle": "cloud-french",
     "title": "Cloud French Press-On Nails",
-    "descriptionHtml": "<p>White French tip on a medium almond.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Cloud French press-on nails deliver clean, classic white French tips for a timeless, polished look that pairs with everything. The medium almond shape keeps the style elegant and effortlessly wearable.</p>\n<p>Made from premium soft gel rather than standard plastic, each nail flexes with your natural nail so it feels lightweight and natural. With gentle application and removal, the set is reusable for multiple wears and typically lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: white French tips</li>\n<li>Shape: almond · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 30 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -1831,23 +1809,15 @@
       "drop:2026-02"
     ],
     "price": "799.00",
-    "sku": "ZUVE-CLOUD-FRENCH",
+    "sku": "ZV-CLFR-ALM",
     "seo": {
       "title": "Cloud French Press-On Nails | Zuve Beauty",
       "description": "White French tip press-on nails in a medium almond shape. 15 soft gel nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "white-french-gold-rings.jpg",
-        "alt": "Cloud French press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "white-french-black-bag.jpg",
-        "alt": "Cloud French press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Cloud French press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/cloud_french_tips.webp",
+        "alt": "Cloud French press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -1929,12 +1899,13 @@
         "type": "single_line_text_field",
         "value": "The classic clean French"
       }
-    ]
+    ],
+    "compareAtPrice": "999.00"
   },
   {
     "handle": "prey-for-me",
     "title": "Prey For Me Press-On Nails",
-    "descriptionHtml": "<p>A dark, glossy set on a medium almond.</p>",
+    "descriptionHtml": "\n\n\n\n<p>Zuve Beauty Prey For Me press-on nails pair chocolate brown with nude beige and glossy leopard-print accents for a bold, statement-ready look. The medium almond shape keeps the animal-print design elegant and wearable.</p>\n\n<p>Each nail is made from premium soft gel that flexes with your natural nail for a lightweight, realistic feel rather than a stiff plastic one. With gentle application and removal, the set is reusable over multiple wears and typically lasts 5 to 10 days.</p>\n\n<p><strong>Details</strong></p>\n\n<ul>\n\n<li>Colour: chocolate brown and nude beige with glossy leopard-print accents</li>\n\n<li>Shape: almond · Length: medium</li>\n\n<li>Material: reusable soft gel</li>\n\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n\n</ul>\n\n<p><strong>Box contains:</strong> 30 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n\n\n\n\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "DRAFT",
@@ -1947,23 +1918,15 @@
       "drop:2026-06"
     ],
     "price": "899.00",
-    "sku": "ZUVE-PREY-FOR-ME",
+    "sku": "ZV-PFM-ALM",
     "seo": {
       "title": "Prey For Me Press-On Nails | Zuve Beauty",
       "description": "A dark, glossy set on a medium almond press-on nails in a medium almond shape. 30 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "black-gold-rings.jpg",
-        "alt": "Prey For Me press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "leopard-tips-black-jacket.jpg",
-        "alt": "Prey For Me press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Prey For Me press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/prey_for_me_8fa1f430-d3b8-45a1-a2e9-d51d4f1e4c1f.jpg",
+        "alt": "Prey For Me press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -2008,13 +1971,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-06"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Chocolate brown and nude beige with glossy leopard print accents."
       }
-    ]
+    ],
+    "compareAtPrice": "1199.00"
   },
   {
     "handle": "ethereal-bloom",
     "title": "Ethereal Bloom Press-On Nails",
-    "descriptionHtml": "<p>Soft florals on a short square.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Ethereal Bloom press-on nails bring a soft, feminine finish in a warm taupe nude, detailed with glossy white florals and delicate gold accents. The short square shape offers a clean, everyday-elegant look that suits work, occasions, and everything in between.</p>\n\n<p>Crafted from premium soft gel rather than standard plastic, each nail flexes with your natural nail for a lightweight, realistic feel. With gentle application and removal, a single set is reusable for multiple wears and typically lasts 5 to 10 days.</p>\n\n<p><strong>Details</strong></p>\n\n<ul>\n\n<li>Colour: warm taupe nude with glossy white floral and gold accents</li>\n\n<li>Shape: square · Length: short</li>\n\n<li>Material: reusable soft gel</li>\n\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n\n</ul>\n\n<p><strong>Box contains:</strong> 30 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "DRAFT",
@@ -2029,23 +1999,15 @@
       "drop:2026-06"
     ],
     "price": "1159.00",
-    "sku": "ZUVE-ETHEREAL-BLOOM",
+    "sku": "ZV-ERB-SQR",
     "seo": {
       "title": "Ethereal Bloom Press-On Nails | Zuve Beauty",
       "description": "Soft florals on a short square press-on nails in a short square shape. 30 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "ceramic-cup.jpg",
-        "alt": "Ethereal Bloom press-on nails, photo 1 of 3"
-      },
-      {
-        "file": "nude-satin.jpg",
-        "alt": "Ethereal Bloom press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Ethereal Bloom press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/EtherealBloom_bbf1b62e-8ea1-42cd-8524-a1207601a63b.jpg",
+        "alt": "Ethereal Bloom press-on nails, photo 1 of 1"
       }
     ],
     "metafields": [
@@ -2096,13 +2058,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-06"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Warm taupe nude with glossy white floral and gold accents."
       }
-    ]
+    ],
+    "compareAtPrice": "1199.00"
   },
   {
     "handle": "mauve-me",
     "title": "Mauve Me Press-On Nails",
-    "descriptionHtml": "<p>Dusky mauve on a medium almond, with a full 30-nail set.</p>",
+    "descriptionHtml": "\n\n\n\n<p>Zuve Beauty Mauve Me press-on nails deliver an understated, put-together look in a soft dusty mauve with a smooth glossy gel finish. The medium almond shape lengthens the fingers for a naturally flattering, salon-style result.</p>\n\n<p>Made from premium soft gel instead of rigid plastic, each nail is flexible and lightweight so it feels like your own. Applied and removed with care, the set is reusable across multiple wears and generally lasts 5 to 10 days.</p>\n\n<p><strong>Details</strong></p>\n\n<ul>\n\n<li>Colour: soft dusty mauve with a glossy gel finish</li>\n\n<li>Shape: almond · Length: medium</li>\n\n<li>Material: reusable soft gel</li>\n\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n\n</ul>\n\n<p><strong>Box contains:</strong> 30 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n\n\n\n\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "DRAFT",
@@ -2117,23 +2086,19 @@
       "drop:2026-06"
     ],
     "price": "799.00",
-    "sku": "ZUVE-MAUVE-ME",
+    "sku": "ZV-MME-ALM",
     "seo": {
       "title": "Mauve Me Press-On Nails | Zuve Beauty",
       "description": "Dusky mauve on a medium almond, with a full 30-nail set press-on nails in a medium almond shape. 30 nails, on in about 10 minutes. Cash on delivery across India."
     },
     "images": [
       {
-        "file": "mauve-gold-rings.jpg",
-        "alt": "Mauve Me press-on nails, photo 1 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/mauveme.jpg",
+        "alt": "Mauve Me press-on nails, photo 1 of 2"
       },
       {
-        "file": "ceramic-cup.jpg",
-        "alt": "Mauve Me press-on nails, photo 2 of 3"
-      },
-      {
-        "file": "branded-set-velvet.jpg",
-        "alt": "Mauve Me press-on nails, photo 3 of 3"
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/IMG-3969.jpg",
+        "alt": "Mauve Me press-on nails, photo 2 of 2"
       }
     ],
     "metafields": [
@@ -2184,13 +2149,20 @@
         "key": "added",
         "type": "single_line_text_field",
         "value": "2026-06"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Soft dusty mauve with a glossy gel finish."
       }
-    ]
+    ],
+    "compareAtPrice": "999.00"
   },
   {
-    "handle": "cherry-red-shimmer-cat-eye",
+    "handle": "cherry-red-shimmer-cat-eye-press-on-nails",
     "title": "Cherry Red Shimmer Cat Eye Press-On Nails",
-    "descriptionHtml": "<p>Red shimmer cat eye on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "descriptionHtml": "<p>Red never goes out of style, and this one comes with a little extra glow. Zuve Beauty Cherry Red Shimmer Cat Eye press on nails pair a deep cherry red shade with a band of shimmer that shifts as your hands move, giving these red cat eye nails a rich glow from every angle. The medium oval shape keeps the bold colour polished and easy to wear, from festive evenings to weddings and date nights.</p>\n<p>Soft gel makes a real difference on long celebration days. Each nail flexes with your natural nail instead of sitting stiff like plastic, so your hands stay comfortable from the haldi to the reception. Apply them with the sticky tabs in the box and you get the look of cat eye nail extensions at home in about 10 minutes, with no glue and no salon wait. Take them off gently after the function and the set is ready for the next one.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Deep cherry red shade with a shimmering cat eye finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -2201,15 +2173,19 @@
       "style:shimmer",
       "style:cat-eye",
       "colour:red",
-      "nails:24",
-      "sample"
+      "nails:24"
     ],
     "price": "450.00",
     "seo": {
       "title": "Cherry Red Shimmer Cat Eye Press-On Nails | Zuve Beauty",
       "description": "Red shimmer cat eye press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/ShimmerCateye-CherryRed.jpg",
+        "alt": "Cherry Red Shimmer Cat Eye press-on nails, photo 1 of 1"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -2258,13 +2234,21 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "Red shimmer cat eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Deep cherry red with a shimmering cat eye finish"
       }
-    ]
+    ],
+    "compareAtPrice": "499.00",
+    "sku": "ZV-CRC-OVA"
   },
   {
-    "handle": "emerald-green-shimmer-cat-eye",
+    "handle": "emerald-green-shimmer-cat-eye-press-on-nails",
     "title": "Emerald Green Shimmer Cat Eye Press-On Nails",
-    "descriptionHtml": "<p>Emerald green shimmer cat eye on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "descriptionHtml": "<p>Rich, deep and full of character, this emerald green nail colour is a jewel tone that stands out in the best way. Zuve Beauty Emerald Green Shimmer Cat Eye press on nails pair a deep green shade with a blue undertone and a band of shimmer that moves as you do, so these emerald green cat eye nails glow like a gemstone in the light. The medium oval shape keeps the bold colour refined for parties, festive nights and everyday style.</p>\n<p>Soft gel also makes it easy to switch up your look. Each nail moves with your natural nail, so the set feels light and natural rather than rigid like plastic, and the sticky tabs in the box take you from bare nails to green cat eye nails in about 10 minutes, with no glue needed. Wear them for the party, take them off gently the next day and save them for the next celebration.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Deep emerald green shade with a blue undertone and a shimmering cat eye finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -2275,15 +2259,19 @@
       "style:shimmer",
       "style:cat-eye",
       "colour:green",
-      "nails:24",
-      "sample"
+      "nails:24"
     ],
     "price": "450.00",
     "seo": {
       "title": "Emerald Green Shimmer Cat Eye Press-On Nails | Zuve Beauty",
       "description": "Emerald green shimmer cat eye press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/ShimmerCateye-EmeraldGreen.jpg",
+        "alt": "Emerald Green Shimmer Cat Eye press-on nails, photo 1 of 1"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -2332,13 +2320,21 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "Emerald green shimmer cat eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Deep emerald green with a shimmering cat eye finish"
       }
-    ]
+    ],
+    "compareAtPrice": "499.00",
+    "sku": "ZV-EGC-OVA"
   },
   {
-    "handle": "ice-blue-shimmer-cat-eye",
+    "handle": "ice-blue-shimmer-cat-eye-press-on-nails",
     "title": "Ice Blue Shimmer Cat Eye Press-On Nails",
-    "descriptionHtml": "<p>Ice blue shimmer cat eye on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "descriptionHtml": "<p>Cool, calm and a little dreamy, Ice Blue is a light blue that feels fresh in every season. Zuve Beauty Ice Blue Shimmer Cat Eye press on nails carry a soft band of shimmer through the colour, so these light blue cat eye nails catch the light with every move. The medium oval shape keeps the look clean and simple for workdays, brunches and holidays.</p>\n<p>Made for busy weekdays, every nail is crafted from premium soft gel that bends with your natural nail, so typing, scrolling and daily tasks feel easy instead of stiff like plastic. Stick them on with the tabs in the box and you get a salon style cat eye manicure at home in about 10 minutes, with no glue needed. Take them off gently at the weekend and wear the same set again next week.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Icy light blue shade with a shimmering cat eye finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -2349,15 +2345,19 @@
       "style:shimmer",
       "style:cat-eye",
       "colour:blue",
-      "nails:24",
-      "sample"
+      "nails:24"
     ],
     "price": "450.00",
     "seo": {
       "title": "Ice Blue Shimmer Cat Eye Press-On Nails | Zuve Beauty",
       "description": "Ice blue shimmer cat eye press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/ShimmerCateye-IceBlue.jpg",
+        "alt": "Ice Blue Shimmer Cat Eye press-on nails, photo 1 of 1"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -2406,13 +2406,21 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "Ice blue shimmer cat eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Icy light blue with a shimmering cat eye finish"
       }
-    ]
+    ],
+    "compareAtPrice": "499.00",
+    "sku": "ZV-IBC-OVA"
   },
   {
-    "handle": "white-pearl-shimmer-cat-eye",
+    "handle": "white-pearl-shimmer-cat-eye-press-on-nails",
     "title": "White Pearl Shimmer Cat Eye Press-On Nails",
-    "descriptionHtml": "<p>White pearl shimmer cat eye on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "descriptionHtml": "<p>Clean, soft and quietly elegant, White Pearl is the milky white manicure that goes with everything. Zuve Beauty White Pearl Shimmer Cat Eye press on nails have a gentle band of shimmer running through the milky white shade, giving these milky white cat eye nails a soft glow like a pearl. The medium oval shape keeps them graceful for everyday wear, engagements and receptions.</p>\n<p>Planning a big day and short on time? Each nail is made from premium soft gel that flexes with your natural nail for a light, comfortable fit, and the sticky tabs in the box get your white cat eye nails ready in about 10 minutes, with no glue and no salon appointment to squeeze in. Remove them gently afterwards and keep the set for your next occasion.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Milky white shade with a shimmering cat eye finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -2423,15 +2431,19 @@
       "style:shimmer",
       "style:cat-eye",
       "colour:white",
-      "nails:24",
-      "sample"
+      "nails:24"
     ],
     "price": "450.00",
     "seo": {
       "title": "White Pearl Shimmer Cat Eye Press-On Nails | Zuve Beauty",
       "description": "White pearl shimmer cat eye press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/ShimmerCateye-WhitePearl.jpg",
+        "alt": "White Pearl Shimmer Cat Eye press-on nails, photo 1 of 1"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -2480,13 +2492,21 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "White pearl shimmer cat eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Milky white with a shimmering cat eye finish"
       }
-    ]
+    ],
+    "compareAtPrice": "499.00",
+    "sku": "ZV-WPC-OVA"
   },
   {
-    "handle": "mauve-velvet-matte",
+    "handle": "mauve-velvet-matte-press-on-nails",
     "title": "Mauve Velvet Matte Press-On Nails",
-    "descriptionHtml": "<p>Mauve velvet matte on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "descriptionHtml": "<p>Mauve is the quiet kind of colour that makes every outfit look more put together. Zuve Beauty Mauve Velvet Matte press on nails come in a muted pink purple shade with a smooth matte finish, so these mauve nails look soft and velvety instead of shiny. The medium oval shape keeps them neat and elegant for office days, coffee dates and family visits.</p>\n<p>A matte finish does not reflect light, which gives your nails a calm, modern look that works with both ethnic and western wear. Each nail is made from premium soft gel that flexes with your natural nail, and the sticky tabs in the box mean your mauve press on nails are ready in about 10 minutes without any glue. Remove them gently and wear the set again whenever you want this look.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Muted pink purple mauve shade with a velvet matte finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -2496,15 +2516,19 @@
       "length:medium",
       "style:matte",
       "colour:pink",
-      "nails:24",
-      "sample"
+      "nails:24"
     ],
     "price": "450.00",
     "seo": {
       "title": "Mauve Velvet Matte Press-On Nails | Zuve Beauty",
       "description": "Mauve velvet matte press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/VelvetMatte-Mauve.jpg",
+        "alt": "Mauve Velvet Matte press-on nails, photo 1 of 1"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -2553,13 +2577,21 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "Mauve velvet matte"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Muted pink purple with a velvet matte finish"
       }
-    ]
+    ],
+    "compareAtPrice": "499.00",
+    "sku": "ZV-MVM-OVA"
   },
   {
-    "handle": "peachy-pink-glossy",
+    "handle": "peachy-pink-glossy-press-on-nails",
     "title": "Peachy Pink Glossy Press-On Nails",
-    "descriptionHtml": "<p>Glossy peachy pink on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "descriptionHtml": "<p>Soft, sunny and so easy to love, Peachy Pink is the shade that makes your hands look fresh instantly. Zuve Beauty Peachy Pink Glossy press on nails blend warm peach with soft pink in a smooth glossy finish, so these peach nails look bright and cheerful without feeling loud. The medium oval shape keeps them sweet and polished for college, brunches and holidays.</p>\n<p>Warm shades like peach flatter many skin tones and look especially fresh in summer and on holidays. Every nail is made from premium soft gel that flexes with your natural nail, and with the sticky tabs in the box your pink press on nails are ready in about 10 minutes, no glue needed. Take them off gently and the same set is ready when you want this look again.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Warm peachy pink shade with a glossy finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -2569,15 +2601,19 @@
       "length:medium",
       "style:glossy",
       "colour:pink",
-      "nails:24",
-      "sample"
+      "nails:24"
     ],
     "price": "450.00",
     "seo": {
       "title": "Peachy Pink Glossy Press-On Nails | Zuve Beauty",
       "description": "Glossy peachy pink press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Glossy-PeachyPink.jpg",
+        "alt": "Peachy Pink Glossy press-on nails, photo 1 of 1"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -2626,8 +2662,16 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "Glossy peachy pink"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Warm peachy pink with a glossy finish"
       }
-    ]
+    ],
+    "compareAtPrice": "499.00",
+    "sku": "ZV-PPG-OVA"
   },
   {
     "handle": "mocha-glossy",
@@ -2776,9 +2820,9 @@
     ]
   },
   {
-    "handle": "rose-gold-glossy",
+    "handle": "rose-gold-glossy-press-on-nails",
     "title": "Rose Gold Glossy Press-On Nails",
-    "descriptionHtml": "<p>Glossy rose gold on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "descriptionHtml": "<p>Warm, soft and a little luxe, Rose Gold is the shade for anyone who loves a gentle glow. Zuve Beauty Rose Gold Glossy press on nails come in a light rose gold colour with a smooth glossy finish, so these rose gold nails look elegant and feminine with every outfit. The medium oval shape keeps them graceful for engagements, parties and everyday dressing up.</p>\n<p>This rose gold nail colour works beautifully with both gold and silver jewellery, which makes it an easy match for sarees, lehengas and western wear alike. Each nail is crafted from premium soft gel that flexes with your natural nail, and the sticky tabs in the box mean your rose gold press on nails are ready in about 10 minutes without glue. Remove them gently and keep the set for your next occasion.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Light rose gold shade with a glossy finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -2788,15 +2832,19 @@
       "length:medium",
       "style:glossy",
       "colour:pink",
-      "nails:24",
-      "sample"
+      "nails:24"
     ],
     "price": "450.00",
     "seo": {
       "title": "Rose Gold Glossy Press-On Nails | Zuve Beauty",
       "description": "Glossy rose gold press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Glossy-RoseGold_68141db3-9833-4fac-8607-4a7ca4b530c2.png",
+        "alt": "Rose Gold Glossy press-on nails, photo 1 of 1"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -2845,13 +2893,21 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "Glossy rose gold"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Light rose gold with a glossy finish"
       }
-    ]
+    ],
+    "compareAtPrice": "499.00",
+    "sku": "ZV-RGG-OVA"
   },
   {
-    "handle": "lilac-shimmer-cat-eye",
+    "handle": "lilac-shimmer-cat-eye-press-on-nails",
     "title": "Lilac Shimmer Cat Eye Press-On Nails",
-    "descriptionHtml": "<p>Lilac shimmer cat eye on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "descriptionHtml": "<p>Soft, dreamy and easy to love, Lilac is a lavender shade with a gentle cat eye glow. Zuve Beauty Lilac Shimmer Cat Eye press on nails carry a fine band of shimmer through the colour, so these lavender cat eye nails shimmer softly as you move. The medium oval shape keeps the look sweet and polished for college, work and weekend plans.</p>\n<p>If you are new to press on nails, Lilac is an easy place to start. Every nail is made from premium soft gel, which flexes with your natural nail for a light, comfortable feel instead of a stiff plastic one. The sticky tabs in the box mean no nail glue and no mess, and your lilac nails are ready in about 10 minutes. Remove them gently and the same set can be worn again.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Soft lavender shade with a shimmering cat eye finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -2863,7 +2919,6 @@
       "style:cat-eye",
       "colour:purple",
       "nails:24",
-      "sample",
       "new-in"
     ],
     "price": "450.00",
@@ -2871,7 +2926,12 @@
       "title": "Lilac Shimmer Cat Eye Press-On Nails | Zuve Beauty",
       "description": "Lilac shimmer cat eye press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/ShimmerCateye-Lilac.jpg",
+        "alt": "Lilac Shimmer Cat Eye press-on nails, photo 1 of 1"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -2920,13 +2980,21 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "Lilac shimmer cat eye"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Soft lavender with a shimmering cat eye finish"
       }
-    ]
+    ],
+    "compareAtPrice": "499.00",
+    "sku": "ZV-LIC-OVA"
   },
   {
-    "handle": "burgundy-velvet-matte",
+    "handle": "burgundy-velvet-matte-press-on-nails",
     "title": "Burgundy Velvet Matte Press-On Nails",
-    "descriptionHtml": "<p>Burgundy velvet matte on a medium oval. A simple everyday Bare Basics set with 24 nails, so you have spares.</p>",
+    "descriptionHtml": "<p>Deep, warm and endlessly classy, burgundy is the shade that looks expensive without trying. Zuve Beauty Burgundy Velvet Matte press on nails blend deep purple with wine red in a smooth matte finish, so these burgundy nails look rich and velvety from every angle. If you love maroon nails, this is the matte version of that look, shaped in a medium oval for an elegant finish.</p>\n<p>This is the set for festive evenings, winter weddings and every occasion where you are wearing maroon, gold or black. The soft gel bends with your natural nail, so the nails stay comfortable through long functions, and the sticky tabs in the box get your burgundy press on nails ready in about 10 minutes with no glue. Take them off gently after the event and save them for the next one.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Deep burgundy shade blending purple and wine red with a velvet matte finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -2937,7 +3005,6 @@
       "style:matte",
       "colour:burgundy",
       "nails:24",
-      "sample",
       "new-in"
     ],
     "price": "450.00",
@@ -2945,7 +3012,12 @@
       "title": "Burgundy Velvet Matte Press-On Nails | Zuve Beauty",
       "description": "Burgundy velvet matte press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/VelvetMatte-Burgundy.jpg",
+        "alt": "Burgundy Velvet Matte press-on nails, photo 1 of 1"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -2994,13 +3066,21 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "Burgundy velvet matte"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Deep burgundy wine with a velvet matte finish"
       }
-    ]
+    ],
+    "compareAtPrice": "499.00",
+    "sku": "ZV-BVM-OVA"
   },
   {
     "handle": "roses-no-rules",
     "title": "Roses, No Rules Press-On Nails",
-    "descriptionHtml": "<p>Black to red ombre with florals on a medium square.</p>",
+    "descriptionHtml": "<p>Zuve Beauty Roses No Rules press-on nails feature a luxe black-to-red ombre with a floral design for a bold, edgy-yet-feminine finish. The medium square shape gives the artwork a clean, modern frame.</p>\n<p>Each nail is crafted from premium soft gel that flexes with your natural nail for a lightweight, realistic feel rather than a stiff plastic one. Applied and removed with care, the set is reusable across multiple wears and generally lasts 5 to 10 days.</p>\n<p><strong>Details</strong></p>\n<ul>\n<li>Colour: black-to-red ombre with a floral design</li>\n<li>Shape: square · Length: medium</li>\n<li>Material: reusable soft gel</li>\n<li>Application: adhesive sticky tabs, ready in about 10 minutes, no nail glue required</li>\n</ul>\n<p><strong>Box contains:</strong> 15 press-on nails, 24 sticky tabs, cuticle stick, nail file, and an alcohol wipe. Nail glue is not included.</p>\n",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -3011,15 +3091,19 @@
       "style:floral",
       "colour:red",
       "occasion:party",
-      "nails:15",
-      "sample"
+      "nails:15"
     ],
     "price": "650.00",
     "seo": {
       "title": "Roses, No Rules Press-On Nails | Zuve Beauty",
       "description": "Black to red ombre with florals press-on nails in a medium square shape. 15 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/ROSES_NO_RULES.webp",
+        "alt": "Roses, No Rules press-on nails, photo 1 of 1"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -3074,13 +3158,21 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "Black to red ombre with florals"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Luxe black to red ombre with floral design."
       }
-    ]
+    ],
+    "compareAtPrice": "799.00",
+    "sku": "ZV-RNR-SQR"
   },
   {
-    "handle": "scarlet-glow",
+    "handle": "scarlet-glow-nude-pink-glitter-french-tip-press-on-nails",
     "title": "Scarlet Glow Press-On Nails",
-    "descriptionHtml": "<p>Nude pink with rose gold glitter tips on a medium oval.</p>",
+    "descriptionHtml": "<p>Scarlet Glow is a modern take on the French manicure, made for days when you want a little sparkle with your classic look. Zuve Beauty Scarlet Glow press on nails pair a glossy nude pink base with rose gold glitter French tips, so these glitter French tip nails look elegant, soft and quietly glamorous. The medium almond shape adds a graceful finish for engagements, receptions and festive evenings.</p>\n<p>Nude pink nails look clean and natural, while the rose gold glitter adds just enough shine for photos and celebrations. Every nail is made from premium soft gel that flexes with your natural nail, and the sticky tabs in the box get your French tip press on nails ready in about 10 minutes, no glue needed. Remove them gently after the function and keep the set for the next occasion.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Glossy nude pink base with rose gold glitter French tips</li>\n<li>Medium length press on nails in an almond shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -3092,15 +3184,19 @@
       "colour:nude",
       "occasion:wedding-guest",
       "nails:24",
-      "new-in",
-      "sample"
+      "new-in"
     ],
     "price": "899.00",
     "seo": {
       "title": "Scarlet Glow Press-On Nails | Zuve Beauty",
       "description": "Nude pink with rose gold glitter tips press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/ScarletGlow.jpg",
+        "alt": "Scarlet Glow press-on nails, photo 1 of 1"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -3155,8 +3251,16 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "Nude pink with rose gold glitter tips"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Nude pink with rose gold glitter French tips"
       }
-    ]
+    ],
+    "compareAtPrice": "950.00",
+    "sku": "ZV-SCG-ALM"
   },
   {
     "handle": "siren-wine",
@@ -3305,9 +3409,9 @@
     ]
   },
   {
-    "handle": "ocean-luxe",
+    "handle": "ocean-luxe-light-blue-floral-press-on-nails",
     "title": "Ocean Luxe Press-On Nails",
-    "descriptionHtml": "<p>Light blue floral on a medium square.</p>",
+    "descriptionHtml": "<p>Ocean Luxe is the set for days when you want your nails to feel like a little holiday. Zuve Beauty Ocean Luxe press on nails pair a glossy light blue base with a soft pearly sheen and delicate gold and white floral accents, so these light blue floral nails look fresh, airy and a little luxe. The medium square shape gives the design a clean, modern frame for brunches, beach trips and summer weddings.</p>\n<p>The gold details catch the light without feeling heavy, which makes this design easy to style with whites, pastels and gold jewellery. Each nail is made from premium soft gel that flexes with your natural nail, and the sticky tabs in the box get your floral press on nails ready in about 10 minutes, no glue required. Remove them gently after your trip and keep the set for the next one.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Glossy light blue base with a pearly sheen and gold and white floral accents</li>\n<li>Medium length press on nails in a square shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -3319,15 +3423,23 @@
       "colour:blue",
       "occasion:wedding-guest",
       "nails:24",
-      "new-in",
-      "sample"
+      "new-in"
     ],
     "price": "899.00",
     "seo": {
       "title": "Ocean Luxe Press-On Nails | Zuve Beauty",
       "description": "Light blue floral press-on nails in a medium square shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Oceanluxe.jpg",
+        "alt": "Ocean Luxe press-on nails, photo 1 of 2"
+      },
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Ocean_luxe_2.jpg",
+        "alt": "Ocean Luxe press-on nails, photo 2 of 2"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -3382,13 +3494,21 @@
         "key": "blurb",
         "type": "single_line_text_field",
         "value": "Light blue floral"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Light blue pearl with gold and white florals"
       }
-    ]
+    ],
+    "compareAtPrice": "950.00",
+    "sku": "ZV-OCL-SQR"
   },
   {
-    "handle": "sugar-bow",
+    "handle": "sugar-bow-blush-pink-glitter-tip-press-on-nails",
     "title": "Sugar Bow Press-On Nails",
-    "descriptionHtml": "<p>Sugar Bow. [CONFIRM: description from the master sheet]</p>",
+    "descriptionHtml": "<p>Soft, sweet and a little sparkly, Sugar Bow is made for anyone who loves pink. Zuve Beauty Sugar Bow press on nails pair a glossy blush pink base with subtle champagne pink glitter tips, so these pink glitter nails look delicate in daylight and pretty under party lights. The medium oval shape keeps the look soft and feminine for birthdays, dates and everyday wear.</p>\n<p>The glitter sits only on the tips, so you get a touch of sparkle without the full glitter look, which makes this an easy set to wear to work too. Every nail is crafted from premium soft gel that flexes with your natural nail, and the sticky tabs in the box mean your blush pink nails are ready in about 10 minutes with no glue. Take them off gently and the set is ready for your next celebration.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Glossy blush pink base with subtle champagne pink glitter tips</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -3398,15 +3518,23 @@
       "length:medium",
       "occasion:wedding-guest",
       "nails:24",
-      "new-in",
-      "sample"
+      "new-in"
     ],
     "price": "899.00",
     "seo": {
       "title": "Sugar Bow Press-On Nails | Zuve Beauty",
       "description": "Sugar Bow press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/SugarBow_2.jpg",
+        "alt": "Sugar Bow press-on nails, photo 1 of 2"
+      },
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Sugar_Bow_3.jpg",
+        "alt": "Sugar Bow press-on nails, photo 2 of 2"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -3437,40 +3565,76 @@
         "key": "nails",
         "type": "number_integer",
         "value": "24"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Blush pink with champagne glitter tips"
       }
-    ]
+    ],
+    "compareAtPrice": "950.00",
+    "sku": "ZV-SGB-OVA"
   },
   {
-    "handle": "polka-doll",
+    "handle": "polka-doll-polka-dot-french-tip-press-on-nails",
     "title": "Polka Doll Press-On Nails",
-    "descriptionHtml": "<p>Polka Doll. [CONFIRM: description from the master sheet]</p>",
+    "descriptionHtml": "<p>Playful, classic and a little retro, Polka Doll is the set made to get noticed. Zuve Beauty Polka Doll press on nails pair a glossy milk white base with black polka dots and delicate black French tips, so these polka dot French tip nails look fun, neat and stylish. The medium almond shape gives the design an elegant, lengthening finish for brunches, college and parties.</p>\n<p>Black and white nails are one of the easiest looks to wear, because they go with almost every outfit in your wardrobe. Each nail is made from premium soft gel that flexes with your natural nail, and the sticky tabs in the box get your polka dot press on nails ready in about 10 minutes without glue. Remove them gently and the set is good to go again.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Glossy milk white base with black polka dots and delicate black French tips</li>\n<li>Medium length press on nails in an almond shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
     "tags": [
       "category:soft-feminine",
-      "new-in",
-      "sample"
+      "new-in"
     ],
     "price": "899.00",
     "seo": {
       "title": "Polka Doll Press-On Nails | Zuve Beauty",
       "description": "Polka Doll press-on nails. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/PolkaDoll_eb4ce39a-25bf-4e0c-a316-ae220bc8381e.jpg",
+        "alt": "Polka Doll press-on nails, photo 1 of 2"
+      },
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Polka_Doll_2_1.jpg",
+        "alt": "Polka Doll press-on nails, photo 2 of 2"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
         "key": "category",
         "type": "single_line_text_field",
         "value": "Soft Feminine"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Milk white with black polka dots and French tips"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Almond"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
       }
-    ]
+    ],
+    "compareAtPrice": "950.00",
+    "sku": "ZV-PKD-ALM"
   },
   {
-    "handle": "petal-haze",
+    "handle": "petal-haze-matte-pastel-floral-press-on-nails",
     "title": "Petal Haze Press-On Nails",
-    "descriptionHtml": "<p>Petal Haze. [CONFIRM: description from the master sheet]</p>",
+    "descriptionHtml": "<p>Petal Haze is a little garden for your fingertips. Zuve Beauty Petal Haze press on nails bring together matte pastel pink, peach and lavender shades with delicate multicolour floral accents, so these pastel nails look soft, dreamy and full of spring. The medium square shape gives the florals a neat frame for brunches, college days and garden parties.</p>\n<p>These matte floral nails keep the pastels soft and velvety, so the flower details stand out even more. Each nail is crafted from premium soft gel that flexes with your natural nail, and the sticky tabs in the box mean your flower nails are ready in about 10 minutes without glue. Remove them gently and save the set for the next sunny day.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Matte pastel pink, peach and lavender shades with delicate multicolour floral accents</li>\n<li>Medium length press on nails in a square shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
@@ -3478,15 +3642,23 @@
       "category:soft-feminine",
       "colour:pastel",
       "occasion:wedding-guest",
-      "new-in",
-      "sample"
+      "new-in"
     ],
     "price": "899.00",
     "seo": {
       "title": "Petal Haze Press-On Nails | Zuve Beauty",
       "description": "Petal Haze press-on nails. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/PetalHaze.jpg",
+        "alt": "Petal Haze press-on nails, photo 1 of 2"
+      },
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Petal_Haze_2.jpg",
+        "alt": "Petal Haze press-on nails, photo 2 of 2"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -3505,27 +3677,55 @@
         "key": "occasions",
         "type": "list.single_line_text_field",
         "value": "[\"Wedding guest\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Matte pastel pink, peach and lavender with florals"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Square"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
       }
-    ]
+    ],
+    "compareAtPrice": "950.00",
+    "sku": "ZV-PTH-SQR"
   },
   {
-    "handle": "purple-hush",
+    "handle": "purple-hush-mauve-purple-floral-chrome-accent-press-on-nails",
     "title": "Purple Hush Press-On Nails",
-    "descriptionHtml": "<p>Purple Hush. [CONFIRM: description from the master sheet]</p>",
+    "descriptionHtml": "<p>Purple Hush is soft, mysterious and quietly glamorous, just like its name. Zuve Beauty Purple Hush press on nails pair a glossy mauve purple base with silver chrome accents and delicate floral details, so these purple floral nails look elegant with a touch of shine. The medium square shape gives the design a clean, modern edge for parties, receptions and evenings out.</p>\n<p>The silver chrome accents add a bright metallic shine that pairs beautifully with silver jewellery and pastel or jewel toned outfits. Each nail is made from premium soft gel that flexes with your natural nail, and the sticky tabs in the box get your chrome accent press on nails ready in about 10 minutes with no glue. Remove them gently and the set is ready for your next night out.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Glossy mauve purple base with silver chrome accents and floral details</li>\n<li>Medium length press on nails in a square shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
     "productType": "Press-On Nails",
     "vendor": "Zuve Beauty",
     "status": "ACTIVE",
     "tags": [
       "colour:purple",
-      "occasion:bridal",
-      "sample"
+      "occasion:bridal"
     ],
     "price": "899.00",
     "seo": {
       "title": "Purple Hush Press-On Nails | Zuve Beauty",
       "description": "Purple Hush press-on nails. Cash on delivery across India."
     },
-    "images": [],
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/PurpleHush.jpg",
+        "alt": "Purple Hush press-on nails, photo 1 of 2"
+      },
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Purple_Hush_2.jpg",
+        "alt": "Purple Hush press-on nails, photo 2 of 2"
+      }
+    ],
     "metafields": [
       {
         "namespace": "custom",
@@ -3538,7 +3738,613 @@
         "key": "occasions",
         "type": "list.single_line_text_field",
         "value": "[\"Bridal\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Mauve purple with silver chrome and florals"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Square"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
       }
-    ]
+    ],
+    "compareAtPrice": "950.00",
+    "sku": "ZV-PRH-SQR"
+  },
+  {
+    "handle": "cosmic-blue-shimmer-cat-eye-press-on-nails",
+    "title": "Cosmic Blue Shimmer Cat Eye Press-On Nails",
+    "descriptionHtml": "<p>Cosmic Blue is for days when you want a blue that feels cool and a little mysterious. Zuve Beauty Cosmic Blue Shimmer Cat Eye press on nails pair a steel blue shade with a band of shimmer that shifts as your hands move, so these blue cat eye nails look different at every angle. The medium oval shape keeps the look sleek and modern for work, travel and evenings out.</p>\n<p>This is a set you can keep coming back to. The nails are made from premium soft gel that bends with your natural nail, so they stay light and comfortable even on long travel days. Use the sticky tabs in the box and you have blue cat eye press on nails ready in about 10 minutes, with no glue needed. Removed gently, the same set can be worn 5 to 10 times or more.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Steel blue shade with a shimmering cat eye finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:shimmer",
+      "style:cat-eye",
+      "colour:blue",
+      "nails:24"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Cosmic Blue Shimmer Cat Eye Press-On Nails | Zuve Beauty",
+      "description": "Steel blue with a shimmering cat eye finish press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/ShimmerCateye-CosmicBlue.jpg",
+        "alt": "Cosmic Blue Shimmer Cat Eye press-on nails, photo 1 of 1"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Shimmer\", \"Cat eye\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Blue"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Steel blue with a shimmering cat eye finish"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      }
+    ],
+    "sku": "ZV-CBC-OVA",
+    "compareAtPrice": "499.00"
+  },
+  {
+    "handle": "plum-velvet-matte-press-on-nails",
+    "title": "Plum Velvet Matte Press-On Nails",
+    "descriptionHtml": "<p>Dark, bold and a little dramatic, Plum is for days when you want your nails to make a statement without any sparkle. Zuve Beauty Plum Velvet Matte press on nails come in an intense dark purple with a hint of black and a smooth matte finish, so these plum nails look deep and velvety. The medium oval shape keeps the bold colour wearable for work, parties and nights out.</p>\n<p>Dark matte nails look sharp and modern, and they hide small marks better than lighter shades. Every nail is made from premium soft gel that moves with your natural nail, so the set feels light from morning to night. Use the sticky tabs in the box and your dark purple nails are ready in about 10 minutes, no glue required. Remove them gently and the same set is ready for your next night out.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Dark intense purple plum shade with a hint of black and a velvet matte finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:matte",
+      "colour:burgundy",
+      "nails:24"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Plum Velvet Matte Press-On Nails | Zuve Beauty",
+      "description": "Dark plum purple with a velvet matte finish press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/VelvetMatte-Plum.jpg",
+        "alt": "Plum Velvet Matte press-on nails, photo 1 of 1"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Matte\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Burgundy and Wine"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Dark plum purple with a velvet matte finish"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      }
+    ],
+    "sku": "ZV-PVM-OVA",
+    "compareAtPrice": "499.00"
+  },
+  {
+    "handle": "mocha-brown-glossy-press-on-nails",
+    "title": "Mocha Brown Glossy Press-On Nails",
+    "descriptionHtml": "<p>Brown is the new neutral, and Mocha is the shade that proves it. Zuve Beauty Mocha Brown Glossy press on nails come in a rich chocolate brown with a smooth, high shine finish, so these dark brown nails look warm, polished and grown up. The medium oval shape keeps the look clean and easy to wear from office days to dinner plans.</p>\n<p>Glossy chocolate brown nails go with almost everything in your wardrobe, from white shirts and denim to gold jewellery and festive silks. Every nail is made from premium soft gel that bends with your natural nail, and the sticky tabs in the box mean your brown press on nails are ready in about 10 minutes, without glue or a salon visit. Take them off gently and the set is ready to wear again.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Dark mocha brown shade with a high shine glossy finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:glossy",
+      "colour:brown",
+      "nails:24"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Mocha Brown Glossy Press-On Nails | Zuve Beauty",
+      "description": "Dark mocha brown with a glossy finish press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Glossy-Mocha.jpg",
+        "alt": "Mocha Brown Glossy press-on nails, photo 1 of 1"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Glossy\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Brown and Mocha"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Dark mocha brown with a glossy finish"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      }
+    ],
+    "sku": "ZV-MBG-OVA",
+    "compareAtPrice": "499.00"
+  },
+  {
+    "handle": "plum-glossy-press-on-nails",
+    "title": "Plum Glossy Press-On Nails",
+    "descriptionHtml": "<p>Plum is the shade for anyone who loves red but wants something deeper and more grown up. Zuve Beauty Plum Glossy press on nails come in a dark purple red with a smooth glossy shine, so these wine red nails look rich and polished. The medium oval shape keeps the dark colour elegant for work dinners, parties and festive nights.</p>\n<p>A glossy finish makes dark shades look richer, because the shine brings out the red and purple tones in the colour. Each nail is crafted from premium soft gel that flexes with your natural nail, and the sticky tabs in the box get your plum press on nails ready in about 10 minutes with no glue. When the evening is over, remove them gently and keep the set for next time.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Dark purple red plum shade with a glossy finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:glossy",
+      "colour:burgundy",
+      "nails:24"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Plum Glossy Press-On Nails | Zuve Beauty",
+      "description": "Dark purple red plum with a glossy finish press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Glossy-Plum.jpg",
+        "alt": "Plum Glossy press-on nails, photo 1 of 1"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Glossy\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Burgundy and Wine"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Dark purple red plum with a glossy finish"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      }
+    ],
+    "sku": "ZV-PLG-OVA",
+    "compareAtPrice": "499.00"
+  },
+  {
+    "handle": "hunter-green-glossy-press-on-nails",
+    "title": "Hunter Green Glossy Press-On Nails",
+    "descriptionHtml": "<p>Deep, earthy and quietly bold, Hunter Green is a dark green that feels both classic and fresh. Zuve Beauty Hunter Green Glossy press on nails pair this rich shade with a smooth glossy finish, so these dark green nails look polished and full of depth. The medium oval shape keeps the bold colour easy to wear for work, weekends and festive dinners.</p>\n<p>Dark green is one of the easiest bold colours to style, because it works with gold, beige, white and almost every shade of brown. The nails are made from premium soft gel that flexes with your natural nail, and the sticky tabs in the box get your green press on nails ready in about 10 minutes without glue. Remove them gently and they are ready for another wear.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Deep hunter green shade with a glossy finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:glossy",
+      "colour:green",
+      "nails:24"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Hunter Green Glossy Press-On Nails | Zuve Beauty",
+      "description": "Deep hunter green with a glossy finish press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/GlossyHunterGreen.jpg",
+        "alt": "Hunter Green Glossy press-on nails, photo 1 of 1"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Glossy\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Green"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Deep hunter green with a glossy finish"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      }
+    ],
+    "sku": "ZV-HGG-OVA",
+    "compareAtPrice": "499.00"
+  },
+  {
+    "handle": "dark-blue-glossy-press-on-nails",
+    "title": "Dark Blue Glossy Press-On Nails",
+    "descriptionHtml": "<p>Dark blue is the colour for days when black feels too heavy but you still want something bold. Zuve Beauty Dark Blue Glossy press on nails come in a deep blue with a smooth glossy finish, so these dark blue nails look sleek, rich and modern. The medium oval shape keeps the strong colour easy to wear for office days, travel and evenings out.</p>\n<p>Deep blue works with denim, white, grey and silver, and it is a smart choice when you want a polished look that is not red or nude. Every nail is made from premium soft gel that bends with your natural nail, and the sticky tabs in the box get your blue press on nails ready in about 10 minutes, with no glue needed. Remove them gently and the set is ready for your next wear.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Deep dark blue shade with a glossy finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:glossy",
+      "colour:blue",
+      "nails:24"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Dark Blue Glossy Press-On Nails | Zuve Beauty",
+      "description": "Deep dark blue with a glossy finish press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Glossy-Blue.jpg",
+        "alt": "Dark Blue Glossy press-on nails, photo 1 of 1"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Glossy\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Blue"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Deep dark blue with a glossy finish"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      }
+    ],
+    "sku": "ZV-DBG-OVA",
+    "compareAtPrice": "499.00"
+  },
+  {
+    "handle": "cherry-red-glossy-press-on-nails",
+    "title": "Cherry Red Glossy Press-On Nails",
+    "descriptionHtml": "<p>Nothing beats a classic red, and this cherry red is as classic as it gets. Zuve Beauty Cherry Red Glossy press on nails come in a deep red shade with a smooth glossy finish, so these cherry red nails look bold, polished and timeless. The medium oval shape keeps the look elegant, whether you wear them to work, to a party or to a family wedding.</p>\n<p>Glossy red nails go with almost everything, from a white shirt to a red saree. Each nail is made from premium soft gel that flexes with your natural nail, so the set feels light and comfortable, and the sticky tabs in the box get your red press on nails ready in about 10 minutes without glue. Remove them gently and the set is ready again whenever you need a classic red.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Deep cherry red shade with a glossy finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:glossy",
+      "colour:red",
+      "nails:24"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Cherry Red Glossy Press-On Nails | Zuve Beauty",
+      "description": "Deep cherry red with a glossy finish press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/Glossy-cherryred.webp",
+        "alt": "Cherry Red Glossy press-on nails, photo 1 of 1"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Glossy\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Red"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Deep cherry red with a glossy finish"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      }
+    ],
+    "sku": "ZV-CRG-OVA",
+    "compareAtPrice": "499.00"
+  },
+  {
+    "handle": "mint-green-shimmer-cat-eye-press-on-nails",
+    "title": "Mint Green Shimmer Cat Eye Press-On Nails",
+    "descriptionHtml": "<p>Looking for a mint green nail colour that feels fresh without being loud? Zuve Beauty Mint Green Shimmer Cat Eye press on nails have a fine band of shimmer running through the shade, so your nails glow a little differently every time you move your hands. The medium oval shape keeps these mint green cat eye nails easy to wear, from office days to weekend plans and family functions.</p>\n<p>Each nail is made from premium soft gel, so it bends with your natural nail and feels light, not stiff like plastic. Use the sticky tabs in the box and you get the look of cat eye nail extensions at home in about 10 minutes, without nail glue or a salon appointment. Take them off gently and the same set is ready to wear again.</p>\n<p><strong>The details</strong></p>\n<ul>\n<li>Mint green shade with a shimmering cat eye finish</li>\n<li>Medium length press on nails in an oval shape</li>\n<li>Reusable soft gel that bends with your natural nail</li>\n<li>Sticky tabs included, so no nail glue is needed</li>\n<li>Each wear usually lasts 5 to 7 days with sticky tabs, or up to 2 weeks with nail glue</li>\n</ul>\n<p><strong>What is in the box</strong></p>\n<ul>\n<li>24 press on nails</li>\n<li>24 sticky adhesive tabs</li>\n<li>Cuticle stick</li>\n<li>Nail file</li>\n<li>Alcohol wipe</li>\n</ul>\n<p>Nail glue is not included.</p>",
+    "productType": "Press-On Nails",
+    "vendor": "Zuve Beauty",
+    "status": "ACTIVE",
+    "tags": [
+      "category:bare-necessities",
+      "shape:oval",
+      "length:medium",
+      "style:shimmer",
+      "style:cat-eye",
+      "colour:green",
+      "nails:24"
+    ],
+    "price": "450.00",
+    "seo": {
+      "title": "Mint Green Shimmer Cat Eye Press-On Nails | Zuve Beauty",
+      "description": "Mint green with a shimmering cat eye finish press-on nails in a medium oval shape. 24 nails, on in about 10 minutes. Cash on delivery across India."
+    },
+    "images": [
+      {
+        "src": "https://cdn.shopify.com/s/files/1/0726/1385/5325/files/ShimmerCateye-MintGreen.jpg",
+        "alt": "Mint Green Shimmer Cat Eye press-on nails, photo 1 of 1"
+      }
+    ],
+    "metafields": [
+      {
+        "namespace": "custom",
+        "key": "category",
+        "type": "single_line_text_field",
+        "value": "Bare Necessities"
+      },
+      {
+        "namespace": "custom",
+        "key": "shape",
+        "type": "single_line_text_field",
+        "value": "Oval"
+      },
+      {
+        "namespace": "custom",
+        "key": "length",
+        "type": "single_line_text_field",
+        "value": "Medium"
+      },
+      {
+        "namespace": "custom",
+        "key": "style",
+        "type": "list.single_line_text_field",
+        "value": "[\"Shimmer\", \"Cat eye\"]"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour",
+        "type": "single_line_text_field",
+        "value": "Green"
+      },
+      {
+        "namespace": "custom",
+        "key": "colour_name",
+        "type": "single_line_text_field",
+        "value": "Mint green with a shimmering cat eye finish"
+      },
+      {
+        "namespace": "custom",
+        "key": "nails",
+        "type": "number_integer",
+        "value": "24"
+      }
+    ],
+    "sku": "ZV-MGC-OVA",
+    "compareAtPrice": "499.00"
   }
 ]

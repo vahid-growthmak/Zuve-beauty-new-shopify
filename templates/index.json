@@ -25,7 +25,7 @@
         "image_2_asset": "champagne-wine.jpg",
         "label_2": "Bold",
         "name_2": "Roses, No Rules",
-        "product_1": "rose-gold-glossy"
+        "product_1": "rose-gold-glossy-press-on-nails"
       }
     },
     "trust": {
@@ -214,7 +214,7 @@
             "label": "Burgundy & Plum",
             "collection": "burgundy-nails",
             "image_asset": "burgundy-car.jpg",
-            "product": "burgundy-velvet-matte"
+            "product": "burgundy-velvet-matte-press-on-nails"
           }
         },
         "colour-pink": {
@@ -223,7 +223,7 @@
             "label": "Pink",
             "collection": "pink-nails",
             "image_asset": "mauve-gold-rings.jpg",
-            "product": "peachy-pink-glossy"
+            "product": "peachy-pink-glossy-press-on-nails"
           }
         },
         "colour-nude": {
@@ -241,7 +241,7 @@
             "label": "White & Pearl",
             "collection": "white-nails",
             "image_asset": "white-french-gold-rings.jpg",
-            "product": "white-pearl-shimmer-cat-eye"
+            "product": "white-pearl-shimmer-cat-eye-press-on-nails"
           }
         },
         "colour-brown": {
@@ -268,7 +268,7 @@
             "label": "Purple & Lilac",
             "collection": "purple-nails",
             "image_asset": "lace-glove-portrait.jpg",
-            "product": "lilac-shimmer-cat-eye"
+            "product": "lilac-shimmer-cat-eye-press-on-nails"
           }
         },
         "colour-green": {
@@ -276,7 +276,7 @@
           "settings": {
             "label": "Green",
             "collection": "green-nails",
-            "product": "emerald-green-shimmer-cat-eye"
+            "product": "emerald-green-shimmer-cat-eye-press-on-nails"
           }
         },
         "colour-pastel": {
@@ -538,14 +538,14 @@
           "type": "photo",
           "settings": {
             "image_asset": "red-satin.jpg",
-            "product": "cherry-red-shimmer-cat-eye",
+            "product": "cherry-red-shimmer-cat-eye-press-on-nails",
             "caption": "Shimmer Cat Eye · Cherry Red"
           }
         },
         "photo-emerald-green": {
           "type": "photo",
           "settings": {
-            "product": "emerald-green-shimmer-cat-eye",
+            "product": "emerald-green-shimmer-cat-eye-press-on-nails",
             "caption": "Shimmer Cat Eye · Emerald"
           }
         },
@@ -553,7 +553,7 @@
           "type": "photo",
           "settings": {
             "image_asset": "blue-white-bag.jpg",
-            "product": "ice-blue-shimmer-cat-eye",
+            "product": "ice-blue-shimmer-cat-eye-press-on-nails",
             "caption": "Shimmer Cat Eye · Ice Blue"
           }
         },
@@ -561,7 +561,7 @@
           "type": "photo",
           "settings": {
             "image_asset": "mauve-gold-rings.jpg",
-            "product": "mauve-velvet-matte",
+            "product": "mauve-velvet-matte-press-on-nails",
             "caption": "Velvet Matte · Mauve"
           }
         }
