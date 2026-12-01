@@ -30,6 +30,10 @@
               {
                 "title": "Soft Gel",
                 "url": "/collections/soft-gel-nails"
+              },
+              {
+                "title": "Build a Bundle",
+                "url": "/pages/build-your-bundle"
               }
             ]
           },
@@ -212,6 +216,32 @@
         ]
       },
       {
+        "title": "Nail School",
+        "url": "/pages/nail-school",
+        "items": [
+          {
+            "title": "How to Apply",
+            "url": "/pages/how-to-apply-press-on-nails"
+          },
+          {
+            "title": "How to Remove and Reuse",
+            "url": "/pages/how-to-reuse-press-on-nails"
+          },
+          {
+            "title": "Nail Size Guide",
+            "url": "/pages/nail-size-guide"
+          },
+          {
+            "title": "Nail Shape Guide",
+            "url": "/blogs/news/nail-shape-guide-almond-coffin-square"
+          },
+          {
+            "title": "Safety and Materials",
+            "url": "/pages/safety-and-materials"
+          }
+        ]
+      },
+      {
         "title": "About Us",
         "url": "/pages/about-us"
       }
@@ -256,6 +286,10 @@
       {
         "title": "Shop by Occasion",
         "url": "/collections/festive-nails"
+      },
+      {
+        "title": "Build a Bundle",
+        "url": "/pages/build-your-bundle"
       }
     ]
   },

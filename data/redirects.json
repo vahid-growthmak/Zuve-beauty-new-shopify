@@ -14,9 +14,5 @@
   {
     "path": "/pages/size-guide",
     "target": "/pages/nail-size-guide"
-  },
-  {
-    "path": "/pages/build-your-bundle",
-    "target": "/collections/all"
   }
 ]

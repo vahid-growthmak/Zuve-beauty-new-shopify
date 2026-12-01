@@ -206,6 +206,13 @@
         "default": "10% off your first order"
       },
       {
+        "type": "text",
+        "id": "offer_bundle",
+        "label": "Bundle offer [bundle_offer]",
+        "default": "any 2 sets",
+        "info": "[CONFIRM] Used on the Build a Bundle page."
+      },
+      {
         "type": "header",
         "content": "Salon comparison"
       },

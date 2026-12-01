@@ -129,7 +129,7 @@
   {
     "handle": "how-to-apply-press-on-nails",
     "title": "How to Apply Press-On Nails",
-    "bodyHtml": "<h2>What's in the box</h2><p>Every Zuve set comes with the nails plus [in_the_box]. Nail glue isn't included, so if you want to use glue, keep your own to hand.</p><h2>Tabs or glue?</h2><p>Adhesive tabs are the gentle option. They're quick, easy to remove and ideal if you like to change your nails with your mood. With tabs, expect about [wear_time] of wear.</p><p>Nail glue holds for longer, which makes it the better choice for weddings, festivals and long events. Use a thin layer: too much glue floods the edges and makes removal harder.</p><h2>Getting the fit right</h2><p>Sizing is the step that makes press ons look natural. A nail that's too wide lifts at the sides and catches; one that's too narrow shows a gap of natural nail. Hold each nail against your own before you apply it and swap until it sits edge to edge.</p><p>If you're between two sizes or unsure, send us a photo of your nails next to the set and we'll help you choose.</p><h2>Make your set last</h2><p>A few habits make a real difference in the first hour and the days after.</p><ul><li>Avoid soaking your hands in hot water for the first hour after applying.</li><li>Wear gloves for washing up and cleaning.</li><li>Use your fingertips, not your nails, to open cans, peel labels or press buttons.</li><li>If a nail lifts, press it back down straight away with a fresh tab or a dot of glue.</li></ul>",
+    "bodyHtml": "<h2>What's in the box</h2><p>Every Zuve set comes with the nails plus [in_the_box]. Nail glue isn't included, so if you want to use glue, keep your own to hand.</p><h2>Tabs or glue?</h2><p>Adhesive tabs are the gentle option. They're quick, easy to remove and ideal if you like to change your nails with your mood. With tabs, expect about [wear_time] of wear.</p><p>Nail glue holds for longer, which makes it the better choice for weddings, festivals and long events. Use a thin layer: too much glue floods the edges and makes removal harder.</p><h2>Getting the fit right</h2><p>Sizing is the step that makes press-ons look natural. A nail that's too wide lifts at the sides and catches; one that's too narrow shows a gap of natural nail. Hold each nail against your own before you apply it and swap until it sits edge to edge.</p><p>If you're between two sizes or unsure, send us a photo of your nails next to the set and we'll help you choose.</p><h2>Make your set last</h2><p>A few habits make a real difference in the first hour and the days after.</p><ul><li>Avoid soaking your hands in hot water for the first hour after applying.</li><li>Wear gloves for washing up and cleaning.</li><li>Use your fingertips, not your nails, to open cans, peel labels or press buttons.</li><li>If a nail lifts, press it back down straight away with a fresh tab or a dot of glue.</li></ul>",
     "templateSuffix": "guide",
     "seo": {
       "title": "How to Apply Press-On Nails",
@@ -177,7 +177,7 @@
         "namespace": "custom",
         "key": "faqs",
         "type": "json",
-        "value": "[{\"q\":\"How long does it take to apply a set?\",\"a\":\"About [apply_time] once you're used to it. Your first set may take a little longer while you size each nail.\"},{\"q\":\"Do I need nail glue?\",\"a\":\"No. Every set comes with adhesive tabs. Glue is optional and holds longer, but it isn't included in the box.\"},{\"q\":\"Can I apply press ons over gel polish?\",\"a\":\"They grip best on clean, bare natural nails. Remove any polish and buff lightly before you apply.\"}]"
+        "value": "[{\"q\":\"How long does it take to apply a set?\",\"a\":\"About [apply_time] once you're used to it. Your first set may take a little longer while you size each nail.\"},{\"q\":\"Do I need nail glue?\",\"a\":\"No. Every set comes with adhesive tabs. Glue is optional and holds longer, but it isn't included in the box.\"},{\"q\":\"Can I apply press-ons over gel polish?\",\"a\":\"They grip best on clean, bare natural nails. Remove any polish and buff lightly before you apply.\"}]"
       },
       {
         "namespace": "custom",
@@ -208,7 +208,7 @@
   {
     "handle": "how-to-reuse-press-on-nails",
     "title": "How to Remove and Reuse Press-On Nails",
-    "bodyHtml": "<h2>Why removal matters</h2><p>Salon extensions are usually drilled, filed and soaked off with chemicals. Press ons skip all of that, but only if you remove them gently. Pulling a nail off takes a layer of your natural nail with it.</p><h2>Removing nails applied with glue</h2><p>Glue holds harder than tabs, so give it longer in warm, soapy water and be patient with the cuticle stick. Work from the sides inwards rather than lifting from the tip.</p><h2>Getting a set ready to wear again</h2><p>With gentle removal and storage, a Zuve set can be worn again [reuse]. That's what brings the cost per wear down well below a salon visit.</p><ul><li>Clean every bit of old adhesive off the back of each nail.</li><li>Buff the edges lightly with the file if they've picked up any roughness.</li><li>Keep the nails in their box, away from heat and direct sunlight.</li><li>Use fresh adhesive tabs or glue each time you re-apply.</li></ul><h2>Look after your natural nails between sets</h2><p>Give your nails a day off between sets when you can, keep cuticles moisturised and file away any rough edges before your next application.</p>",
+    "bodyHtml": "<h2>Why removal matters</h2><p>Salon extensions are usually drilled, filed and soaked off with chemicals. Press-ons skip all of that, but only if you remove them gently. Pulling a nail off takes a layer of your natural nail with it.</p><h2>Removing nails applied with glue</h2><p>Glue holds harder than tabs, so give it longer in warm, soapy water and be patient with the cuticle stick. Work from the sides inwards rather than lifting from the tip.</p><h2>Getting a set ready to wear again</h2><p>With gentle removal and storage, a Zuve set can be worn again [reuse]. That's what brings the cost per wear down well below a salon visit.</p><ul><li>Clean every bit of old adhesive off the back of each nail.</li><li>Buff the edges lightly with the file if they've picked up any roughness.</li><li>Keep the nails in their box, away from heat and direct sunlight.</li><li>Use fresh adhesive tabs or glue each time you re-apply.</li></ul><h2>Look after your natural nails between sets</h2><p>Give your nails a day off between sets when you can, keep cuticles moisturised and file away any rough edges before your next application.</p>",
     "templateSuffix": "guide",
     "seo": {
       "title": "How to Remove and Reuse Press-On Nails",
@@ -256,7 +256,7 @@
         "namespace": "custom",
         "key": "faqs",
         "type": "json",
-        "value": "[{\"q\":\"How many times can I reuse a set?\",\"a\":\"With gentle removal and careful storage, [reuse].\"},{\"q\":\"Will removing press ons damage my nails?\",\"a\":\"Not if you soak them and ease them off. Damage comes from pulling or prising nails off dry.\"},{\"q\":\"Do I need new tabs each time?\",\"a\":\"Yes. Use fresh adhesive tabs or glue every time you re-apply a set.\"}]"
+        "value": "[{\"q\":\"How many times can I reuse a set?\",\"a\":\"With gentle removal and careful storage, [reuse].\"},{\"q\":\"Will removing press-ons damage my nails?\",\"a\":\"Not if you soak them and ease them off. Damage comes from pulling or prising nails off dry.\"},{\"q\":\"Do I need new tabs each time?\",\"a\":\"Yes. Use fresh adhesive tabs or glue every time you re-apply a set.\"}]"
       },
       {
         "namespace": "custom",
@@ -287,7 +287,7 @@
   {
     "handle": "nail-size-guide",
     "title": "Nail Size & Fit Guide",
-    "bodyHtml": "<h2>Why fit matters</h2><p>A good fit is what makes press ons look natural and stay put. Too wide and the sides lift or press on your skin; too narrow and you'll see a strip of natural nail at the edge.</p><h2>Between two sizes?</h2><p>Hands aren't symmetrical, so it's normal for each hand to use slightly different sizes. If a nail sits between two sizes, send us a photo of your nails next to the set and we'll help you choose.</p><h2>Shape your fit</h2><p>Small adjustments help the nail sit flush.</p><ul><li>File the sides of a press-on gently if it's only slightly too wide.</li><li>Match the curve: press the nail against your own and check there's no gap underneath.</li><li>Short natural nails are fine. Press ons sit on top, so length doesn't matter.</li></ul><h2>Buying as a gift</h2><p>Not sure of the wearer's size? Because every set includes a range of sizes, most people find a fit. If in doubt, share this guide with them along with the set.</p>",
+    "bodyHtml": "<h2>Why fit matters</h2><p>A good fit is what makes press-ons look natural and stay put. Too wide and the sides lift or press-on your skin; too narrow and you'll see a strip of natural nail at the edge.</p><h2>Between two sizes?</h2><p>Hands aren't symmetrical, so it's normal for each hand to use slightly different sizes. If a nail sits between two sizes, send us a photo of your nails next to the set and we'll help you choose.</p><h2>Shape your fit</h2><p>Small adjustments help the nail sit flush.</p><ul><li>File the sides of a press-on gently if it's only slightly too wide.</li><li>Match the curve: press the nail against your own and check there's no gap underneath.</li><li>Short natural nails are fine. Press-ons sit on top, so length doesn't matter.</li></ul><h2>Buying as a gift</h2><p>Not sure of the wearer's size? Because every set includes a range of sizes, most people find a fit. If in doubt, share this guide with them along with the set.</p>",
     "templateSuffix": "guide",
     "seo": {
       "title": "Nail Size & Fit Guide",
@@ -335,7 +335,7 @@
         "namespace": "custom",
         "key": "faqs",
         "type": "json",
-        "value": "[{\"q\":\"How many sizes come in a set?\",\"a\":\"Every set comes in a range of sizes designed for Indian nail sizes. The exact nail count is shown on each product page.\"},{\"q\":\"What if none of the sizes fit perfectly?\",\"a\":\"File the sides of the closest size gently, or send us a photo and we'll help you pick the right nails.\"},{\"q\":\"Do I need long natural nails?\",\"a\":\"No. Press ons sit on top of your natural nail, so they work on short nails too.\"}]"
+        "value": "[{\"q\":\"How many sizes come in a set?\",\"a\":\"Every set comes in a range of sizes designed for Indian nail sizes. The exact nail count is shown on each product page.\"},{\"q\":\"What if none of the sizes fit perfectly?\",\"a\":\"File the sides of the closest size gently, or send us a photo and we'll help you pick the right nails.\"},{\"q\":\"Do I need long natural nails?\",\"a\":\"No. Press-ons sit on top of your natural nail, so they work on short nails too.\"}]"
       },
       {
         "namespace": "custom",
@@ -366,7 +366,7 @@
   {
     "handle": "press-on-nails-vs-nail-extensions",
     "title": "Press-On Nails vs Nail Extensions",
-    "bodyHtml": "<h2>Cost</h2><p>Salon extensions cost [salon_price] per visit, every time you want new nails. Zuve sets start at ₹599 and can be worn again, [reuse], so the cost per wear keeps falling.</p><h2>Time</h2><p>A salon set takes [salon_time], plus travel and booking. Press ons take [apply_time] at home, and you can change them the same evening if your plans change.</p><h2>Nail health</h2><p>Extensions usually involve drilling, filing and chemical removal. Press ons go on with adhesive tabs and come off by soaking in warm, soapy water, so your natural nails stay as they are.</p><h2>Look and variety</h2><p>Cheap plastic press ons often look obviously fake. Soft gel gives the shine, shape and finish of a salon set, and you're not limited to what one salon offers: change from a Soft Muse nude to a Dark Siren red whenever your mood does.</p><h2>When a salon still makes sense</h2><p>If you want fully custom nail art or need nails that stay on for several weeks without a break, a salon may suit you better. For everyday polish, workweeks, functions and switching looks often, press ons win on cost and time.</p>",
+    "bodyHtml": "<h2>Cost</h2><p>Salon extensions cost [salon_price] per visit, every time you want new nails. Zuve sets start at ₹599 and can be worn again, [reuse], so the cost per wear keeps falling.</p><h2>Time</h2><p>A salon set takes [salon_time], plus travel and booking. Press-ons take [apply_time] at home, and you can change them the same evening if your plans change.</p><h2>Nail health</h2><p>Extensions usually involve drilling, filing and chemical removal. Press-ons go on with adhesive tabs and come off by soaking in warm, soapy water, so your natural nails stay as they are.</p><h2>Look and variety</h2><p>Cheap plastic press-ons often look obviously fake. Soft gel gives the shine, shape and finish of a salon set, and you're not limited to what one salon offers: change from a Soft Muse nude to a Dark Siren red whenever your mood does.</p><h2>When a salon still makes sense</h2><p>If you want fully custom nail art or need nails that stay on for several weeks without a break, a salon may suit you better. For everyday polish, workweeks, functions and switching looks often, press-ons win on cost and time.</p>",
     "templateSuffix": "guide",
     "seo": {
       "title": "Press-On Nails vs Nail Extensions",
@@ -378,7 +378,7 @@
         "namespace": "custom",
         "key": "heading_top",
         "type": "single_line_text_field",
-        "value": "Press ons vs"
+        "value": "Press-ons vs"
       },
       {
         "namespace": "custom",
@@ -390,7 +390,7 @@
         "namespace": "custom",
         "key": "intro",
         "type": "multi_line_text_field",
-        "value": "A salon set of extensions costs [salon_price] a visit and takes [salon_time] in the chair. press ons give you the same shapes and finishes at home in [apply_time], from [price_from]."
+        "value": "A salon set of extensions costs [salon_price] a visit and takes [salon_time] in the chair. press-ons give you the same shapes and finishes at home in [apply_time], from [price_from]."
       },
       {
         "namespace": "custom",
@@ -414,7 +414,7 @@
         "namespace": "custom",
         "key": "faqs",
         "type": "json",
-        "value": "[{\"q\":\"Are press ons cheaper than extensions?\",\"a\":\"Yes. A salon set costs [salon_price] per visit; Zuve sets start at ₹599 and can be worn again, [reuse].\"},{\"q\":\"Do press ons damage your nails?\",\"a\":\"Not when applied with tabs and removed by soaking. There's no drilling or chemical removal.\"},{\"q\":\"Do press ons look as good as extensions?\",\"a\":\"Soft gel gives a salon-style shine and shape, so they look far more natural than cheap plastic sets.\"}]"
+        "value": "[{\"q\":\"Are press-ons cheaper than extensions?\",\"a\":\"Yes. A salon set costs [salon_price] per visit; Zuve sets start at ₹599 and can be worn again, [reuse].\"},{\"q\":\"Do press-ons damage your nails?\",\"a\":\"Not when applied with tabs and removed by soaking. There's no drilling or chemical removal.\"},{\"q\":\"Do press-ons look as good as extensions?\",\"a\":\"Soft gel gives a salon-style shine and shape, so they look far more natural than cheap plastic sets.\"}]"
       },
       {
         "namespace": "custom",
@@ -426,13 +426,13 @@
         "namespace": "custom",
         "key": "steps",
         "type": "json",
-        "value": "[{\"title\":\"Book vs open the box\",\"text\":\"Extensions need an appointment and travel. Press ons are ready whenever you are.\"},{\"title\":\"[salon_time] vs [apply_time]\",\"text\":\"Skip the time in the chair and do your nails at home.\"},{\"title\":\"Drill vs tabs\",\"text\":\"No drilling or chemical soak-off: press ons go on with adhesive tabs and come off with warm water.\"},{\"title\":\"One wear vs many\",\"text\":\"Extensions are removed and binned. A Zuve set can be worn again, [reuse].\"}]"
+        "value": "[{\"title\":\"Book vs open the box\",\"text\":\"Extensions need an appointment and travel. Press-ons are ready whenever you are.\"},{\"title\":\"[salon_time] vs [apply_time]\",\"text\":\"Skip the time in the chair and do your nails at home.\"},{\"title\":\"Drill vs tabs\",\"text\":\"No drilling or chemical soak-off: press-ons go on with adhesive tabs and come off with warm water.\"},{\"title\":\"One wear vs many\",\"text\":\"Extensions are removed and binned. A Zuve set can be worn again, [reuse].\"}]"
       },
       {
         "namespace": "custom",
         "key": "table",
         "type": "json",
-        "value": "{\"caption\":\"Salon extensions vs cheap press ons vs Zuve press-on nails\",\"columns\":[\"\",\"Salon extensions\",\"Cheap press ons\",\"Zuve press-on nails\"],\"rows\":[[\"Cost\",\"[salon_price] per visit\",\"Low upfront\",\"From [price_from], reusable\"],[\"Time\",\"[salon_time] plus travel and booking\",\"Quick\",\"[apply_time] at home\"],[\"Nail health\",\"Drilling, filing, chemical removal\",\"Varies\",\"Adhesive tabs, soak-off removal\"],[\"Look\",\"Salon finish\",\"Often looks plastic\",\"Salon shapes and finishes\"],[\"Variety\",\"Limited to salon stock\",\"High\",\"Mood-led drops: Soft Muse and Dark Siren\"],[\"Reuse\",\"No\",\"Sometimes\",\"Yes, [reuse]\"]],\"note\":\"Salon figures are the typical cost and time of a salon extension visit, as stated on zuvebeauty.com.\"}"
+        "value": "{\"caption\":\"Salon extensions vs cheap press-ons vs Zuve press-on nails\",\"columns\":[\"\",\"Salon extensions\",\"Cheap press-ons\",\"Zuve press-on nails\"],\"rows\":[[\"Cost\",\"[salon_price] per visit\",\"Low upfront\",\"From [price_from], reusable\"],[\"Time\",\"[salon_time] plus travel and booking\",\"Quick\",\"[apply_time] at home\"],[\"Nail health\",\"Drilling, filing, chemical removal\",\"Varies\",\"Adhesive tabs, soak-off removal\"],[\"Look\",\"Salon finish\",\"Often looks plastic\",\"Salon shapes and finishes\"],[\"Variety\",\"Limited to salon stock\",\"High\",\"Mood-led drops: Soft Muse and Dark Siren\"],[\"Reuse\",\"No\",\"Sometimes\",\"Yes, [reuse]\"]],\"note\":\"Salon figures are the typical cost and time of a salon extension visit, as stated on zuvebeauty.com.\"}"
       },
       {
         "namespace": "custom",
@@ -475,7 +475,7 @@
         "namespace": "custom",
         "key": "intro",
         "type": "multi_line_text_field",
-        "value": "Zuve is a Bangalore-based team making press ons for every mood. Orders to Bangalore are processed in [processing] and delivered in [metro_delivery], so salon-quality nails are never far away."
+        "value": "Zuve is a Bangalore-based team making press-ons for every mood. Orders to Bangalore are processed in [processing] and delivered in [metro_delivery], so salon-quality nails are never far away."
       },
       {
         "namespace": "custom",
@@ -542,7 +542,7 @@
         "namespace": "custom",
         "key": "faqs",
         "type": "json",
-        "value": "[{\"q\":\"How fast is delivery to Mumbai?\",\"a\":\"Mumbai is in our metro band: [metro_delivery] after your order is processed in [processing].\"},{\"q\":\"Do press ons hold up in Mumbai's humidity?\",\"a\":\"Prep is what matters most: buff and wipe each nail with the alcohol pad before applying. For long, humid days, nail glue holds longer than tabs.\"},{\"q\":\"Is shipping free to Mumbai?\",\"a\":\"Shipping is free on orders from [free_shipping_from]. Below that, it's a flat ₹100.\"},{\"q\":\"Can I pay cash on delivery in Mumbai?\",\"a\":\"Yes, with a ₹100 handling fee.\"}]"
+        "value": "[{\"q\":\"How fast is delivery to Mumbai?\",\"a\":\"Mumbai is in our metro band: [metro_delivery] after your order is processed in [processing].\"},{\"q\":\"Do press-ons hold up in Mumbai's humidity?\",\"a\":\"Prep is what matters most: buff and wipe each nail with the alcohol pad before applying. For long, humid days, nail glue holds longer than tabs.\"},{\"q\":\"Is shipping free to Mumbai?\",\"a\":\"Shipping is free on orders from [free_shipping_from]. Below that, it's a flat ₹100.\"},{\"q\":\"Can I pay cash on delivery in Mumbai?\",\"a\":\"Yes, with a ₹100 handling fee.\"}]"
       },
       {
         "namespace": "custom",
@@ -774,13 +774,13 @@
         "namespace": "custom",
         "key": "why_soft_gel",
         "type": "json",
-        "value": "{\"heading\":\"Why soft gel is different\",\"paragraphs\":[\"Most cheap press ons are hard plastic: stiff, shiny in the wrong way and obviously fake. Soft gel is flexible, so it sits closer to the shape of your nail and has the glossy, salon-done finish of a gel manicure.\",\"That's also why Zuve sets last: with gentle removal they can be worn again [reuse], which brings the cost per wear well below a [salon_price] salon visit.\"],\"list\":[\"Salon shapes: almond, square, coffin, oval and squoval.\",\"Salon finishes: French, cat-eye, chrome, florals, shimmer and solid colours.\",\"On in [apply_time] with the adhesive tabs in the box.\",\"Soak-off removal: no drilling or chemical removal.\"]}"
+        "value": "{\"heading\":\"Why soft gel is different\",\"paragraphs\":[\"Most cheap press-ons are hard plastic: stiff, shiny in the wrong way and obviously fake. Soft gel is flexible, so it sits closer to the shape of your nail and has the glossy, salon-done finish of a gel manicure.\",\"That's also why Zuve sets last: with gentle removal they can be worn again [reuse], which brings the cost per wear well below a [salon_price] salon visit.\"],\"list\":[\"Salon shapes: almond, square, coffin, oval and squoval.\",\"Salon finishes: French, cat-eye, chrome, florals, shimmer and solid colours.\",\"On in [apply_time] with the adhesive tabs in the box.\",\"Soak-off removal: no drilling or chemical removal.\"]}"
       },
       {
         "namespace": "custom",
         "key": "table",
         "type": "json",
-        "value": "{\"caption\":\"Salon extensions vs cheap press ons vs Zuve press-on nails\",\"columns\":[\"\",\"Salon extensions\",\"Cheap press ons\",\"Zuve press-on nails\"],\"rows\":[[\"Cost\",\"[salon_price] per visit\",\"Low upfront\",\"From [price_from], reusable\"],[\"Time\",\"[salon_time] plus travel and booking\",\"Quick\",\"[apply_time] at home\"],[\"Nail health\",\"Drilling, filing, chemical removal\",\"Varies\",\"Adhesive tabs, soak-off removal\"],[\"Look\",\"Salon finish\",\"Often looks plastic\",\"Salon shapes and finishes\"],[\"Reuse\",\"No\",\"Sometimes\",\"Yes, [reuse]\"]],\"note\":\"Salon figures are the typical cost and time of a salon extension visit, as stated on zuvebeauty.com.\"}"
+        "value": "{\"caption\":\"Salon extensions vs cheap press-ons vs Zuve press-on nails\",\"columns\":[\"\",\"Salon extensions\",\"Cheap press-ons\",\"Zuve press-on nails\"],\"rows\":[[\"Cost\",\"[salon_price] per visit\",\"Low upfront\",\"From [price_from], reusable\"],[\"Time\",\"[salon_time] plus travel and booking\",\"Quick\",\"[apply_time] at home\"],[\"Nail health\",\"Drilling, filing, chemical removal\",\"Varies\",\"Adhesive tabs, soak-off removal\"],[\"Look\",\"Salon finish\",\"Often looks plastic\",\"Salon shapes and finishes\"],[\"Reuse\",\"No\",\"Sometimes\",\"Yes, [reuse]\"]],\"note\":\"Salon figures are the typical cost and time of a salon extension visit, as stated on zuvebeauty.com.\"}"
       }
     ]
   },
@@ -1290,5 +1290,17 @@
         "value": "/collections/all"
       }
     ]
+  },
+  {
+    "handle": "build-your-bundle",
+    "title": "Build a Bundle",
+    "bodyHtml": "",
+    "templateSuffix": "build-your-bundle",
+    "seo": {
+      "title": "Build a Bundle",
+      "description": "Mix any two Zuve press-on sets in any mood, and get closer to free shipping from ₹1,500."
+    },
+    "hidden": false,
+    "metafields": []
   }
 ]

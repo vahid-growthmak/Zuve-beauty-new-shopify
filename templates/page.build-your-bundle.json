@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Build a bundle",
+        "top": "Mix any two",
+        "bottom": "match any mood",
+        "intro": "Build a bundle of [bundle_offer]. Two sets are the easiest way to free shipping, which starts at [free_shipping_from].",
+        "image_asset": "red-satin.jpg",
+        "compact_on_mobile": true
+      }
+    },
+    "builder": {
+      "type": "bundle-builder",
+      "settings": {
+        "top": "Pick your sets",
+        "bottom": "two or more",
+        "accessories_title": "Add another set",
+        "accessories_text": "Nail glue and cuticle oil are coming soon. Every set already includes [in_the_box].",
+        "accessories_link_label": "Get notified",
+        "accessories_link_url": "/collections/bestsellers",
+        "summary_title": "Your bundle",
+        "summary_text": "Mix [bundle_offer], any mood.",
+        "footnote": "Bundle pricing is applied at checkout."
+      }
+    }
+  },
+  "order": [
+    "header",
+    "builder"
+  ]
+}
