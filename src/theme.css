@@ -485,6 +485,21 @@
 }
 
 /*
+ * Height of the header group (announcement bar + sticky header), which sits
+ * above <main>. A hero that is one viewport tall subtracts it so its last line
+ * stays above the fold. These are the built heights; assets/theme.js measures
+ * the real ones as soon as the page is parsed and overrides them.
+ */
+:root {
+  --header-h: 101px;
+}
+@media (width >= 1024px) {
+  :root {
+    --header-h: 113px;
+  }
+}
+
+/*
  * Shopify wraps every section in a div. The home hero is sticky and the rest of
  * the page slides up over it like a curtain, so its wrapper steps out of the
  * layout and every later wrapper stacks above it. Only the hero's wrapper uses

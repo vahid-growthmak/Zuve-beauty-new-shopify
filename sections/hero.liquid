@@ -4,6 +4,11 @@
   One H1, one solid CTA, one text link. The poster paints first and is the LCP
   element; the film is only injected on screens ≥768px without reduced motion
   (Report 1 Z-15, assets/home.js <hero-video>).
+
+  The height is one viewport less --header-h, the announcement bar and header
+  above it (theme.css sets it, assets/theme.js measures it). Without that the
+  hero would hang a header's height below the fold and cut the giant word in
+  half.
 {%- endcomment -%}
 {%- liquid
   assign video_src = section.settings.video_url
@@ -23,7 +28,10 @@
   endif
 -%}
 <script src="{{ 'home.js' | asset_url }}" defer="defer"></script>
-<section data-curtain-hero class="sticky top-0 h-svh min-h-[34rem] overflow-hidden bg-black text-white lg:min-h-[36rem]">
+<section
+  data-curtain-hero
+  class="sticky top-0 h-[calc(100svh-var(--header-h,0px))] min-h-[27rem] overflow-hidden bg-black text-white lg:min-h-[29rem]"
+>
   {%- render 'media-image', image: section.settings.poster, asset: section.settings.poster_asset, sizes: '100vw', priority: true, width: 1920, height: 1080, class: 'absolute inset-0 size-full object-cover' -%}
   {%- if video_src != blank -%}
     <hero-video data-src="{{ video_src }}" data-poster="{{ poster_url }}"></hero-video>

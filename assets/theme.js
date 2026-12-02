@@ -103,6 +103,22 @@
   window.addEventListener("scroll", requestScrollEffects, { passive: true })
   window.addEventListener("resize", requestScrollEffects)
 
+  /* ----------------------------------------------------- header height (--header-h) */
+  // The announcement bar and the header sit above <main>, so a hero that is one
+  // viewport tall would hang that far below the fold and cut its last line in
+  // half. --header-h is their measured height; the hero subtracts it (see
+  // sections/hero.liquid). theme.css carries the value used before this runs.
+  const measureHeader = () => {
+    const main = document.getElementById("MainContent")
+    if (!main) return
+    const height = Math.round(main.getBoundingClientRect().top + window.scrollY)
+    if (height > 0) document.documentElement.style.setProperty("--header-h", `${height}px`)
+  }
+  measureHeader()
+  window.addEventListener("resize", measureHeader)
+  window.addEventListener("load", measureHeader)
+  if (document.fonts) document.fonts.ready.then(measureHeader)
+
   /* ------------------------------------------------------------- giant word */
   class GiantWord extends HTMLElement {
     connectedCallback() {
