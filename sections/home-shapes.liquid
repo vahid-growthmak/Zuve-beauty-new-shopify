@@ -5,11 +5,11 @@
   then 4 white shape cards (name, one line, nail outline drawing, "Shop almond →"),
   2 by 2 on phones. Under them a LENGTH chip row and a FINISH chip row.
   Every tile and chip links to its collection and is hidden while that
-  collection has fewer than Theme settings → Navigation → menu_min_products (4)
+  collection has fewer than Theme settings → Navigation → menu_min_products (1)
   products (Global Layout §1, e.g. Coffin, Short and Long today).
 {%- endcomment -%}
 {%- liquid
-  assign min_products = settings.menu_min_products | default: 4
+  assign min_products = settings.menu_min_products | default: 1
   assign title_id = section.id | append: '-title'
   assign shape_blocks = section.blocks | where: 'type', 'shape'
   assign length_blocks = section.blocks | where: 'type', 'length'

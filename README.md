@@ -33,7 +33,7 @@ CONTRACT.md Section names, setting IDs and metafield keys shared by the theme an
 | Blog | Blog `news` + articles with metafields |
 | Legal policies | Shopify's own policies (`/policies/*`) |
 | Figures, claims, contact details | Theme settings → Policies & claims, Contact & social |
-| Navigation | Menus: `main-menu` (Home · Shop ▾ mega menu · Shop by Colour ▾ · Shop by Occasion ▾ · About Us), `footer-shop`, `footer-nail-school`, `footer-help`, `footer-company`, `footer-legal`, `mobile-help`. Collection links hide until the collection has 4 products (Theme settings → Navigation) |
+| Navigation | Menus: `main-menu` (Home · Shop ▾ mega menu · Shop by Colour ▾ · Shop by Occasion ▾ · About Us), `footer-shop`, `footer-nail-school`, `footer-help`, `footer-company`, `footer-legal`, `mobile-help`. Collection links hide while the collection is empty (Theme settings → Navigation → minimum products, now 1; the client doc asks for 4 once the full catalogue is in) |
 | Bag and checkout | Shopify's cart (AJAX Cart API) and checkout |
 | 10% sign-up | Shopify customer form: sign-ups land in Customers, tagged `newsletter`. A WhatsApp option appears once a number is set |
 | Contact form | Shopify contact form: messages go to the store email |

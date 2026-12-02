@@ -1,0 +1,47 @@
+{%- comment -%}
+  The old site's "Categories" block, at the top of the collection filter panel:
+  the pages of one Shop menu group as links with the number of sets on each.
+  These are links, not checkboxes, so a shopper can move between the category
+  pages from inside the panel. The page being viewed is marked and not linked
+  away from; pages under Theme settings → Navigation → minimum products hide
+  themselves, so an empty category never shows.
+  Params: group (a menu group from linklists), label, current_url
+{%- endcomment -%}
+{%- if group and group.links.size > 0 -%}
+  {%- capture links -%}
+    {%- for item in group.links -%}
+      {%- liquid
+        assign is_current = false
+        if item.url == current_url
+          assign is_current = true
+        endif
+        unless is_current
+          capture visible
+            render 'menu-link-visible', link: item
+          endcapture
+          if visible contains 'false'
+            continue
+          endif
+        endunless
+      -%}
+      <li>
+        <a
+          href="{{ item.url }}"
+          class="flex min-h-11 items-center justify-between gap-3 text-sm transition-colors hover:text-wine touch:min-h-12{% if is_current %} font-semibold text-wine{% endif %}"
+          {% if is_current %}aria-current="page"{% endif %}
+        >
+          <span>{{ item.title }}</span>
+          {%- if item.type == 'collection_link' -%}
+            <span class="text-xs tabular-nums text-mist">{{ item.object.all_products_count }}</span>
+          {%- endif -%}
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if links != blank -%}
+    <nav aria-label="{{ label | escape }}">
+      <p class="text-sm font-semibold">{{ label }}</p>
+      <ul class="mt-1">{{ links }}</ul>
+    </nav>
+  {%- endif -%}
+{%- endif -%}

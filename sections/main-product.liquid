@@ -48,7 +48,7 @@
   assign look = product.metafields.custom.look.value
   assign material = product.metafields.custom.material.value
   assign nails = product.metafields.custom.nails.value
-  assign min_products = settings.menu_min_products | default: 4
+  assign min_products = settings.menu_min_products | default: 1
 
   assign category_handle = category | handleize
   assign category_collection = collections[category_handle]

@@ -5,11 +5,11 @@
   scrolls sideways.
   Photo: the tile's image, else the picked product's photo, else the
   collection's image, else a theme asset, else a "[PRODUCT PHOTO]" placeholder.
-  Tiles hide while their collection has fewer than menu_min_products (4)
+  Tiles hide while their collection has fewer than menu_min_products (1)
   products (Global Layout §1, e.g. Green today).
 {%- endcomment -%}
 {%- liquid
-  assign min_products = settings.menu_min_products | default: 4
+  assign min_products = settings.menu_min_products | default: 1
   assign title_id = section.id | append: '-title'
 -%}
 <section aria-labelledby="{{ title_id }}" class="px-gutter overflow-hidden py-16 md:py-20 lg:py-24">

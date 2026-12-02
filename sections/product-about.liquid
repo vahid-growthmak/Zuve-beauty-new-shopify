@@ -14,7 +14,7 @@
 {%- endcomment -%}
 {%- liquid
   assign name = product.title | remove: ' Press-On Nails' | remove: ' press-on nails' | strip
-  assign min_products = settings.menu_min_products | default: 4
+  assign min_products = settings.menu_min_products | default: 1
   assign occasions = product.metafields.custom.occasions.value
   assign category = product.metafields.custom.category.value
   assign category_handle = category | handleize

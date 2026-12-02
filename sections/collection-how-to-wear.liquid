@@ -24,7 +24,7 @@
   assign heading_accent = content.heading_accent | default: section.settings.heading_accent | replace: '[name]', name
   assign eyebrow = content.eyebrow | default: section.settings.eyebrow
   assign line = content.text | default: section.settings.text
-  assign min_products = settings.menu_min_products | default: 4
+  assign min_products = settings.menu_min_products | default: 1
 -%}
 {%- if cards.size > 0 -%}
   <section class="bg-deep-wine py-16 text-cream md:py-20 lg:py-24">

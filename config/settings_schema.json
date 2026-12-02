@@ -246,13 +246,13 @@
     "settings": [
       {
         "type": "paragraph",
-        "content": "Collection links in the menus, related-collection chips and explore tiles only show once the collection has enough products (Global Layout §1: hidden until a page has at least 4 live sets)."
+        "content": "Collection links in the menus, related-collection chips and explore tiles only show once the collection has this many live sets. 1 hides a page only while it is empty. Global Layout §1 asks for 4, which is the number to put back once the full catalogue is loaded."
       },
       {
         "type": "number",
         "id": "menu_min_products",
         "label": "Show a collection link from this many products",
-        "default": 4
+        "default": 1
       }
     ]
   },

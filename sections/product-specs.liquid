@@ -29,7 +29,7 @@
   assign material = product.metafields.custom.material.value
   assign nails = product.metafields.custom.nails.value
   assign sizes = product.metafields.custom.sizes.value
-  assign min_products = settings.menu_min_products | default: 4
+  assign min_products = settings.menu_min_products | default: 1
   assign link_class = 'underline underline-offset-4 hover:text-wine touch:-my-3 touch:inline-flex touch:min-h-12 touch:items-center'
   assign rows = 'shape,length,style,tip_colour,base_colour,finish,material,nails,sizes,sticks,apply,wear,reuse,box,sku' | split: ','
   assign group_1 = section.settings.tab_1_rows | remove: ' ' | split: ','

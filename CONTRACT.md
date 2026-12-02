@@ -150,7 +150,7 @@ show_when 'always'|'collection_empty'), `product-card-ajax` (Section Rendering o
 ### Collection template sections (`templates/collection.json`)
 | type | settings | blocks |
 |---|---|---|
-| `main-collection` (§3 to §9) | `show_filters`, `products_per_page`, `shop_label`, `count_one`, `count_other`, `show_related`, `show_delivery`, `delivery_heading`, `show_trust`, `filter_label`, `close_label`, `clear_label`, `apply_label`, `remove_label`, `price_from_label`, `price_to_label`, `sort_label`, `sort_best`, `sort_newest`, `sort_price_asc`, `sort_price_desc`, `load_more_label`, `previous_label`, `no_results_text`, `empty_heading`, `empty_link_label` | `size_help`: `position`, `heading`, `text`, `guide_label`, `guide_link`, `whatsapp_label`, `whatsapp_message` |
+| `main-collection` (§3 to §9) | `show_filters`, `products_per_page`, `shop_label`, `count_one`, `count_other`, `show_related`, `show_delivery`, `delivery_heading`, `show_trust`, `filter_label`, `close_label`, `clear_label`, `apply_label`, `remove_label`, `price_from_label`, `price_to_label`, `categories_label`, `categories_group`, `sort_label`, `load_more_label`, `previous_label`, `no_results_text`, `empty_heading`, `empty_link_label` | `size_help`: `position`, `heading`, `text`, `guide_label`, `guide_link`, `whatsapp_label`, `whatsapp_message` |
 | `collection-pairs` (§10) | `eyebrow`, `heading`, `text`, `max_pairs`, `auto_label`, `button_label` | — |
 | `collection-how-to-wear` (§11) | `eyebrow`, `heading`, `text`, `great_for_label` | — |
 | `collection-explore` (§12) | `heading`, `link_label`, `link_url` | — |

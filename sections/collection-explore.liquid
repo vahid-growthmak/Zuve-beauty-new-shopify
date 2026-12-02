@@ -14,7 +14,7 @@
 {%- endcomment -%}
 {%- liquid
   assign tiles = collection.metafields.custom.explore.value
-  assign min_products = settings.menu_min_products | default: 4
+  assign min_products = settings.menu_min_products | default: 1
   assign wear_cards = collection.metafields.custom.how_to_wear.value.cards
   assign skip = '|' | append: collection.handle | append: '|'
   for card in wear_cards

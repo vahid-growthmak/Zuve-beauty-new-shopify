@@ -1,6 +1,7 @@
 /*
  * Homepage, built to "Zuve Beauty — Final Homepage Design" (PDF pages 1 to 7),
- * top to bottom, then the homepage structured data.
+ * top to bottom, then the homepage structured data. One change from the PDF:
+ * "Shop by colour" runs straight after the hero, at the client's request.
  * The announcement bar and header come from the header group and the footer
  * from the footer group. Text in [BRACKETS] is waiting on the client.
  */
@@ -853,10 +854,10 @@
   },
   "order": [
     "hero",
+    "colours",
     "trust",
     "products",
     "shapes",
-    "colours",
     "mood",
     "comparison",
     "occasions",

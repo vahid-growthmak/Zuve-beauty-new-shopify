@@ -15,6 +15,10 @@
             storefront filters from Search & Discovery. The filter group that matches this
             page's group is hidden, and so are options with 0 products. Filtered and sorted
             URLs canonicalise to the collection URL (canonical_url in layout/theme.liquid).
+            The options follow the old site (zuvebeauty.com): a "Categories" list of the
+            Shop by Category pages with their counts, Availability with In stock and Out of
+            stock, and Price from and to. Sort uses Shopify's own list for the collection
+            (Featured, Best selling, Alphabetically, Price, Date), as the old site does.
     PDF p8  Grid: 4 per row on desktop, 2 on phones, in-stock first and sold out last
             (within the page), 24 per page, "Load more" = a real ?page=2 link that
             assets/collection.js turns into an in-place append.
@@ -152,13 +156,30 @@
   endif
 
   comment
-    Sort: "Best selling" uses the collection's own order when that is manual (Bestsellers) or best selling.
+    Sort: Shopify's own list for this collection (collection.sort_options), the
+    same one the old site shows — Featured, Best selling, Alphabetically A-Z and
+    Z-A, Price low to high and high to low, Date old to new and new to old.
   endcomment
-  assign best_value = 'best-selling'
-  if collection.default_sort_by == 'manual'
-    assign best_value = 'manual'
-  endif
   assign current_sort = collection.sort_by | default: collection.default_sort_by
+
+  comment
+    The old site's sidebar "Categories" list: the main-menu group named in the
+    section settings, shown at the top of the filter panel with live counts.
+  endcomment
+  assign categories_group = nil
+  if section.settings.categories_group != blank
+    for top_link in linklists['main-menu'].links
+      for group_item in top_link.links
+        if group_item.title == section.settings.categories_group and group_item.links.size > 0
+          assign categories_group = group_item
+          break
+        endif
+      endfor
+      if categories_group
+        break
+      endif
+    endfor
+  endif
 
   assign per_page = section.settings.products_per_page | default: 24
   assign help_block = section.blocks | where: 'type', 'size_help' | first
@@ -349,10 +370,9 @@
                 data-sort-select
                 class="min-h-11 cursor-pointer appearance-none rounded-xl border border-line-strong bg-cream py-2 pr-10 pl-4 text-sm font-medium text-ink touch:min-h-12"
               >
-                <option value="{{ best_value }}"{% if current_sort == best_value %} selected{% endif %}>{{ section.settings.sort_best }}</option>
-                <option value="created-descending"{% if current_sort == 'created-descending' %} selected{% endif %}>{{ section.settings.sort_newest }}</option>
-                <option value="price-ascending"{% if current_sort == 'price-ascending' %} selected{% endif %}>{{ section.settings.sort_price_asc }}</option>
-                <option value="price-descending"{% if current_sort == 'price-descending' %} selected{% endif %}>{{ section.settings.sort_price_desc }}</option>
+                {%- for option in collection.sort_options -%}
+                  <option value="{{ option.value }}"{% if current_sort == option.value %} selected{% endif %}>{{ option.name }}</option>
+                {%- endfor -%}
               </select>
               <span aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-3 grid place-items-center text-mist">
                 {%- render 'icon', name: 'chevron-down', class: 'size-4', stroke: 1.75 -%}
@@ -376,6 +396,9 @@
               </button>
             </div>
             <div class="min-h-0 flex-1 space-y-7 overflow-y-auto overscroll-contain px-5 py-6">
+              {%- comment -%} The old site's sidebar "Categories" list. {%- endcomment -%}
+              {%- render 'collection-categories', group: categories_group, label: section.settings.categories_label, current_url: collection.url -%}
+
               {%- for filter in collection.filters -%}
                 {%- assign param_key = '|' | append: filter.param_name | append: '|' -%}
                 {%- if hidden_params contains param_key -%}
@@ -417,10 +440,10 @@
                 {%- else -%}
                   {%- capture options -%}
                     {%- for value in filter.values -%}
-                      {%- comment -%} Availability shows "In stock" only (the doc's filter list). {%- endcomment -%}
-                      {%- if filter.param_name == 'filter.v.availability' and value.value == '0' -%}
-                        {%- unless value.active -%}{%- continue -%}{%- endunless -%}
-                      {%- endif -%}
+                      {%- comment -%}
+                        Availability shows In stock and Out of stock, both with
+                        their counts, as the old site does.
+                      {%- endcomment -%}
                       {%- if value.count > 0 or value.active -%}
                         <label class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-ink px-4 text-sm transition-colors hover:border-wine has-checked:border-ink has-checked:bg-ink has-checked:text-cream has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-wine touch:min-h-12">
                           <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value | escape }}" class="sr-only"{% if value.active %} checked{% endif %}>
@@ -648,7 +671,15 @@
       "id": "show_filters",
       "label": "Show filters",
       "default": true,
-      "info": "Filters come from Search & Discovery → Filters: Shape, Length, Finish, Colour, Nails in a set, Availability. The group that matches the page (no Shape filter on a shape page) and options with 0 sets are hidden."
+      "info": "Filters come from Search & Discovery → Filters: Availability, Price, and any of Shape, Length, Finish, Colour or Nails in a set that are set up there. The group that matches the page (no Shape filter on a shape page) and options with 0 sets are hidden."
+    },
+    { "type": "text", "id": "categories_label", "label": "Categories heading", "default": "Categories" },
+    {
+      "type": "text",
+      "id": "categories_group",
+      "label": "Categories menu group",
+      "default": "Shop by Category",
+      "info": "The group in the Shop menu listed at the top of the filter panel, with the number of sets on each page. Leave empty to drop the list."
     },
     { "type": "text", "id": "filter_label", "label": "Filter button", "default": "Filter" },
     { "type": "text", "id": "close_label", "label": "Close button (screen readers)", "default": "Close filters" },
@@ -658,10 +689,7 @@
     { "type": "text", "id": "price_from_label", "label": "Price from", "default": "From" },
     { "type": "text", "id": "price_to_label", "label": "Price to", "default": "To" },
     { "type": "text", "id": "sort_label", "label": "Sort", "default": "Sort by" },
-    { "type": "text", "id": "sort_best", "label": "Sort: best selling", "default": "Best selling" },
-    { "type": "text", "id": "sort_newest", "label": "Sort: newest", "default": "Newest" },
-    { "type": "text", "id": "sort_price_asc", "label": "Sort: price low to high", "default": "Price: low to high" },
-    { "type": "text", "id": "sort_price_desc", "label": "Sort: price high to low", "default": "Price: high to low" },
+    { "type": "paragraph", "content": "The sort list is Shopify's own for each collection: Featured, Best selling, Alphabetically A-Z and Z-A, Price low to high and high to low, Date old to new and new to old." },
     { "type": "header", "content": "Product grid" },
     {
       "type": "range",
