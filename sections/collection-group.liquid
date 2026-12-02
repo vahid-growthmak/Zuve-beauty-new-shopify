@@ -1,0 +1,143 @@
+{%- comment -%}
+  Landing page for one Shop menu group: Shop by Shape, Shop by Length,
+  Finish & Style, Shop by Colour, Shop by Occasion. Every tile is one of that
+  group's collections, in the menu's own order, and takes its photo, name,
+  description and set count from the collection itself, so a page never carries
+  a second copy of the same words.
+
+  The group is looked up by title in main-menu, at the top level (Shop by Colour)
+  and inside the Shop mega menu (Shop by Shape). Collections under Theme
+  settings → Navigation → minimum products hide themselves, and the section
+  hides when none is left.
+{%- endcomment -%}
+{%- liquid
+  assign wanted = section.settings.menu_group | downcase | strip
+  assign group = nil
+  for top_link in linklists[section.settings.menu].links
+    assign top_title = top_link.title | downcase | strip
+    if top_title == wanted and top_link.links.size > 0
+      assign group = top_link
+      break
+    endif
+    for child in top_link.links
+      assign child_title = child.title | downcase | strip
+      if child_title == wanted and child.links.size > 0
+        assign group = child
+        break
+      endif
+    endfor
+    if group
+      break
+    endif
+  endfor
+
+  assign columns = section.settings.columns | plus: 0
+  assign tile_vw = 100 | divided_by: columns
+  assign is_colour = false
+  if wanted contains 'colour'
+    assign is_colour = true
+  endif
+-%}
+{%- if group -%}
+  {%- capture tiles -%}
+    {%- for item in group.links -%}
+      {%- liquid
+        capture visible
+          render 'menu-link-visible', link: item
+        endcapture
+        if visible contains 'false'
+          continue
+        endif
+        assign target = item.object
+        assign tile_title = item.title
+        assign tile_text = ''
+        assign tile_asset = ''
+        if item.type == 'collection_link'
+          assign tile_text = target.description | strip_html | strip | truncate: 160
+          assign tile_asset = target.metafields.custom.image_asset.value
+        endif
+        assign col = forloop.index0 | modulo: columns
+      -%}
+      <li>
+        <div data-reveal style="--reveal-delay: {{ col | times: 0.06 }}s">
+          <a href="{{ item.url }}" class="group block">
+            <div class="relative aspect-[4/5] overflow-hidden rounded-2xl bg-blush">
+              {%- capture tile_sizes %}(min-width: 1024px) {{ tile_vw }}vw, (min-width: 640px) 50vw, 100vw{% endcapture -%}
+              {%- render 'media-image',
+                image: target.image,
+                asset: tile_asset,
+                alt: '',
+                sizes: tile_sizes,
+                class: 'absolute inset-0 size-full object-cover transition-transform duration-700 ease-out group-hover:scale-105'
+              -%}
+            </div>
+            <h3 class="mt-4 flex items-center gap-2 text-h3 transition-colors group-hover:text-wine">
+              {%- if is_colour and item.type == 'collection_link' -%}
+                {%- render 'colour-swatch', handle: target.handle -%}
+              {%- endif -%}
+              {{- tile_title -}}
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
+            </h3>
+            {%- if tile_text != blank -%}
+              <p class="mt-1.5 text-[15px] leading-relaxed text-mist">{{ tile_text }}</p>
+            {%- endif -%}
+            {%- if item.type == 'collection_link' -%}
+              <p class="mt-1.5 text-sm text-mist">
+                {{ target.all_products_count }}
+                {%- if target.all_products_count == 1 %} {{ section.settings.count_one }}{% else %} {{ section.settings.count_other }}{% endif -%}
+              </p>
+            {%- endif -%}
+          </a>
+        </div>
+      </li>
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign tiles_text = tiles | strip -%}
+  {%- if tiles_text != blank -%}
+    <section class="px-gutter py-14 md:py-16 lg:py-20">
+      {%- if section.settings.heading != blank -%}
+        <div data-reveal class="mb-8 md:mb-10">
+          {%- render 'section-title', top: section.settings.heading, bottom: section.settings.heading_accent, eyebrow: section.settings.eyebrow, eyebrow_class: 'text-mist' -%}
+        </div>
+      {%- endif -%}
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-9 md:gap-x-6 lg:gap-x-8 {% if columns == 3 %}lg:grid-cols-3{% elsif columns == 4 %}lg:grid-cols-4{% else %}lg:grid-cols-5{% endif %}">
+        {{- tiles -}}
+      </ul>
+    </section>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Collection group",
+  "class": "section-collection-group",
+  "settings": [
+    { "type": "paragraph", "content": "Lists the collections of one Shop menu group as photo tiles, in the menu's order, with each collection's own photo, description and set count." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    {
+      "type": "text",
+      "id": "menu_group",
+      "label": "Menu group",
+      "default": "Shop by Shape",
+      "info": "The exact label of the group in the menu, at the top level or inside the Shop mega menu."
+    },
+    { "type": "text", "id": "eyebrow", "label": "Small label" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "text", "id": "heading_accent", "label": "Heading, italic half" },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns on desktop",
+      "default": "4",
+      "options": [
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" },
+        { "value": "5", "label": "5" }
+      ]
+    },
+    { "type": "text", "id": "count_one", "label": "Count, one", "default": "set" },
+    { "type": "text", "id": "count_other", "label": "Count, more than one", "default": "sets" }
+  ],
+  "presets": [{ "name": "Collection group" }]
+}
+{% endschema %}

@@ -1,0 +1,30 @@
+/*
+ * "Shop by Length" landing page, built from the Shop by Length group of
+ * main-menu.
+ */
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Shop by Length",
+        "parent_label": "Shop",
+        "parent_url": "/collections/all",
+        "top": "Shop by",
+        "bottom": "length",
+        "intro": "Short for work and the gym, medium for every day, long when you want them seen. Each set can be filed down to the length you like.",
+        "image_asset": "white-french-gold-rings.jpg",
+        "compact_on_mobile": true
+      }
+    },
+    "tiles": {
+      "type": "collection-group",
+      "settings": {
+        "menu": "main-menu",
+        "menu_group": "Shop by Length",
+        "columns": "3"
+      }
+    }
+  },
+  "order": ["header", "tiles"]
+}

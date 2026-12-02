@@ -165,6 +165,7 @@ Other building-block sections any template may use: `note-block`,
 | handles | templateSuffix | content |
 |---|---|---|
 | about-us, nail-school, occasions, gifting, reviews, shop-the-feed, find-my-set, faq, contact, track-order | same as handle | sections in `page.<handle>.json` |
+| menu landing pages: shop-by-shape, shop-by-length, finish-and-style, shop-by-colour (Shop by Occasion uses `occasions`) | same as handle | `page-header` + `collection-group`, whose tiles come from the matching main-menu group |
 | guides: how-to-apply-press-on-nails, how-to-reuse-press-on-nails, nail-size-guide, press-on-nails-vs-nail-extensions, safety-and-materials | `guide` | metafields + body |
 | cities: press-on-nails-{bangalore,mumbai,delhi,hyderabad,kochi} | `city` | metafields |
 | press-on-nails-india | `landing` | metafields |

@@ -61,7 +61,7 @@
           },
           {
             "title": "Shop by Shape",
-            "url": "/collections/all",
+            "url": "/pages/shop-by-shape",
             "items": [
               {
                 "title": "Almond",
@@ -83,7 +83,7 @@
           },
           {
             "title": "Shop by Length",
-            "url": "/collections/all",
+            "url": "/pages/shop-by-length",
             "items": [
               {
                 "title": "Short",
@@ -101,7 +101,7 @@
           },
           {
             "title": "Finish & Style",
-            "url": "/collections/all",
+            "url": "/pages/finish-and-style",
             "items": [
               {
                 "title": "French Tips",
@@ -133,7 +133,7 @@
       },
       {
         "title": "Shop by Colour",
-        "url": "/collections/red-nails",
+        "url": "/pages/shop-by-colour",
         "items": [
           {
             "title": "Red",
@@ -179,7 +179,7 @@
       },
       {
         "title": "Shop by Occasion",
-        "url": "/collections/festive-nails",
+        "url": "/pages/occasions",
         "items": [
           {
             "title": "Festive Wear",
@@ -281,11 +281,11 @@
       },
       {
         "title": "Shop by Colour",
-        "url": "/collections/red-nails"
+        "url": "/pages/shop-by-colour"
       },
       {
         "title": "Shop by Occasion",
-        "url": "/collections/festive-nails"
+        "url": "/pages/occasions"
       },
       {
         "title": "Build a Bundle",

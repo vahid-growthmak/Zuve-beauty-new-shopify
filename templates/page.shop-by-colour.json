@@ -1,0 +1,30 @@
+/*
+ * "Shop by Colour" landing page, built from the Shop by Colour group of
+ * main-menu. Each tile carries the colour's swatch.
+ */
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Shop by Colour",
+        "parent_label": "Shop",
+        "parent_url": "/collections/all",
+        "top": "Shop by",
+        "bottom": "colour",
+        "intro": "Ten colour families, from reds and burgundy to nudes, pearls and pastels. Start with the shade you reach for most.",
+        "image_asset": "red-satin.jpg",
+        "compact_on_mobile": true
+      }
+    },
+    "tiles": {
+      "type": "collection-group",
+      "settings": {
+        "menu": "main-menu",
+        "menu_group": "Shop by Colour",
+        "columns": "5"
+      }
+    }
+  },
+  "order": ["header", "tiles"]
+}

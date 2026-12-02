@@ -1302,5 +1302,53 @@
     },
     "hidden": false,
     "metafields": []
+  },
+  {
+    "handle": "shop-by-shape",
+    "title": "Shop Press-On Nails by Shape",
+    "templateSuffix": "shop-by-shape",
+    "seo": {
+      "title": "Press-On Nails by Shape | Zuve Beauty",
+      "description": "Almond, oval, square and coffin press-on nails. Pick the shape that suits your hands, then the colour. Reusable sets, delivered across India."
+    },
+    "bodyHtml": "",
+    "hidden": false,
+    "metafields": []
+  },
+  {
+    "handle": "shop-by-length",
+    "title": "Shop Press-On Nails by Length",
+    "templateSuffix": "shop-by-length",
+    "seo": {
+      "title": "Press-On Nails by Length | Zuve Beauty",
+      "description": "Short, medium and long press-on nails. Every set can be filed down to the length you like. Reusable, delivered across India."
+    },
+    "bodyHtml": "",
+    "hidden": false,
+    "metafields": []
+  },
+  {
+    "handle": "finish-and-style",
+    "title": "Press-On Nail Finishes and Styles",
+    "templateSuffix": "finish-and-style",
+    "seo": {
+      "title": "Press-On Nail Finishes and Styles | Zuve Beauty",
+      "description": "French tips, cat-eye, glossy, shimmer, matte and floral press-on nails. Browse every finish Zuve Beauty makes."
+    },
+    "bodyHtml": "",
+    "hidden": false,
+    "metafields": []
+  },
+  {
+    "handle": "shop-by-colour",
+    "title": "Shop Press-On Nails by Colour",
+    "templateSuffix": "shop-by-colour",
+    "seo": {
+      "title": "Press-On Nails by Colour | Zuve Beauty",
+      "description": "Red, burgundy, pink, nude, brown, white, blue, purple, green and pastel press-on nails. Start with the shade you reach for most."
+    },
+    "bodyHtml": "",
+    "hidden": false,
+    "metafields": []
   }
 ]

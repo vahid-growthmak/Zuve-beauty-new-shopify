@@ -134,7 +134,18 @@
                                 endif
                               -%}
                               <div class="min-w-0">
-                                <p class="eyebrow text-mist">{{ group.title }}</p>
+                                {%- comment -%} The column heading is its own landing page (Z-07: every visible label is a live link). {%- endcomment -%}
+                                {%- if group.url != blank and group.url != '#' -%}
+                                  <a
+                                    href="{{ group.url }}"
+                                    class="eyebrow inline-block text-mist transition-colors hover:text-wine{% if group.active or group.child_active %} text-wine{% endif %}"
+                                    {% if group.current %}aria-current="page"{% endif %}
+                                  >
+                                    {{- group.title -}}
+                                  </a>
+                                {%- else -%}
+                                  <p class="eyebrow text-mist">{{ group.title }}</p>
+                                {%- endif -%}
                                 <ul class="mt-4 space-y-2.5 text-[15px] font-normal">
                                   {%- for child in group.links -%}
                                     {%- capture visible %}{% render 'menu-link-visible', link: child %}{% endcapture -%}
@@ -312,6 +323,14 @@
                                   {%- render 'icon', name: 'plus', class: 'size-4 shrink-0 transition-transform group-open/sub:rotate-45' -%}
                                 </summary>
                                 <ul class="pb-2">
+                                  {%- if group.url != blank and group.url != '#' -%}
+                                    <li>
+                                      <a href="{{ group.url }}" class="flex min-h-12 items-center gap-2 font-semibold text-wine">
+                                        {{- group.title -}}
+                                        {%- render 'icon', name: 'arrow-right', class: 'size-4' -%}
+                                      </a>
+                                    </li>
+                                  {%- endif -%}
                                   {%- for child in group.links -%}
                                     {%- capture visible %}{% render 'menu-link-visible', link: child %}{% endcapture -%}
                                     {%- if visible contains 'true' -%}

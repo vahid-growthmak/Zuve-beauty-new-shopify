@@ -1,0 +1,30 @@
+/*
+ * "Finish & Style" landing page, built from the Finish & Style group of
+ * main-menu.
+ */
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Finish & Style",
+        "parent_label": "Shop",
+        "parent_url": "/collections/all",
+        "top": "Finish and",
+        "bottom": "style",
+        "intro": "French tips, cat-eye, glossy, shimmer, matte and florals. The finish is what changes a plain colour into a set people ask you about.",
+        "image_asset": "white-french-black-bag.jpg",
+        "compact_on_mobile": true
+      }
+    },
+    "tiles": {
+      "type": "collection-group",
+      "settings": {
+        "menu": "main-menu",
+        "menu_group": "Finish & Style",
+        "columns": "3"
+      }
+    }
+  },
+  "order": ["header", "tiles"]
+}

@@ -1,0 +1,30 @@
+/*
+ * "Shop by Shape" landing page. The tiles are built from the Shop by Shape
+ * group of main-menu, so the page and the menu can never drift apart.
+ */
+{
+  "sections": {
+    "header": {
+      "type": "page-header",
+      "settings": {
+        "crumb_label": "Shop by Shape",
+        "parent_label": "Shop",
+        "parent_url": "/collections/all",
+        "top": "Shop by",
+        "bottom": "shape",
+        "intro": "Almond, oval, square or coffin. Pick the shape that suits your hands, then pick the colour. Every set is reusable and goes on at home in [apply_time].",
+        "image_asset": "almond-french-drive.jpg",
+        "compact_on_mobile": true
+      }
+    },
+    "tiles": {
+      "type": "collection-group",
+      "settings": {
+        "menu": "main-menu",
+        "menu_group": "Shop by Shape",
+        "columns": "4"
+      }
+    }
+  },
+  "order": ["header", "tiles"]
+}
