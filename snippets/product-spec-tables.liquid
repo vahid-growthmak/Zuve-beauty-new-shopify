@@ -1,0 +1,241 @@
+{%- comment -%}
+  The specification table (PDF page 14), as two tables side by side: the nail
+  itself on the left, how it wears on the right. Each table is label + value,
+  so the pair reads as four columns on a wide screen and stacks on phones.
+  It is the Specifications tab of sections/product-about.liquid.
+
+  Values come from the product metafields (custom.shape, length, style,
+  colour / colour_name, base_colour, finish, material, nails, sizes) and from
+  Theme settings → Policies & claims (apply time, wear time, reuse count, in
+  the box). Shape, Length, Style and Tip colour link to their collections once
+  the collection has at least Theme settings → menu_min_products sets.
+
+  Nothing is hidden: a value the client has not given yet renders as a wine
+  "[CONFIRM — …]" placeholder, so the gaps are visible in the page and in the
+  theme editor.
+
+  Params: s (the section settings drop holding the labels, values, [CONFIRM]
+  texts, table_1_rows and the two table captions)
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign shape = product.metafields.custom.shape.value
+  assign length = product.metafields.custom.length.value
+  assign styles = product.metafields.custom.style.value
+  assign colour = product.metafields.custom.colour.value
+  assign tip_colour = product.metafields.custom.colour_name.value | default: product.metafields.custom.look.value
+  assign base_colour = product.metafields.custom.base_colour.value
+  assign finish = product.metafields.custom.finish.value
+  assign material = product.metafields.custom.material.value
+  assign nails = product.metafields.custom.nails.value
+  assign sizes = product.metafields.custom.sizes.value
+  assign min_products = settings.menu_min_products | default: 1
+  assign link_class = 'underline underline-offset-4 hover:text-wine touch:-my-3 touch:inline-flex touch:min-h-12 touch:items-center'
+  assign rows = 'shape,length,style,tip_colour,base_colour,finish,material,nails,sizes,sticks,apply,wear,reuse,box,sku' | split: ','
+  assign group_1 = s.table_1_rows | remove: ' ' | split: ','
+  assign rows_1 = ''
+  assign rows_2 = ''
+-%}
+
+{%- comment -%} Build each row once, then split them across the two tables. {%- endcomment -%}
+{%- for row in rows -%}
+  {%- assign label = '' -%}
+  {%- capture value -%}
+    {%- case row -%}
+      {%- when 'shape' -%}
+        {%- if shape != blank -%}
+          {%- liquid
+            assign handle = shape | handleize | append: '-nails'
+            assign target = collections[handle]
+          -%}
+          {%- if target and target.all_products_count >= min_products -%}
+            <a href="{{ target.url }}" class="{{ link_class }}">{{ shape }}</a>
+          {%- else -%}
+            {{- shape -}}
+          {%- endif -%}
+        {%- endif -%}
+      {%- when 'length' -%}
+        {%- if length != blank -%}
+          {%- liquid
+            assign handle = length | handleize | append: '-nails'
+            assign target = collections[handle]
+          -%}
+          {%- if target and target.all_products_count >= min_products -%}
+            <a href="{{ target.url }}" class="{{ link_class }}">{{ length }}</a>
+          {%- else -%}
+            {{- length -}}
+          {%- endif -%}
+        {%- endif -%}
+      {%- when 'style' -%}
+        {%- for style in styles -%}
+          {%- liquid
+            assign handle = style | handleize | append: '-nails'
+            assign target = collections[handle]
+          -%}
+          {%- if target and target.all_products_count >= min_products -%}
+            <a href="{{ target.url }}" class="{{ link_class }}">{{ style }}</a>
+          {%- else -%}
+            {{- style -}}
+          {%- endif -%}
+          {%- unless forloop.last %}, {% endunless -%}
+        {%- endfor -%}
+      {%- when 'tip_colour' -%}
+        {%- if tip_colour != blank -%}
+          {%- liquid
+            assign handle = colour | split: ' ' | first | handleize
+            if handle == 'pastels'
+              assign handle = 'pastel'
+            endif
+            assign handle = handle | append: '-nails'
+            assign target = collections[handle]
+          -%}
+          {%- if colour != blank and target and target.all_products_count >= min_products -%}
+            <a href="{{ target.url }}" class="{{ link_class }}">{{ tip_colour }}</a>
+          {%- else -%}
+            {{- tip_colour -}}
+          {%- endif -%}
+        {%- endif -%}
+      {%- when 'base_colour' -%}
+        {{- base_colour -}}
+      {%- when 'finish' -%}
+        {{- finish -}}
+      {%- when 'material' -%}
+        {{- material -}}
+      {%- when 'nails' -%}
+        {%- if nails != blank %}<span class="tabular-nums">{{ nails }}</span>{% endif -%}
+      {%- when 'sizes' -%}
+        {{- sizes -}}
+      {%- when 'sticks' -%}
+        {%- render 'policy-text', text: s.sticks_text -%}
+      {%- when 'apply' -%}
+        {%- liquid
+          assign apply_first = settings.apply_time | slice: 0 | upcase
+          assign apply_rest = settings.apply_time | slice: 1, 200
+          if settings.apply_time != blank
+            echo apply_first | append: apply_rest
+          endif
+        -%}
+      {%- when 'wear' -%}
+        {%- unless settings.wear_time contains '[' -%}
+          {%- liquid
+            assign wear_first = settings.wear_time | slice: 0 | upcase
+            assign wear_rest = settings.wear_time | slice: 1, 200
+            if settings.wear_time != blank
+              echo wear_first | append: wear_rest
+            endif
+          -%}
+        {%- endunless -%}
+      {%- when 'reuse' -%}
+        {%- if settings.reuse_count != blank and settings.reuse_count > 0 -%}
+          {{- s.reuse_text | replace: '[CONFIRM]', settings.reuse_count -}}
+        {%- endif -%}
+      {%- when 'box' -%}
+        {%- liquid
+          if nails != blank
+            assign box_text = s.box_text | replace: '[nails]', nails
+          else
+            assign box_text = s.box_text | replace: '[nails] press-on nails', 'Press-on nails' | replace: '[nails] ', ''
+          endif
+          render 'policy-text', text: box_text
+        -%}
+      {%- when 'sku' -%}
+        {%- if current_variant.sku != blank %}<span class="tabular-nums">{{ current_variant.sku }}</span>{% endif -%}
+    {%- endcase -%}
+  {%- endcapture -%}
+  {%- liquid
+    assign value = value | strip
+    case row
+      when 'shape'
+        assign label = s.label_shape
+        assign fallback = s.confirm_generic
+      when 'length'
+        assign label = s.label_length
+        assign fallback = s.confirm_generic
+      when 'style'
+        assign label = s.label_style
+        assign fallback = s.confirm_generic
+      when 'tip_colour'
+        assign label = s.label_tip_colour
+        assign fallback = s.confirm_generic
+      when 'base_colour'
+        assign label = s.label_base_colour
+        assign fallback = s.confirm_base_colour
+      when 'finish'
+        assign label = s.label_finish
+        assign fallback = s.confirm_finish
+      when 'material'
+        assign label = s.label_material
+        assign fallback = s.confirm_generic
+      when 'nails'
+        assign label = s.label_nails
+        assign fallback = s.confirm_generic
+      when 'sizes'
+        assign label = s.label_sizes
+        assign fallback = s.confirm_sizes
+      when 'sticks'
+        assign label = s.label_sticks
+        assign fallback = s.confirm_generic
+      when 'apply'
+        assign label = s.label_apply
+        assign fallback = s.confirm_generic
+      when 'wear'
+        assign label = s.label_wear
+        assign fallback = s.confirm_wear
+      when 'reuse'
+        assign label = s.label_reuse
+        assign fallback = s.reuse_text
+      when 'box'
+        assign label = s.label_box
+        assign fallback = s.confirm_generic
+      when 'sku'
+        assign label = s.label_sku
+        assign fallback = s.confirm_generic
+    endcase
+  -%}
+  {%- if label != blank -%}
+    {%- capture row_html -%}
+      <tr class="border-b border-line">
+        <th scope="row" class="w-2/5 py-3 pr-4 align-top font-medium">{{ label }}</th>
+        <td class="py-3 align-top">
+          {%- if value != blank -%}
+            {{- value -}}
+          {%- else -%}
+            <span class="font-semibold text-wine">{{ fallback }}</span>
+          {%- endif -%}
+        </td>
+      </tr>
+    {%- endcapture -%}
+    {%- if group_1 contains row -%}
+      {%- capture rows_1 %}{{ rows_1 }}{{ row_html }}{% endcapture -%}
+    {%- else -%}
+      {%- capture rows_2 %}{{ rows_2 }}{{ row_html }}{% endcapture -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+<div class="grid grid-cols-1 gap-y-10 md:grid-cols-2 md:gap-y-0">
+  {%- for i in (1..2) -%}
+    {%- liquid
+      if i == 1
+        assign table_rows = rows_1
+        assign caption = s.table_1_label
+        assign wrap_class = 'md:pr-8 lg:pr-10'
+      else
+        assign table_rows = rows_2
+        assign caption = s.table_2_label
+        assign wrap_class = 'md:border-l md:border-line md:pl-8 lg:pl-10'
+      endif
+    -%}
+    {%- if table_rows != blank -%}
+      <div class="min-w-0 {{ wrap_class }}">
+        {%- if caption != blank -%}
+          <p class="eyebrow mb-3 text-mist">{{ caption }}</p>
+        {%- endif -%}
+        <table class="w-full border-collapse border-t border-line text-left text-[15px]">
+          {%- if caption != blank -%}<caption class="sr-only">{{ caption }}</caption>{%- endif -%}
+          <tbody>{{ table_rows }}</tbody>
+        </table>
+      </div>
+    {%- endif -%}
+  {%- endfor -%}
+</div>

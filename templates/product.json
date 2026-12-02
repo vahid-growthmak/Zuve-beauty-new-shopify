@@ -65,57 +65,7 @@
         "heading": "About",
         "occasions_label": "Wear it to:",
         "collection_line": "Part of our [collection] collection.",
-        "tablist_label": "Product details"
-      },
-      "blocks": {
-        "description": {
-          "type": "tab",
-          "settings": {
-            "label": "Description",
-            "source": "description"
-          }
-        },
-        "review": {
-          "type": "tab",
-          "settings": {
-            "label": "Review",
-            "source": "reviews",
-            "empty_text": "No reviews yet. We will ask for yours once your order is delivered.",
-            "link_label": "See sets on real hands at [instagram]"
-          }
-        },
-        "shipping": {
-          "type": "tab",
-          "settings": {
-            "label": "Shipping",
-            "source": "text",
-            "text": "<p>We pack your order within [processing].</p><p>Delivery takes [delivery] across India.</p><p>Orders of [free_shipping_from] and above ship free. Orders below [free_shipping_from] have a [flat_shipping] shipping charge.</p><p>We ship within India only.</p><p>UPI, cards, net banking and wallets through [payment_gateway].</p><p>Cash on delivery is available for a [cod_fee] handling fee.</p>"
-          }
-        },
-        "return": {
-          "type": "tab",
-          "settings": {
-            "label": "Return",
-            "source": "text",
-            "text": "<p>For hygiene reasons we do not take back delivered orders.</p><p>Shipping charges are not refunded.</p><p><strong>Damaged, faulty or wrong item?</strong></p><ol><li>Contact us within [replacement_window] of delivery.</li><li>Share your order number and a clear unboxing video that shows the problem.</li><li>We will offer a replacement, store credit or a refund.</li></ol><p><strong>Cancelling an order</strong></p><p>Orders cannot be cancelled once we start packing them.</p>",
-            "link_label": "Read our full Refund and Replacement Policy",
-            "link_url": "/policies/refund-policy"
-          }
-        }
-      },
-      "block_order": [
-        "description",
-        "review",
-        "shipping",
-        "return"
-      ]
-    },
-    "specs": {
-      "type": "product-specs",
-      "settings": {
-        "eyebrow": "Details",
-        "heading": "specifications",
-        "note": "Red text = waiting for client data. Do not publish until filled.",
+        "tablist_label": "Product details",
         "label_shape": "Shape",
         "label_length": "Length",
         "label_style": "Style",
@@ -139,11 +89,42 @@
         "confirm_finish": "[CONFIRM — e.g. glossy]",
         "confirm_sizes": "[CONFIRM — number of sizes + width range in mm]",
         "confirm_wear": "[CONFIRM — one tested range]",
-        "tablist_label": "Specifications",
-        "tab_1_label": "The nail",
-        "tab_2_label": "Wear and care",
-        "tab_1_rows": "shape,length,style,tip_colour,base_colour,finish,material,nails,sizes"
-      }
+        "table_1_label": "The nail",
+        "table_2_label": "Wear and care",
+        "table_1_rows": "shape,length,style,tip_colour,base_colour,finish,material,nails,sizes",
+        "specs_note": "Red text = waiting for client data. Do not publish until filled."
+      },
+      "blocks": {
+        "description": {
+          "type": "tab",
+          "settings": {
+            "label": "Description",
+            "source": "description"
+          }
+        },
+        "specs": {
+          "type": "tab",
+          "settings": {
+            "label": "Specifications",
+            "source": "specs"
+          }
+        },
+        "shipping": {
+          "type": "tab",
+          "settings": {
+            "label": "Shipping & returns",
+            "source": "text",
+            "text": "<p>We pack your order within [processing].</p><p>Delivery takes [delivery] across India.</p><p>Orders of [free_shipping_from] and above ship free. Orders below [free_shipping_from] have a [flat_shipping] shipping charge.</p><p>We ship within India only.</p><p>UPI, cards, net banking and wallets through [payment_gateway].</p><p>Cash on delivery is available for a [cod_fee] handling fee.</p><p><strong>Returns</strong></p><p>For hygiene reasons we do not take back delivered orders.</p><p>Shipping charges are not refunded.</p><p><strong>Damaged, faulty or wrong item?</strong></p><ol><li>Contact us within [replacement_window] of delivery.</li><li>Share your order number and a clear unboxing video that shows the problem.</li><li>We will offer a replacement, store credit or a refund.</li></ol><p><strong>Cancelling an order</strong></p><p>Orders cannot be cancelled once we start packing them.</p>",
+            "link_label": "Read our full Refund and Replacement Policy",
+            "link_url": "/policies/refund-policy"
+          }
+        }
+      },
+      "block_order": [
+        "description",
+        "specs",
+        "shipping"
+      ]
     },
     "size": {
       "type": "product-size",
@@ -258,7 +239,6 @@
   "order": [
     "main",
     "about",
-    "specs",
     "size",
     "compare",
     "faq"

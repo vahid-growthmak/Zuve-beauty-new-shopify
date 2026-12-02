@@ -1,14 +1,17 @@
 {%- comment -%}
-  PDF page 13 "ABOUT Toffee French", with the old site's Description / Review /
-  Shipping / Return rows as tabs instead of an accordion.
+  PDF page 13 "ABOUT Toffee French", with the old site's rows as tabs instead
+  of an accordion: Description, Specifications and Shipping & returns.
 
-  The heading and the tab buttons sit in the left column; the selected panel
-  fills the right one. Each tab is a block:
+  The heading sits in the left column; the tab bar and the selected panel fill
+  the right one. Each tab is a block:
     source 'description'  the product description from the admin, plus the
                           occasion chips and the collection line
-    source 'text'         rich text with policy tokens (Shipping, Return)
+    source 'specs'        the specification tables (PDF page 14), two tables
+                          side by side through snippets/product-spec-tables
+    source 'text'         rich text with policy tokens (Shipping & returns)
     source 'reviews'      the review summary, or the line saying there are
-                          none yet; any "@app" block (Judge.me) renders here
+                          none yet; any "@app" block (Judge.me) renders here.
+                          Not in the template today, the client dropped the tab
   Every panel is in the page code whichever tab is open, so search engines read
   all of it. Without JavaScript the tabs hide and the panels stack.
 {%- endcomment -%}
@@ -119,6 +122,13 @@
                 </p>
               {%- endif -%}
 
+            {%- when 'specs' -%}
+              {%- comment -%} PDF page 14, now a tab here instead of its own band below. {%- endcomment -%}
+              {%- render 'product-spec-tables', s: section.settings -%}
+              {%- if section.settings.specs_note != blank -%}
+                <p class="mt-5 text-xs text-mist">{{ section.settings.specs_note }}</p>
+              {%- endif -%}
+
             {%- when 'reviews' -%}
               <div class="max-w-[46rem]">
                 {%- if has_reviews -%}
@@ -175,46 +185,313 @@
   "class": "section-product-about",
   "max_blocks": 12,
   "settings": [
-    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "The set" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "About", "info": "The product name follows it in the serif italic." },
-    { "type": "text", "id": "tablist_label", "label": "Tabs label for screen readers", "default": "Product details" },
-    { "type": "paragraph", "content": "Each tab is a block. The Description tab takes its copy from the product description in the admin, so every set reads differently." },
-    { "type": "text", "id": "occasions_label", "label": "Occasions label", "default": "Wear it to:", "info": "Shown on the Description tab. The chips come from the product's Occasions field." },
-    { "type": "text", "id": "collection_line", "label": "Collection line", "default": "Part of our [collection] collection.", "info": "[collection] is the product's category, linked to its collection page." }
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The set"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "About",
+      "info": "The product name follows it in the serif italic."
+    },
+    {
+      "type": "text",
+      "id": "tablist_label",
+      "label": "Tabs label for screen readers",
+      "default": "Product details"
+    },
+    {
+      "type": "paragraph",
+      "content": "Each tab is a block. The Description tab takes its copy from the product description in the admin, so every set reads differently."
+    },
+    {
+      "type": "text",
+      "id": "occasions_label",
+      "label": "Occasions label",
+      "default": "Wear it to:",
+      "info": "Shown on the Description tab. The chips come from the product's Occasions field."
+    },
+    {
+      "type": "text",
+      "id": "collection_line",
+      "label": "Collection line",
+      "default": "Part of our [collection] collection.",
+      "info": "[collection] is the product's category, linked to its collection page."
+    },
+    {
+      "type": "header",
+      "content": "Specifications tab"
+    },
+    {
+      "type": "paragraph",
+      "content": "The Specifications tab shows two tables side by side. Rows come from the product's metafields and from Theme settings → Policies & claims; a value nobody has given yet shows in wine as [CONFIRM], so the gap is visible."
+    },
+    {
+      "type": "text",
+      "id": "table_1_label",
+      "label": "Left table",
+      "default": "The nail"
+    },
+    {
+      "type": "text",
+      "id": "table_2_label",
+      "label": "Right table",
+      "default": "Wear and care"
+    },
+    {
+      "type": "text",
+      "id": "table_1_rows",
+      "label": "Rows in the left table",
+      "default": "shape,length,style,tip_colour,base_colour,finish,material,nails,sizes",
+      "info": "Comma-separated row keys. Every other row goes in the right table: sticks, apply, wear, reuse, box, sku."
+    },
+    {
+      "type": "text",
+      "id": "specs_note",
+      "label": "Note under the tables",
+      "default": "Red text = waiting for client data. Do not publish until filled."
+    },
+    {
+      "type": "text",
+      "id": "label_shape",
+      "label": "Shape",
+      "default": "Shape"
+    },
+    {
+      "type": "text",
+      "id": "label_length",
+      "label": "Length",
+      "default": "Length"
+    },
+    {
+      "type": "text",
+      "id": "label_style",
+      "label": "Style",
+      "default": "Style"
+    },
+    {
+      "type": "text",
+      "id": "label_tip_colour",
+      "label": "Tip colour",
+      "default": "Tip colour"
+    },
+    {
+      "type": "text",
+      "id": "label_base_colour",
+      "label": "Base colour",
+      "default": "Base colour"
+    },
+    {
+      "type": "text",
+      "id": "label_finish",
+      "label": "Finish",
+      "default": "Finish"
+    },
+    {
+      "type": "text",
+      "id": "label_material",
+      "label": "Material",
+      "default": "Material"
+    },
+    {
+      "type": "text",
+      "id": "label_nails",
+      "label": "Nails per set",
+      "default": "Nails per set"
+    },
+    {
+      "type": "text",
+      "id": "label_sizes",
+      "label": "Sizes in the set",
+      "default": "Sizes in the set"
+    },
+    {
+      "type": "text",
+      "id": "label_sticks",
+      "label": "How it sticks",
+      "default": "How it sticks"
+    },
+    {
+      "type": "text",
+      "id": "label_apply",
+      "label": "Application time",
+      "default": "Application time"
+    },
+    {
+      "type": "text",
+      "id": "label_wear",
+      "label": "Wear time",
+      "default": "Wear time with tabs"
+    },
+    {
+      "type": "text",
+      "id": "label_reuse",
+      "label": "Reusable",
+      "default": "Reusable"
+    },
+    {
+      "type": "text",
+      "id": "label_box",
+      "label": "In the box",
+      "default": "In the box"
+    },
+    {
+      "type": "text",
+      "id": "label_sku",
+      "label": "SKU",
+      "default": "SKU"
+    },
+    {
+      "type": "text",
+      "id": "sticks_text",
+      "label": "How it sticks",
+      "default": "24 adhesive tabs included · nail glue not included"
+    },
+    {
+      "type": "text",
+      "id": "box_text",
+      "label": "In the box",
+      "default": "[nails] press-on nails, [in_the_box]",
+      "info": "[nails] is the product's nail count; [in_the_box] comes from Theme settings."
+    },
+    {
+      "type": "text",
+      "id": "reuse_text",
+      "label": "Reusable",
+      "default": "Yes · up to [CONFIRM] wears",
+      "info": "[CONFIRM] becomes the reuse count from Theme settings → Policies & claims once it is set. Until then the whole line shows in red."
+    },
+    {
+      "type": "text",
+      "id": "confirm_generic",
+      "label": "Any other missing value",
+      "default": "[CONFIRM]"
+    },
+    {
+      "type": "text",
+      "id": "confirm_base_colour",
+      "label": "Base colour",
+      "default": "[CONFIRM]"
+    },
+    {
+      "type": "text",
+      "id": "confirm_finish",
+      "label": "Finish",
+      "default": "[CONFIRM — e.g. glossy]"
+    },
+    {
+      "type": "text",
+      "id": "confirm_sizes",
+      "label": "Sizes in the set",
+      "default": "[CONFIRM — number of sizes + width range in mm]"
+    },
+    {
+      "type": "text",
+      "id": "confirm_wear",
+      "label": "Wear time",
+      "default": "[CONFIRM — one tested range]"
+    }
   ],
   "blocks": [
     {
       "type": "tab",
       "name": "Tab",
       "settings": [
-        { "type": "text", "id": "label", "label": "Tab label", "default": "Shipping" },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Tab label",
+          "default": "Shipping"
+        },
         {
           "type": "select",
           "id": "source",
           "label": "Shows",
           "default": "text",
           "options": [
-            { "value": "description", "label": "The product description, occasions and collection" },
-            { "value": "text", "label": "The text below" },
-            { "value": "reviews", "label": "Reviews" }
+            {
+              "value": "description",
+              "label": "The product description, occasions and collection"
+            },
+            {
+              "value": "specs",
+              "label": "The specification tables"
+            },
+            {
+              "value": "text",
+              "label": "The text below"
+            },
+            {
+              "value": "reviews",
+              "label": "Reviews"
+            }
           ]
         },
-        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Tell shoppers what they need to know.</p>", "info": "Tokens such as [processing] or [free_shipping_from] come from Theme settings → Policies & claims." },
-        { "type": "text", "id": "empty_text", "label": "Text before the first reviews", "default": "No reviews yet. We will ask for yours once your order is delivered." },
-        { "type": "text", "id": "link_label", "label": "Link label" },
-        { "type": "url", "id": "link_url", "label": "Link" }
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Tell shoppers what they need to know.</p>",
+          "info": "Tokens such as [processing] or [free_shipping_from] come from Theme settings → Policies & claims."
+        },
+        {
+          "type": "text",
+          "id": "empty_text",
+          "label": "Text before the first reviews",
+          "default": "No reviews yet. We will ask for yours once your order is delivered."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link"
+        }
       ]
     },
-    { "type": "@app" }
+    {
+      "type": "@app"
+    }
   ],
   "presets": [
     {
       "name": "Product about",
       "blocks": [
-        { "type": "tab", "settings": { "label": "Description", "source": "description" } },
-        { "type": "tab", "settings": { "label": "Review", "source": "reviews" } },
-        { "type": "tab", "settings": { "label": "Shipping", "source": "text" } },
-        { "type": "tab", "settings": { "label": "Return", "source": "text" } }
+        {
+          "type": "tab",
+          "settings": {
+            "label": "Description",
+            "source": "description"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "label": "Review",
+            "source": "reviews"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "label": "Shipping",
+            "source": "text"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "label": "Return",
+            "source": "text"
+          }
+        }
       ]
     }
   ]
