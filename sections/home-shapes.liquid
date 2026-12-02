@@ -1,9 +1,11 @@
 {%- comment -%}
-  Homepage "SHOP BY SHAPE, length & finish" (PDF page 2). A blush band with
-  id="shop-by-shape": the hero's "Shop by shape" button scrolls here.
+  Homepage "SHOP BY SHAPE, length & finish" (PDF page 2). A dark plum band with
+  id="shop-by-shape": the hero's "Shop by shape" button scrolls here. The PDF
+  draws this band in blush; the client asked for the dark reversal.
   H2 and one intro line on the left, the "Nail shape guide" link on the right,
-  then 4 white shape cards (name, one line, nail outline drawing, "Shop almond →"),
-  2 by 2 on phones. Under them a LENGTH chip row and a FINISH chip row.
+  then 4 shape cards in a lighter plum (name, one line, nail outline drawing in
+  blush, "Shop almond →"), 2 by 2 on phones. Under them a LENGTH chip row and a
+  FINISH chip row, outlined in cream.
   Every tile and chip links to its collection and is hidden while that
   collection has fewer than Theme settings → Navigation → menu_min_products (1)
   products (Global Layout §1, e.g. Coffin, Short and Long today).
@@ -27,7 +29,7 @@
     endif
   endfor
 -%}
-<section id="shop-by-shape" aria-labelledby="{{ section.id }}-title" class="px-gutter scroll-mt-20 bg-blush py-16 md:py-20 lg:scroll-mt-24 lg:py-24">
+<section id="shop-by-shape" aria-labelledby="{{ section.id }}-title" class="px-gutter scroll-mt-20 bg-plum py-16 text-cream md:py-20 lg:scroll-mt-24 lg:py-24">
   <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between md:gap-10">
     <div data-reveal class="max-w-[40rem]">
       {%- render 'section-title',
@@ -36,7 +38,7 @@
         id: title_id
       -%}
       {%- if section.settings.text != blank -%}
-        <p class="mt-4 text-[15px] leading-relaxed text-mist sm:text-base">{{ section.settings.text }}</p>
+        <p class="mt-4 text-[15px] leading-relaxed text-cream/75 sm:text-base">{{ section.settings.text }}</p>
       {%- endif -%}
     </div>
     {%- if section.settings.guide_label != blank and section.settings.guide_link != blank -%}
@@ -50,15 +52,15 @@
         {%- assign c = block.settings.collection -%}
         {%- if c == blank or c.all_products_count < min_products -%}{%- continue -%}{%- endif -%}
         <li class="min-w-0" {{ block.shopify_attributes }}>
-          <a href="{{ c.url }}" class="group flex h-full flex-col rounded-2xl border border-transparent bg-cream p-4 transition-colors hover:border-ink sm:p-5 lg:p-6">
+          <a href="{{ c.url }}" class="group flex h-full flex-col rounded-2xl border border-cream/20 bg-cream/10 p-4 transition-colors hover:border-cream sm:p-5 lg:p-6">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <h3 class="text-h3">{{ block.settings.title }}</h3>
                 {%- if block.settings.text != blank -%}
-                  <p class="mt-1.5 text-[13px] leading-snug text-mist sm:text-sm">{{ block.settings.text }}</p>
+                  <p class="mt-1.5 text-[13px] leading-snug text-cream/70 sm:text-sm">{{ block.settings.text }}</p>
                 {%- endif -%}
               </div>
-              {%- render 'nail-shape', shape: block.settings.shape, class: 'h-12 w-8 shrink-0 text-wine sm:h-14 sm:w-10 lg:h-16 lg:w-11' -%}
+              {%- render 'nail-shape', shape: block.settings.shape, class: 'h-12 w-8 shrink-0 text-blush sm:h-14 sm:w-10 lg:h-16 lg:w-11' -%}
             </div>
             {%- if block.settings.link_label != blank -%}
               <span class="mt-auto flex items-center gap-1.5 pt-5 text-sm font-semibold">
@@ -88,13 +90,13 @@
         -%}
         {%- if row_count > 0 -%}
           <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p class="text-[11px] font-semibold tracking-[0.12em] text-mist uppercase lg:text-xs">{{ row_label }}</p>
+            <p class="text-[11px] font-semibold tracking-[0.12em] text-cream/60 uppercase lg:text-xs">{{ row_label }}</p>
             <ul class="flex flex-wrap gap-2" aria-label="{{ row_label | escape }}">
               {%- for block in row_blocks -%}
                 {%- assign c = block.settings.collection -%}
                 {%- if c == blank or c.all_products_count < min_products -%}{%- continue -%}{%- endif -%}
                 <li {{ block.shopify_attributes }}>
-                  <a href="{{ c.url }}" class="chip bg-cream">{{ block.settings.label }}</a>
+                  <a href="{{ c.url }}" class="chip chip-light">{{ block.settings.label }}</a>
                 </li>
               {%- endfor -%}
             </ul>

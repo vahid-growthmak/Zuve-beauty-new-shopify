@@ -71,6 +71,8 @@
   --color-wine: #7b1e2e;
   --color-blush: #f4e9e4;
   --color-deep-wine: #2b1519;
+  /* Deep aubergine, the dark band on the homepage "Shop by shape" section. */
+  --color-plum: #331a3d;
   --color-mist: #5f5753;
   --color-line: #e6ddd7;
   --color-line-strong: #d9cdc8;
@@ -394,6 +396,19 @@
 @utility chip-active {
   background-color: var(--color-ink);
   color: var(--color-cream);
+}
+
+/* The same chip on a dark band: a cream outline that fills on hover. */
+@utility chip-light {
+  border-color: color-mix(in srgb, var(--color-cream) 55%, transparent);
+  color: var(--color-cream);
+  &:hover,
+  &[aria-selected="true"],
+  &[aria-pressed="true"],
+  &[aria-current] {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+  }
 }
 
 @utility no-scrollbar {
